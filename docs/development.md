@@ -21,6 +21,17 @@ From the **Run and Debug** view, start one of these configurations:
 
 The bot console, with its menus, opens in the integrated terminal.
 
+## Test the web console
+The [web console](console.md#open-the-console-from-a-web-browser) needs the bot to run inside a TMUX session, as it does in the image, so it can not be used with the configurations of **Run and Debug**. To test it, run this command in a terminal of the container:
+
+```
+npm run webConsole
+```
+
+It starts the bot inside a TMUX session called `helpbot`, as the image does, and opens the web console. Visual Studio Code forwards its port to your computer, so open `http://localhost:7681` in a browser and enter the username `admin` and the password `helpbot` (or the ones set in `.devcontainer/.env`, along with the port). Press `Ctrl+C` in the terminal to stop the bot and the web console.
+
+In this mode, the bot does not restart when a file is saved, and it can not be debugged. If the container was created before the web console existed, rebuild it (**Dev Containers: Rebuild Container**) so TMUX and ttyd are installed.
+
 ## Development configuration
 Inside the container, the bot uses its own local configuration file, `.devcontainer/data/config.json`, instead of the `config.json` of the repository, so testing does not change it. It is created as a copy of `config.json` the first time, and it is not uploaded to Git.
 

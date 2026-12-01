@@ -10,7 +10,8 @@
   },
   "scripts": {
     "start": "node index.js",
-    "devStart": "nodemon index.js"
+    "devStart": "nodemon index.js",
+    "webConsole": "sh .devcontainer/web-console.sh"
   },
   "repository": {
     "type": "git",

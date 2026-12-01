@@ -26,6 +26,11 @@ tmux start-server \; set-option -g remain-on-exit on \; new-session -d -s helpbo
 # Stores the process ID of the application
 APP_PID=$(tmux display-message -p -t helpbot '#{pane_pid}')
 
+# Starts the web console in the background if a password is set
+if [ -n "$WEB_CONSOLE_PASSWORD" ]; then
+    sh /app/docker/web-console.sh &
+fi
+
 # Forwards the stop signals (sent when stopping or updating the container) to the application, so it can shut down gracefully
 trap 'kill -TERM "$APP_PID" 2>/dev/null' TERM INT
 

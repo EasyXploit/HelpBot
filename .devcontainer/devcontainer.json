@@ -11,11 +11,15 @@
     // Stops the database when the window is closed
     "shutdownAction": "stopCompose",
 
-    // When the container is created, fills the empty database settings of the development configuration file (so the database can be created meanwhile), and installs the dependencies (their folder is a Docker volume, owned by the container user)
-    "postCreateCommand": "node docker/generate-database-config.js && sudo chown node node_modules && npm ci",
+    // When the container is created, fills the empty database settings of the development configuration file (so the database can be created meanwhile), installs the dependencies (their folder is a Docker volume, owned by the container user), and installs TMUX and ttyd for the web console
+    "postCreateCommand": "node docker/generate-database-config.js && sudo chown node node_modules && npm ci && sudo apt-get update && sudo apt-get install -y --no-install-recommends tmux && sudo sh docker/install-ttyd.sh",
 
     // On every start, fills the empty database settings again, in case the development configuration file was removed
     "postStartCommand": "node docker/generate-database-config.js",
+
+    // Forwards the port of the web console to this computer (see "npm run webConsole")
+    "forwardPorts": [7681],
+    "portsAttributes": { "7681": { "label": "Web console", "onAutoForward": "notify" } },
 
     // Uses the user of the image instead of root
     "remoteUser": "node"

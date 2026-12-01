@@ -53,6 +53,7 @@ You can deploy it in two ways:
    | `HELPBOT_TAG` | No | The bot image tag: leave it empty for `latest` (the stable version), or use `beta` or the number of a specific version. |
    | `MONGO_IMAGE` | No | The MongoDB image (`mongo:7` by default). Use `mongo:4.4` if your processor does not support AVX instructions, which MongoDB 5 and later require. |
    | `AUTO_UPDATE` | No | `false` to disable automatic updates (enabled by default). |
+   | `WEB_CONSOLE_PASSWORD`, `WEB_CONSOLE_USERNAME`, `WEB_CONSOLE_PORT` | No | To open the console from a web browser, disabled unless a password is set. See [Open the console from a web browser](console.md#open-the-console-from-a-web-browser). |
    | `SENTRY_DSN` | No | The DSN of your [Sentry](https://sentry.io) project, if you want to send the bot errors to it. |
    | `SENTRY_TRACES_SAMPLE_RATE` | No | The share of performance traces sent to Sentry, from `0` to `1` (`1` by default). |
 

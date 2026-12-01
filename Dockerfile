@@ -9,6 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     && rm -rf /var/lib/apt/lists/*
 
+# Installs ttyd, to open the console of the bot from a web browser
+ARG TARGETARCH
+COPY docker/install-ttyd.sh /tmp/install-ttyd.sh
+RUN sh /tmp/install-ttyd.sh && rm /tmp/install-ttyd.sh
+
 # Sets the working directory for the application
 WORKDIR /app
 

@@ -46,8 +46,11 @@ export default async (message, locale) => {
         });
     };
     
-    // If the message has attachments and is wanted to be filtered
-    if (automodEnabled && await client.functions.db.getConfig('moderation.filters.crossPost').filterFiles && message.attachments.size > 0) {
+    // Stores the settings of the cross-posting filter, the only one that checks the attachments
+    const crossPostConfig = automodEnabled && message.attachments.size > 0 ? await client.functions.db.getConfig('moderation.filters.crossPost') : null;
+
+    // If the message has attachments and the cross-posting filter is enabled to check them
+    if (crossPostConfig && crossPostConfig.status && crossPostConfig.filterFiles) {
 
         // An array is generated from the values of the attachments
         const attachmentsArray = Array.from(message.attachments.values());

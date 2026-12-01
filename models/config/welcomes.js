@@ -38,7 +38,7 @@ const schema = new mongoose.Schema({
             type: String,
             default: ''
         },
-        // Whether the welcomes missed while the bot was offline are sent: none, all, or only if they are not more than the limit
+        // Whether the welcomes missed while the bot was offline are sent, which can be none, all, or only if they are not more than the limit
         recovery: {
             type: String,
             enum: ['none', 'all', 'limit'],

@@ -19,7 +19,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      # Calls the webhooks of POEditor (stored as secrets): first the English one, that syncs the terms (adding the new ones and deleting the ones that no longer exist), and then the rest of languages, that import their translations
+      # Calls the webhooks of POEditor (stored as secrets), first the English one, that syncs the terms (adding the new ones and deleting the ones that no longer exist), and then the rest of languages, that import their translations
       - name: Call the POEditor webhooks
         env:
           WEBHOOK_EN: ${{ secrets.POEDITOR_WEBHOOK_EN }}

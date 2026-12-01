@@ -1,5 +1,5 @@
 #!/bin/sh
-# Opens the web console: shows the TMUX session where the bot runs in a web browser, protected by a username and a password (used by the image and by the development container)
+# Opens the web console, which shows the TMUX session where the bot runs in a web browser, protected by a username and a password (used by the image and by the development container)
 
 WEB_CONSOLE_PORT="${WEB_CONSOLE_PORT:-7681}"
 echo "Web console enabled on port $WEB_CONSOLE_PORT"

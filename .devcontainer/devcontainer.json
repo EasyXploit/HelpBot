@@ -1,4 +1,4 @@
-// Development container for Visual Studio Code: runs the bot inside Docker, with its own MongoDB database, on any computer that opens the repository
+// Development container for Visual Studio Code, which runs the bot inside Docker, with its own MongoDB database, on any computer that opens the repository
 // Before opening it for the first time on a computer, copy .env.example as .env (in this folder) and fill it in
 {
     "name": "HelpBot",
@@ -20,6 +20,9 @@
     // Forwards the port of the web console to this computer (see "npm run webConsole")
     "forwardPorts": [7681],
     "portsAttributes": { "7681": { "label": "Web console", "onAutoForward": "notify" } },
+
+    // Makes Visual Studio Code end every file with a line break
+    "customizations": { "vscode": { "settings": { "files.insertFinalNewline": true } } },
 
     // Uses the user of the image instead of root
     "remoteUser": "node"

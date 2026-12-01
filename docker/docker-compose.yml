@@ -30,7 +30,7 @@ services:
     image: ${MONGO_IMAGE:-mongo:7}
     container_name: HelpBot-MongoDB
     restart: unless-stopped
-    # Before creating the database on its first start, waits for the user and password of its administrator: the ones from the .env file, or the ones of data/config.json (where the bot stores the generated ones)
+    # Before creating the database on its first start, waits for the user and password of its administrator, which are the ones from the .env file or the ones of data/config.json (where the bot stores the generated ones)
     entrypoint:
       - sh
       - -c

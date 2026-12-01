@@ -5,7 +5,7 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the chosen subcommand
         const subcommand = interaction.options._subcommand;
 
-        // Stores the options of the subcommand: the user, and the quantity (if it has one)
+        // Stores the options of the subcommand, which are the user and the quantity (if it has one)
         const userOption = interaction.options._hoistedOptions.find(option => option.type === discord.ApplicationCommandOptionType.User);
         const valueOption = interaction.options._hoistedOptions.find(option => option.type === discord.ApplicationCommandOptionType.Integer);
 

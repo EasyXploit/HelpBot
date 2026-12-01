@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # Reads the version from package.json, checks that it matches the tag of the release, and chooses the channel: the pre-releases (versions with a hyphen, like 1.0.0-beta.1) go to beta, and the rest to the stable one
+      # Reads the version from package.json, checks that it matches the tag of the release, and chooses the channel (the pre-releases, which are the versions with a hyphen like 1.0.0-beta.1, go to beta, and the rest to the stable one)
       - name: Read the version
         id: version
         run: |

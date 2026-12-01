@@ -1,0 +1,6 @@
+# Editor settings shared by everyone who works on the repository (supported by most editors, and by Visual Studio Code through the EditorConfig extension)
+root = true
+
+# Ends every file with a line break
+[*]
+insert_final_newline = true

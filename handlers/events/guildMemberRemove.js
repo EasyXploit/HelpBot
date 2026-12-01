@@ -128,7 +128,7 @@ export default async (member, locale) => {
         const pendingMembers = await client.functions.db.getConfig('welcomes.pendingMembers') || [];
         if (pendingMembers.includes(member.id)) await client.functions.db.setConfig('welcomes.pendingMembers', pendingMembers.filter(memberId => memberId !== member.id));
 
-        // Stores the statistics to reset of the members who leave: the experience and the level, and the sent messages and the voice time, if they are not preserved
+        // Stores the statistics to reset of the members who leave, which are the experience and the level, and the sent messages and the voice time if they are not preserved
         const statisticsToReset = [
             ...(await client.functions.db.getConfig('leveling.preserveExperience') ? [] : ['experience', 'level']),
             ...(await client.functions.db.getConfig('leveling.preserveStats') ? [] : ['aproxVoiceTime', 'messagesCount'])

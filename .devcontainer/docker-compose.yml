@@ -1,4 +1,4 @@
-# Services of the development container: the bot (where Visual Studio Code works) and its MongoDB database
+# Services of the development container, which are the bot (where Visual Studio Code works) and its MongoDB database
 services:
   helpbot:
     # Uses the development image of Node.js 24 (the same version as the bot image), which includes Git
@@ -28,7 +28,7 @@ services:
     image: mongo:7
     restart: unless-stopped
 
-    # Before creating the database on its first start, waits for the user and password of its administrator: the ones from the .env file, or the ones of the development configuration file (as in the Docker Compose project of the docker folder)
+    # Before creating the database on its first start, waits for the user and password of its administrator, which are the ones from the .env file or the ones of the development configuration file (as in the Docker Compose project of the docker folder)
     entrypoint:
       - sh
       - -c

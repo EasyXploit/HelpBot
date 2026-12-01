@@ -1,5 +1,5 @@
 #!/bin/sh
-# Development only: runs the bot as the image does (inside a TMUX session called "helpbot") and opens its web console, to test it from the development container
+# Runs the bot as the image does (inside a TMUX session called "helpbot") and opens its web console, to test it from the development container (only for development)
 
 # Uses the password of .devcontainer/.env, or a default one, as the port is only forwarded to this computer
 export WEB_CONSOLE_PASSWORD="${WEB_CONSOLE_PASSWORD:-helpbot}"

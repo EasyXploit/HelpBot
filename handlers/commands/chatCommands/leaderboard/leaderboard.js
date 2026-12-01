@@ -11,7 +11,7 @@ export async function run(interaction, commandConfig, locale) {
             .setDescription(`${client.customEmojis.redTick} ${locale.noLeaderboard}.`)
         ], flags: discord.MessageFlags.Ephemeral});
 
-        // Stores the rankings that are available: the experience one, only if the experience system is enabled, and the ones of the statistics, only if they are collected
+        // Stores the rankings that are available, which are the experience one (only if the experience system is enabled) and the ones of the statistics (only if they are collected)
         const leveling = await client.functions.db.getConfig('leveling');
         const availableTypes = [
             ...(leveling.experienceSystemEnabled ? ['experience'] : []),

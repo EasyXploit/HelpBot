@@ -1394,6 +1394,7 @@
                         "choices": {
                             "language": "语言",
                             "commandNamesLanguage": "命令名称的语言",
+                            "discordToken": "Discord 令牌",
                             "pingMsTreshold": "延迟阈值",
                             "botManagers": "机器人管理者",
                             "records": "记录",
@@ -1506,7 +1507,17 @@
                                 "WATCHING": "正在看",
                                 "CUSTOM": "自定义",
                                 "COMPETING": "正在竞赛"
-                            }
+                            },
+                            "discordTokenHeader": "更改机器人连接 Discord 时使用的令牌，该令牌保存在数据库中",
+                            "tokenSetByEnvironment": "令牌由环境变量 DISCORD_TOKEN 设置，该变量优先，因此只能在那里更改",
+                            "currentBot": "当前登录为",
+                            "enterNewToken": "请输入新的令牌",
+                            "emptyToCancel": "留空以取消",
+                            "invalidToken": "令牌格式无效",
+                            "checkingToken": "正在通过 Discord 验证令牌",
+                            "tokenRejected": "Discord 拒绝了该令牌，因此未进行更改",
+                            "confirmOtherBot": "此令牌属于另一个机器人（{{bot}}），而不是当前的机器人（{{current}}）。仍要使用吗？",
+                            "tokenSuccess": "已更换为 {{bot}} 的令牌。它将在机器人下次启动时使用，请从主菜单重启机器人以应用"
                         },
                         "records": {
                             "warnedMember": "成员被警告",

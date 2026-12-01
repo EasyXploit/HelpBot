@@ -1394,6 +1394,7 @@
                         "choices": {
                             "language": "Limbă",
                             "commandNamesLanguage": "Limba numelor comenzilor",
+                            "discordToken": "Tokenul Discord",
                             "pingMsTreshold": "Pragul de ping",
                             "botManagers": "Administratorii botului",
                             "records": "Jurnale",
@@ -1506,7 +1507,17 @@
                                 "WATCHING": "Urmărește",
                                 "CUSTOM": "Personalizat",
                                 "COMPETING": "Concurează"
-                            }
+                            },
+                            "discordTokenHeader": "Schimbați tokenul pe care botul îl folosește pentru a se conecta la Discord, care este salvat în baza de date",
+                            "tokenSetByEnvironment": "Tokenul este setat de variabila de mediu DISCORD_TOKEN, care are prioritate, așa că poate fi schimbat doar acolo",
+                            "currentBot": "Conectat ca",
+                            "enterNewToken": "Introduceți noul token",
+                            "emptyToCancel": "gol pentru a anula",
+                            "invalidToken": "Tokenul nu are un format valid",
+                            "checkingToken": "Se verifică tokenul cu Discord",
+                            "tokenRejected": "Discord a respins tokenul, așa că nu a fost schimbat",
+                            "confirmOtherBot": "Acest token aparține altui bot ({{bot}}), nu celui actual ({{current}}). Doriți să îl folosiți oricum?",
+                            "tokenSuccess": "Tokenul a fost schimbat cu cel al lui {{bot}}. Este folosit la următoarea pornire a botului, așa că reporniți-l din meniul principal pentru a-l aplica"
                         },
                         "records": {
                             "warnedMember": "Membru avertizat",

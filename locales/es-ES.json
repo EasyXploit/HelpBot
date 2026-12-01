@@ -1394,6 +1394,7 @@
                         "choices": {
                             "language": "Idioma",
                             "commandNamesLanguage": "Idioma de los nombres de los comandos",
+                            "discordToken": "Token de Discord",
                             "pingMsTreshold": "Límite de ping",
                             "botManagers": "Administradores del bot",
                             "records": "Registros (Records)",
@@ -1506,7 +1507,17 @@
                                 "WATCHING": "Viendo",
                                 "CUSTOM": "Personalizado",
                                 "COMPETING": "Compitiendo"
-                            }
+                            },
+                            "discordTokenHeader": "Cambia el token que usa el bot para conectarse a Discord, que se guarda en la base de datos",
+                            "tokenSetByEnvironment": "El token lo fija la variable de entorno DISCORD_TOKEN, que tiene prioridad, así que solo se puede cambiar ahí",
+                            "currentBot": "Conectado como",
+                            "enterNewToken": "Introduce el nuevo token",
+                            "emptyToCancel": "vacío para cancelar",
+                            "invalidToken": "El token no tiene un formato válido",
+                            "checkingToken": "Comprobando el token con Discord",
+                            "tokenRejected": "Discord ha rechazado el token, así que no se ha cambiado",
+                            "confirmOtherBot": "Este token es de otro bot ({{bot}}), no del actual ({{current}}). ¿Quieres usarlo igualmente?",
+                            "tokenSuccess": "Token cambiado al de {{bot}}. Se usa la próxima vez que se inicie el bot, así que reinícialo desde el menú principal para aplicarlo"
                         },
                         "records": {
                             "warnedMember": "Miembro advertido",

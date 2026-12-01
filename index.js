@@ -5,8 +5,8 @@ global.require = createRequire(import.meta.url);
 // Stores the global availability status of the bot
 global.readyStatus = false;
 
-// Loads the environment variables from the .env file (if it exists)
-require('dotenv').config();
+// Loads the environment variables from the .env file (if it exists), without showing a message
+require('dotenv').config({ quiet: true });
 
 // Globally imports the ability to access the file system
 import * as fs from 'fs';

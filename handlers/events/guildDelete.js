@@ -22,7 +22,7 @@ export default async (guild, locale) => {
             stopAllIntervals();
 
             // If there is a current prompt, it is canceled
-            if (global.currentPrompt && global.currentPrompt.cancel) global.currentPrompt.cancel();
+            if (global.currentPromptController) global.currentPromptController.abort();
             
             // Notifies that the bot is waiting to be joined to a guild
             logger.warn('The bot must be joined to a guild in order to work, so the program will wait until it occurs');

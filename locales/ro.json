@@ -1552,6 +1552,7 @@
                             },
                             "reports": "Rapoarte",
                             "filters": "Filtre automate",
+                            "sanctionRules": "Reguli de sancționare",
                             "setCommands": "Configurează comenzile",
                             "return": "Înapoi"
                         },
@@ -1730,6 +1731,35 @@
                                 "removeWord": "Eliminați un cuvânt",
                                 "enterWord": "Introduceți cuvântul sau expresia de interzis",
                                 "selectWordToRemove": "Selectați cuvântul de eliminat"
+                            }
+                        },
+                        "rulesMenu": {
+                            "headerMessage": "Configurați sancțiunile care se aplică automat când un membru acumulează avertismente. Dacă un membru îndeplinește mai multe reguli, se aplică cea cu cele mai multe avertismente",
+                            "ruleCondition": "{{quantity}} avertismente în {{time}}",
+                            "actions": {
+                                "timeout": "Izolare",
+                                "kick": "Dare afară",
+                                "tempban": "Interzicere temporară",
+                                "ban": "Interzicere permanentă"
+                            },
+                            "actionsWithDuration": {
+                                "timeout": "Izolare timp de {{duration}}",
+                                "tempban": "Interzicere timp de {{duration}}"
+                            },
+                            "choices": {
+                                "add": "Adăugați o regulă",
+                                "edit": "Editați o regulă",
+                                "remove": "Eliminați o regulă"
+                            },
+                            "prompts": {
+                                "selectRuleToEdit": "Selectați regula de editat",
+                                "selectRuleToRemove": "Selectați regula de eliminat",
+                                "confirmRemove": "Doriți să eliminați regula „{{rule}}”?",
+                                "selectAction": "Selectați sancțiunea de aplicat",
+                                "enterQuantity": "Introduceți câte avertismente trebuie să acumuleze membrul",
+                                "enterAge": "Introduceți perioada, în minute, în care se numără avertismentele (1440 înseamnă o zi)",
+                                "enterTimeoutDuration": "Introduceți durata izolării, în minute (maximum 40319, 28 de zile minus un minut)",
+                                "enterBanDuration": "Introduceți durata interzicerii, în minute (1440 înseamnă o zi)"
                             }
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"

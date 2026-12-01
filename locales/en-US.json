@@ -1552,6 +1552,7 @@
                             },
                             "reports": "Reports",
                             "filters": "Automatic filters",
+                            "sanctionRules": "Sanction rules",
                             "setCommands": "Set commands",
                             "return": "Return"
                         },
@@ -1730,6 +1731,35 @@
                                 "removeWord": "Remove word",
                                 "enterWord": "Enter the word or expression to ban",
                                 "selectWordToRemove": "Select the word to remove"
+                            }
+                        },
+                        "rulesMenu": {
+                            "headerMessage": "Configure the sanctions that are applied automatically when a member gathers warnings. If a member meets several rules, the one with the most warnings is applied",
+                            "ruleCondition": "{{quantity}} warnings in {{time}}",
+                            "actions": {
+                                "timeout": "Time out",
+                                "kick": "Kick",
+                                "tempban": "Ban temporarily",
+                                "ban": "Ban permanently"
+                            },
+                            "actionsWithDuration": {
+                                "timeout": "Time out for {{duration}}",
+                                "tempban": "Ban for {{duration}}"
+                            },
+                            "choices": {
+                                "add": "Add rule",
+                                "edit": "Edit rule",
+                                "remove": "Remove rule"
+                            },
+                            "prompts": {
+                                "selectRuleToEdit": "Select the rule to edit",
+                                "selectRuleToRemove": "Select the rule to remove",
+                                "confirmRemove": "Do you want to remove the rule \"{{rule}}\"?",
+                                "selectAction": "Select the sanction to apply",
+                                "enterQuantity": "Enter how many warnings the member must gather",
+                                "enterAge": "Enter the period, in minutes, in which the warnings are counted (1440 is a day)",
+                                "enterTimeoutDuration": "Enter the duration of the timeout, in minutes (40319 at most, 28 days minus a minute)",
+                                "enterBanDuration": "Enter the duration of the ban, in minutes (1440 is a day)"
                             }
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"

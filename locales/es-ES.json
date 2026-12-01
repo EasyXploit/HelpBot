@@ -1552,6 +1552,7 @@
                             },
                             "reports": "Reportes",
                             "filters": "Filtros automáticos",
+                            "sanctionRules": "Reglas de sanción",
                             "setCommands": "Establecer comandos",
                             "return": "Volver"
                         },
@@ -1730,6 +1731,35 @@
                                 "removeWord": "Quitar palabra",
                                 "enterWord": "Introduce la palabra o expresión que quieres prohibir",
                                 "selectWordToRemove": "Selecciona la palabra a quitar"
+                            }
+                        },
+                        "rulesMenu": {
+                            "headerMessage": "Configura las sanciones que se aplican automáticamente cuando un miembro acumula advertencias. Si un miembro cumple varias reglas, se aplica la de más advertencias",
+                            "ruleCondition": "{{quantity}} advertencias en {{time}}",
+                            "actions": {
+                                "timeout": "Silenciar",
+                                "kick": "Expulsar",
+                                "tempban": "Banear temporalmente",
+                                "ban": "Banear permanentemente"
+                            },
+                            "actionsWithDuration": {
+                                "timeout": "Silenciar durante {{duration}}",
+                                "tempban": "Banear durante {{duration}}"
+                            },
+                            "choices": {
+                                "add": "Añadir regla",
+                                "edit": "Editar regla",
+                                "remove": "Quitar regla"
+                            },
+                            "prompts": {
+                                "selectRuleToEdit": "Selecciona la regla a editar",
+                                "selectRuleToRemove": "Selecciona la regla a quitar",
+                                "confirmRemove": "¿Quieres quitar la regla \"{{rule}}\"?",
+                                "selectAction": "Selecciona la sanción que se aplica",
+                                "enterQuantity": "Introduce cuántas advertencias debe acumular el miembro",
+                                "enterAge": "Introduce el periodo, en minutos, en el que se cuentan las advertencias (1440 es un día)",
+                                "enterTimeoutDuration": "Introduce la duración del silencio, en minutos (40319 como máximo, 28 días menos un minuto)",
+                                "enterBanDuration": "Introduce la duración del baneo, en minutos (1440 es un día)"
                             }
                         },
                         "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"

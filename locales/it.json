@@ -1552,6 +1552,7 @@
                             },
                             "reports": "Segnalazioni",
                             "filters": "Filtri automatici",
+                            "sanctionRules": "Regole di sanzione",
                             "setCommands": "Configura i comandi",
                             "return": "Indietro"
                         },
@@ -1730,6 +1731,35 @@
                                 "removeWord": "Rimuovi parola",
                                 "enterWord": "Inserisci la parola o l'espressione da vietare",
                                 "selectWordToRemove": "Seleziona la parola da rimuovere"
+                            }
+                        },
+                        "rulesMenu": {
+                            "headerMessage": "Configura le sanzioni che vengono applicate automaticamente quando un membro accumula avvisi. Se un membro soddisfa più regole, viene applicata quella con più avvisi",
+                            "ruleCondition": "{{quantity}} avvisi in {{time}}",
+                            "actions": {
+                                "timeout": "Silenziare",
+                                "kick": "Espellere",
+                                "tempban": "Bannare temporaneamente",
+                                "ban": "Bannare permanentemente"
+                            },
+                            "actionsWithDuration": {
+                                "timeout": "Silenziare per {{duration}}",
+                                "tempban": "Bannare per {{duration}}"
+                            },
+                            "choices": {
+                                "add": "Aggiungi regola",
+                                "edit": "Modifica regola",
+                                "remove": "Rimuovi regola"
+                            },
+                            "prompts": {
+                                "selectRuleToEdit": "Seleziona la regola da modificare",
+                                "selectRuleToRemove": "Seleziona la regola da rimuovere",
+                                "confirmRemove": "Vuoi rimuovere la regola \"{{rule}}\"?",
+                                "selectAction": "Seleziona la sanzione da applicare",
+                                "enterQuantity": "Inserisci quanti avvisi deve accumulare il membro",
+                                "enterAge": "Inserisci il periodo, in minuti, in cui vengono contati gli avvisi (1440 è un giorno)",
+                                "enterTimeoutDuration": "Inserisci la durata del silenziamento, in minuti (al massimo 40319, 28 giorni meno un minuto)",
+                                "enterBanDuration": "Inserisci la durata del ban, in minuti (1440 è un giorno)"
                             }
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"

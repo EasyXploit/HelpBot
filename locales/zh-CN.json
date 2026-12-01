@@ -1552,6 +1552,7 @@
                             },
                             "reports": "举报",
                             "filters": "自动过滤器",
+                            "sanctionRules": "处罚规则",
                             "setCommands": "设置命令",
                             "return": "返回"
                         },
@@ -1730,6 +1731,35 @@
                                 "removeWord": "移除违禁词",
                                 "enterWord": "请输入要禁止的词语或短语",
                                 "selectWordToRemove": "选择要移除的违禁词"
+                            }
+                        },
+                        "rulesMenu": {
+                            "headerMessage": "配置成员累积警告时自动执行的处罚。如果成员同时满足多条规则，将执行警告次数最多的那一条",
+                            "ruleCondition": "{{time}} 内 {{quantity}} 次警告",
+                            "actions": {
+                                "timeout": "禁言",
+                                "kick": "踢出",
+                                "tempban": "临时封禁",
+                                "ban": "永久封禁"
+                            },
+                            "actionsWithDuration": {
+                                "timeout": "禁言 {{duration}}",
+                                "tempban": "封禁 {{duration}}"
+                            },
+                            "choices": {
+                                "add": "添加规则",
+                                "edit": "编辑规则",
+                                "remove": "移除规则"
+                            },
+                            "prompts": {
+                                "selectRuleToEdit": "选择要编辑的规则",
+                                "selectRuleToRemove": "选择要移除的规则",
+                                "confirmRemove": "是否移除规则“{{rule}}”？",
+                                "selectAction": "选择要执行的处罚",
+                                "enterQuantity": "请输入成员需要累积的警告次数",
+                                "enterAge": "请输入统计警告的时间段（分钟，1440 为一天）",
+                                "enterTimeoutDuration": "请输入禁言时长（分钟，最多 40319，即 28 天减 1 分钟）",
+                                "enterBanDuration": "请输入封禁时长（分钟，1440 为一天）"
                             }
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"

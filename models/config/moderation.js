@@ -22,7 +22,7 @@ const automodRuleSchema = new mongoose.Schema({
     },
     duration: {
         type: Number,
-        required: true,
+        required: function () { return ['timeout', 'tempban'].includes(this.action); },
         min: 5000
     },
     quantity: {

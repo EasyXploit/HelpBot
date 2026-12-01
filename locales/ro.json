@@ -2075,23 +2075,126 @@
                                 "enable": "Activează modulul",
                                 "disable": "Dezactivează modulul"
                             },
-                            "setCommands": "Configurează comenzile",
+                            "messages": "Mesaje programate",
+                            "rotation": "Rotație pe canal",
+                            "minimumTimeBetween": "Timpul minim între mesajele aceluiași canal",
                             "return": "Înapoi"
                         },
-                        "setCommandsMenu": {
-                            "headerMessage": "Selectează categoria de comenzi de configurat",
-                            "promptMessage": "Selectează un tip de comandă",
-                            "choices": {
-                                "chatCommands": "Comenzi de chat",
-                                "return": "Înapoi"
+                        "prompts": {
+                            "enterMinimumTimeBetween": "Introduceți minutele minime între două mesaje programate în același canal (0 pentru a permite trimiterea lor în același timp)"
+                        },
+                        "messagesMenu": {
+                            "headerMessage": "Gestionați mesajele programate. Mesajele noi sunt create dezactivate, așa că nu sunt trimise până când nu le activați",
+                            "messageHeader": "Configurați mesajul programat. Este trimis în canalul său la fiecare interval, în zilele alese, dacă s-au scris suficiente mesaje de la ultima trimitere",
+                            "status": "Stare",
+                            "embed": "embed",
+                            "empty": "(gol)",
+                            "configured": "Configurat",
+                            "everyDay": "În fiecare zi",
+                            "inline": "lângă celelalte",
+                            "row": "Rândul {{number}}",
+                            "newRow": "Rând nou",
+                            "sendDate": "Data trimiterii",
+                            "embedHeader": "Configurați embed-ul mesajului. Părțile goale nu sunt afișate, iar textele pot folosi {{guildName}} și {{memberCount}}",
+                            "fieldsHeader": "Configurați câmpurile embed-ului (până la 25)",
+                            "buttonsHeader": "Configurați butoanele cu link ale mesajului, în până la 5 rânduri de câte 5 butoane",
+                            "previewHeader": "Așa va arăta mesajul (Discord afișează imaginile și formatarea, care nu se văd aici)",
+                            "rotationEnabledText": "Activată, {{count}} mesaje între ele",
+                            "replacedByRotation": "înlocuit de rotația canalului",
+                            "rotationHeader": "Rotația în {{channel}}. Când este activată, mesajele programate ale acestui canal sunt trimise pe rând, fără a repeta vreunul până când nu au fost trimise celelalte, și doar când s-au scris suficiente mesaje ale membrilor (nu ale boților) de la ultimul",
+                            "rotationChannelsHeader": "Alegeți un canal cu mesaje programate pentru a-i configura rotația",
+                            "rotationChoices": {
+                                "enable": "Activați rotația",
+                                "disable": "Dezactivați rotația",
+                                "messagesBetween": "Mesaje ale membrilor între mesajele programate"
                             },
-                            "setChatCommandsMenu": {
-                                "headerMessage": "Gestionează starea fiecărei comenzi de chat pentru mesajele programate",
-                                "promptMessage": "Selectează o comandă de configurat",
-                                "noCommandsAvailable": "Încă nu există comenzi disponibile pentru modulul de mesaje programate",
-                                "choices": {
-                                    "return": "Înapoi"
-                                }
+                            "days": [
+                                "Luni",
+                                "Marți",
+                                "Miercuri",
+                                "Joi",
+                                "Vineri",
+                                "Sâmbătă",
+                                "Duminică"
+                            ],
+                            "shortDays": [
+                                "Lu",
+                                "Ma",
+                                "Mi",
+                                "Jo",
+                                "Vi",
+                                "Sâ",
+                                "Du"
+                            ],
+                            "choices": {
+                                "create": "Creați un mesaj",
+                                "enable": "Activați mesajul",
+                                "disable": "Dezactivați mesajul",
+                                "channel": "Canal",
+                                "interval": "Interval",
+                                "weekDays": "Zile",
+                                "rotation": "Rotația în canalul său",
+                                "minimumMessages": "Mesaje minime de la ultima trimitere",
+                                "content": "Text",
+                                "embed": "Embed",
+                                "buttons": "Butoane",
+                                "preview": "Previzualizare",
+                                "delete": "Ștergeți mesajul"
+                            },
+                            "embedChoices": {
+                                "color": "Culoare",
+                                "authorName": "Autor",
+                                "authorIcon": "Pictograma autorului",
+                                "authorURL": "Linkul autorului",
+                                "title": "Titlu",
+                                "url": "Linkul titlului",
+                                "description": "Descriere",
+                                "fields": "Câmpuri",
+                                "thumbnail": "Miniatură",
+                                "image": "Imagine",
+                                "footer": "Subsol",
+                                "timestamp": "Afișați data trimiterii",
+                                "clear": "Eliminați embed-ul"
+                            },
+                            "fieldChoices": {
+                                "add": "Adăugați un câmp",
+                                "edit": "Editați un câmp",
+                                "remove": "Eliminați un câmp"
+                            },
+                            "buttonChoices": {
+                                "add": "Adăugați un buton",
+                                "edit": "Editați un buton",
+                                "remove": "Eliminați un buton"
+                            },
+                            "prompts": {
+                                "emptyToClear": "gol pentru a-l elimina",
+                                "tooLong": "Nu poate avea mai mult de {{max}} caractere",
+                                "invalidURL": "Introduceți un link care începe cu http:// sau https://",
+                                "enterInterval": "Introduceți intervalul dintre trimiteri, în minute (1440 înseamnă o zi)",
+                                "enterContent": "Introduceți textul mesajului (\\n pentru un rând nou, {{guildName}} și {{memberCount}} pentru numele și membrii serverului)",
+                                "selectWeekDays": "Selectați zilele în care este trimis (spațiu pentru a bifa sau debifa, enter pentru a confirma)",
+                                "noWeekDays": "Selectați cel puțin o zi",
+                                "enterMinimumMessages": "Introduceți câte mesaje trebuie scrise în canal de la ultima trimitere pentru ca acesta să fie trimis din nou (0 pentru a-l trimite întotdeauna)",
+                                "confirmDelete": "Doriți să ștergeți acest mesaj programat?",
+                                "enterColor": "Introduceți culoarea în hexazecimal (de exemplu #FFC857)",
+                                "invalidColor": "Introduceți o culoare în hexazecimal, de exemplu #FFC857",
+                                "enterAuthorName": "Introduceți numele autorului",
+                                "enterImageURL": "Introduceți linkul imaginii",
+                                "enterURL": "Introduceți linkul",
+                                "enterTitle": "Introduceți titlul",
+                                "enterDescription": "Introduceți descrierea (\\n pentru un rând nou)",
+                                "enterFooter": "Introduceți subsolul",
+                                "contentNeeded": "Mesajul trebuie să aibă un text sau un embed, așa că embed-ul nu poate rămâne gol cât timp mesajul nu are text",
+                                "confirmClearEmbed": "Doriți să eliminați embed-ul?",
+                                "selectField": "Selectați câmpul",
+                                "enterFieldName": "Introduceți numele câmpului",
+                                "enterFieldValue": "Introduceți valoarea câmpului (\\n pentru un rând nou)",
+                                "fieldInline": "Îl afișați lângă celelalte câmpuri?",
+                                "selectButton": "Selectați butonul",
+                                "enterButtonLabel": "Introduceți textul butonului",
+                                "enterButtonEmoji": "Introduceți emoji-ul butonului",
+                                "selectRow": "Selectați rândul butonului",
+                                "enterMessagesBetween": "Introduceți câte mesaje ale membrilor trebuie scrise în canal între două mesaje programate"
                             }
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"

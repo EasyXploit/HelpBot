@@ -2075,23 +2075,126 @@
                                 "enable": "启用模块",
                                 "disable": "禁用模块"
                             },
-                            "setCommands": "设置命令",
+                            "messages": "定时消息",
+                            "rotation": "按频道轮换",
+                            "minimumTimeBetween": "同一频道消息之间的最短间隔",
                             "return": "返回"
                         },
-                        "setCommandsMenu": {
-                            "headerMessage": "选择要配置的命令类别",
-                            "promptMessage": "选择命令类型",
-                            "choices": {
-                                "chatCommands": "聊天命令",
-                                "return": "返回"
+                        "prompts": {
+                            "enterMinimumTimeBetween": "请输入同一频道中两条定时消息之间的最短分钟数（0 表示允许同时发送）"
+                        },
+                        "messagesMenu": {
+                            "headerMessage": "管理定时消息。新消息创建时处于禁用状态，因此在启用之前不会发送",
+                            "messageHeader": "配置定时消息。它会在所选的日期、按照间隔在其频道中发送，前提是自上次发送以来频道中已有足够的消息",
+                            "status": "状态",
+                            "embed": "嵌入",
+                            "empty": "（空）",
+                            "configured": "已配置",
+                            "everyDay": "每天",
+                            "inline": "与其他字段并排",
+                            "row": "第 {{number}} 行",
+                            "newRow": "新的一行",
+                            "sendDate": "发送日期",
+                            "embedHeader": "配置消息的嵌入内容。空的部分不会显示，文本中可以使用 {{guildName}} 和 {{memberCount}}",
+                            "fieldsHeader": "配置嵌入内容的字段（最多 25 个）",
+                            "buttonsHeader": "配置消息的链接按钮，最多 5 行，每行 5 个按钮",
+                            "previewHeader": "消息的显示效果如下（图片和格式由 Discord 显示，这里看不到）",
+                            "rotationEnabledText": "已启用，间隔 {{count}} 条消息",
+                            "replacedByRotation": "由频道轮换代替",
+                            "rotationHeader": "{{channel}} 中的轮换。启用后，此频道的定时消息将轮流发送，在其他消息发送之前不会重复任何一条，并且只有在上一条之后成员（非机器人）发送了足够多的消息时才会发送",
+                            "rotationChannelsHeader": "选择一个有定时消息的频道来配置其轮换",
+                            "rotationChoices": {
+                                "enable": "启用轮换",
+                                "disable": "禁用轮换",
+                                "messagesBetween": "两条定时消息之间的成员消息数"
                             },
-                            "setChatCommandsMenu": {
-                                "headerMessage": "管理各个定时消息聊天命令的状态",
-                                "promptMessage": "选择要配置的命令",
-                                "noCommandsAvailable": "定时消息模块暂无可用的命令",
-                                "choices": {
-                                    "return": "返回"
-                                }
+                            "days": [
+                                "星期一",
+                                "星期二",
+                                "星期三",
+                                "星期四",
+                                "星期五",
+                                "星期六",
+                                "星期日"
+                            ],
+                            "shortDays": [
+                                "一",
+                                "二",
+                                "三",
+                                "四",
+                                "五",
+                                "六",
+                                "日"
+                            ],
+                            "choices": {
+                                "create": "创建消息",
+                                "enable": "启用消息",
+                                "disable": "禁用消息",
+                                "channel": "频道",
+                                "interval": "间隔",
+                                "weekDays": "日期",
+                                "rotation": "所在频道的轮换",
+                                "minimumMessages": "自上次发送以来的最少消息数",
+                                "content": "文本",
+                                "embed": "嵌入内容",
+                                "buttons": "按钮",
+                                "preview": "预览",
+                                "delete": "删除消息"
+                            },
+                            "embedChoices": {
+                                "color": "颜色",
+                                "authorName": "作者",
+                                "authorIcon": "作者图标",
+                                "authorURL": "作者链接",
+                                "title": "标题",
+                                "url": "标题链接",
+                                "description": "描述",
+                                "fields": "字段",
+                                "thumbnail": "缩略图",
+                                "image": "图片",
+                                "footer": "页脚",
+                                "timestamp": "显示发送日期",
+                                "clear": "移除嵌入内容"
+                            },
+                            "fieldChoices": {
+                                "add": "添加字段",
+                                "edit": "编辑字段",
+                                "remove": "移除字段"
+                            },
+                            "buttonChoices": {
+                                "add": "添加按钮",
+                                "edit": "编辑按钮",
+                                "remove": "移除按钮"
+                            },
+                            "prompts": {
+                                "emptyToClear": "留空以清除",
+                                "tooLong": "不能超过 {{max}} 个字符",
+                                "invalidURL": "请输入以 http:// 或 https:// 开头的链接",
+                                "enterInterval": "请输入两次发送之间的间隔（分钟，1440 为一天）",
+                                "enterContent": "请输入消息的文本（\\n 表示换行，{{guildName}} 和 {{memberCount}} 表示服务器的名称和成员数）",
+                                "selectWeekDays": "选择发送的日期（空格键勾选或取消，回车键确认）",
+                                "noWeekDays": "请至少选择一天",
+                                "enterMinimumMessages": "请输入自上次发送以来频道中需要有多少条消息才会再次发送（0 表示始终发送）",
+                                "confirmDelete": "是否删除此定时消息？",
+                                "enterColor": "请输入十六进制颜色（例如 #FFC857）",
+                                "invalidColor": "请输入十六进制颜色，例如 #FFC857",
+                                "enterAuthorName": "请输入作者名称",
+                                "enterImageURL": "请输入图片链接",
+                                "enterURL": "请输入链接",
+                                "enterTitle": "请输入标题",
+                                "enterDescription": "请输入描述（\\n 表示换行）",
+                                "enterFooter": "请输入页脚",
+                                "contentNeeded": "消息必须包含文本或嵌入内容，因此在消息没有文本时嵌入内容不能为空",
+                                "confirmClearEmbed": "是否移除嵌入内容？",
+                                "selectField": "选择字段",
+                                "enterFieldName": "请输入字段名称",
+                                "enterFieldValue": "请输入字段值（\\n 表示换行）",
+                                "fieldInline": "是否与其他字段并排显示？",
+                                "selectButton": "选择按钮",
+                                "enterButtonLabel": "请输入按钮文本",
+                                "enterButtonEmoji": "请输入按钮表情",
+                                "selectRow": "选择按钮所在的行",
+                                "enterMessagesBetween": "请输入频道中两条定时消息之间需要有多少条成员消息"
                             }
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"

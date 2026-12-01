@@ -2075,23 +2075,126 @@
                                 "enable": "Activar módulo",
                                 "disable": "Desactivar módulo"
                             },
-                            "setCommands": "Configurar comandos",
+                            "messages": "Mensajes programados",
+                            "rotation": "Rotación por canal",
+                            "minimumTimeBetween": "Tiempo mínimo entre mensajes del mismo canal",
                             "return": "Volver"
                         },
-                        "setCommandsMenu": {
-                            "headerMessage": "Selecciona la categoría de comandos a configurar",
-                            "promptMessage": "Selecciona un tipo de comando",
-                            "choices": {
-                                "chatCommands": "Comandos de chat",
-                                "return": "Volver"
+                        "prompts": {
+                            "enterMinimumTimeBetween": "Introduce los minutos mínimos entre dos mensajes programados en el mismo canal (0 para permitir que se envíen a la vez)"
+                        },
+                        "messagesMenu": {
+                            "headerMessage": "Gestiona los mensajes programados. Los mensajes nuevos se crean desactivados, así que no se envían hasta que los actives",
+                            "messageHeader": "Configura el mensaje programado. Se envía en su canal cada intervalo, los días elegidos, si se han escrito suficientes mensajes desde su último envío",
+                            "status": "Estado",
+                            "embed": "tarjeta",
+                            "empty": "(vacío)",
+                            "configured": "Configurada",
+                            "everyDay": "Todos los días",
+                            "inline": "junto a los demás",
+                            "row": "Fila {{number}}",
+                            "newRow": "Fila nueva",
+                            "sendDate": "Fecha del envío",
+                            "embedHeader": "Configura la tarjeta (embed) del mensaje. Las partes vacías no se muestran, y los textos pueden usar {{guildName}} y {{memberCount}}",
+                            "fieldsHeader": "Configura los campos de la tarjeta (hasta 25)",
+                            "buttonsHeader": "Configura los botones con enlace del mensaje, en hasta 5 filas de 5 botones",
+                            "previewHeader": "Así quedará el mensaje (Discord muestra las imágenes y el formato, que aquí no se ven)",
+                            "rotationEnabledText": "Activada, {{count}} mensajes entre ellos",
+                            "replacedByRotation": "lo sustituye la rotación del canal",
+                            "rotationHeader": "Rotación en {{channel}}. Si está activada, los mensajes programados de este canal se envían por turnos, sin repetir ninguno hasta que hayan salido los demás, y solo cuando se han escrito suficientes mensajes de miembros (no de bots) desde el último",
+                            "rotationChannelsHeader": "Elige un canal con mensajes programados para configurar su rotación",
+                            "rotationChoices": {
+                                "enable": "Activar la rotación",
+                                "disable": "Desactivar la rotación",
+                                "messagesBetween": "Mensajes de miembros entre mensajes programados"
                             },
-                            "setChatCommandsMenu": {
-                                "headerMessage": "Gestiona comandos de chat de mensajes programados individuales",
-                                "promptMessage": "Selecciona un comando para configurar",
-                                "noCommandsAvailable": "Aún no hay comandos disponibles para el módulo de mensajes programados",
-                                "choices": {
-                                    "return": "Volver"
-                                }
+                            "days": [
+                                "Lunes",
+                                "Martes",
+                                "Miércoles",
+                                "Jueves",
+                                "Viernes",
+                                "Sábado",
+                                "Domingo"
+                            ],
+                            "shortDays": [
+                                "L",
+                                "M",
+                                "X",
+                                "J",
+                                "V",
+                                "S",
+                                "D"
+                            ],
+                            "choices": {
+                                "create": "Crear mensaje",
+                                "enable": "Activar el mensaje",
+                                "disable": "Desactivar el mensaje",
+                                "channel": "Canal",
+                                "interval": "Intervalo",
+                                "weekDays": "Días",
+                                "rotation": "Rotación en su canal",
+                                "minimumMessages": "Mensajes mínimos desde el último envío",
+                                "content": "Texto",
+                                "embed": "Tarjeta (embed)",
+                                "buttons": "Botones",
+                                "preview": "Vista previa",
+                                "delete": "Eliminar el mensaje"
+                            },
+                            "embedChoices": {
+                                "color": "Color",
+                                "authorName": "Autor",
+                                "authorIcon": "Icono del autor",
+                                "authorURL": "Enlace del autor",
+                                "title": "Título",
+                                "url": "Enlace del título",
+                                "description": "Descripción",
+                                "fields": "Campos",
+                                "thumbnail": "Miniatura",
+                                "image": "Imagen",
+                                "footer": "Pie",
+                                "timestamp": "Mostrar la fecha del envío",
+                                "clear": "Quitar la tarjeta"
+                            },
+                            "fieldChoices": {
+                                "add": "Añadir campo",
+                                "edit": "Editar campo",
+                                "remove": "Quitar campo"
+                            },
+                            "buttonChoices": {
+                                "add": "Añadir botón",
+                                "edit": "Editar botón",
+                                "remove": "Quitar botón"
+                            },
+                            "prompts": {
+                                "emptyToClear": "vacío para quitarlo",
+                                "tooLong": "No puede tener más de {{max}} caracteres",
+                                "invalidURL": "Introduce un enlace que empiece por http:// o https://",
+                                "enterInterval": "Introduce el intervalo entre envíos, en minutos (1440 es un día)",
+                                "enterContent": "Introduce el texto del mensaje (\\n para un salto de línea, {{guildName}} y {{memberCount}} para el nombre y los miembros del servidor)",
+                                "selectWeekDays": "Selecciona los días en los que se envía (espacio para marcar o desmarcar, intro para confirmar)",
+                                "noWeekDays": "Selecciona al menos un día",
+                                "enterMinimumMessages": "Introduce cuántos mensajes se tienen que escribir en el canal desde su último envío para que se vuelva a enviar (0 para enviarlo siempre)",
+                                "confirmDelete": "¿Quieres eliminar este mensaje programado?",
+                                "enterColor": "Introduce el color en hexadecimal (como #FFC857)",
+                                "invalidColor": "Introduce un color en hexadecimal, como #FFC857",
+                                "enterAuthorName": "Introduce el nombre del autor",
+                                "enterImageURL": "Introduce el enlace de la imagen",
+                                "enterURL": "Introduce el enlace",
+                                "enterTitle": "Introduce el título",
+                                "enterDescription": "Introduce la descripción (\\n para un salto de línea)",
+                                "enterFooter": "Introduce el pie",
+                                "contentNeeded": "El mensaje tiene que tener un texto o una tarjeta, así que la tarjeta no se puede quedar vacía mientras el mensaje no tenga texto",
+                                "confirmClearEmbed": "¿Quieres quitar la tarjeta?",
+                                "selectField": "Selecciona el campo",
+                                "enterFieldName": "Introduce el nombre del campo",
+                                "enterFieldValue": "Introduce el valor del campo (\\n para un salto de línea)",
+                                "fieldInline": "¿Mostrarlo junto a los demás campos?",
+                                "selectButton": "Selecciona el botón",
+                                "enterButtonLabel": "Introduce el texto del botón",
+                                "enterButtonEmoji": "Introduce el emoji del botón",
+                                "selectRow": "Selecciona la fila del botón",
+                                "enterMessagesBetween": "Introduce cuántos mensajes de miembros se tienen que escribir en el canal entre dos mensajes programados"
                             }
                         },
                         "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"

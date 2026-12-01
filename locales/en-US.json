@@ -2075,23 +2075,126 @@
                                 "enable": "Enable module",
                                 "disable": "Disable module"
                             },
-                            "setCommands": "Set commands",
+                            "messages": "Scheduled messages",
+                            "rotation": "Rotation by channel",
+                            "minimumTimeBetween": "Minimum time between messages of the same channel",
                             "return": "Return"
                         },
-                        "setCommandsMenu": {
-                            "headerMessage": "Select command category to configure",
-                            "promptMessage": "Select a command type",
-                            "choices": {
-                                "chatCommands": "Chat commands",
-                                "return": "Return"
+                        "prompts": {
+                            "enterMinimumTimeBetween": "Enter the minimum minutes between two scheduled messages in the same channel (0 to allow sending them at the same time)"
+                        },
+                        "messagesMenu": {
+                            "headerMessage": "Manage the scheduled messages. The new messages are created disabled, so they are not sent until you enable them",
+                            "messageHeader": "Configure the scheduled message. It is sent in its channel every interval, on the chosen days, if enough messages have been written since its last delivery",
+                            "status": "Status",
+                            "embed": "embed",
+                            "empty": "(empty)",
+                            "configured": "Configured",
+                            "everyDay": "Every day",
+                            "inline": "next to the others",
+                            "row": "Row {{number}}",
+                            "newRow": "New row",
+                            "sendDate": "Date of the delivery",
+                            "embedHeader": "Configure the embed of the message. The empty parts are not shown, and the texts can use {{guildName}} and {{memberCount}}",
+                            "fieldsHeader": "Configure the fields of the embed (up to 25)",
+                            "buttonsHeader": "Configure the link buttons of the message, in up to 5 rows of 5 buttons",
+                            "previewHeader": "This is how the message will look (Discord shows the images and the format, which are not shown here)",
+                            "rotationEnabledText": "On, {{count}} messages between them",
+                            "replacedByRotation": "replaced by the rotation of the channel",
+                            "rotationHeader": "Rotation in {{channel}}. When it is enabled, the scheduled messages of this channel are sent by turns, without repeating one until the others have been sent, and only when enough messages of members (not bots) have been written since the last one",
+                            "rotationChannelsHeader": "Choose a channel with scheduled messages to configure its rotation",
+                            "rotationChoices": {
+                                "enable": "Enable the rotation",
+                                "disable": "Disable the rotation",
+                                "messagesBetween": "Messages of members between scheduled messages"
                             },
-                            "setChatCommandsMenu": {
-                                "headerMessage": "Manage individual scheduled messages chat commands status",
-                                "promptMessage": "Select a command to configure",
-                                "noCommandsAvailable": "No commands are available for the scheduled messages module yet",
-                                "choices": {
-                                    "return": "Return"
-                                }
+                            "days": [
+                                "Monday",
+                                "Tuesday",
+                                "Wednesday",
+                                "Thursday",
+                                "Friday",
+                                "Saturday",
+                                "Sunday"
+                            ],
+                            "shortDays": [
+                                "Mon",
+                                "Tue",
+                                "Wed",
+                                "Thu",
+                                "Fri",
+                                "Sat",
+                                "Sun"
+                            ],
+                            "choices": {
+                                "create": "Create message",
+                                "enable": "Enable the message",
+                                "disable": "Disable the message",
+                                "channel": "Channel",
+                                "interval": "Interval",
+                                "weekDays": "Days",
+                                "rotation": "Rotation in its channel",
+                                "minimumMessages": "Minimum messages since the last delivery",
+                                "content": "Text",
+                                "embed": "Embed",
+                                "buttons": "Buttons",
+                                "preview": "Preview",
+                                "delete": "Delete the message"
+                            },
+                            "embedChoices": {
+                                "color": "Color",
+                                "authorName": "Author",
+                                "authorIcon": "Author icon",
+                                "authorURL": "Author link",
+                                "title": "Title",
+                                "url": "Title link",
+                                "description": "Description",
+                                "fields": "Fields",
+                                "thumbnail": "Thumbnail",
+                                "image": "Image",
+                                "footer": "Footer",
+                                "timestamp": "Show the date of the delivery",
+                                "clear": "Remove the embed"
+                            },
+                            "fieldChoices": {
+                                "add": "Add field",
+                                "edit": "Edit field",
+                                "remove": "Remove field"
+                            },
+                            "buttonChoices": {
+                                "add": "Add button",
+                                "edit": "Edit button",
+                                "remove": "Remove button"
+                            },
+                            "prompts": {
+                                "emptyToClear": "empty to clear it",
+                                "tooLong": "It can not be longer than {{max}} characters",
+                                "invalidURL": "Enter a link that starts with http:// or https://",
+                                "enterInterval": "Enter the interval between deliveries, in minutes (1440 is a day)",
+                                "enterContent": "Enter the text of the message (\\n for a line break, {{guildName}} and {{memberCount}} for the name and the members of the server)",
+                                "selectWeekDays": "Select the days when it is sent (space to check or uncheck, enter to confirm)",
+                                "noWeekDays": "Select at least one day",
+                                "enterMinimumMessages": "Enter how many messages must be written in the channel since its last delivery for it to be sent again (0 to always send it)",
+                                "confirmDelete": "Do you want to delete this scheduled message?",
+                                "enterColor": "Enter the color in hexadecimal (like #FFC857)",
+                                "invalidColor": "Enter a color in hexadecimal, like #FFC857",
+                                "enterAuthorName": "Enter the name of the author",
+                                "enterImageURL": "Enter the link of the image",
+                                "enterURL": "Enter the link",
+                                "enterTitle": "Enter the title",
+                                "enterDescription": "Enter the description (\\n for a line break)",
+                                "enterFooter": "Enter the footer",
+                                "contentNeeded": "The message must have a text or an embed, so the embed can not be left empty while the message has no text",
+                                "confirmClearEmbed": "Do you want to remove the embed?",
+                                "selectField": "Select the field",
+                                "enterFieldName": "Enter the name of the field",
+                                "enterFieldValue": "Enter the value of the field (\\n for a line break)",
+                                "fieldInline": "Show it next to the other fields?",
+                                "selectButton": "Select the button",
+                                "enterButtonLabel": "Enter the text of the button",
+                                "enterButtonEmoji": "Enter the emoji of the button",
+                                "selectRow": "Select the row of the button",
+                                "enterMessagesBetween": "Enter how many messages of members must be written in the channel between two scheduled messages"
                             }
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"

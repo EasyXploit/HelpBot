@@ -1712,6 +1712,10 @@
                                 "2": "Solo advertir",
                                 "3": "Borrar el mensaje y advertir"
                             },
+                            "general": {
+                                "attachFilteredMessages": "Adjuntar los mensajes filtrados al registro de advertencias",
+                                "messageHistorySize": "Mensajes que se recuerdan por miembro"
+                            },
                             "prompts": {
                                 "selectAction": "Selecciona la acción que se aplica cuando el filtro detecta un mensaje",
                                 "enterReason": "Introduce el motivo de las advertencias (déjalo vacío para recuperar el de por defecto)",
@@ -1732,7 +1736,8 @@
                                 "addWord": "Añadir palabra",
                                 "removeWord": "Quitar palabra",
                                 "enterWord": "Introduce la palabra o expresión que quieres prohibir",
-                                "selectWordToRemove": "Selecciona la palabra a quitar"
+                                "selectWordToRemove": "Selecciona la palabra a quitar",
+                                "enterMessageHistorySize": "Introduce cuántos mensajes de cada miembro se recuerdan para detectar el flood y la publicación cruzada (al menos uno más que los límites de esos filtros)"
                             }
                         },
                         "rulesMenu": {

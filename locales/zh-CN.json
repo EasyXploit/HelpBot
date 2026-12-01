@@ -1712,6 +1712,10 @@
                                 "2": "仅警告",
                                 "3": "删除消息并警告"
                             },
+                            "general": {
+                                "attachFilteredMessages": "将被过滤的消息附加到警告记录",
+                                "messageHistorySize": "每个成员记住的消息数"
+                            },
                             "prompts": {
                                 "selectAction": "选择过滤器检测到消息时执行的操作",
                                 "enterReason": "请输入警告的原因（留空以恢复默认原因）",
@@ -1732,7 +1736,8 @@
                                 "addWord": "添加违禁词",
                                 "removeWord": "移除违禁词",
                                 "enterWord": "请输入要禁止的词语或短语",
-                                "selectWordToRemove": "选择要移除的违禁词"
+                                "selectWordToRemove": "选择要移除的违禁词",
+                                "enterMessageHistorySize": "请输入为检测刷屏和重复发帖而记住的每个成员的消息数（至少比这两个过滤器的限制多 1）"
                             }
                         },
                         "rulesMenu": {

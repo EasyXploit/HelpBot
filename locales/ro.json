@@ -1712,6 +1712,10 @@
                                 "2": "Doar avertizați",
                                 "3": "Ștergeți mesajul și avertizați"
                             },
+                            "general": {
+                                "attachFilteredMessages": "Atașați mesajele filtrate la registrul avertismentelor",
+                                "messageHistorySize": "Mesaje reținute per membru"
+                            },
                             "prompts": {
                                 "selectAction": "Selectați acțiunea de aplicat când filtrul detectează un mesaj",
                                 "enterReason": "Introduceți motivul avertismentelor (lăsați-l gol pentru a restabili motivul implicit)",
@@ -1732,7 +1736,8 @@
                                 "addWord": "Adăugați un cuvânt",
                                 "removeWord": "Eliminați un cuvânt",
                                 "enterWord": "Introduceți cuvântul sau expresia de interzis",
-                                "selectWordToRemove": "Selectați cuvântul de eliminat"
+                                "selectWordToRemove": "Selectați cuvântul de eliminat",
+                                "enterMessageHistorySize": "Introduceți câte mesaje ale fiecărui membru sunt reținute pentru a detecta flood-ul și mesajele repetate (cel puțin unul în plus față de limitele acelor filtre)"
                             }
                         },
                         "rulesMenu": {

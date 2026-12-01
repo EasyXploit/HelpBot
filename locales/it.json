@@ -1712,6 +1712,10 @@
                                 "2": "Solo avviso",
                                 "3": "Elimina il messaggio e avvisa"
                             },
+                            "general": {
+                                "attachFilteredMessages": "Allega i messaggi filtrati al registro degli avvisi",
+                                "messageHistorySize": "Messaggi ricordati per membro"
+                            },
                             "prompts": {
                                 "selectAction": "Seleziona l'azione da applicare quando il filtro rileva un messaggio",
                                 "enterReason": "Inserisci il motivo degli avvisi (lascialo vuoto per ripristinare quello predefinito)",
@@ -1732,7 +1736,8 @@
                                 "addWord": "Aggiungi parola",
                                 "removeWord": "Rimuovi parola",
                                 "enterWord": "Inserisci la parola o l'espressione da vietare",
-                                "selectWordToRemove": "Seleziona la parola da rimuovere"
+                                "selectWordToRemove": "Seleziona la parola da rimuovere",
+                                "enterMessageHistorySize": "Inserisci quanti messaggi di ogni membro vengono ricordati per rilevare il flood e i messaggi ripetuti (almeno uno in più dei limiti di quei filtri)"
                             }
                         },
                         "rulesMenu": {

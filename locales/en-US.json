@@ -1712,6 +1712,10 @@
                                 "2": "Only warn",
                                 "3": "Delete the message and warn"
                             },
+                            "general": {
+                                "attachFilteredMessages": "Attach the filtered messages to the warnings record",
+                                "messageHistorySize": "Messages remembered per member"
+                            },
                             "prompts": {
                                 "selectAction": "Select the action to apply when the filter detects a message",
                                 "enterReason": "Enter the reason of the warnings (leave it empty to restore the default one)",
@@ -1732,7 +1736,8 @@
                                 "addWord": "Add word",
                                 "removeWord": "Remove word",
                                 "enterWord": "Enter the word or expression to ban",
-                                "selectWordToRemove": "Select the word to remove"
+                                "selectWordToRemove": "Select the word to remove",
+                                "enterMessageHistorySize": "Enter how many messages of each member are remembered to detect the flood and the cross-posting (at least one more than the limits of those filters)"
                             }
                         },
                         "rulesMenu": {

@@ -1553,6 +1553,8 @@
                             "reports": "Rapoarte",
                             "filters": "Filtre automate",
                             "sanctionRules": "Reguli de sancționare",
+                            "forbiddenNames": "Nume interzise",
+                            "newMembers": "Membri noi",
                             "setCommands": "Configurează comenzile",
                             "return": "Înapoi"
                         },
@@ -1759,6 +1761,32 @@
                                 "enterQuantity": "Introduceți câte avertismente trebuie să acumuleze membrul",
                                 "enterAge": "Introduceți perioada, în minute, în care se numără avertismentele (1440 înseamnă o zi)",
                                 "enterTimeoutDuration": "Introduceți durata izolării, în minute (maximum 40319, 28 de zile minus un minut)",
+                                "enterBanDuration": "Introduceți durata interzicerii, în minute (1440 înseamnă o zi)"
+                            }
+                        },
+                        "forbiddenNamesMenu": {
+                            "headerMessage": "Configurați numele interzise. Membrii al căror nume conține unul dintre ele sunt dați afară, fără a face diferența între majuscule și minuscule. Numele sunt verificate când membrii se alătură și la fiecare 2 minute",
+                            "automodDisabledWarning": "Moderarea automată este dezactivată, așa că numele nu sunt verificate până când nu este activată",
+                            "choices": {
+                                "kickOnBadUsername": "Dați afară membrii cu un nume interzis",
+                                "includeBannedWords": "Interziceți și cuvintele interzise în nume",
+                                "addName": "Adăugați un nume",
+                                "removeName": "Eliminați un nume"
+                            },
+                            "prompts": {
+                                "enterName": "Introduceți numele sau cuvântul de interzis",
+                                "selectNameToRemove": "Selectați numele de eliminat"
+                            }
+                        },
+                        "newMembersMenu": {
+                            "headerMessage": "Configurați interzicerea membrilor noi care trimit invitații botului prin mesaj privat, un comportament obișnuit al conturilor de spam (necesită ca filtrul de invitații să fie activat în mesajele private)",
+                            "automodDisabledWarning": "Moderarea automată este dezactivată, așa că membrii noi nu sunt interziși până când nu este activată",
+                            "choices": {
+                                "newMemberTime": "Timpul în care un membru este nou",
+                                "banDuration": "Durata interzicerii"
+                            },
+                            "prompts": {
+                                "enterNewMemberTime": "Introduceți minutele în care un membru este considerat nou după ce s-a alăturat (0 pentru a dezactiva interzicerea)",
                                 "enterBanDuration": "Introduceți durata interzicerii, în minute (1440 înseamnă o zi)"
                             }
                         },

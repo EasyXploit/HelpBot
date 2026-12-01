@@ -1553,6 +1553,8 @@
                             "reports": "举报",
                             "filters": "自动过滤器",
                             "sanctionRules": "处罚规则",
+                            "forbiddenNames": "禁止的名称",
+                            "newMembers": "新成员",
                             "setCommands": "设置命令",
                             "return": "返回"
                         },
@@ -1759,6 +1761,32 @@
                                 "enterQuantity": "请输入成员需要累积的警告次数",
                                 "enterAge": "请输入统计警告的时间段（分钟，1440 为一天）",
                                 "enterTimeoutDuration": "请输入禁言时长（分钟，最多 40319，即 28 天减 1 分钟）",
+                                "enterBanDuration": "请输入封禁时长（分钟，1440 为一天）"
+                            }
+                        },
+                        "forbiddenNamesMenu": {
+                            "headerMessage": "配置禁止的名称。名称中包含其中任意一个的成员将被踢出，不区分大小写。成员加入时以及每 2 分钟会检查一次名称",
+                            "automodDisabledWarning": "自动审核已禁用，因此在启用之前不会检查名称",
+                            "choices": {
+                                "kickOnBadUsername": "踢出名称被禁止的成员",
+                                "includeBannedWords": "同时在名称中禁止违禁词",
+                                "addName": "添加名称",
+                                "removeName": "移除名称"
+                            },
+                            "prompts": {
+                                "enterName": "请输入要禁止的名称或词语",
+                                "selectNameToRemove": "选择要移除的名称"
+                            }
+                        },
+                        "newMembersMenu": {
+                            "headerMessage": "配置对通过私信向机器人发送邀请的新成员的封禁，这是垃圾账号的常见行为（需要在私信中启用邀请过滤器）",
+                            "automodDisabledWarning": "自动审核已禁用，因此在启用之前不会封禁新成员",
+                            "choices": {
+                                "newMemberTime": "成员被视为新成员的时间",
+                                "banDuration": "封禁时长"
+                            },
+                            "prompts": {
+                                "enterNewMemberTime": "请输入成员加入后被视为新成员的分钟数（0 表示禁用封禁）",
                                 "enterBanDuration": "请输入封禁时长（分钟，1440 为一天）"
                             }
                         },

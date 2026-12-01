@@ -1553,6 +1553,8 @@
                             "reports": "Segnalazioni",
                             "filters": "Filtri automatici",
                             "sanctionRules": "Regole di sanzione",
+                            "forbiddenNames": "Nomi vietati",
+                            "newMembers": "Nuovi membri",
                             "setCommands": "Configura i comandi",
                             "return": "Indietro"
                         },
@@ -1759,6 +1761,32 @@
                                 "enterQuantity": "Inserisci quanti avvisi deve accumulare il membro",
                                 "enterAge": "Inserisci il periodo, in minuti, in cui vengono contati gli avvisi (1440 è un giorno)",
                                 "enterTimeoutDuration": "Inserisci la durata del silenziamento, in minuti (al massimo 40319, 28 giorni meno un minuto)",
+                                "enterBanDuration": "Inserisci la durata del ban, in minuti (1440 è un giorno)"
+                            }
+                        },
+                        "forbiddenNamesMenu": {
+                            "headerMessage": "Configura i nomi vietati. Vengono espulsi i membri il cui nome ne contiene uno, senza distinguere le maiuscole. I nomi vengono controllati quando i membri entrano e ogni 2 minuti",
+                            "automodDisabledWarning": "La moderazione automatica è disattivata, quindi i nomi non vengono controllati finché non viene attivata",
+                            "choices": {
+                                "kickOnBadUsername": "Espelli i membri con un nome vietato",
+                                "includeBannedWords": "Vieta anche le parole vietate nei nomi",
+                                "addName": "Aggiungi nome",
+                                "removeName": "Rimuovi nome"
+                            },
+                            "prompts": {
+                                "enterName": "Inserisci il nome o la parola da vietare",
+                                "selectNameToRemove": "Seleziona il nome da rimuovere"
+                            }
+                        },
+                        "newMembersMenu": {
+                            "headerMessage": "Configura il ban dei nuovi membri che inviano inviti al bot in privato, un comportamento comune degli account di spam (richiede che il filtro degli inviti sia attivo nei messaggi privati)",
+                            "automodDisabledWarning": "La moderazione automatica è disattivata, quindi i nuovi membri non vengono bannati finché non viene attivata",
+                            "choices": {
+                                "newMemberTime": "Tempo durante il quale un membro è nuovo",
+                                "banDuration": "Durata del ban"
+                            },
+                            "prompts": {
+                                "enterNewMemberTime": "Inserisci i minuti durante i quali un membro è considerato nuovo dopo essere entrato (0 per disattivare il ban)",
                                 "enterBanDuration": "Inserisci la durata del ban, in minuti (1440 è un giorno)"
                             }
                         },

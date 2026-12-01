@@ -1553,6 +1553,8 @@
                             "reports": "Reports",
                             "filters": "Automatic filters",
                             "sanctionRules": "Sanction rules",
+                            "forbiddenNames": "Forbidden names",
+                            "newMembers": "New members",
                             "setCommands": "Set commands",
                             "return": "Return"
                         },
@@ -1759,6 +1761,32 @@
                                 "enterQuantity": "Enter how many warnings the member must gather",
                                 "enterAge": "Enter the period, in minutes, in which the warnings are counted (1440 is a day)",
                                 "enterTimeoutDuration": "Enter the duration of the timeout, in minutes (40319 at most, 28 days minus a minute)",
+                                "enterBanDuration": "Enter the duration of the ban, in minutes (1440 is a day)"
+                            }
+                        },
+                        "forbiddenNamesMenu": {
+                            "headerMessage": "Configure the forbidden names. The members whose name contains any of them are kicked, without distinguishing capital letters. The names are checked when the members join and every 2 minutes",
+                            "automodDisabledWarning": "The automatic moderation is disabled, so the names are not checked until it is enabled",
+                            "choices": {
+                                "kickOnBadUsername": "Kick the members with a forbidden name",
+                                "includeBannedWords": "Also forbid the banned words in the names",
+                                "addName": "Add name",
+                                "removeName": "Remove name"
+                            },
+                            "prompts": {
+                                "enterName": "Enter the name or word to forbid",
+                                "selectNameToRemove": "Select the name to remove"
+                            }
+                        },
+                        "newMembersMenu": {
+                            "headerMessage": "Configure the ban of the new members who send invites to the bot by private message, a common behavior of the spam accounts (it requires the invites filter to be enabled in private messages)",
+                            "automodDisabledWarning": "The automatic moderation is disabled, so the new members are not banned until it is enabled",
+                            "choices": {
+                                "newMemberTime": "Time during which a member is new",
+                                "banDuration": "Duration of the ban"
+                            },
+                            "prompts": {
+                                "enterNewMemberTime": "Enter the minutes during which a member is considered new after joining (0 to disable the ban)",
                                 "enterBanDuration": "Enter the duration of the ban, in minutes (1440 is a day)"
                             }
                         },

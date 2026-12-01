@@ -1551,6 +1551,7 @@
                                 "disable": "Disattiva la moderazione manuale"
                             },
                             "reports": "Segnalazioni",
+                            "filters": "Filtri automatici",
                             "setCommands": "Configura i comandi",
                             "return": "Indietro"
                         },
@@ -1648,6 +1649,87 @@
                                 "enterThreshold": "Inserisci il numero di membri diversi che devono segnalarlo (almeno 2)",
                                 "enterAutoModerationTimeWindow": "Inserisci il periodo di tempo in cui vengono contate le segnalazioni, in minuti",
                                 "enterOptionalTimeoutDuration": "Inserisci la durata del silenziamento in minuti (0 per non silenziare, al massimo 40319)"
+                            }
+                        },
+                        "filtersMenu": {
+                            "headerMessage": "Configura i filtri della moderazione automatica, che controllano i messaggi dei membri e sanzionano quelli che li violano",
+                            "automodDisabledWarning": "La moderazione automatica è disattivata, quindi i filtri non vengono applicati finché non viene attivata",
+                            "enabledCount": "{{enabled}} di {{total}} attivati",
+                            "selectFilter": "Seleziona un filtro per configurarlo",
+                            "status": "Stato",
+                            "names": {
+                                "flood": "Flood",
+                                "crossPost": "Messaggi ripetuti",
+                                "bannedWords": "Parole vietate",
+                                "invites": "Inviti",
+                                "uppercase": "Maiuscole",
+                                "links": "Link",
+                                "massEmojis": "Emoji di massa",
+                                "massMentions": "Menzioni di massa",
+                                "massSpoilers": "Spoiler di massa",
+                                "repeatedText": "Testo ripetuto"
+                            },
+                            "descriptions": {
+                                "flood": "rileva diversi messaggi inviati di seguito troppo velocemente",
+                                "crossPost": "rileva lo stesso messaggio inviato più volte di seguito, in uno o più canali",
+                                "bannedWords": "rileva i messaggi che contengono una delle parole vietate",
+                                "invites": "rileva gli inviti ad altri server di Discord",
+                                "uppercase": "rileva i messaggi con troppe lettere maiuscole",
+                                "links": "rileva i messaggi che contengono link",
+                                "massEmojis": "rileva i messaggi con troppe emoji",
+                                "massMentions": "rileva i messaggi con troppe menzioni",
+                                "massSpoilers": "rileva i messaggi con troppi spoiler",
+                                "repeatedText": "rileva lo stesso testo ripetuto più volte all'interno di un messaggio"
+                            },
+                            "choices": {
+                                "enable": "Attiva il filtro",
+                                "disable": "Disattiva il filtro",
+                                "action": "Azione",
+                                "reason": "Motivo",
+                                "exceptions": "Eccezioni"
+                            },
+                            "settings": {
+                                "floodTriggerLimit": "Messaggi di seguito da sanzionare",
+                                "triggerLimit": "Ripetizioni da sanzionare",
+                                "maxTimeBetween": "Tempo massimo tra i messaggi",
+                                "filterFiles": "Controlla anche i file allegati",
+                                "bannedWordsList": "Parole vietate",
+                                "onDM": "Filtrali anche nei messaggi privati",
+                                "percentage": "Percentuale di maiuscole",
+                                "minimumLength": "Lunghezza minima del messaggio",
+                                "quantity": "Massimo consentito per messaggio",
+                                "maxRepetitions": "Ripetizioni massime consentite"
+                            },
+                            "units": {
+                                "seconds": "{{seconds}} s",
+                                "characters": "{{count}} caratteri"
+                            },
+                            "actions": {
+                                "1": "Elimina solo il messaggio",
+                                "2": "Solo avviso",
+                                "3": "Elimina il messaggio e avvisa"
+                            },
+                            "prompts": {
+                                "selectAction": "Seleziona l'azione da applicare quando il filtro rileva un messaggio",
+                                "enterReason": "Inserisci il motivo degli avvisi (lascialo vuoto per ripristinare quello predefinito)",
+                                "enterFloodTriggerLimit": "Inserisci quanti messaggi di seguito, inviati troppo velocemente, vengono sanzionati",
+                                "enterCrossPostTriggerLimit": "Inserisci quante volte di seguito si può ripetere lo stesso messaggio prima di essere sanzionato",
+                                "enterMaxTimeBetween": "Inserisci i secondi massimi tra due messaggi perché contino come flood",
+                                "enterPercentage": "Inserisci la percentuale di maiuscole a partire dalla quale un messaggio viene sanzionato",
+                                "enterMinimumLength": "Inserisci la lunghezza minima, in caratteri, che deve avere un messaggio per essere controllato",
+                                "enterQuantity": "Inserisci la quantità massima consentita per messaggio",
+                                "enterMaxRepetitions": "Inserisci quante volte si può ripetere un testo all'interno di un messaggio",
+                                "exceptionsHeader": "Configura i canali, i ruoli e i membri a cui non si applica il filtro {{filter}}",
+                                "addChannel": "Aggiungi canale",
+                                "addRole": "Aggiungi ruolo",
+                                "addMember": "Aggiungi membro",
+                                "removeException": "Rimuovi eccezione",
+                                "selectExceptionToRemove": "Seleziona l'eccezione da rimuovere",
+                                "bannedWordsHeader": "Configura le parole vietate, che vengono rilevate all'interno dei messaggi senza distinguere le maiuscole (vengono usate anche per controllare i nomi dei nuovi membri, se è attivato)",
+                                "addWord": "Aggiungi parola",
+                                "removeWord": "Rimuovi parola",
+                                "enterWord": "Inserisci la parola o l'espressione da vietare",
+                                "selectWordToRemove": "Seleziona la parola da rimuovere"
                             }
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"

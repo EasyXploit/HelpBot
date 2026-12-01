@@ -1551,6 +1551,7 @@
                                 "disable": "禁用手动审核"
                             },
                             "reports": "举报",
+                            "filters": "自动过滤器",
                             "setCommands": "设置命令",
                             "return": "返回"
                         },
@@ -1648,6 +1649,87 @@
                                 "enterThreshold": "请输入需要举报的不同成员数量（至少 2）",
                                 "enterAutoModerationTimeWindow": "请输入统计举报的时间范围（分钟）",
                                 "enterOptionalTimeoutDuration": "请输入禁言时长（分钟，0 表示不禁言，最多 40319）"
+                            }
+                        },
+                        "filtersMenu": {
+                            "headerMessage": "配置自动审核的过滤器，它们会检查成员的消息，并处罚违反过滤器的消息",
+                            "automodDisabledWarning": "自动审核已禁用，因此在启用之前不会应用过滤器",
+                            "enabledCount": "已启用 {{enabled}} / {{total}}",
+                            "selectFilter": "选择要配置的过滤器",
+                            "status": "状态",
+                            "names": {
+                                "flood": "刷屏",
+                                "crossPost": "重复发帖",
+                                "bannedWords": "违禁词",
+                                "invites": "邀请链接",
+                                "uppercase": "大写字母",
+                                "links": "链接",
+                                "massEmojis": "大量表情",
+                                "massMentions": "大量提及",
+                                "massSpoilers": "大量剧透",
+                                "repeatedText": "重复文本"
+                            },
+                            "descriptions": {
+                                "flood": "检测过快连续发送的多条消息",
+                                "crossPost": "检测在一个或多个频道中连续多次发送的相同消息",
+                                "bannedWords": "检测包含任一违禁词的消息",
+                                "invites": "检测指向其他 Discord 服务器的邀请",
+                                "uppercase": "检测包含过多大写字母的消息",
+                                "links": "检测包含链接的消息",
+                                "massEmojis": "检测包含过多表情的消息",
+                                "massMentions": "检测包含过多提及的消息",
+                                "massSpoilers": "检测包含过多剧透的消息",
+                                "repeatedText": "检测在一条消息中多次重复的相同文本"
+                            },
+                            "choices": {
+                                "enable": "启用过滤器",
+                                "disable": "禁用过滤器",
+                                "action": "操作",
+                                "reason": "原因",
+                                "exceptions": "例外"
+                            },
+                            "settings": {
+                                "floodTriggerLimit": "触发处罚的连续消息数",
+                                "triggerLimit": "触发处罚的重复次数",
+                                "maxTimeBetween": "消息之间的最长间隔",
+                                "filterFiles": "同时检查附件",
+                                "bannedWordsList": "违禁词",
+                                "onDM": "同时在私信中过滤",
+                                "percentage": "大写字母比例",
+                                "minimumLength": "消息的最小长度",
+                                "quantity": "每条消息允许的最大数量",
+                                "maxRepetitions": "允许的最大重复次数"
+                            },
+                            "units": {
+                                "seconds": "{{seconds}} 秒",
+                                "characters": "{{count}} 个字符"
+                            },
+                            "actions": {
+                                "1": "仅删除消息",
+                                "2": "仅警告",
+                                "3": "删除消息并警告"
+                            },
+                            "prompts": {
+                                "selectAction": "选择过滤器检测到消息时执行的操作",
+                                "enterReason": "请输入警告的原因（留空以恢复默认原因）",
+                                "enterFloodTriggerLimit": "请输入过快连续发送多少条消息会受到处罚",
+                                "enterCrossPostTriggerLimit": "请输入同一条消息可以连续重复多少次而不受处罚",
+                                "enterMaxTimeBetween": "请输入两条消息之间最多间隔多少秒会被视为刷屏",
+                                "enterPercentage": "请输入大写字母达到多少百分比时消息会受到处罚",
+                                "enterMinimumLength": "请输入消息需要达到的最小长度（字符数）才会被检查",
+                                "enterQuantity": "请输入每条消息允许的最大数量",
+                                "enterMaxRepetitions": "请输入一条消息中的文本最多可以重复多少次",
+                                "exceptionsHeader": "配置不受{{filter}}过滤器影响的频道、身份组和成员",
+                                "addChannel": "添加频道",
+                                "addRole": "添加身份组",
+                                "addMember": "添加成员",
+                                "removeException": "移除例外",
+                                "selectExceptionToRemove": "选择要移除的例外",
+                                "bannedWordsHeader": "配置违禁词，它们会在消息中被检测到，不区分大小写（如果已启用，也会用于检查新成员的名称）",
+                                "addWord": "添加违禁词",
+                                "removeWord": "移除违禁词",
+                                "enterWord": "请输入要禁止的词语或短语",
+                                "selectWordToRemove": "选择要移除的违禁词"
                             }
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"

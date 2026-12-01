@@ -1551,6 +1551,7 @@
                                 "disable": "Dezactivează moderarea manuală"
                             },
                             "reports": "Rapoarte",
+                            "filters": "Filtre automate",
                             "setCommands": "Configurează comenzile",
                             "return": "Înapoi"
                         },
@@ -1648,6 +1649,87 @@
                                 "enterThreshold": "Introduceți numărul de membri diferiți care trebuie să-l raporteze (cel puțin 2)",
                                 "enterAutoModerationTimeWindow": "Introduceți perioada de timp în care sunt numărate rapoartele, în minute",
                                 "enterOptionalTimeoutDuration": "Introduceți durata izolării în minute (0 pentru a nu izola, maximum 40319)"
+                            }
+                        },
+                        "filtersMenu": {
+                            "headerMessage": "Configurați filtrele moderării automate, care verifică mesajele membrilor și le sancționează pe cele care le încalcă",
+                            "automodDisabledWarning": "Moderarea automată este dezactivată, așa că filtrele nu se aplică până când nu este activată",
+                            "enabledCount": "{{enabled}} din {{total}} activate",
+                            "selectFilter": "Selectați un filtru pentru a-l configura",
+                            "status": "Stare",
+                            "names": {
+                                "flood": "Flood",
+                                "crossPost": "Mesaje repetate",
+                                "bannedWords": "Cuvinte interzise",
+                                "invites": "Invitații",
+                                "uppercase": "Majuscule",
+                                "links": "Linkuri",
+                                "massEmojis": "Emoji în masă",
+                                "massMentions": "Mențiuni în masă",
+                                "massSpoilers": "Spoilere în masă",
+                                "repeatedText": "Text repetat"
+                            },
+                            "descriptions": {
+                                "flood": "detectează mai multe mesaje trimise la rând prea repede",
+                                "crossPost": "detectează același mesaj trimis de mai multe ori la rând, în unul sau mai multe canale",
+                                "bannedWords": "detectează mesajele care conțin unul dintre cuvintele interzise",
+                                "invites": "detectează invitațiile către alte servere de Discord",
+                                "uppercase": "detectează mesajele cu prea multe majuscule",
+                                "links": "detectează mesajele care conțin linkuri",
+                                "massEmojis": "detectează mesajele cu prea multe emoji",
+                                "massMentions": "detectează mesajele cu prea multe mențiuni",
+                                "massSpoilers": "detectează mesajele cu prea multe spoilere",
+                                "repeatedText": "detectează același text repetat de mai multe ori în cadrul unui mesaj"
+                            },
+                            "choices": {
+                                "enable": "Activați filtrul",
+                                "disable": "Dezactivați filtrul",
+                                "action": "Acțiune",
+                                "reason": "Motiv",
+                                "exceptions": "Excepții"
+                            },
+                            "settings": {
+                                "floodTriggerLimit": "Mesaje la rând de sancționat",
+                                "triggerLimit": "Repetări de sancționat",
+                                "maxTimeBetween": "Timpul maxim între mesaje",
+                                "filterFiles": "Verificați și fișierele atașate",
+                                "bannedWordsList": "Cuvinte interzise",
+                                "onDM": "Filtrați-le și în mesajele private",
+                                "percentage": "Procentul de majuscule",
+                                "minimumLength": "Lungimea minimă a mesajului",
+                                "quantity": "Maximul permis per mesaj",
+                                "maxRepetitions": "Repetările maxime permise"
+                            },
+                            "units": {
+                                "seconds": "{{seconds}} s",
+                                "characters": "{{count}} caractere"
+                            },
+                            "actions": {
+                                "1": "Doar ștergeți mesajul",
+                                "2": "Doar avertizați",
+                                "3": "Ștergeți mesajul și avertizați"
+                            },
+                            "prompts": {
+                                "selectAction": "Selectați acțiunea de aplicat când filtrul detectează un mesaj",
+                                "enterReason": "Introduceți motivul avertismentelor (lăsați-l gol pentru a restabili motivul implicit)",
+                                "enterFloodTriggerLimit": "Introduceți câte mesaje la rând, trimise prea repede, sunt sancționate",
+                                "enterCrossPostTriggerLimit": "Introduceți de câte ori la rând se poate repeta același mesaj înainte de a fi sancționat",
+                                "enterMaxTimeBetween": "Introduceți numărul maxim de secunde dintre două mesaje pentru ca acestea să conteze drept flood",
+                                "enterPercentage": "Introduceți procentul de majuscule de la care un mesaj este sancționat",
+                                "enterMinimumLength": "Introduceți lungimea minimă, în caractere, pe care trebuie să o aibă un mesaj pentru a fi verificat",
+                                "enterQuantity": "Introduceți cantitatea maximă permisă per mesaj",
+                                "enterMaxRepetitions": "Introduceți de câte ori se poate repeta un text în cadrul unui mesaj",
+                                "exceptionsHeader": "Configurați canalele, rolurile și membrii care nu sunt afectați de filtrul {{filter}}",
+                                "addChannel": "Adăugați un canal",
+                                "addRole": "Adăugați un rol",
+                                "addMember": "Adăugați un membru",
+                                "removeException": "Eliminați o excepție",
+                                "selectExceptionToRemove": "Selectați excepția de eliminat",
+                                "bannedWordsHeader": "Configurați cuvintele interzise, care sunt detectate în interiorul mesajelor fără a face diferența între majuscule și minuscule (sunt folosite și pentru a verifica numele membrilor noi, dacă este activat)",
+                                "addWord": "Adăugați un cuvânt",
+                                "removeWord": "Eliminați un cuvânt",
+                                "enterWord": "Introduceți cuvântul sau expresia de interzis",
+                                "selectWordToRemove": "Selectați cuvântul de eliminat"
                             }
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"

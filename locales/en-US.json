@@ -1551,6 +1551,7 @@
                                 "disable": "Disable manual moderation"
                             },
                             "reports": "Reports",
+                            "filters": "Automatic filters",
                             "setCommands": "Set commands",
                             "return": "Return"
                         },
@@ -1648,6 +1649,87 @@
                                 "enterThreshold": "Enter the amount of different members who have to report it (2 at least)",
                                 "enterAutoModerationTimeWindow": "Enter the period of time in which the reports are counted, in minutes",
                                 "enterOptionalTimeoutDuration": "Enter the duration of the timeout in minutes (0 to not time out, 40319 at most)"
+                            }
+                        },
+                        "filtersMenu": {
+                            "headerMessage": "Configure the filters of the automatic moderation, which check the messages of the members and sanction the ones that break them",
+                            "automodDisabledWarning": "The automatic moderation is disabled, so the filters are not applied until it is enabled",
+                            "enabledCount": "{{enabled}} of {{total}} enabled",
+                            "selectFilter": "Select a filter to configure it",
+                            "status": "Status",
+                            "names": {
+                                "flood": "Flood",
+                                "crossPost": "Cross-posting",
+                                "bannedWords": "Banned words",
+                                "invites": "Invites",
+                                "uppercase": "Capital letters",
+                                "links": "Links",
+                                "massEmojis": "Mass emojis",
+                                "massMentions": "Mass mentions",
+                                "massSpoilers": "Mass spoilers",
+                                "repeatedText": "Repeated text"
+                            },
+                            "descriptions": {
+                                "flood": "detects several messages sent in a row too quickly",
+                                "crossPost": "detects the same message sent several times in a row, in one or more channels",
+                                "bannedWords": "detects the messages that contain any of the banned words",
+                                "invites": "detects the invites to other Discord servers",
+                                "uppercase": "detects the messages with too many capital letters",
+                                "links": "detects the messages that contain links",
+                                "massEmojis": "detects the messages with too many emojis",
+                                "massMentions": "detects the messages with too many mentions",
+                                "massSpoilers": "detects the messages with too many spoilers",
+                                "repeatedText": "detects the same text repeated several times within a message"
+                            },
+                            "choices": {
+                                "enable": "Enable the filter",
+                                "disable": "Disable the filter",
+                                "action": "Action",
+                                "reason": "Reason",
+                                "exceptions": "Exceptions"
+                            },
+                            "settings": {
+                                "floodTriggerLimit": "Messages in a row to sanction",
+                                "triggerLimit": "Repetitions to sanction",
+                                "maxTimeBetween": "Maximum time between messages",
+                                "filterFiles": "Also check the attached files",
+                                "bannedWordsList": "Banned words",
+                                "onDM": "Also filter them in private messages",
+                                "percentage": "Percentage of capital letters",
+                                "minimumLength": "Minimum length of the message",
+                                "quantity": "Maximum allowed per message",
+                                "maxRepetitions": "Maximum repetitions allowed"
+                            },
+                            "units": {
+                                "seconds": "{{seconds}} s",
+                                "characters": "{{count}} characters"
+                            },
+                            "actions": {
+                                "1": "Only delete the message",
+                                "2": "Only warn",
+                                "3": "Delete the message and warn"
+                            },
+                            "prompts": {
+                                "selectAction": "Select the action to apply when the filter detects a message",
+                                "enterReason": "Enter the reason of the warnings (leave it empty to restore the default one)",
+                                "enterFloodTriggerLimit": "Enter how many messages in a row, sent too quickly, are sanctioned",
+                                "enterCrossPostTriggerLimit": "Enter how many times the same message can be repeated in a row before being sanctioned",
+                                "enterMaxTimeBetween": "Enter the maximum seconds between two messages for them to count as flood",
+                                "enterPercentage": "Enter the percentage of capital letters from which a message is sanctioned",
+                                "enterMinimumLength": "Enter the minimum length, in characters, that a message must have to be checked",
+                                "enterQuantity": "Enter the maximum quantity allowed per message",
+                                "enterMaxRepetitions": "Enter how many times a text can be repeated within a message",
+                                "exceptionsHeader": "Configure the channels, roles and members that the {{filter}} filter does not affect",
+                                "addChannel": "Add channel",
+                                "addRole": "Add role",
+                                "addMember": "Add member",
+                                "removeException": "Remove exception",
+                                "selectExceptionToRemove": "Select the exception to remove",
+                                "bannedWordsHeader": "Configure the banned words, which are detected inside the messages without distinguishing capital letters (they are also used to check the names of the new members, if it is enabled)",
+                                "addWord": "Add word",
+                                "removeWord": "Remove word",
+                                "enterWord": "Enter the word or expression to ban",
+                                "selectWordToRemove": "Select the word to remove"
                             }
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"

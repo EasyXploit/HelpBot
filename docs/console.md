@@ -9,8 +9,6 @@ The image includes the `console` command, which opens it. Use one of these ways:
 
 To leave the console without stopping the bot, press `Ctrl+B`, release both keys, and then press `D`. Closing the terminal window does not stop the bot either.
 
-> In versions before 9.0.0-beta.2, which do not include the `console` command, open a terminal in the container and type `TERM=xterm tmux -u attach -t helpbot`.
-
 ## Open the console from a web browser
 The image can also show the console in a web browser. It is useful when you can not open a terminal in the container, or when the terminal of your Docker manager does not show the emojis of the menus correctly. It is disabled by default.
 
@@ -40,16 +38,77 @@ Move with the arrow keys and press `Enter` to choose an option. The main menu of
 | 🔄 **Restart** | Restarts the bot (the container stops it and starts it again). |
 
 ## Configure the bot
-From **Configure** you can manage the bot modules, grouped in these sections:
-- 🔧 **General configuration**
-- ⚖️ **Moderation**
-- 💬 **Engagement**
-- 👋 **Greetings**
-- 📊 **Polls**
-- 🛠️ **Utilities**
-- 🕒 **Scheduled messages**
+**Configure** groups the settings of the bot in sections, one per module. The changes are saved in the database and applied at once, so they are kept when the bot restarts or updates, and most of them do not need a restart.
 
-In each section (except **General configuration**) you can **enable or disable the module**. The changes are saved in the database, so they are kept when the bot restarts or updates.
+In each module (all the sections except **General configuration**) you can **enable or disable the module**, and in the ones with commands, **Set commands** lists them to enable or disable each one. The commands marked with ⚙️ also have [options](#options-of-the-commands).
+
+When a setting asks for a text or a number, the current value is written by default: press `Enter` to keep it.
+
+### 🔧 General configuration
+| Option | What it does |
+|---|---|
+| **Language** | The language of the bot. It can not be changed here when the `LOCALE` environment variable is set, as it takes precedence. |
+| **Language of the command names** | Shows the names of the commands in a fixed language, regardless of the language of the bot. |
+| **Discord token** | Changes the token stored in the database, after checking it with Discord (and asking for confirmation if it belongs to another bot). It is applied when the bot restarts, and it can not be changed here when the `DISCORD_TOKEN` environment variable is set. |
+| **Ping threshold** | The response time, in milliseconds, from which the bot warns that it is responding slowly. |
+| **Bot managers** | The members and roles that can use all the commands and options of the bot, like the owner of the server. |
+| **Records** | The channels where the events of the server are recorded: a default channel, a channel for each record (or none to disable it), and the channels excluded from the voice moves record. |
+| **Presence** | The status and the activity of the bot, and whether it shows the member count. |
+| **Ignored commands** | Commands that the bot leaves untouched in Discord, so another bot can use them. |
+| **Color palette** | The colors of the messages of the bot. |
+
+### ⚖️ Moderation
+| Option | What it does |
+|---|---|
+| **Automatic moderation** and **manual moderation** | Enable or disable them separately. The manual moderation only covers the sanction commands, not the reports nor `/infractions`. |
+| 🛡️ **Automatic filters** | The 10 filters of the messages (flood, cross-posting, banned words, invites, capital letters, links, mass emojis, mentions and spoilers, and repeated text). Each one has its status, its action (delete the message, warn, or both), the reason of the warnings, its exceptions (channels, roles and members) and its own settings, like the list of banned words. At the end of the list, whether the filtered messages are attached to the warnings record, and how many messages of each member are remembered to detect the flood and the cross-posting. |
+| 📏 **Sanction rules** | Sanctions applied when a member gathers a number of warnings in a period: time out, kick, ban temporarily or ban. When several rules are met, the one with the most warnings is applied. |
+| 🚫 **Forbidden names** | Kicks the members whose name contains a forbidden word, without distinguishing capital letters. The names are checked when the members join and every 2 minutes, and the banned words can also be included. |
+| 🆕 **New members** | Bans the new members who send invites to the bot by private message, common in spam accounts. It requires the invites filter to be enabled in private messages, and it is disabled by setting to 0 the time during which a member is new. |
+| 📢 **Reports** | The reports of members and messages sent by the members: their channel, who handles them, the roles to mention, the sanctions available, the limits, the reply templates and their automatic moderation. |
+
+### 💬 Engagement
+| Option | What it does |
+|---|---|
+| **Experience system** | Enables or disables the experience and the levels. When it stops, it offers to remove the reward roles, and when it starts again, to assign them again. |
+| **Experience** | The level rewards (roles assigned when reaching a level), how the experience is earned (by writing, in voice channels, or both), the experience per reward and its intervals, the roles and channels without experience, the level up notifications, whether the experience of the members who leave is kept, and a reset of the experience of all the members. |
+| **Statistics** | Whether the sent messages and the voice time are counted, whether they are kept for the members who leave, and a reset of each one. |
+
+### 👋 Greetings
+| Option | What it does |
+|---|---|
+| **Welcome moment** | Whether the new members are welcomed when they join, or when they accept the rules of the server. |
+| **Roles for new members and bots** | The roles given to them when they join. |
+| **Public and private welcome** | Whether they are sent, the channel (for the public one), the format, the message, and what to do with the welcomes missed while the bot was offline. |
+
+### 📊 Polls and 🛠️ Utilities
+These modules only have their status and their commands. When the polls module is disabled, it offers to end the running polls.
+
+### 🕒 Scheduled messages
+| Option | What it does |
+|---|---|
+| 📋 **Scheduled messages** | Creates, edits and deletes the messages sent automatically: their channel, the interval between deliveries, the days of the week, the messages that must be written in the channel since their last delivery, their text, their embed and their link buttons. They can be previewed, and the new ones are created disabled, so they are not sent until they are finished and enabled. |
+| 🔄 **Rotation by channel** | Sends the scheduled messages of a channel by turns, without repeating one until the others have been sent, and only when enough messages of members (not bots) have been written since the last one. Useful in channels that can be inactive for a long time. |
+| ⏳ **Minimum time between messages of the same channel** | Separates the scheduled messages that would be sent at the same time in the same channel (10 minutes by default). |
+
+In the texts of the scheduled messages, write `\n` for a line break, and `{{guildName}}` or `{{memberCount}}` for the name of the server or its member count.
+
+### Options of the commands
+The owner of the server and the bot managers can always do everything. Most options are lists of the roles and members who can also do something:
+
+| Option | Commands | What it allows |
+|---|---|---|
+| Use it without giving a reason | `/ban`, `/kick`, `/timeout`, `/untimeout`, `/unban`, `/rmwarn`, `/slowmode` | Sanctioning or removing sanctions without a reason. |
+| Use it on bots | `/ban`, `/kick`, `/timeout` | Sanctioning bots. |
+| Delete the recent messages | `/ban` | Deleting the recent messages of the banned member. |
+| Exceed the maximum duration | `/ban`, `/timeout`, `/slowmode` | Using longer durations than the maximum, which is set for the rest in the same menu. |
+| Remove the ones applied by others | `/untimeout`, `/rmwarn` | Removing the sanctions applied by other members. |
+| See the data of other members | `/infractions`, `/userinfo` | Seeing the information of other members. |
+| End the polls of others | `/poll` | Ending the polls created by other members. |
+| Send the messages anonymously | `/dm` | Sending private messages without showing who sent them. |
+| Warn without waiting the minimum time | `/warn`, **Warn**, **Remove and warn** | Warning the same member again before the minimum time between warnings, which is set in the same menu. |
+
+`/leaderboard` also has an option to hide the members who are no longer in the server.
 
 ## Leave the console
 To leave the console **without stopping the bot**, press `Ctrl+B`, release both keys, and then press `D`.

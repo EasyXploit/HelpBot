@@ -73,6 +73,7 @@
                 "memberNotFound": "El miembro reportado ya no está en el servidor",
                 "noBots": "No se puede advertir a los bots",
                 "badHierarchy": "No puedes sancionar a un miembro cuyo rol más alto es igual o superior al tuyo",
+                "guildOwner": "No se puede sancionar al dueño del servidor",
                 "badBotHierarchy": "El bot no puede sancionar a un miembro cuyo rol más alto es igual o superior al suyo",
                 "invalidDuration": "Esta duración ya no está disponible",
                 "sanctionFailed": "No se ha podido aplicar la sanción. Revisa los registros para más detalles",
@@ -408,6 +409,7 @@
                     },
                     "memberNotFound": "Miembro no encontrado. Debes mencionar a un miembro o escribir su ID",
                     "noBots": "No puedes silenciar a un bot",
+                    "guildOwner": "No puedes silenciar al dueño del servidor",
                     "badHierarchy": "No puedes silenciar a un miembro con un rol igual o superior al tuyo",
                     "badBotHierarchy": "No puedes silenciar a un miembro con un rol igual o superior al del bot",
                     "exceededDuration": "Solo puedes silenciar un máximo de `{{time}}`",
@@ -953,6 +955,7 @@
                     },
                     "memberNotFound": "Miembro no encontrado. Debes mencionar a un miembro o escribir su ID",
                     "noBots": "No puedes advertir a un bot",
+                    "guildOwner": "No puedes advertir al dueño del servidor",
                     "badHierarchy": "No puedes advertir a un miembro con un rol igual o superior al tuyo",
                     "cooldown": "Tienes que esperar antes de poder poner una nueva advertencia a {{member}}"
                 },
@@ -1080,6 +1083,7 @@
                     "cantDeleteMessages": "No tienes permiso para eliminar mensajes en este canal",
                     "memberNotFound": "El miembro ya no se encuentra en el servidor",
                     "noBots": "No puedes advertir a un bot",
+                    "guildOwner": "No puedes advertir al dueño del servidor",
                     "badHierarchy": "No puedes advertir a un miembro con un rol igual o superior al tuyo",
                     "cooldown": "Tienes que esperar antes de poder poner una nueva advertencia a {{member}}",
                     "bodyModal": {
@@ -1110,6 +1114,7 @@
                     "cantDeleteMessages": "No tienes permiso para eliminar mensajes en este canal",
                     "memberNotFound": "El miembro ya no se encuentra en el servidor",
                     "noBots": "No puedes advertir a un bot",
+                    "guildOwner": "No puedes advertir al dueño del servidor",
                     "badHierarchy": "No puedes advertir a un miembro con un rol igual o superior al tuyo",
                     "cooldown": "Tienes que esperar antes de poder poner una nueva advertencia a {{member}}",
                     "bodyModal": {
@@ -1228,6 +1233,9 @@
             },
             "interactionCreate": {
                 "disabledCommand": "El comando `{{commandName}}` ha sido desactivado",
+                "disabledModule": "El módulo **{{moduleName}}** está desactivado, así que no se puede usar `{{commandName}}`",
+                "disabledManualModeration": "La moderación manual está desactivada, así que no se puede usar `{{commandName}}`",
+                "disabledExperienceSystem": "El sistema de experiencia está desactivado, así que no se puede usar `{{commandName}}`",
                 "missingChannelPermissions": "El bot necesita los siguientes permisos en este canal para usar este comando: `{{missingPermissions}}`",
                 "missingGuildPermissions": "El bot necesita los siguientes permisos en el servidor para usar este comando: `{{missingPermissions}}`"
             },
@@ -1465,7 +1473,10 @@
                             "toggleMembersCount": "Alternar cantidad de miembros en el estado",
                             "changePresenceStatus": "Cambiar estado",
                             "changePresenceType": "Cambiar tipo de actividad",
+                            "changeStreamingURL": "Cambiar URL de la transmisión",
                             "enterPresenceText": "Introduce el texto de actividad (deja vacío para desactivar)",
+                            "enterStreamingURL": "Introduce la URL de la transmisión, de Twitch o YouTube (déjala vacía para quitarla, aunque sin ella Discord no muestra la actividad como transmisión)",
+                            "invalidStreamingURL": "La URL debe ser de Twitch o YouTube",
                             "presenceSuccess": "¡Configuración de presencia actualizada correctamente!",
                             "ignoredCommandsAction": "Selecciona un tipo de comando",
                             "toggleIgnoredPrompt": "Selecciona un comando para alternar su estado ignorado",
@@ -2507,6 +2518,7 @@
                 "fullMessageAttached": "El mensaje completo va adjunto",
                 "messageLink": "Mensaje",
                 "goToMessage": "Ir al mensaje",
+                "messageDeleted": "Mensaje borrado {{time}}",
                 "attachedFiles": "Archivos adjuntos [{{currentChunk}}/{{totalChunks}}]",
                 "fileName": "Archivo {{fileNumber}} [{{fileType}}]",
                 "reports": "Reportes ({{count}})",

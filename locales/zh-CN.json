@@ -73,6 +73,7 @@
                 "memberNotFound": "被举报的成员已不在服务器中",
                 "noBots": "无法警告机器人",
                 "badHierarchy": "你无法处罚最高身份组等于或高于你的成员",
+                "guildOwner": "无法处罚服务器所有者",
                 "badBotHierarchy": "机器人无法处罚最高身份组等于或高于它的成员",
                 "invalidDuration": "此时长已不可用",
                 "sanctionFailed": "无法执行处罚。请查看日志了解详情",
@@ -408,6 +409,7 @@
                     },
                     "memberNotFound": "未找到该成员。你必须提及一位成员或输入其 ID",
                     "noBots": "你无法禁言机器人",
+                    "guildOwner": "你无法禁言服务器所有者",
                     "badHierarchy": "你无法禁言身份组等于或高于你的成员",
                     "badBotHierarchy": "你无法禁言身份组等于或高于机器人的成员",
                     "exceededDuration": "你最多只能禁言 `{{time}}`",
@@ -953,6 +955,7 @@
                     },
                     "memberNotFound": "未找到该成员。你必须提及一位成员或输入其 ID",
                     "noBots": "你无法警告机器人",
+                    "guildOwner": "你无法警告服务器所有者",
                     "badHierarchy": "你无法警告身份组等于或高于你的成员",
                     "cooldown": "你必须等待一段时间才能再次警告 {{member}}"
                 },
@@ -1080,6 +1083,7 @@
                     "cantDeleteMessages": "你没有在此频道中删除消息的权限",
                     "memberNotFound": "该成员已不在服务器中",
                     "noBots": "你无法警告机器人",
+                    "guildOwner": "你无法警告服务器所有者",
                     "badHierarchy": "你无法警告身份组等于或高于你的成员",
                     "cooldown": "你必须等待一段时间才能再次警告 {{member}}",
                     "bodyModal": {
@@ -1110,6 +1114,7 @@
                     "cantDeleteMessages": "你没有在此频道中删除消息的权限",
                     "memberNotFound": "该成员已不在服务器中",
                     "noBots": "你无法警告机器人",
+                    "guildOwner": "你无法警告服务器所有者",
                     "badHierarchy": "你无法警告身份组等于或高于你的成员",
                     "cooldown": "你必须等待一段时间才能再次警告 {{member}}",
                     "bodyModal": {
@@ -1228,6 +1233,9 @@
             },
             "interactionCreate": {
                 "disabledCommand": "命令 `{{commandName}}` 已被禁用",
+                "disabledModule": "**{{moduleName}}** 模块已禁用，因此无法使用 `{{commandName}}`",
+                "disabledManualModeration": "手动审核已禁用，因此无法使用 `{{commandName}}`",
+                "disabledExperienceSystem": "经验值系统已禁用，因此无法使用 `{{commandName}}`",
                 "missingChannelPermissions": "机器人需要在此频道中拥有以下权限才能使用此命令：`{{missingPermissions}}`",
                 "missingGuildPermissions": "机器人需要在服务器中拥有以下权限才能使用此命令：`{{missingPermissions}}`"
             },
@@ -1465,7 +1473,10 @@
                             "toggleMembersCount": "切换状态中的成员数量显示",
                             "changePresenceStatus": "更改状态",
                             "changePresenceType": "更改活动类型",
+                            "changeStreamingURL": "更改直播的 URL",
                             "enterPresenceText": "输入活动文本（留空则禁用）",
+                            "enterStreamingURL": "请输入 Twitch 或 YouTube 的直播 URL（留空可将其移除，但没有它 Discord 不会将活动显示为直播）",
+                            "invalidStreamingURL": "URL 必须来自 Twitch 或 YouTube",
                             "presenceSuccess": "在线状态配置已成功更新！",
                             "ignoredCommandsAction": "选择命令类型",
                             "toggleIgnoredPrompt": "选择一个命令以切换其忽略状态",
@@ -2507,6 +2518,7 @@
                 "fullMessageAttached": "完整消息见附件",
                 "messageLink": "消息",
                 "goToMessage": "跳转到消息",
+                "messageDeleted": "消息已于 {{time}} 删除",
                 "attachedFiles": "附件 [{{currentChunk}}/{{totalChunks}}]",
                 "fileName": "文件 {{fileNumber}} [{{fileType}}]",
                 "reports": "举报 ({{count}})",

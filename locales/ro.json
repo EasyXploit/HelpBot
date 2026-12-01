@@ -73,6 +73,7 @@
                 "memberNotFound": "Membrul raportat nu mai este pe server",
                 "noBots": "Boții nu pot fi avertizați",
                 "badHierarchy": "Nu puteți sancționa un membru al cărui cel mai înalt rol este egal sau superior celui al dvs.",
+                "guildOwner": "Proprietarul serverului nu poate fi sancționat",
                 "badBotHierarchy": "Botul nu poate sancționa un membru al cărui cel mai înalt rol este egal sau superior celui al său",
                 "invalidDuration": "Această durată nu mai este disponibilă",
                 "sanctionFailed": "Sancțiunea nu a putut fi aplicată. Verificați jurnalele pentru mai multe detalii",
@@ -408,6 +409,7 @@
                     },
                     "memberNotFound": "Membrul nu a fost găsit. Trebuie să menționați un membru sau să introduceți ID-ul lui",
                     "noBots": "Nu poți interzice un bot",
+                    "guildOwner": "Nu poți suprima proprietarul serverului",
                     "badHierarchy": "Nu poți suprima un membru cu un rol egal sau mai mare decât al tău",
                     "badBotHierarchy": "Nu poți amuți un membru cu un rol egal sau mai înalt decât cel al botului",
                     "exceededDuration": "Puteți amuți numai maximum de `{{time}}`",
@@ -953,6 +955,7 @@
                     },
                     "memberNotFound": "Membrul nu a fost găsit. Trebuie să menționați un membru sau să introduceți ID-ul lui",
                     "noBots": "Nu poți avertiza un bot",
+                    "guildOwner": "Nu puteți avertiza proprietarul serverului",
                     "badHierarchy": "Nu puteți avertiza un membru cu un rol egal sau superior al dumneavoastră",
                     "cooldown": "Trebuie să așteptați înainte de a putea pune un nou avertisment pe {{member}}"
                 },
@@ -1080,6 +1083,7 @@
                     "cantDeleteMessages": "Nu aveți permisiunea de a șterge mesajele de pe acest canal",
                     "memberNotFound": "Membrul nu se mai află pe server",
                     "noBots": "Nu poți avertiza un bot",
+                    "guildOwner": "Nu puteți avertiza proprietarul serverului",
                     "badHierarchy": "Nu puteți avertiza un membru cu un rol egal sau superior al dumneavoastră",
                     "cooldown": "Trebuie să așteptați înainte de a putea pune un nou avertisment pe {{member}}",
                     "bodyModal": {
@@ -1110,6 +1114,7 @@
                     "cantDeleteMessages": "Nu aveți permisiunea de a șterge mesajele de pe acest canal",
                     "memberNotFound": "Membrul nu mai este pe server",
                     "noBots": "Nu poți avertiza un bot",
+                    "guildOwner": "Nu puteți avertiza proprietarul serverului",
                     "badHierarchy": "Nu poți avertiza un membru cu un rol egal sau mai mare decât al tău",
                     "cooldown": "Trebuie să așteptați înainte de a putea pune un nou avertisment pe {{member}}",
                     "bodyModal": {
@@ -1228,6 +1233,9 @@
             },
             "interactionCreate": {
                 "disabledCommand": "Comanda `{{commandName}}` a fost dezactivată",
+                "disabledModule": "Modulul **{{moduleName}}** este dezactivat, așa că `{{commandName}}` nu poate fi folosită",
+                "disabledManualModeration": "Moderarea manuală este dezactivată, așa că `{{commandName}}` nu poate fi folosită",
+                "disabledExperienceSystem": "Sistemul de experiență este dezactivat, așa că `{{commandName}}` nu poate fi folosită",
                 "missingChannelPermissions": "Botul are nevoie de următoarele permisiuni în acest canal pentru a folosi această comandă: `{{missingPermissions}}`",
                 "missingGuildPermissions": "Botul are nevoie de următoarele permisiuni pe server pentru a folosi această comandă: `{{missingPermissions}}`"
             },
@@ -1465,7 +1473,10 @@
                             "toggleMembersCount": "Activează sau dezactivează numărul de membri în stare",
                             "changePresenceStatus": "Schimbă starea",
                             "changePresenceType": "Schimbă tipul activității",
+                            "changeStreamingURL": "Schimbați URL-ul transmisiunii",
                             "enterPresenceText": "Introdu textul activității (lasă gol pentru a-l dezactiva)",
+                            "enterStreamingURL": "Introduceți URL-ul transmisiunii, de pe Twitch sau YouTube (lăsați-l gol pentru a-l elimina, deși fără el Discord nu afișează activitatea ca transmisiune)",
+                            "invalidStreamingURL": "URL-ul trebuie să fie de pe Twitch sau YouTube",
                             "presenceSuccess": "Configurarea prezenței a fost actualizată cu succes!",
                             "ignoredCommandsAction": "Selectează un tip de comandă",
                             "toggleIgnoredPrompt": "Selectează o comandă pentru a-i comuta starea de ignorare",
@@ -2507,6 +2518,7 @@
                 "fullMessageAttached": "Mesajul complet este atașat",
                 "messageLink": "Mesaj",
                 "goToMessage": "Mergi la mesaj",
+                "messageDeleted": "Mesaj șters {{time}}",
                 "attachedFiles": "Fișiere atașate [{{currentChunk}}/{{totalChunks}}]",
                 "fileName": "Fișierul {{fileNumber}} [{{fileType}}]",
                 "reports": "Rapoarte ({{count}})",

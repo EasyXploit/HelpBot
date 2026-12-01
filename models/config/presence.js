@@ -24,6 +24,11 @@ const schema = new mongoose.Schema({
         type: String,
         default: 'WATCHING',
         enum: ['PLAYING', 'STREAMING', 'LISTENING', 'WATCHING', 'CUSTOM', 'COMPETING']
+    },
+    // URL of the stream (of Twitch or YouTube), shown when the type of the activity is "STREAMING"
+    streamingURL: {
+        type: String,
+        default: ''
     }
 });
 

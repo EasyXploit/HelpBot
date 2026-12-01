@@ -53,7 +53,7 @@ When a setting asks for a text or a number, the current value is written by defa
 | **Ping threshold** | The response time, in milliseconds, from which the bot warns that it is responding slowly. |
 | **Bot managers** | The members and roles that can use all the commands and options of the bot, like the owner of the server. |
 | **Records** | The channels where the events of the server are recorded: a default channel, a channel for each record (or none to disable it), and the channels excluded from the voice moves record. |
-| **Presence** | The status and the activity of the bot, and whether it shows the member count. |
+| **Presence** | The status and the activity of the bot, and whether it shows the member count. When the activity is a stream, also the URL of the stream (of Twitch or YouTube), without which Discord does not show it as a stream. |
 | **Ignored commands** | Commands that the bot leaves untouched in Discord, so another bot can use them. |
 | **Color palette** | The colors of the messages of the bot. |
 

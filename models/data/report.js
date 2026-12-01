@@ -52,8 +52,13 @@ const reportSchema = new mongoose.Schema({
         attachments: [{
             name: String,
             url: String,
-            contentType: String
-        }]
+            contentType: String,
+            size: Number,
+            // Whether the file was attached to the message of the report, so it is kept even if the message is deleted
+            preserved: Boolean
+        }],
+        // When the message was deleted, if it no longer exists
+        deletedTimestamp: Number
     },
     // Reports made by the members (several, if the same message was reported by different members)
     reports: [reportEntrySchema],

@@ -73,6 +73,7 @@
                 "memberNotFound": "The reported member is no longer in the server",
                 "noBots": "Bots can not be warned",
                 "badHierarchy": "You can not sanction a member whose highest role is equal or higher than yours",
+                "guildOwner": "The owner of the server can not be sanctioned",
                 "badBotHierarchy": "The bot can not sanction a member whose highest role is equal or higher than its own",
                 "invalidDuration": "This duration is no longer available",
                 "sanctionFailed": "The sanction could not be applied. Check the logs for more details",
@@ -408,6 +409,7 @@
                     },
                     "memberNotFound": "Member not found. You must mention a member or enter its ID",
                     "noBots": "You cannot ban a bot",
+                    "guildOwner": "You cannot timeout the owner of the server",
                     "badHierarchy": "You cannot timeout a member with a role equal to or higher than yours",
                     "badBotHierarchy": "You cannot timeout a member with a role equal to or higher than the bot's one",
                     "exceededDuration": "You can only timeout a maximum of `{{time}}`",
@@ -953,6 +955,7 @@
                     },
                     "memberNotFound": "Member not found. You must mention a member or enter its ID",
                     "noBots": "You cannot warn a bot",
+                    "guildOwner": "You cannot warn the owner of the server",
                     "badHierarchy": "You cannot warn a member with a role equal to or higher than yours",
                     "cooldown": "You have to wait before you can put a new warning on {{member}}"
                 },
@@ -1080,6 +1083,7 @@
                     "cantDeleteMessages": "You do not have permission to delete messages in this channel",
                     "memberNotFound": "The member is no longer on the server",
                     "noBots": "You can't warn a bot",
+                    "guildOwner": "You cannot warn the owner of the server",
                     "badHierarchy": "You cannot warn a member with a role equal to or higher than yours",
                     "cooldown": "You have to wait before you can put a new warning on {{member}}",
                     "bodyModal": {
@@ -1110,6 +1114,7 @@
                     "cantDeleteMessages": "You do not have permission to delete messages in this channel",
                     "memberNotFound": "The member is no longer on the server",
                     "noBots": "You can't warn a bot",
+                    "guildOwner": "You cannot warn the owner of the server",
                     "badHierarchy": "You cannot warn a member with a role equal to or higher than yours",
                     "cooldown": "You have to wait before you can put a new warning on {{member}}",
                     "bodyModal": {
@@ -1228,6 +1233,9 @@
             },
             "interactionCreate": {
                 "disabledCommand": "The `{{commandName}}` command has been disabled",
+                "disabledModule": "The **{{moduleName}}** module is disabled, so `{{commandName}}` can not be used",
+                "disabledManualModeration": "The manual moderation is disabled, so `{{commandName}}` can not be used",
+                "disabledExperienceSystem": "The experience system is disabled, so `{{commandName}}` can not be used",
                 "missingChannelPermissions": "The bot needs the following permissions on this channel to use this command: `{{missingPermissions}}`",
                 "missingGuildPermissions": "The bot needs the following permissions on the server to use this command: `{{missingPermissions}}`"
             },
@@ -1465,7 +1473,10 @@
                             "toggleMembersCount": "Toggle members count in status",
                             "changePresenceStatus": "Change status",
                             "changePresenceType": "Change activity type",
+                            "changeStreamingURL": "Change the URL of the stream",
                             "enterPresenceText": "Enter the activity text (leave empty to disable)",
+                            "enterStreamingURL": "Enter the URL of the stream, of Twitch or YouTube (leave it empty to remove it, although Discord does not show the activity as a stream without it)",
+                            "invalidStreamingURL": "The URL must be of Twitch or YouTube",
                             "presenceSuccess": "Presence configuration updated successfully!",
                             "ignoredCommandsAction": "Select a command type",
                             "toggleIgnoredPrompt": "Select a command to toggle ignored status",
@@ -2507,6 +2518,7 @@
                 "fullMessageAttached": "The full message is attached",
                 "messageLink": "Message",
                 "goToMessage": "Go to the message",
+                "messageDeleted": "Message deleted {{time}}",
                 "attachedFiles": "Attached files [{{currentChunk}}/{{totalChunks}}]",
                 "fileName": "File {{fileNumber}} [{{fileType}}]",
                 "reports": "Reports ({{count}})",

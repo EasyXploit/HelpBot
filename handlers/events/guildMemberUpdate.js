@@ -26,6 +26,13 @@ export default async (oldMember, newMember, locale) => {
             if (newMemberMode === 1) await client.functions.managers.newMember(newMember);
         };
 
+        // If the nickname of the member has changed, and the names have to be checked (which is part of the automatic moderation)
+        if (oldMember.nickname !== newMember.nickname && await client.functions.db.getConfig('system.modules.moderation') && await client.functions.db.getConfig('moderation.automodEnabled') && await client.functions.db.getConfig('moderation.kickOnBadUsername')) {
+
+            // Checks the name of the member, and aborts if it was kicked
+            if (!await client.functions.moderation.checkUsername(newMember)) return;
+        };
+
         // If the member has been timeouted or untimeouted
         if (oldMember.communicationDisabledUntilTimestamp !== newMember.communicationDisabledUntilTimestamp) {
 

@@ -1781,15 +1781,30 @@
                             }
                         },
                         "forbiddenNamesMenu": {
-                            "headerMessage": "Configure the forbidden names. The members whose name contains any of them are kicked, without distinguishing capital letters. The names are checked when the members join and every 2 minutes",
+                            "headerMessage": "Configure the forbidden names, which are searched without distinguishing capital letters. The names are checked when the members join, when they change their nickname and every 2 minutes",
                             "automodDisabledWarning": "The automatic moderation is disabled, so the names are not checked until it is enabled",
                             "choices": {
-                                "kickOnBadUsername": "Kick the members with a forbidden name",
+                                "kickOnBadUsername": "Check the names of the members",
+                                "scope": "Checked names",
+                                "action": "Action",
+                                "warningTime": "Time to change the name",
+                                "resetBadNicknames": "Remove the forbidden nicknames instead of sanctioning",
                                 "includeBannedWords": "Also forbid the banned words in the names",
                                 "addName": "Add name",
                                 "removeName": "Remove name"
                             },
+                            "scopes": {
+                                "nickname": "Only the nickname",
+                                "all": "The nickname and the username"
+                            },
+                            "actions": {
+                                "kick": "Kick directly",
+                                "warn": "Warn, and kick if the name is not changed"
+                            },
                             "prompts": {
+                                "selectScope": "Select the names to check",
+                                "selectAction": "Select what to do with the members with a forbidden name",
+                                "enterWarningTime": "Enter the minutes that the members have to change their name (from 5 to 10080)",
                                 "enterName": "Enter the name or word to forbid",
                                 "selectNameToRemove": "Select the name to remove"
                             }
@@ -2421,13 +2436,29 @@
                 }
             },
             "checkUsername": {
-                "kickReason": "The username contained a banned word",
+                "kickReason": "The name contained a banned word",
                 "privateEmbed": {
                     "author": "[KICKED]",
                     "description": "{{member}}, you have been kicked from {{guildName}}",
                     "moderator": "Moderator",
                     "reasonTitle": "Reason",
-                    "reasonDescription": "Your username contains a word that is banned in the community"
+                    "reasonDescription": "Your name contains a word that is banned in the community"
+                },
+                "resetNicknameReason": "The nickname contained a banned word",
+                "nicknameResetEmbed": {
+                    "author": "[NICKNAME REMOVED]",
+                    "description": "{{member}}, your nickname in {{guildName}} has been removed",
+                    "moderator": "Moderator",
+                    "reasonTitle": "Reason",
+                    "reasonDescription": "Your nickname contained a word that is banned in the community"
+                },
+                "warningEmbed": {
+                    "author": "[WARNING]",
+                    "description": "{{member}}, change your name in {{guildName}} or you will be kicked",
+                    "moderator": "Moderator",
+                    "reasonTitle": "Reason",
+                    "reasonDescription": "Your name contains a word that is banned in the community",
+                    "deadline": "Deadline"
                 }
             },
             "syncTimeout": {

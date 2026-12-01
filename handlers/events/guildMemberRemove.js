@@ -9,6 +9,9 @@ export default async (member, locale) => {
         // Aborts if it is not an event from the base guild
         if (member.guild.id !== client.baseGuild.id) return;
 
+        // Deletes the warning for having a forbidden name, if the member had one
+        await client.functions.db.delData('nameWarning', member.id);
+
         // Stores the records cache of the member, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[member.id]) ? client.loggingCache[member.id] : null;
 

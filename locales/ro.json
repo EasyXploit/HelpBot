@@ -1781,15 +1781,30 @@
                             }
                         },
                         "forbiddenNamesMenu": {
-                            "headerMessage": "Configurați numele interzise. Membrii al căror nume conține unul dintre ele sunt dați afară, fără a face diferența între majuscule și minuscule. Numele sunt verificate când membrii se alătură și la fiecare 2 minute",
+                            "headerMessage": "Configurați numele interzise, care sunt căutate fără a face diferența între majuscule și minuscule. Numele sunt verificate când membrii se alătură, când își schimbă porecla și la fiecare 2 minute",
                             "automodDisabledWarning": "Moderarea automată este dezactivată, așa că numele nu sunt verificate până când nu este activată",
                             "choices": {
-                                "kickOnBadUsername": "Dați afară membrii cu un nume interzis",
+                                "kickOnBadUsername": "Verificați numele membrilor",
+                                "scope": "Nume verificate",
+                                "action": "Acțiune",
+                                "warningTime": "Timp pentru schimbarea numelui",
+                                "resetBadNicknames": "Eliminați poreclele interzise în loc de sancționare",
                                 "includeBannedWords": "Interziceți și cuvintele interzise în nume",
                                 "addName": "Adăugați un nume",
                                 "removeName": "Eliminați un nume"
                             },
+                            "scopes": {
+                                "nickname": "Doar porecla",
+                                "all": "Porecla și numele de utilizator"
+                            },
+                            "actions": {
+                                "kick": "Dați afară direct",
+                                "warn": "Avertizați și dați afară dacă numele nu este schimbat"
+                            },
                             "prompts": {
+                                "selectScope": "Selectați numele de verificat",
+                                "selectAction": "Selectați ce să se facă cu membrii cu un nume interzis",
+                                "enterWarningTime": "Introduceți minutele pe care le au membrii pentru a-și schimba numele (de la 5 la 10080)",
                                 "enterName": "Introduceți numele sau cuvântul de interzis",
                                 "selectNameToRemove": "Selectați numele de eliminat"
                             }
@@ -2421,13 +2436,29 @@
                 }
             },
             "checkUsername": {
-                "kickReason": "Numele de utilizator conținea un cuvânt interzis",
+                "kickReason": "Numele conținea un cuvânt interzis",
                 "privateEmbed": {
                     "author": "[EXPULZAT]",
                     "description": "{{member}}, ai fost dat afară din {{guildName}}",
                     "moderator": "Moderator",
                     "reasonTitle": "Motiv",
-                    "reasonDescription": "Numele tău de utilizator conține un cuvânt care este interzis în comunitate"
+                    "reasonDescription": "Numele tău conține un cuvânt care este interzis în comunitate"
+                },
+                "resetNicknameReason": "Porecla conținea un cuvânt interzis",
+                "nicknameResetEmbed": {
+                    "author": "[PORECLĂ ELIMINATĂ]",
+                    "description": "{{member}}, porecla ta din {{guildName}} a fost eliminată",
+                    "moderator": "Moderator",
+                    "reasonTitle": "Motiv",
+                    "reasonDescription": "Porecla ta conținea un cuvânt care este interzis în comunitate"
+                },
+                "warningEmbed": {
+                    "author": "[AVERTISMENT]",
+                    "description": "{{member}}, schimbă-ți numele din {{guildName}} sau vei fi dat afară",
+                    "moderator": "Moderator",
+                    "reasonTitle": "Motiv",
+                    "reasonDescription": "Numele tău conține un cuvânt care este interzis în comunitate",
+                    "deadline": "Termen limită"
                 }
             },
             "syncTimeout": {

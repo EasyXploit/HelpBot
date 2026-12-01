@@ -187,6 +187,34 @@ const schema = new mongoose.Schema({
         default: true,
         required: true
     },
+    // Names of the members that are checked (only the nickname, or also the username and the display name)
+    badUsernameScope: {
+        type: String,
+        enum: ['nickname', 'all'],
+        default: 'all',
+        required: true
+    },
+    // What happens to the members with a forbidden name (they are kicked directly, or warned and kicked if they do not change it in time)
+    badUsernameAction: {
+        type: String,
+        enum: ['kick', 'warn'],
+        default: 'kick',
+        required: true
+    },
+    // Time that the warned members have to change their name, in milliseconds
+    badUsernameWarningTime: {
+        type: Number,
+        default: 3600000,
+        min: 300000,
+        max: 604800000,
+        required: true
+    },
+    // Whether the forbidden nicknames are removed instead of sanctioning the members
+    resetBadNicknames: {
+        type: Boolean,
+        default: false,
+        required: true
+    },
     newMemberForbiddenNames: [String],
     includeBannedWords:  {
         type: Boolean,

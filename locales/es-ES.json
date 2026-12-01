@@ -1781,15 +1781,30 @@
                             }
                         },
                         "forbiddenNamesMenu": {
-                            "headerMessage": "Configura los nombres prohibidos. Se expulsa a los miembros cuyo nombre contenga alguno, sin distinguir mayúsculas. Los nombres se revisan cuando los miembros se unen y cada 2 minutos",
+                            "headerMessage": "Configura los nombres prohibidos, que se buscan sin distinguir mayúsculas. Los nombres se revisan cuando los miembros se unen, cuando cambian su apodo y cada 2 minutos",
                             "automodDisabledWarning": "La moderación automática está desactivada, así que los nombres no se revisan hasta que se active",
                             "choices": {
-                                "kickOnBadUsername": "Expulsar a los miembros con un nombre prohibido",
+                                "kickOnBadUsername": "Revisar los nombres de los miembros",
+                                "scope": "Nombres revisados",
+                                "action": "Acción",
+                                "warningTime": "Tiempo para cambiar el nombre",
+                                "resetBadNicknames": "Quitar los apodos prohibidos en vez de sancionar",
                                 "includeBannedWords": "Prohibir también las palabras prohibidas en los nombres",
                                 "addName": "Añadir nombre",
                                 "removeName": "Quitar nombre"
                             },
+                            "scopes": {
+                                "nickname": "Solo el apodo",
+                                "all": "El apodo y el nombre de usuario"
+                            },
+                            "actions": {
+                                "kick": "Expulsar directamente",
+                                "warn": "Avisar, y expulsar si no cambia el nombre"
+                            },
                             "prompts": {
+                                "selectScope": "Selecciona los nombres a revisar",
+                                "selectAction": "Selecciona qué hacer con los miembros con un nombre prohibido",
+                                "enterWarningTime": "Introduce los minutos que tienen los miembros para cambiar su nombre (de 5 a 10080)",
                                 "enterName": "Introduce el nombre o la palabra que quieres prohibir",
                                 "selectNameToRemove": "Selecciona el nombre a quitar"
                             }
@@ -2421,13 +2436,29 @@
                 }
             },
             "checkUsername": {
-                "kickReason": "El nombre de usuario contenía una palabra prohibida",
+                "kickReason": "El nombre contenía una palabra prohibida",
                 "privateEmbed": {
                     "author": "[EXPULSADO]",
                     "description": "{{member}}, has sido expulsado de {{guildName}}",
                     "moderator": "Moderador",
                     "reasonTitle": "Razón",
-                    "reasonDescription": "Tu nombre de usuario contiene una palabra prohibida en la comunidad"
+                    "reasonDescription": "Tu nombre contiene una palabra prohibida en la comunidad"
+                },
+                "resetNicknameReason": "El apodo contenía una palabra prohibida",
+                "nicknameResetEmbed": {
+                    "author": "[APODO ELIMINADO]",
+                    "description": "{{member}}, se ha eliminado tu apodo en {{guildName}}",
+                    "moderator": "Moderador",
+                    "reasonTitle": "Razón",
+                    "reasonDescription": "Tu apodo contenía una palabra prohibida en la comunidad"
+                },
+                "warningEmbed": {
+                    "author": "[AVISO]",
+                    "description": "{{member}}, cambia tu nombre en {{guildName}} o serás expulsado",
+                    "moderator": "Moderador",
+                    "reasonTitle": "Razón",
+                    "reasonDescription": "Tu nombre contiene una palabra prohibida en la comunidad",
+                    "deadline": "Plazo"
                 }
             },
             "syncTimeout": {

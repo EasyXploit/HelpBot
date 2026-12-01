@@ -1781,15 +1781,30 @@
                             }
                         },
                         "forbiddenNamesMenu": {
-                            "headerMessage": "配置禁止的名称。名称中包含其中任意一个的成员将被踢出，不区分大小写。成员加入时以及每 2 分钟会检查一次名称",
+                            "headerMessage": "配置禁止的名称，搜索时不区分大小写。成员加入时、更改昵称时以及每 2 分钟会检查一次名称",
                             "automodDisabledWarning": "自动审核已禁用，因此在启用之前不会检查名称",
                             "choices": {
-                                "kickOnBadUsername": "踢出名称被禁止的成员",
+                                "kickOnBadUsername": "检查成员的名称",
+                                "scope": "检查的名称",
+                                "action": "操作",
+                                "warningTime": "更改名称的时间",
+                                "resetBadNicknames": "移除被禁止的昵称而不是处罚",
                                 "includeBannedWords": "同时在名称中禁止违禁词",
                                 "addName": "添加名称",
                                 "removeName": "移除名称"
                             },
+                            "scopes": {
+                                "nickname": "仅昵称",
+                                "all": "昵称和用户名"
+                            },
+                            "actions": {
+                                "kick": "直接踢出",
+                                "warn": "警告，如果未更改名称则踢出"
+                            },
                             "prompts": {
+                                "selectScope": "选择要检查的名称",
+                                "selectAction": "选择如何处理名称被禁止的成员",
+                                "enterWarningTime": "请输入成员更改名称的分钟数（5 到 10080）",
                                 "enterName": "请输入要禁止的名称或词语",
                                 "selectNameToRemove": "选择要移除的名称"
                             }
@@ -2421,13 +2436,29 @@
                 }
             },
             "checkUsername": {
-                "kickReason": "用户名包含被禁止的词语",
+                "kickReason": "名称包含被禁止的词语",
                 "privateEmbed": {
                     "author": "[已踢出]",
                     "description": "{{member}}，你已被踢出 {{guildName}}",
                     "moderator": "版主",
                     "reasonTitle": "原因",
-                    "reasonDescription": "你的用户名包含社区禁止使用的词语"
+                    "reasonDescription": "你的名称包含社区禁止使用的词语"
+                },
+                "resetNicknameReason": "昵称包含被禁止的词语",
+                "nicknameResetEmbed": {
+                    "author": "[昵称已移除]",
+                    "description": "{{member}}，你在 {{guildName}} 的昵称已被移除",
+                    "moderator": "版主",
+                    "reasonTitle": "原因",
+                    "reasonDescription": "你的昵称包含社区禁止使用的词语"
+                },
+                "warningEmbed": {
+                    "author": "[警告]",
+                    "description": "{{member}}，请更改你在 {{guildName}} 的名称，否则你将被踢出",
+                    "moderator": "版主",
+                    "reasonTitle": "原因",
+                    "reasonDescription": "你的名称包含社区禁止使用的词语",
+                    "deadline": "截止时间"
                 }
             },
             "syncTimeout": {

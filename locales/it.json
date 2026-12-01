@@ -1781,15 +1781,30 @@
                             }
                         },
                         "forbiddenNamesMenu": {
-                            "headerMessage": "Configura i nomi vietati. Vengono espulsi i membri il cui nome ne contiene uno, senza distinguere le maiuscole. I nomi vengono controllati quando i membri entrano e ogni 2 minuti",
+                            "headerMessage": "Configura i nomi vietati, che vengono cercati senza distinguere le maiuscole. I nomi vengono controllati quando i membri entrano, quando cambiano il loro nickname e ogni 2 minuti",
                             "automodDisabledWarning": "La moderazione automatica è disattivata, quindi i nomi non vengono controllati finché non viene attivata",
                             "choices": {
-                                "kickOnBadUsername": "Espelli i membri con un nome vietato",
+                                "kickOnBadUsername": "Controlla i nomi dei membri",
+                                "scope": "Nomi controllati",
+                                "action": "Azione",
+                                "warningTime": "Tempo per cambiare il nome",
+                                "resetBadNicknames": "Rimuovi i nickname vietati invece di sanzionare",
                                 "includeBannedWords": "Vieta anche le parole vietate nei nomi",
                                 "addName": "Aggiungi nome",
                                 "removeName": "Rimuovi nome"
                             },
+                            "scopes": {
+                                "nickname": "Solo il nickname",
+                                "all": "Il nickname e il nome utente"
+                            },
+                            "actions": {
+                                "kick": "Espelli direttamente",
+                                "warn": "Avvisa, ed espelli se il nome non viene cambiato"
+                            },
                             "prompts": {
+                                "selectScope": "Seleziona i nomi da controllare",
+                                "selectAction": "Seleziona cosa fare con i membri con un nome vietato",
+                                "enterWarningTime": "Inserisci i minuti che i membri hanno per cambiare il loro nome (da 5 a 10080)",
                                 "enterName": "Inserisci il nome o la parola da vietare",
                                 "selectNameToRemove": "Seleziona il nome da rimuovere"
                             }
@@ -2421,13 +2436,29 @@
                 }
             },
             "checkUsername": {
-                "kickReason": "Il nome utente conteneva una parola vietata",
+                "kickReason": "Il nome conteneva una parola vietata",
                 "privateEmbed": {
                     "author": "[ESPULSO]",
                     "description": "{{member}}, sei stato espulso da {{guildName}}",
                     "moderator": "Moderatore",
                     "reasonTitle": "Motivo",
-                    "reasonDescription": "Il tuo nome utente contiene una parola vietata nella community"
+                    "reasonDescription": "Il tuo nome contiene una parola vietata nella community"
+                },
+                "resetNicknameReason": "Il nickname conteneva una parola vietata",
+                "nicknameResetEmbed": {
+                    "author": "[NICKNAME RIMOSSO]",
+                    "description": "{{member}}, il tuo nickname in {{guildName}} è stato rimosso",
+                    "moderator": "Moderatore",
+                    "reasonTitle": "Motivo",
+                    "reasonDescription": "Il tuo nickname conteneva una parola vietata nella community"
+                },
+                "warningEmbed": {
+                    "author": "[AVVISO]",
+                    "description": "{{member}}, cambia il tuo nome in {{guildName}} o verrai espulso",
+                    "moderator": "Moderatore",
+                    "reasonTitle": "Motivo",
+                    "reasonDescription": "Il tuo nome contiene una parola vietata nella community",
+                    "deadline": "Scadenza"
                 }
             },
             "syncTimeout": {

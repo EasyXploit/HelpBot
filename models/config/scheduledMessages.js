@@ -140,6 +140,24 @@ const scheduledMessageSchema = new mongoose.Schema({
     }
 });
 
+// Creates a new scheme for the settings of a channel with scheduled messages
+const channelSettingsSchema = new mongoose.Schema({
+    channelId: {
+        type: String,
+        required: true
+    },
+    rotation: {
+        type: Boolean,
+        default: false
+    },
+    messagesBetween: {
+        type: Number,
+        default: 10,
+        min: 1,
+        max: 100
+    }
+});
+
 // Creates a new scheme for the scheduled messages
 const schema = new mongoose.Schema({
     docType: {
@@ -147,7 +165,13 @@ const schema = new mongoose.Schema({
         default: 'scheduledMessages',
         immutable: true
     },
-    configuredMessages: [scheduledMessageSchema]
+    minimumTimeBetween: {
+        type: Number,
+        default: 600000,
+        min: 0
+    },
+    configuredMessages: [scheduledMessageSchema],
+    channels: [channelSettingsSchema]
 });
 
 // Generates a model from the scheme and exports it as a module

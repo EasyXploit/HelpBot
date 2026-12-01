@@ -1529,6 +1529,8 @@
                             "bannedMember": "Membro bannato",
                             "bannedBot": "Bot bannato",
                             "unbannedMember": "Membro sbannato",
+                            "nameWarning": "Membro avvisato per un nome vietato",
+                            "nicknameReset": "Nickname vietato rimosso",
                             "sentDM": "Messaggio privato inviato",
                             "pollStarted": "Sondaggio avviato",
                             "pollEnded": "Sondaggio terminato",
@@ -2458,6 +2460,14 @@
                     "moderator": "Moderatore",
                     "reasonTitle": "Motivo",
                     "reasonDescription": "Il tuo nome contiene una parola vietata nella community",
+                    "deadline": "Scadenza"
+                },
+                "loggingEmbed": {
+                    "nameWarningAuthor": "{{memberTag}} è stato AVVISATO per un nome vietato",
+                    "nicknameResetAuthor": "Il nickname di {{memberTag}} è stato RIMOSSO",
+                    "memberId": "ID del membro",
+                    "forbiddenName": "Nome vietato",
+                    "removedNickname": "Nickname rimosso",
                     "deadline": "Scadenza"
                 }
             },

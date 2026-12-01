@@ -1529,6 +1529,8 @@
                             "bannedMember": "Membru interzis",
                             "bannedBot": "Bot interzis",
                             "unbannedMember": "Membru cu interdicția ridicată",
+                            "nameWarning": "Membru avertizat pentru un nume interzis",
+                            "nicknameReset": "Poreclă interzisă eliminată",
                             "sentDM": "Mesaj privat trimis",
                             "pollStarted": "Sondaj început",
                             "pollEnded": "Sondaj încheiat",
@@ -2458,6 +2460,14 @@
                     "moderator": "Moderator",
                     "reasonTitle": "Motiv",
                     "reasonDescription": "Numele tău conține un cuvânt care este interzis în comunitate",
+                    "deadline": "Termen limită"
+                },
+                "loggingEmbed": {
+                    "nameWarningAuthor": "{{memberTag}} a fost AVERTIZAT pentru un nume interzis",
+                    "nicknameResetAuthor": "Porecla lui {{memberTag}} a fost ELIMINATĂ",
+                    "memberId": "ID-ul membrului",
+                    "forbiddenName": "Nume interzis",
+                    "removedNickname": "Poreclă eliminată",
                     "deadline": "Termen limită"
                 }
             },

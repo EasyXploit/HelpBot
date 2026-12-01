@@ -1529,6 +1529,8 @@
                             "bannedMember": "Miembro baneado",
                             "bannedBot": "Bot baneado",
                             "unbannedMember": "Miembro desbaneado",
+                            "nameWarning": "Miembro avisado por un nombre prohibido",
+                            "nicknameReset": "Apodo prohibido quitado",
                             "sentDM": "MD enviado",
                             "pollStarted": "Encuesta iniciada",
                             "pollEnded": "Encuesta finalizada",
@@ -2458,6 +2460,14 @@
                     "moderator": "Moderador",
                     "reasonTitle": "Razón",
                     "reasonDescription": "Tu nombre contiene una palabra prohibida en la comunidad",
+                    "deadline": "Plazo"
+                },
+                "loggingEmbed": {
+                    "nameWarningAuthor": "{{memberTag}} ha sido AVISADO por un nombre prohibido",
+                    "nicknameResetAuthor": "Se ha QUITADO el apodo de {{memberTag}}",
+                    "memberId": "ID del miembro",
+                    "forbiddenName": "Nombre prohibido",
+                    "removedNickname": "Apodo quitado",
                     "deadline": "Plazo"
                 }
             },

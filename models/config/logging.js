@@ -111,6 +111,28 @@ const schema = new mongoose.Schema({
             default: ''
         }
     },
+    nameWarning: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
+    nicknameReset: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
     sentDM: {
         enabled: {
             type: Boolean,

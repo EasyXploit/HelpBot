@@ -1529,6 +1529,8 @@
                             "bannedMember": "成员被封禁",
                             "bannedBot": "机器人被封禁",
                             "unbannedMember": "成员被解除封禁",
+                            "nameWarning": "成员因被禁止的名称被警告",
+                            "nicknameReset": "被禁止的昵称已移除",
                             "sentDM": "私信已发送",
                             "pollStarted": "投票开始",
                             "pollEnded": "投票结束",
@@ -2458,6 +2460,14 @@
                     "moderator": "版主",
                     "reasonTitle": "原因",
                     "reasonDescription": "你的名称包含社区禁止使用的词语",
+                    "deadline": "截止时间"
+                },
+                "loggingEmbed": {
+                    "nameWarningAuthor": "{{memberTag}} 因被禁止的名称而被警告",
+                    "nicknameResetAuthor": "{{memberTag}} 的昵称已被移除",
+                    "memberId": "成员 ID",
+                    "forbiddenName": "被禁止的名称",
+                    "removedNickname": "已移除的昵称",
                     "deadline": "截止时间"
                 }
             },

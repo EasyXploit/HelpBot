@@ -1529,6 +1529,8 @@
                             "bannedMember": "Banned member",
                             "bannedBot": "Banned bot",
                             "unbannedMember": "Unbanned member",
+                            "nameWarning": "Member warned for a forbidden name",
+                            "nicknameReset": "Forbidden nickname removed",
                             "sentDM": "Sent DM",
                             "pollStarted": "Poll started",
                             "pollEnded": "Poll ended",
@@ -2458,6 +2460,14 @@
                     "moderator": "Moderator",
                     "reasonTitle": "Reason",
                     "reasonDescription": "Your name contains a word that is banned in the community",
+                    "deadline": "Deadline"
+                },
+                "loggingEmbed": {
+                    "nameWarningAuthor": "{{memberTag}} has been WARNED for a forbidden name",
+                    "nicknameResetAuthor": "The nickname of {{memberTag}} has been REMOVED",
+                    "memberId": "Member ID",
+                    "forbiddenName": "Forbidden name",
+                    "removedNickname": "Removed nickname",
                     "deadline": "Deadline"
                 }
             },

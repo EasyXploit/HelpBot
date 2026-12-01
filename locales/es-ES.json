@@ -2221,7 +2221,39 @@
                 "selectMember": "Selecciona un miembro",
                 "enterMemberId": "Introduce el ID de Discord del miembro",
                 "memberNotFound": "No se ha encontrado el miembro",
-                "emptyValue": "El valor no puede estar vacío"
+                "emptyValue": "El valor no puede estar vacío",
+                "commandOptions": {
+                    "headerMessage": "Configura el comando {{command}}. El dueño del servidor y los gestores del bot siempre pueden hacerlo todo",
+                    "status": "Estado",
+                    "enable": "Activar el comando",
+                    "disable": "Desactivar el comando",
+                    "secondsText": "{{seconds}} s",
+                    "options": {
+                        "reasonNotNeeded": "Pueden usarlo sin dar un motivo",
+                        "botsAllowed": "Pueden usarlo con bots",
+                        "canSoftBan": "Pueden borrar los mensajes recientes del miembro baneado",
+                        "unlimitedTime": "Pueden superar la duración máxima",
+                        "maxRegularTime": "Duración máxima para el resto",
+                        "maxRegularSeconds": "Segundos máximos para el resto",
+                        "removeAny": "Pueden quitar los aplicados por otros",
+                        "canSeeAny": "Pueden ver los datos de otros miembros",
+                        "canEndAny": "Pueden finalizar las encuestas de otros",
+                        "anonymousMode": "Pueden enviar los mensajes de forma anónima",
+                        "minimumTimeDifference": "Tiempo mínimo entre advertencias al mismo miembro",
+                        "unlimitedFrequency": "Pueden advertir sin esperar el tiempo mínimo",
+                        "hideNotPresent": "Ocultar a los miembros que ya no están en el servidor"
+                    },
+                    "prompts": {
+                        "maxRegularTime": "Introduce la duración máxima, en minutos, para los miembros que no pueden superarla",
+                        "maxRegularSeconds": "Introduce los segundos máximos para los miembros que no pueden superarlos",
+                        "minimumTimeDifference": "Introduce los segundos mínimos entre dos advertencias al mismo miembro"
+                    },
+                    "listExplanation": "Solo pueden hacerlo los roles y miembros de esta lista, además del dueño del servidor y los gestores del bot",
+                    "addRole": "Añadir rol",
+                    "addMember": "Añadir miembro",
+                    "remove": "Quitar rol o miembro",
+                    "selectToRemove": "Selecciona el rol o miembro a quitar"
+                }
             }
         },
         "moderation": {

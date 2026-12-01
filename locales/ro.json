@@ -2221,7 +2221,39 @@
                 "selectMember": "Selectează un membru",
                 "enterMemberId": "Introdu ID-ul de Discord al membrului",
                 "memberNotFound": "Membrul nu a fost găsit",
-                "emptyValue": "Valoarea nu poate fi goală"
+                "emptyValue": "Valoarea nu poate fi goală",
+                "commandOptions": {
+                    "headerMessage": "Configurați comanda {{command}}. Proprietarul serverului și gestionarii botului pot face întotdeauna totul",
+                    "status": "Stare",
+                    "enable": "Activați comanda",
+                    "disable": "Dezactivați comanda",
+                    "secondsText": "{{seconds}} s",
+                    "options": {
+                        "reasonNotNeeded": "O pot folosi fără a indica un motiv",
+                        "botsAllowed": "O pot folosi asupra boților",
+                        "canSoftBan": "Pot șterge mesajele recente ale membrului interzis",
+                        "unlimitedTime": "Pot depăși durata maximă",
+                        "maxRegularTime": "Durata maximă pentru ceilalți",
+                        "maxRegularSeconds": "Secundele maxime pentru ceilalți",
+                        "removeAny": "Le pot elimina pe cele aplicate de alții",
+                        "canSeeAny": "Pot vedea datele altor membri",
+                        "canEndAny": "Pot încheia sondajele altora",
+                        "anonymousMode": "Pot trimite mesajele în mod anonim",
+                        "minimumTimeDifference": "Timpul minim între avertismentele aceluiași membru",
+                        "unlimitedFrequency": "Pot avertiza fără a aștepta timpul minim",
+                        "hideNotPresent": "Ascundeți membrii care nu mai sunt pe server"
+                    },
+                    "prompts": {
+                        "maxRegularTime": "Introduceți durata maximă, în minute, pentru membrii care nu o pot depăși",
+                        "maxRegularSeconds": "Introduceți secundele maxime pentru membrii care nu le pot depăși",
+                        "minimumTimeDifference": "Introduceți secundele minime între două avertismente ale aceluiași membru"
+                    },
+                    "listExplanation": "Doar rolurile și membrii din această listă o pot face, pe lângă proprietarul serverului și gestionarii botului",
+                    "addRole": "Adăugați un rol",
+                    "addMember": "Adăugați un membru",
+                    "remove": "Eliminați un rol sau un membru",
+                    "selectToRemove": "Selectați rolul sau membrul de eliminat"
+                }
             }
         },
         "moderation": {

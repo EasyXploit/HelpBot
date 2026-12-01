@@ -2221,7 +2221,39 @@
                 "selectMember": "选择一位成员",
                 "enterMemberId": "输入 Discord 成员 ID",
                 "memberNotFound": "未找到该成员",
-                "emptyValue": "值不能为空"
+                "emptyValue": "值不能为空",
+                "commandOptions": {
+                    "headerMessage": "配置 {{command}} 命令。服务器所有者和机器人管理员始终可以执行所有操作",
+                    "status": "状态",
+                    "enable": "启用命令",
+                    "disable": "禁用命令",
+                    "secondsText": "{{seconds}} 秒",
+                    "options": {
+                        "reasonNotNeeded": "可以不填写原因使用",
+                        "botsAllowed": "可以对机器人使用",
+                        "canSoftBan": "可以删除被封禁成员的近期消息",
+                        "unlimitedTime": "可以超过最长时长",
+                        "maxRegularTime": "其他人的最长时长",
+                        "maxRegularSeconds": "其他人的最长秒数",
+                        "removeAny": "可以移除他人执行的处罚",
+                        "canSeeAny": "可以查看其他成员的数据",
+                        "canEndAny": "可以结束他人的投票",
+                        "anonymousMode": "可以匿名发送消息",
+                        "minimumTimeDifference": "对同一成员两次警告之间的最短时间",
+                        "unlimitedFrequency": "可以不等待最短时间就发出警告",
+                        "hideNotPresent": "隐藏已不在服务器中的成员"
+                    },
+                    "prompts": {
+                        "maxRegularTime": "请输入不能超过最长时长的成员的最长时长（分钟）",
+                        "maxRegularSeconds": "请输入不能超过最长秒数的成员的最长秒数",
+                        "minimumTimeDifference": "请输入对同一成员两次警告之间的最短秒数"
+                    },
+                    "listExplanation": "除服务器所有者和机器人管理员外，只有此列表中的身份组和成员可以执行此操作",
+                    "addRole": "添加身份组",
+                    "addMember": "添加成员",
+                    "remove": "移除身份组或成员",
+                    "selectToRemove": "选择要移除的身份组或成员"
+                }
             }
         },
         "moderation": {

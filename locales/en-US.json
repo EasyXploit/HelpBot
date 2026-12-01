@@ -2221,7 +2221,39 @@
                 "selectMember": "Select a member",
                 "enterMemberId": "Enter the Discord member ID",
                 "memberNotFound": "Member not found",
-                "emptyValue": "The value can not be empty"
+                "emptyValue": "The value can not be empty",
+                "commandOptions": {
+                    "headerMessage": "Configure the {{command}} command. The owner of the server and the bot managers can always do everything",
+                    "status": "Status",
+                    "enable": "Enable the command",
+                    "disable": "Disable the command",
+                    "secondsText": "{{seconds}} s",
+                    "options": {
+                        "reasonNotNeeded": "Can use it without giving a reason",
+                        "botsAllowed": "Can use it on bots",
+                        "canSoftBan": "Can delete the recent messages of the banned member",
+                        "unlimitedTime": "Can exceed the maximum duration",
+                        "maxRegularTime": "Maximum duration for the rest",
+                        "maxRegularSeconds": "Maximum seconds for the rest",
+                        "removeAny": "Can remove the ones applied by others",
+                        "canSeeAny": "Can see the data of other members",
+                        "canEndAny": "Can end the polls of others",
+                        "anonymousMode": "Can send the messages anonymously",
+                        "minimumTimeDifference": "Minimum time between warnings to the same member",
+                        "unlimitedFrequency": "Can warn without waiting the minimum time",
+                        "hideNotPresent": "Hide the members who are no longer in the server"
+                    },
+                    "prompts": {
+                        "maxRegularTime": "Enter the maximum duration, in minutes, for the members who can not exceed it",
+                        "maxRegularSeconds": "Enter the maximum seconds for the members who can not exceed them",
+                        "minimumTimeDifference": "Enter the minimum seconds between two warnings to the same member"
+                    },
+                    "listExplanation": "Only the roles and members of this list can do it, besides the owner of the server and the bot managers",
+                    "addRole": "Add role",
+                    "addMember": "Add member",
+                    "remove": "Remove role or member",
+                    "selectToRemove": "Select the role or member to remove"
+                }
             }
         },
         "moderation": {

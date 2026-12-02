@@ -2082,14 +2082,16 @@
                             }
                         },
                         "rewardsMenu": {
-                            "headerMessage": "I membri ottengono i ruoli di ogni ricompensa quando raggiungono il suo livello",
+                            "headerMessage": "I membri ricevono i ruoli di ogni ricompensa quando raggiungono il suo livello, e perdono quelli delle ricompense precedenti, tranne quelli segnati con 📌, che vengono mantenuti",
                             "level": "Livello",
+                            "kept": "Mantenuto",
+                            "removed": "Rimosso",
                             "choices": {
                                 "addReward": "Aggiungi ricompensa",
-                                "removePreviousRewards": "Rimuovi le ricompense precedenti quando se ne ottiene una nuova",
                                 "changeLevel": "Cambia livello",
                                 "addRole": "Aggiungi ruolo",
                                 "removeRole": "Rimuovi ruolo",
+                                "keptRoles": "Scegli quali ruoli vengono mantenuti",
                                 "deleteReward": "Elimina ricompensa"
                             },
                             "prompts": {
@@ -2098,6 +2100,7 @@
                                 "roleAboveBot": "Questo ruolo è sopra il ruolo più alto del bot, quindi il bot non potrà assegnarlo finché non lo sposterai più in basso",
                                 "levelInUse": "Esiste già una ricompensa per quel livello",
                                 "selectRoleToRemove": "Seleziona il ruolo da rimuovere",
+                                "selectRoleToToggle": "Seleziona un ruolo per cambiare se viene mantenuto al raggiungimento delle ricompense successive",
                                 "deleteConfirmation": "Vuoi eliminare questa ricompensa? I membri che hanno già i suoi ruoli li conserveranno",
                                 "recalculatePrompt": "Le ricompense sono cambiate. Vuoi ricalcolare ora i ruoli di ricompensa di tutti i membri in base al loro livello salvato?"
                             }

@@ -2082,14 +2082,16 @@
                             }
                         },
                         "rewardsMenu": {
-                            "headerMessage": "Membrii primesc rolurile fiecărei recompense când ajung la nivelul ei",
+                            "headerMessage": "Membrii primesc rolurile fiecărei recompense când ating nivelul acesteia și le pierd pe cele ale recompenselor anterioare, cu excepția celor marcate cu 📌, care se păstrează",
                             "level": "Nivel",
+                            "kept": "Se păstrează",
+                            "removed": "Se elimină",
                             "choices": {
                                 "addReward": "Adaugă recompensă",
-                                "removePreviousRewards": "Elimină recompensele anterioare când se obține una nouă",
                                 "changeLevel": "Schimbă nivelul",
                                 "addRole": "Adaugă rol",
                                 "removeRole": "Elimină rol",
+                                "keptRoles": "Alegeți ce roluri se păstrează",
                                 "deleteReward": "Șterge recompensa"
                             },
                             "prompts": {
@@ -2098,6 +2100,7 @@
                                 "roleAboveBot": "Acest rol este deasupra celui mai înalt rol al botului, așa că botul nu îl va putea acorda până nu îl muți mai jos",
                                 "levelInUse": "Există deja o recompensă pentru acel nivel",
                                 "selectRoleToRemove": "Selectează rolul de eliminat",
+                                "selectRoleToToggle": "Selectați un rol pentru a schimba dacă se păstrează la atingerea recompenselor următoare",
                                 "deleteConfirmation": "Ștergi această recompensă? Membrii care au deja rolurile ei le vor păstra",
                                 "recalculatePrompt": "Recompensele s-au schimbat. Recalculezi acum rolurile de recompensă ale tuturor membrilor în funcție de nivelul lor salvat?"
                             }

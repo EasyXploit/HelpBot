@@ -73,7 +73,7 @@ When a setting asks for a text or a number, the current value is written by defa
 | Option | What it does |
 |---|---|
 | **Experience system** | Enables or disables the experience and the levels. When it stops, it offers to remove the reward roles, and when it starts again, to assign them again. |
-| **Experience** | The level rewards (roles assigned when reaching a level), how the experience is earned (by writing, in voice channels, or both), the experience per reward and its intervals, the roles and channels without experience, the level up notifications, whether the experience of the members who leave is kept, and a reset of the experience of all the members. |
+| **Experience** | The level rewards (roles assigned when reaching a level, and whether each one is kept when reaching the next ones), how the experience is earned (by writing, in voice channels, or both), the experience per reward and its intervals, the roles and channels without experience, the level up notifications, whether the experience of the members who leave is kept, and a reset of the experience of all the members. |
 | **Statistics** | Whether the sent messages and the voice time are counted, whether they are kept for the members who leave, and a reset of each one. |
 
 ### 👋 Greetings

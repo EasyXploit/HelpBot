@@ -2082,14 +2082,16 @@
                             }
                         },
                         "rewardsMenu": {
-                            "headerMessage": "Members get the roles of each reward when they reach its level",
+                            "headerMessage": "Members get the roles of each reward when they reach its level, and lose the ones of the previous rewards, except the ones marked with 📌, which are kept",
                             "level": "Level",
+                            "kept": "Kept",
+                            "removed": "Removed",
                             "choices": {
                                 "addReward": "Add reward",
-                                "removePreviousRewards": "Remove the previous rewards when reaching a new one",
                                 "changeLevel": "Change level",
                                 "addRole": "Add role",
                                 "removeRole": "Remove role",
+                                "keptRoles": "Choose which roles are kept",
                                 "deleteReward": "Delete reward"
                             },
                             "prompts": {
@@ -2098,6 +2100,7 @@
                                 "roleAboveBot": "This role is above the highest role of the bot, so the bot will not be able to give it until you move it below",
                                 "levelInUse": "There is already a reward for that level",
                                 "selectRoleToRemove": "Select the role to remove",
+                                "selectRoleToToggle": "Select a role to change whether it is kept when reaching the next rewards",
                                 "deleteConfirmation": "Delete this reward? The members that already have its roles will keep them",
                                 "recalculatePrompt": "The rewards have changed. Recalculate the reward roles of all the members now, according to their saved level?"
                             }

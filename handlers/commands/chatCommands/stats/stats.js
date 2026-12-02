@@ -33,17 +33,15 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the next rewarded roles
         let nextRewardedRoles = {};
 
-        // For each reward
-        for (let index = 0; index < sortedRewards.length; index++) {
+        // For each reward above the level of the member
+        for (const reward of sortedRewards.filter(reward => reward.requiredLevel >= memberProfile.stats.level + 1)) {
 
-            // If the required level is greater than or equal to the next level of the member
-            if (sortedRewards[index].requiredLevel >= (memberProfile.stats.level + 1)) {
+            // Stores the roles of the reward that the member does not have yet (for example, because they were kept from a previous reward), and that still exist
+            const newRoles = reward.roles.filter(roleId => !member.roles.cache.has(roleId) && interaction.guild.roles.cache.has(roleId));
 
-                // Stores the roles of the next reward
-                nextRewardedRoles.roles = sortedRewards[index].roles;
-                nextRewardedRoles.requiredLevel = sortedRewards[index].requiredLevel
-
-                // Stops the loop
+            // If there is any, stores them as the next reward and stops the loop
+            if (newRoles.length > 0) {
+                nextRewardedRoles = { roles: newRoles, requiredLevel: reward.requiredLevel };
                 break;
             };
         };

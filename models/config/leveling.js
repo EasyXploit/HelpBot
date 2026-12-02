@@ -11,7 +11,9 @@ const levelingRewardSchema = new mongoose.Schema({
     roles: {
         type: [String],
         required: true
-    }
+    },
+    // Roles of the reward that are kept when reaching the next rewards (the rest are removed)
+    keptRoles: [String]
 });
 
 // Creates a new scheme for the level system
@@ -98,11 +100,6 @@ const schema = new mongoose.Schema({
     preserveExperience: {
         type: Boolean,
         default: function () { return this.preserveStats; },
-        required: true
-    },
-    removePreviousRewards: {
-        type: Boolean,
-        default: true,
         required: true
     }
 });

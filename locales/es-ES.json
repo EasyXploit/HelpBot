@@ -2082,14 +2082,16 @@
                             }
                         },
                         "rewardsMenu": {
-                            "headerMessage": "Los miembros reciben los roles de cada recompensa al alcanzar su nivel",
+                            "headerMessage": "Los miembros reciben los roles de cada recompensa al alcanzar su nivel, y pierden los de las recompensas anteriores, salvo los marcados con 📌, que se mantienen",
                             "level": "Nivel",
+                            "kept": "Se mantiene",
+                            "removed": "Se quita",
                             "choices": {
                                 "addReward": "Añadir recompensa",
-                                "removePreviousRewards": "Quitar las recompensas anteriores al alcanzar una nueva",
                                 "changeLevel": "Cambiar nivel",
                                 "addRole": "Añadir rol",
                                 "removeRole": "Quitar rol",
+                                "keptRoles": "Elegir qué roles se mantienen",
                                 "deleteReward": "Eliminar recompensa"
                             },
                             "prompts": {
@@ -2098,6 +2100,7 @@
                                 "roleAboveBot": "Este rol está por encima del rol más alto del bot, así que el bot no podrá darlo hasta que lo muevas por debajo",
                                 "levelInUse": "Ya hay una recompensa para ese nivel",
                                 "selectRoleToRemove": "Selecciona el rol a quitar",
+                                "selectRoleToToggle": "Selecciona un rol para cambiar si se mantiene al alcanzar las siguientes recompensas",
                                 "deleteConfirmation": "¿Eliminar esta recompensa? Los miembros que ya tengan sus roles los conservarán",
                                 "recalculatePrompt": "Las recompensas han cambiado. ¿Recalcular ahora los roles de recompensa de todos los miembros según su nivel guardado?"
                             }

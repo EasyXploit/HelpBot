@@ -2082,14 +2082,16 @@
                             }
                         },
                         "rewardsMenu": {
-                            "headerMessage": "成员达到对应等级时会获得每项奖励的身份组",
+                            "headerMessage": "成员达到每个奖励的等级时会获得其身份组，并失去之前奖励的身份组，但标有 📌 的身份组会被保留",
                             "level": "等级",
+                            "kept": "保留",
+                            "removed": "移除",
                             "choices": {
                                 "addReward": "添加奖励",
-                                "removePreviousRewards": "获得新奖励时移除之前的奖励",
                                 "changeLevel": "更改等级",
                                 "addRole": "添加身份组",
                                 "removeRole": "移除身份组",
+                                "keptRoles": "选择保留哪些身份组",
                                 "deleteReward": "删除奖励"
                             },
                             "prompts": {
@@ -2098,6 +2100,7 @@
                                 "roleAboveBot": "此身份组高于机器人的最高身份组，因此在你将其移到下方之前，机器人无法授予它",
                                 "levelInUse": "该等级已有奖励",
                                 "selectRoleToRemove": "选择要移除的身份组",
+                                "selectRoleToToggle": "选择一个身份组，以更改达到后续奖励时是否保留它",
                                 "deleteConfirmation": "删除此奖励吗？已经拥有其身份组的成员会保留它们",
                                 "recalculatePrompt": "奖励已更改。现在根据保存的等级重新计算所有成员的奖励身份组吗？"
                             }

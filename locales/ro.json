@@ -607,7 +607,7 @@
                             },
                             "warn": {
                                 "name": "a avertiza",
-                                "description": "Căutați avertismentul pentru a-l elimina"
+                                "description": "Căutați avertismentul pentru a-l elimina, sau alegeți-le pe toate"
                             },
                             "reason": {
                                 "name": "motiv",
@@ -667,7 +667,8 @@
                     },
                     "autocomplete": {
                         "systemModerator": "Sistem",
-                        "unknownModerator": "Necunoscut"
+                        "unknownModerator": "Necunoscut",
+                        "allWarns": "Toate avertismentele"
                     }
                 },
                 "roleinfo": {

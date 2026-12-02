@@ -607,7 +607,7 @@
                             },
                             "warn": {
                                 "name": "warn",
-                                "description": "Search for the warning to remove it"
+                                "description": "Search for the warning to remove, or choose all of them"
                             },
                             "reason": {
                                 "name": "reason",
@@ -667,7 +667,8 @@
                     },
                     "autocomplete": {
                         "systemModerator": "System",
-                        "unknownModerator": "Unknown"
+                        "unknownModerator": "Unknown",
+                        "allWarns": "All the warnings"
                     }
                 },
                 "roleinfo": {

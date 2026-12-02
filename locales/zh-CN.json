@@ -607,7 +607,7 @@
                             },
                             "warn": {
                                 "name": "警告",
-                                "description": "搜索要移除的警告"
+                                "description": "搜索要移除的警告，或选择全部"
                             },
                             "reason": {
                                 "name": "原因",
@@ -667,7 +667,8 @@
                     },
                     "autocomplete": {
                         "systemModerator": "系统",
-                        "unknownModerator": "未知"
+                        "unknownModerator": "未知",
+                        "allWarns": "全部警告"
                     }
                 },
                 "roleinfo": {

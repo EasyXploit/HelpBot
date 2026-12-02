@@ -14,9 +14,8 @@ export async function run(interaction, commandConfig, locale) {
             .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
         ], flags: discord.MessageFlags.Ephemeral});
         
-        // Checks if any warning has been provided
-        const warnIdOption = interaction.options.get(locale.appData.options.warn.name);
-        const warnId = warnIdOption ? warnIdOption.value : null;
+        // Stores the warning to remove, which is "*" when all of them have to be removed
+        const warnId = interaction.options.get(locale.appData.options.warn.name).value;
 
         // Stores the reason and capitalizes it, if it has been provided
         const reasonOption = interaction.options.get(locale.appData.options.reason.name);
@@ -60,7 +59,7 @@ export async function run(interaction, commandConfig, locale) {
         let successEmbed, loggingEmbed, toDMEmbed;
 
         // If has to delete all the infractions
-        if (!warnId) {
+        if (warnId === '*') {
 
             // Checks if the member can delete any warning
             if (!canRemoveAny) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
@@ -266,6 +265,10 @@ export async function autocomplete(interaction, command, locale) {
         // Maps the array of warnings in a name-value manner
         let mappedList = arrayOfWarns.map(warn => ({ name: Object.values(warn)[0], value: Object.keys(warn)[0] }));
 
+        // If the member can remove any warning, adds the option to remove all of them at the beginning, if it fits what has been written
+        const allWarnsName = `🗑️ ${locale.autocomplete.allWarns}`;
+        if (canRemoveAny && (focusedValue.length === 0 || allWarnsName.toLowerCase().includes(focusedValue.toLowerCase()))) mappedList.unshift({ name: allWarnsName, value: '*' });
+
         // Cuts the list if it's too big
         mappedList = mappedList.slice(0, 25);
 
@@ -298,7 +301,7 @@ export let config = {
             {
                 optionName: 'warn',
                 type: discord.ApplicationCommandOptionType.String,
-                required: false,
+                required: true,
                 autocomplete: true
             },
             {

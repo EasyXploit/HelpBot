@@ -607,7 +607,7 @@
                             },
                             "warn": {
                                 "name": "avvertenza",
-                                "description": "Cerca l'avvertenza da eliminare"
+                                "description": "Cerca l'avvertenza da eliminare, o scegli tutte"
                             },
                             "reason": {
                                 "name": "motivo",
@@ -667,7 +667,8 @@
                     },
                     "autocomplete": {
                         "systemModerator": "Sistema",
-                        "unknownModerator": "Sconosciuto"
+                        "unknownModerator": "Sconosciuto",
+                        "allWarns": "Tutte le avvertenze"
                     }
                 },
                 "roleinfo": {

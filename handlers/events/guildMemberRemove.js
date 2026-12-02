@@ -146,6 +146,6 @@ export default async (member, locale) => {
         if (member.user.id === client.user.id) return;
 
         // Executes the error handler
-        await client.functions.managers.eventError(error);
+        await client.functions.managers.eventError(error, 'guildMemberRemove');
     };
 };

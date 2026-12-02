@@ -165,6 +165,6 @@ export default async (oldState, newState, locale) => {
     } catch (error) {
 
         // Executes the error handler
-        await client.functions.managers.eventError(error);
+        await client.functions.managers.eventError(error, 'voiceStateUpdate');
     };
 };

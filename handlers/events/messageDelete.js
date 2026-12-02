@@ -15,6 +15,6 @@ export default async (message) => {
     } catch (error) {
 
         // Invokes the error handler
-        await client.functions.managers.eventError(error);
+        await client.functions.managers.eventError(error, 'messageDelete');
     };
 };

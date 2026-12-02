@@ -37,6 +37,6 @@ export default async (member, locale) => {
     } catch (error) {
 
         // Invokes the error handler
-        await client.functions.managers.eventError(error);
+        await client.functions.managers.eventError(error, 'guildMemberAdd');
     };
 };

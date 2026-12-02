@@ -207,6 +207,6 @@ export default async (oldMember, newMember, locale) => {
     } catch (error) {
 
         // Invokes the error handler
-        await client.functions.managers.eventError(error);
+        await client.functions.managers.eventError(error, 'guildMemberUpdate');
     };
 };

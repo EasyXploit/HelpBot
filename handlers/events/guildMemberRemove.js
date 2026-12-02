@@ -65,8 +65,8 @@ export default async (member, locale) => {
                 const executor = kickedByTheBot ? await client.users.fetch(loggingCache.executor) : kickLog.executor;
                 const reason = kickedByTheBot ? loggingCache.reason : kickLog.reason;
 
-                // Sends a record to the records channel
-                await client.functions.managers.sendLog('kickedMember', 'embed', new discord.EmbedBuilder()
+                // Sends a record to the records channel, unless the kick must not be recorded one by one (like the ones of the accounts of a wave, which are shown by the wave)
+                if (!(kickedByTheBot && loggingCache.quiet)) await client.functions.managers.sendLog('kickedMember', 'embed', new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.error')}`)
                     .setAuthor({ name: await client.functions.utils.parseLocale(locale.loggingEmbed.author, { memberTag: member.user.tag }), iconURL: member.user.displayAvatarURL() })
                     .addFields(

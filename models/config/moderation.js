@@ -232,6 +232,102 @@ const schema = new mongoose.Schema({
         default: 1209600000,
         required: true
     },
+    // Detection of the waves of accounts, and lockdowns of the server
+    antiRaid: {
+        // Whether the waves of accounts are detected
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        // Channel where the messages of the waves and the lockdowns are sent, to manage them, and the roles and members mentioned in them
+        channelId: {
+            type: String,
+            default: ''
+        },
+        mentions: [String],
+        // Seconds of the window in which the joins are counted
+        windowSeconds: {
+            type: Number,
+            default: 60,
+            min: 10,
+            max: 3600,
+            required: true
+        },
+        // Minimum amount of joins in the window for a wave
+        minJoins: {
+            type: Number,
+            default: 10,
+            min: 2,
+            max: 1000,
+            required: true
+        },
+        // How many times more joins than usual have to happen in the window for a wave
+        multiplier: {
+            type: Number,
+            default: 4,
+            min: 1,
+            max: 100,
+            required: true
+        },
+        // Maximum age of the accounts that count for a wave, in days (0 to count all of them)
+        maxAccountAge: {
+            type: Number,
+            default: 0,
+            min: 0,
+            max: 3650,
+            required: true
+        },
+        // Minutes without a wave that have to pass for it to end
+        calmMinutes: {
+            type: Number,
+            default: 10,
+            min: 1,
+            max: 1440,
+            required: true
+        },
+        // Whether the invites are paused during the waves and the lockdowns
+        pauseInvites: {
+            type: Boolean,
+            default: true,
+            required: true
+        },
+        // Whether the verification level is raised during the waves and the lockdowns, and to which level
+        raiseVerification: {
+            type: Boolean,
+            default: true,
+            required: true
+        },
+        verificationLevel: {
+            type: Number,
+            default: 3,
+            min: 1,
+            max: 4,
+            required: true
+        },
+        // What happens to the accounts that join during a wave ("none", "timeout" or "kick"), and the duration of the timeout, in milliseconds
+        joinAction: {
+            type: String,
+            enum: ['none', 'timeout', 'kick'],
+            default: 'none',
+            required: true
+        },
+        joinTimeoutDuration: {
+            type: Number,
+            default: 3600000,
+            min: 60000,
+            max: 2419140000,
+            required: true
+        },
+        // Default duration of the lockdowns, in milliseconds
+        lockdownDuration: {
+            type: Number,
+            default: 3600000,
+            min: 60000,
+            max: 604800000,
+            required: true
+        }
+    },
     attachFilteredMessages:  {
         type: Boolean,
         default: true,

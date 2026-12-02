@@ -49,6 +49,9 @@ export default async (banData, locale) => {
 
             // Stores the expiration of the ban and the days of erased messages
             let expiration, deletedDays;
+
+            // Stores whether the ban must not be recorded one by one (like the ones of the accounts of a wave, which are shown by the wave)
+            const quiet = !!(loggingCache && loggingCache.quiet);
         
             // If it's a ban cache
             if (loggingCache && loggingCache.action.includes('ban')) {
@@ -90,8 +93,8 @@ export default async (banData, locale) => {
             // If the banned user was a member
             } else {
 
-                // Sends a message to the records channel
-                await client.functions.managers.sendLog('bannedMember', 'embed', new discord.EmbedBuilder()
+                // Sends a message to the records channel, unless it is quiet
+                if (!quiet) await client.functions.managers.sendLog('bannedMember', 'embed', new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
                     .setAuthor({ name: await client.functions.utils.parseLocale(locale.loggingEmbed.author, { userTag: banData.user.tag }), iconURL: banData.user.displayAvatarURL() })
                     .addFields(

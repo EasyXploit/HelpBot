@@ -12,6 +12,9 @@ export default async (member, locale) => {
         // Stores the join as the last one handled, so it is not recovered when the bot starts again
         if (member.joinedTimestamp > (await client.functions.db.getConfig('welcomes.lastHandledJoin') || 0)) await client.functions.db.setConfig('welcomes.lastHandledJoin', member.joinedTimestamp);
 
+        // Checks the join for the waves of accounts, and aborts if the member was kicked
+        if (!await client.functions.antiRaid.handleJoin(member)) return;
+
         // Synchronizes the member's timeout
         await client.functions.moderation.syncTimeout(member);
 

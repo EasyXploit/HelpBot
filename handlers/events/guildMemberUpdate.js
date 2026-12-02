@@ -65,6 +65,9 @@ export default async (oldMember, newMember, locale) => {
 
             // Stores the timeouted or untimeouted user's records cache, if it exists
             const loggingCache = (client.loggingCache && client.loggingCache[newMember.id]) ? client.loggingCache[newMember.id] : null;
+
+            // Stores whether it must not be recorded nor notified (like the timeouts of the accounts of a wave, which are shown by the wave)
+            const quiet = !!(loggingCache && loggingCache.quiet);
         
             // If it is a timeouted or untimeouted user cache
             if (loggingCache && loggingCache.action.includes('timeout')) {
@@ -101,8 +104,8 @@ export default async (oldMember, newMember, locale) => {
                     });
                 };
 
-                // Sends a message to the records channel
-                await client.functions.managers.sendLog('timeoutedMember', 'embed', new discord.EmbedBuilder()
+                // Sends a message to the records channel, unless it is quiet
+                if (!quiet) await client.functions.managers.sendLog('timeoutedMember', 'embed', new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.error')}`)
                     .setAuthor({ name: await client.functions.utils.parseLocale(locale.communicationDisabled.loggingEmbed.author, { memberTag: newMember.user.tag }), iconURL: newMember.user.displayAvatarURL() })
                     .addFields(
@@ -113,8 +116,8 @@ export default async (oldMember, newMember, locale) => {
                     )
                 );
 
-                // If the moderation module is enabled, notifies the member
-                if (moderationModuleEnabled) {
+                // If the moderation module is enabled and it is not quiet, notifies the member
+                if (moderationModuleEnabled && !quiet) {
 
                     try {
 

@@ -113,6 +113,28 @@
                 "answerSent": "Grazie! La tua risposta è stata inviata al team di moderazione",
                 "newInfoTitle": "Nuove informazioni per la segnalazione {{reportId}}",
                 "answeredBy": "Risposta di {{userTag}}"
+            },
+            "antiRaid": {
+                "notFound": "Quest'ondata o blocco non esiste più",
+                "noPermission": "Non hai il permesso di farlo",
+                "noAccounts": "Non ci sono account da rimuovere con questo filtro",
+                "alreadyEnded": "Era già terminato",
+                "error": "Si è verificato un errore, riprova",
+                "processing": "Rimozione degli account…",
+                "reason": "Ondata di account ({{raidId}}), da {{moderatorTag}}",
+                "confirm": {
+                    "ban": "Vuoi **bannare {{count}} account** ({{filter}})?",
+                    "kick": "Vuoi **espellere {{count}} account** ({{filter}})?",
+                    "buttons": {
+                        "ban": "Sì, bannali",
+                        "kick": "Sì, espellili"
+                    }
+                },
+                "results": {
+                    "ban": "{{count}} account sono stati bannati",
+                    "kick": "{{count}} account sono stati espulsi",
+                    "failed": "{{count}} non sono stati rimossi, perché sono bot o sono sopra di te o del bot"
+                }
             }
         },
         "commands": {
@@ -1063,6 +1085,43 @@
                         }
                     },
                     "notificationEmbed": "La quantità di punti esperienza di **{{memberTag}}** è cambiata"
+                },
+                "lockdown": {
+                    "appData": {
+                        "name": "blocco",
+                        "description": "Blocca il server contro le ondate di account",
+                        "options": {
+                            "start": {
+                                "name": "avvia",
+                                "description": "Blocca il server",
+                                "options": {
+                                    "duration": {
+                                        "name": "durata",
+                                        "description": "Minuti di durata (per impostazione predefinita, quelli configurati)"
+                                    },
+                                    "reason": {
+                                        "name": "motivo",
+                                        "description": "Fornisci un motivo per l'azione"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "name": "termina",
+                                "description": "Termina il blocco o l'ondata di account"
+                            }
+                        }
+                    },
+                    "alreadyActive": "Il server è già bloccato",
+                    "raidActive": "C'è un'ondata di account in corso, e le sue misure sono già applicate",
+                    "noMeasures": "Non ci sono misure da applicare. Attiva la sospensione degli inviti o l'aumento del livello di verifica nella configurazione",
+                    "noneActive": "Il server non è bloccato",
+                    "ended": "Il blocco del server è terminato",
+                    "raidEnded": "L'ondata di account è terminata",
+                    "startedEmbed": {
+                        "title": "Server bloccato",
+                        "description": "Il blocco termina {{time}}",
+                        "measures": "Misure"
+                    }
                 }
             },
             "messageCommands": {
@@ -1553,7 +1612,10 @@
                             "memberJoined": "Membro entrato",
                             "botJoined": "Bot entrato",
                             "memberLeaved": "Membro uscito",
-                            "voiceMoves": "Spostamenti vocali"
+                            "voiceMoves": "Spostamenti vocali",
+                            "raidDetected": "Ondata di account rilevata",
+                            "raidEnded": "Ondata di account terminata",
+                            "lockdownChanged": "Blocco del server"
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
                     },
@@ -1581,6 +1643,7 @@
                             "sanctionRules": "Regole di sanzione",
                             "forbiddenNames": "Nomi vietati",
                             "newMembers": "Nuovi membri",
+                            "antiRaid": "Ondate di account",
                             "setCommands": "Configura i comandi",
                             "return": "Indietro"
                         },
@@ -1836,7 +1899,56 @@
                                 "enterBanDuration": "Inserisci la durata del ban, in minuti (1440 è un giorno)"
                             }
                         },
-                        "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
+                        "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli",
+                        "antiRaidMenu": {
+                            "headerMessage": "Configura il rilevamento delle ondate di account (molti ingressi in poco tempo) e i blocchi del server. Un'ondata viene rilevata quando, nella finestra, entra almeno il minimo di account, e anche diverse volte più del normale nell'ultima settimana. Le sue misure vengono annullate quando termina. I blocchi si avviano con il comando di blocco, e applicano le stesse misure",
+                            "missingPermissionWarning": "Il bot ha bisogno del permesso Gestire il server per sospendere gli inviti e cambiare il livello di verifica",
+                            "choices": {
+                                "enabled": "Rileva le ondate",
+                                "channel": "Canale per gestirle",
+                                "mentions": "Menzioni",
+                                "window": "Finestra",
+                                "minJoins": "Minimo di account",
+                                "multiplier": "Volte più del normale",
+                                "maxAccountAge": "Account che contano",
+                                "calm": "Calma per terminare un'ondata",
+                                "pauseInvites": "Sospendi gli inviti",
+                                "raiseVerification": "Aumenta la verifica",
+                                "joinAction": "Account che entrano durante un'ondata",
+                                "joinTimeout": "Durata del loro isolamento",
+                                "lockdownDuration": "Durata predefinita dei blocchi"
+                            },
+                            "daysText": "Creati meno di {{days}} giorni fa",
+                            "allAccounts": "Tutti",
+                            "noRaise": "Non aumentarla",
+                            "levelDescriptions": {
+                                "1": "email verificata",
+                                "2": "registrato su Discord da più di 5 minuti",
+                                "3": "membro del server da più di 10 minuti",
+                                "4": "telefono verificato"
+                            },
+                            "joinActions": {
+                                "none": "Niente",
+                                "timeout": "Isolarli",
+                                "kick": "Espellerli"
+                            },
+                            "prompts": {
+                                "window": "Inserisci i secondi della finestra in cui vengono contati gli ingressi",
+                                "minJoins": "Inserisci il minimo di account che devono entrare nella finestra",
+                                "multiplier": "Inserisci quante volte più ingressi del normale devono avvenire nella finestra",
+                                "maxAccountAge": "Inserisci l'età massima, in giorni, degli account che contano (0 per contarli tutti)",
+                                "calm": "Inserisci i minuti senza ondata che devono passare perché termini",
+                                "verificationLevel": "Seleziona il livello di verifica durante le ondate e i blocchi",
+                                "joinAction": "Seleziona cosa fare con gli account che entrano durante un'ondata",
+                                "joinTimeout": "Inserisci i minuti dell'isolamento",
+                                "lockdownDuration": "Inserisci i minuti predefiniti dei blocchi"
+                            },
+                            "mentionsHeader": "Ruoli e membri menzionati nel canale quando inizia un'ondata o un blocco",
+                            "addMentionRole": "Aggiungi ruolo",
+                            "addMentionMember": "Aggiungi membro",
+                            "removeMention": "Rimuovi ruolo o membro",
+                            "selectMentionToRemove": "Seleziona il ruolo o il membro da rimuovere"
+                        }
                     },
                     "engagement": {
                         "headerMessage": "Questo modulo ti permette di configurare le funzioni di coinvolgimento del bot",
@@ -2612,6 +2724,105 @@
                 "years": "anno/i",
                 "months": "mese/i",
                 "days": "giorno/i"
+            }
+        },
+        "antiRaid": {
+            "joinActionReason": "È entrato durante un'ondata di account ({{raidId}})",
+            "auditReasons": {
+                "raid": "Ondata di account rilevata",
+                "lockdown": "Blocco del server",
+                "ended": "Fine dell'ondata di account o del blocco"
+            },
+            "measures": {
+                "invitesPaused": "Inviti sospesi",
+                "verificationRaised": "Livello di verifica: {{from}} → {{to}}",
+                "joinTimeout": "Gli account che entrano vengono isolati per {{duration}}",
+                "joinKick": "Gli account che entrano vengono espulsi",
+                "none": "Nessuna",
+                "verificationLevels": {
+                    "0": "Nessuno",
+                    "1": "Basso",
+                    "2": "Medio",
+                    "3": "Alto",
+                    "4": "Massimo"
+                }
+            },
+            "card": {
+                "raidTitle": "Ondata di account",
+                "lockdownTitle": "Blocco del server",
+                "activeSince": "Attivo da {{time}}",
+                "endedBy": "Terminato {{time}} da {{member}}",
+                "endedAutomatically": "Terminato {{time}} automaticamente",
+                "startedBy": "Avviato da",
+                "reason": "Motivo",
+                "noReason": "Indefinito",
+                "ends": "Termina",
+                "endsAfterCalm": "Dopo {{minutes}} min senza ondata",
+                "endsAfterBoth": "{{time}}, e dopo {{minutes}} min senza ondata",
+                "measures": "Misure",
+                "accounts": "Account entrati",
+                "accountsValue": "**{{total}}** in totale · {{day}} creati meno di un giorno prima di entrare · {{week}} meno di una settimana prima · {{noAvatar}} senza avatar",
+                "noAccounts": "Nessuno per ora",
+                "removals": "Pulizia",
+                "removalTexts": {
+                    "ban": "{{moderator}} ha bannato {{count}} account",
+                    "kick": "{{moderator}} ha espulso {{count}} account"
+                },
+                "filterPlaceholder": "Account da rimuovere",
+                "filters": {
+                    "all": "Tutti gli account ({{count}})",
+                    "day": "Creati meno di un giorno prima di entrare ({{count}})",
+                    "week": "Creati meno di una settimana prima di entrare ({{count}})",
+                    "noAvatar": "Senza avatar ({{count}})"
+                },
+                "filterNames": {
+                    "all": "tutti gli account",
+                    "day": "creati meno di un giorno prima di entrare",
+                    "week": "creati meno di una settimana prima di entrare",
+                    "noAvatar": "senza avatar"
+                },
+                "buttons": {
+                    "ban": "Banna ({{count}})",
+                    "kick": "Espelli ({{count}})",
+                    "end": "Termina"
+                },
+                "waveDuringLockdown": "È stata rilevata un'ondata di account durante il blocco"
+            },
+            "records": {
+                "raidDetected": {
+                    "author": "Ondata di account rilevata",
+                    "joins": "Ingressi",
+                    "joinsValue": "{{count}} in {{seconds}} s",
+                    "measures": "Misure",
+                    "manage": "Gestione",
+                    "goToMessage": "Vai al messaggio"
+                },
+                "raidEnded": {
+                    "author": "L'ondata di account è terminata",
+                    "duration": "Durata",
+                    "accounts": "Account entrati",
+                    "removed": "Rimossi",
+                    "removedValue": "{{banned}} bannati · {{kicked}} espulsi",
+                    "manage": "Gestione",
+                    "goToMessage": "Vai al messaggio"
+                },
+                "lockdownStarted": {
+                    "author": "{{memberTag}} ha BLOCCATO il server",
+                    "reason": "Motivo",
+                    "undefinedReason": "Indefinito",
+                    "ends": "Termina",
+                    "measures": "Misure",
+                    "manage": "Gestione",
+                    "goToMessage": "Vai al messaggio"
+                },
+                "lockdownEnded": {
+                    "author": "Il blocco del server è terminato",
+                    "endedBy": "Terminato da",
+                    "automatically": "Automaticamente",
+                    "duration": "Durata",
+                    "manage": "Gestione",
+                    "goToMessage": "Vai al messaggio"
+                }
             }
         }
     },

@@ -113,6 +113,28 @@
                 "answerSent": "Vă mulțumim! Răspunsul dvs. a fost trimis echipei de moderare",
                 "newInfoTitle": "Informații noi pentru raportul {{reportId}}",
                 "answeredBy": "Răspuns de {{userTag}}"
+            },
+            "antiRaid": {
+                "notFound": "Acest val sau această blocare nu mai există",
+                "noPermission": "Nu ai permisiunea de a face asta",
+                "noAccounts": "Nu există conturi de eliminat cu acest filtru",
+                "alreadyEnded": "Se încheiase deja",
+                "error": "A apărut o eroare, încearcă din nou",
+                "processing": "Se elimină conturile…",
+                "reason": "Val de conturi ({{raidId}}), de către {{moderatorTag}}",
+                "confirm": {
+                    "ban": "Vrei să **interzici {{count}} conturi** ({{filter}})?",
+                    "kick": "Vrei să **dai afară {{count}} conturi** ({{filter}})?",
+                    "buttons": {
+                        "ban": "Da, interzice-le",
+                        "kick": "Da, dă-le afară"
+                    }
+                },
+                "results": {
+                    "ban": "{{count}} conturi au fost interzise",
+                    "kick": "{{count}} conturi au fost date afară",
+                    "failed": "{{count}} nu au putut fi eliminate, deoarece sunt boți sau sunt deasupra ta sau a botului"
+                }
             }
         },
         "commands": {
@@ -1063,6 +1085,43 @@
                         }
                     },
                     "notificationEmbed": "S-a modificat cantitatea de EXP al membrului **{{memberTag}}**"
+                },
+                "lockdown": {
+                    "appData": {
+                        "name": "blocare",
+                        "description": "Blochează serverul împotriva valurilor de conturi",
+                        "options": {
+                            "start": {
+                                "name": "pornire",
+                                "description": "Blochează serverul",
+                                "options": {
+                                    "duration": {
+                                        "name": "durată",
+                                        "description": "Minutele cât durează (implicit, cele configurate)"
+                                    },
+                                    "reason": {
+                                        "name": "motiv",
+                                        "description": "Furnizați un motiv pentru acțiune"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "name": "încheiere",
+                                "description": "Încheie blocarea sau valul de conturi"
+                            }
+                        }
+                    },
+                    "alreadyActive": "Serverul este deja blocat",
+                    "raidActive": "Există un val de conturi în desfășurare, iar măsurile sale sunt deja aplicate",
+                    "noMeasures": "Nu există măsuri de aplicat. Activează suspendarea invitațiilor sau creșterea nivelului de verificare în configurație",
+                    "noneActive": "Serverul nu este blocat",
+                    "ended": "Blocarea serverului s-a încheiat",
+                    "raidEnded": "Valul de conturi s-a încheiat",
+                    "startedEmbed": {
+                        "title": "Server blocat",
+                        "description": "Blocarea se încheie {{time}}",
+                        "measures": "Măsuri"
+                    }
                 }
             },
             "messageCommands": {
@@ -1553,7 +1612,10 @@
                             "memberJoined": "Membru intrat",
                             "botJoined": "Bot intrat",
                             "memberLeaved": "Membru plecat",
-                            "voiceMoves": "Mutări vocale"
+                            "voiceMoves": "Mutări vocale",
+                            "raidDetected": "Val de conturi detectat",
+                            "raidEnded": "Val de conturi încheiat",
+                            "lockdownChanged": "Blocarea serverului"
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
                     },
@@ -1581,6 +1643,7 @@
                             "sanctionRules": "Reguli de sancționare",
                             "forbiddenNames": "Nume interzise",
                             "newMembers": "Membri noi",
+                            "antiRaid": "Valuri de conturi",
                             "setCommands": "Configurează comenzile",
                             "return": "Înapoi"
                         },
@@ -1836,7 +1899,56 @@
                                 "enterBanDuration": "Introduceți durata interzicerii, în minute (1440 înseamnă o zi)"
                             }
                         },
-                        "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
+                        "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii",
+                        "antiRaidMenu": {
+                            "headerMessage": "Configurați detectarea valurilor de conturi (multe intrări într-un timp scurt) și blocările serverului. Un val este detectat atunci când, în fereastră, intră cel puțin minimul de conturi, și de asemenea de mai multe ori mai multe decât de obicei în ultima săptămână. Măsurile sale sunt anulate când se încheie. Blocările se pornesc cu comanda de blocare și aplică aceleași măsuri",
+                            "missingPermissionWarning": "Botul are nevoie de permisiunea Gestionează serverul pentru a suspenda invitațiile și a schimba nivelul de verificare",
+                            "choices": {
+                                "enabled": "Detectează valurile",
+                                "channel": "Canal pentru gestionarea lor",
+                                "mentions": "Mențiuni",
+                                "window": "Fereastră",
+                                "minJoins": "Minim de conturi",
+                                "multiplier": "De câte ori mai mult decât de obicei",
+                                "maxAccountAge": "Conturi care contează",
+                                "calm": "Calm pentru încheierea unui val",
+                                "pauseInvites": "Suspendă invitațiile",
+                                "raiseVerification": "Crește verificarea",
+                                "joinAction": "Conturi care intră în timpul unui val",
+                                "joinTimeout": "Durata izolării lor",
+                                "lockdownDuration": "Durata implicită a blocărilor"
+                            },
+                            "daysText": "Create acum mai puțin de {{days}} zile",
+                            "allAccounts": "Toate",
+                            "noRaise": "Nu o crește",
+                            "levelDescriptions": {
+                                "1": "e-mail verificat",
+                                "2": "înregistrat pe Discord de mai mult de 5 minute",
+                                "3": "membru al serverului de mai mult de 10 minute",
+                                "4": "telefon verificat"
+                            },
+                            "joinActions": {
+                                "none": "Nimic",
+                                "timeout": "Izolează-le",
+                                "kick": "Dă-le afară"
+                            },
+                            "prompts": {
+                                "window": "Introduceți secundele ferestrei în care sunt numărate intrările",
+                                "minJoins": "Introduceți minimul de conturi care trebuie să intre în fereastră",
+                                "multiplier": "Introduceți de câte ori mai multe intrări decât de obicei trebuie să aibă loc în fereastră",
+                                "maxAccountAge": "Introduceți vechimea maximă, în zile, a conturilor care contează (0 pentru a le număra pe toate)",
+                                "calm": "Introduceți minutele fără val care trebuie să treacă pentru ca acesta să se încheie",
+                                "verificationLevel": "Selectați nivelul de verificare în timpul valurilor și al blocărilor",
+                                "joinAction": "Selectați ce să se facă cu conturile care intră în timpul unui val",
+                                "joinTimeout": "Introduceți minutele izolării",
+                                "lockdownDuration": "Introduceți minutele implicite ale blocărilor"
+                            },
+                            "mentionsHeader": "Rolurile și membrii menționați în canal când începe un val sau o blocare",
+                            "addMentionRole": "Adăugați un rol",
+                            "addMentionMember": "Adăugați un membru",
+                            "removeMention": "Eliminați un rol sau un membru",
+                            "selectMentionToRemove": "Selectați rolul sau membrul de eliminat"
+                        }
                     },
                     "engagement": {
                         "headerMessage": "Acest modul îți permite să configurezi funcțiile de implicare ale botului",
@@ -2612,6 +2724,105 @@
                 "years": "an/i",
                 "months": "lună/luni",
                 "days": "zi/zile"
+            }
+        },
+        "antiRaid": {
+            "joinActionReason": "A intrat în timpul unui val de conturi ({{raidId}})",
+            "auditReasons": {
+                "raid": "Val de conturi detectat",
+                "lockdown": "Blocarea serverului",
+                "ended": "Sfârșitul valului de conturi sau al blocării"
+            },
+            "measures": {
+                "invitesPaused": "Invitații suspendate",
+                "verificationRaised": "Nivel de verificare: {{from}} → {{to}}",
+                "joinTimeout": "Conturile care intră sunt izolate timp de {{duration}}",
+                "joinKick": "Conturile care intră sunt date afară",
+                "none": "Niciuna",
+                "verificationLevels": {
+                    "0": "Niciunul",
+                    "1": "Scăzut",
+                    "2": "Mediu",
+                    "3": "Ridicat",
+                    "4": "Maxim"
+                }
+            },
+            "card": {
+                "raidTitle": "Val de conturi",
+                "lockdownTitle": "Blocarea serverului",
+                "activeSince": "Activ de {{time}}",
+                "endedBy": "Încheiat {{time}} de {{member}}",
+                "endedAutomatically": "Încheiat {{time}} automat",
+                "startedBy": "Pornit de",
+                "reason": "Motiv",
+                "noReason": "Nedefinit",
+                "ends": "Se încheie",
+                "endsAfterCalm": "După {{minutes}} min fără val",
+                "endsAfterBoth": "{{time}}, și după {{minutes}} min fără val",
+                "measures": "Măsuri",
+                "accounts": "Conturi care au intrat",
+                "accountsValue": "**{{total}}** în total · {{day}} create cu mai puțin de o zi înainte de a intra · {{week}} cu mai puțin de o săptămână înainte · {{noAvatar}} fără avatar",
+                "noAccounts": "Niciunul încă",
+                "removals": "Curățare",
+                "removalTexts": {
+                    "ban": "{{moderator}} a interzis {{count}} conturi",
+                    "kick": "{{moderator}} a dat afară {{count}} conturi"
+                },
+                "filterPlaceholder": "Conturi de eliminat",
+                "filters": {
+                    "all": "Toate conturile ({{count}})",
+                    "day": "Create cu mai puțin de o zi înainte de a intra ({{count}})",
+                    "week": "Create cu mai puțin de o săptămână înainte de a intra ({{count}})",
+                    "noAvatar": "Fără avatar ({{count}})"
+                },
+                "filterNames": {
+                    "all": "toate conturile",
+                    "day": "create cu mai puțin de o zi înainte de a intra",
+                    "week": "create cu mai puțin de o săptămână înainte de a intra",
+                    "noAvatar": "fără avatar"
+                },
+                "buttons": {
+                    "ban": "Interzice ({{count}})",
+                    "kick": "Dă afară ({{count}})",
+                    "end": "Încheie"
+                },
+                "waveDuringLockdown": "A fost detectat un val de conturi în timpul blocării"
+            },
+            "records": {
+                "raidDetected": {
+                    "author": "Val de conturi detectat",
+                    "joins": "Intrări",
+                    "joinsValue": "{{count}} în {{seconds}} s",
+                    "measures": "Măsuri",
+                    "manage": "Gestionare",
+                    "goToMessage": "Mergi la mesaj"
+                },
+                "raidEnded": {
+                    "author": "Valul de conturi s-a încheiat",
+                    "duration": "Durată",
+                    "accounts": "Conturi care au intrat",
+                    "removed": "Eliminate",
+                    "removedValue": "{{banned}} interzise · {{kicked}} date afară",
+                    "manage": "Gestionare",
+                    "goToMessage": "Mergi la mesaj"
+                },
+                "lockdownStarted": {
+                    "author": "{{memberTag}} a BLOCAT serverul",
+                    "reason": "Motiv",
+                    "undefinedReason": "Nedefinit",
+                    "ends": "Se încheie",
+                    "measures": "Măsuri",
+                    "manage": "Gestionare",
+                    "goToMessage": "Mergi la mesaj"
+                },
+                "lockdownEnded": {
+                    "author": "Blocarea serverului s-a încheiat",
+                    "endedBy": "Încheiat de",
+                    "automatically": "Automat",
+                    "duration": "Durată",
+                    "manage": "Gestionare",
+                    "goToMessage": "Mergi la mesaj"
+                }
             }
         }
     },

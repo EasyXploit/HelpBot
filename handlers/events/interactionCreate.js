@@ -37,7 +37,7 @@ export default async (interaction, locale) => {
             if (!command.userConfig.enabled) return replyDisabled(locale.disabledCommand);
 
             // Stores the names of the manual moderation commands (the reports and the infractions history are not part of it)
-            const manualModerationCommands = ['ban', 'kick', 'timeout', 'untimeout', 'unban', 'warn', 'rmwarn', 'slowmode', 'removeAndWarn'];
+            const manualModerationCommands = ['ban', 'kick', 'timeout', 'untimeout', 'unban', 'warn', 'rmwarn', 'slowmode', 'removeAndWarn', 'lockdown'];
 
             // Aborts if it is a manual moderation command and the manual moderation is disabled
             if (command.userConfig.module === 'moderation' && manualModerationCommands.includes(command.fileName) && !await client.functions.db.getConfig('moderation.manualModerationEnabled')) return replyDisabled(locale.disabledManualModeration);

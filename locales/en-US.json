@@ -113,6 +113,28 @@
                 "answerSent": "Thank you! Your answer has been sent to the moderation team",
                 "newInfoTitle": "New information for the report {{reportId}}",
                 "answeredBy": "Answered by {{userTag}}"
+            },
+            "antiRaid": {
+                "notFound": "This wave or lockdown no longer exists",
+                "noPermission": "You do not have permission to do this",
+                "noAccounts": "There are no accounts to remove with this filter",
+                "alreadyEnded": "It had already ended",
+                "error": "An error occurred, try again",
+                "processing": "Removing the accounts…",
+                "reason": "Wave of accounts ({{raidId}}), by {{moderatorTag}}",
+                "confirm": {
+                    "ban": "Do you want to **ban {{count}} accounts** ({{filter}})?",
+                    "kick": "Do you want to **kick {{count}} accounts** ({{filter}})?",
+                    "buttons": {
+                        "ban": "Yes, ban them",
+                        "kick": "Yes, kick them"
+                    }
+                },
+                "results": {
+                    "ban": "{{count}} accounts have been banned",
+                    "kick": "{{count}} accounts have been kicked",
+                    "failed": "{{count}} could not be removed, as they are bots or are above you or the bot"
+                }
             }
         },
         "commands": {
@@ -1063,6 +1085,43 @@
                         }
                     },
                     "notificationEmbed": "The experience points amount of **{{memberTag}}** has changed"
+                },
+                "lockdown": {
+                    "appData": {
+                        "name": "lockdown",
+                        "description": "Locks down the server against waves of accounts",
+                        "options": {
+                            "start": {
+                                "name": "start",
+                                "description": "Locks down the server",
+                                "options": {
+                                    "duration": {
+                                        "name": "duration",
+                                        "description": "Minutes that it lasts (by default, the configured ones)"
+                                    },
+                                    "reason": {
+                                        "name": "reason",
+                                        "description": "Provide a reason for the action"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "name": "end",
+                                "description": "Ends the lockdown or the wave of accounts"
+                            }
+                        }
+                    },
+                    "alreadyActive": "The server is already locked down",
+                    "raidActive": "There is a wave of accounts going on, and its measures are already applied",
+                    "noMeasures": "There are no measures to apply. Enable the pause of the invites or the raise of the verification level in the configuration",
+                    "noneActive": "The server is not locked down",
+                    "ended": "The lockdown of the server has ended",
+                    "raidEnded": "The wave of accounts has ended",
+                    "startedEmbed": {
+                        "title": "Server locked down",
+                        "description": "The lockdown ends {{time}}",
+                        "measures": "Measures"
+                    }
                 }
             },
             "messageCommands": {
@@ -1553,7 +1612,10 @@
                             "memberJoined": "Member joined",
                             "botJoined": "Bot joined",
                             "memberLeaved": "Member left",
-                            "voiceMoves": "Voice moves"
+                            "voiceMoves": "Voice moves",
+                            "raidDetected": "Wave of accounts detected",
+                            "raidEnded": "Wave of accounts ended",
+                            "lockdownChanged": "Lockdown of the server"
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"
                     },
@@ -1581,6 +1643,7 @@
                             "sanctionRules": "Sanction rules",
                             "forbiddenNames": "Forbidden names",
                             "newMembers": "New members",
+                            "antiRaid": "Waves of accounts",
                             "setCommands": "Set commands",
                             "return": "Return"
                         },
@@ -1836,7 +1899,56 @@
                                 "enterBanDuration": "Enter the duration of the ban, in minutes (1440 is a day)"
                             }
                         },
-                        "errorMessage": "An unexpected error occurred. Check the logs for more details"
+                        "errorMessage": "An unexpected error occurred. Check the logs for more details",
+                        "antiRaidMenu": {
+                            "headerMessage": "Configure the detection of the waves of accounts (many joins in a short time) and the lockdowns of the server. A wave is detected when, in the window, at least the minimum of accounts join, and also several times more than usual in the last week. Its measures are undone when it ends. The lockdowns are started with the lockdown command, and apply the same measures",
+                            "missingPermissionWarning": "The bot needs the Manage Server permission to pause the invites and change the verification level",
+                            "choices": {
+                                "enabled": "Detect the waves",
+                                "channel": "Channel to manage them",
+                                "mentions": "Mentions",
+                                "window": "Window",
+                                "minJoins": "Minimum of accounts",
+                                "multiplier": "Times more than usual",
+                                "maxAccountAge": "Accounts that count",
+                                "calm": "Calm to end a wave",
+                                "pauseInvites": "Pause the invites",
+                                "raiseVerification": "Raise the verification",
+                                "joinAction": "Accounts that join during a wave",
+                                "joinTimeout": "Duration of their timeout",
+                                "lockdownDuration": "Default duration of the lockdowns"
+                            },
+                            "daysText": "Created less than {{days}} days ago",
+                            "allAccounts": "All",
+                            "noRaise": "Do not raise it",
+                            "levelDescriptions": {
+                                "1": "verified email",
+                                "2": "registered on Discord for more than 5 minutes",
+                                "3": "member of the server for more than 10 minutes",
+                                "4": "verified phone"
+                            },
+                            "joinActions": {
+                                "none": "Nothing",
+                                "timeout": "Isolate them",
+                                "kick": "Kick them"
+                            },
+                            "prompts": {
+                                "window": "Enter the seconds of the window in which the joins are counted",
+                                "minJoins": "Enter the minimum of accounts that have to join in the window",
+                                "multiplier": "Enter how many times more joins than usual have to happen in the window",
+                                "maxAccountAge": "Enter the maximum age, in days, of the accounts that count (0 to count all of them)",
+                                "calm": "Enter the minutes without a wave that have to pass for it to end",
+                                "verificationLevel": "Select the verification level during the waves and the lockdowns",
+                                "joinAction": "Select what to do with the accounts that join during a wave",
+                                "joinTimeout": "Enter the minutes of the timeout",
+                                "lockdownDuration": "Enter the default minutes of the lockdowns"
+                            },
+                            "mentionsHeader": "Roles and members mentioned in the channel when a wave or a lockdown starts",
+                            "addMentionRole": "Add role",
+                            "addMentionMember": "Add member",
+                            "removeMention": "Remove role or member",
+                            "selectMentionToRemove": "Select the role or member to remove"
+                        }
                     },
                     "engagement": {
                         "headerMessage": "This module allows you to configure the bot's engagement functions",
@@ -2612,6 +2724,105 @@
                 "years": "year/s",
                 "months": "month/s",
                 "days": "day/s"
+            }
+        },
+        "antiRaid": {
+            "joinActionReason": "Joined during a wave of accounts ({{raidId}})",
+            "auditReasons": {
+                "raid": "Wave of accounts detected",
+                "lockdown": "Lockdown of the server",
+                "ended": "End of the wave of accounts or the lockdown"
+            },
+            "measures": {
+                "invitesPaused": "Invites paused",
+                "verificationRaised": "Verification level: {{from}} → {{to}}",
+                "joinTimeout": "The accounts that join are isolated for {{duration}}",
+                "joinKick": "The accounts that join are kicked",
+                "none": "None",
+                "verificationLevels": {
+                    "0": "None",
+                    "1": "Low",
+                    "2": "Medium",
+                    "3": "High",
+                    "4": "Highest"
+                }
+            },
+            "card": {
+                "raidTitle": "Wave of accounts",
+                "lockdownTitle": "Lockdown of the server",
+                "activeSince": "Active since {{time}}",
+                "endedBy": "Ended {{time}} by {{member}}",
+                "endedAutomatically": "Ended {{time}} automatically",
+                "startedBy": "Started by",
+                "reason": "Reason",
+                "noReason": "Undefined",
+                "ends": "Ends",
+                "endsAfterCalm": "After {{minutes}} min without a wave",
+                "endsAfterBoth": "{{time}}, and after {{minutes}} min without a wave",
+                "measures": "Measures",
+                "accounts": "Accounts that joined",
+                "accountsValue": "**{{total}}** in total · {{day}} created less than a day before joining · {{week}} less than a week before · {{noAvatar}} without avatar",
+                "noAccounts": "None yet",
+                "removals": "Removals",
+                "removalTexts": {
+                    "ban": "{{moderator}} banned {{count}} accounts",
+                    "kick": "{{moderator}} kicked {{count}} accounts"
+                },
+                "filterPlaceholder": "Accounts to remove",
+                "filters": {
+                    "all": "All the accounts ({{count}})",
+                    "day": "Created less than a day before joining ({{count}})",
+                    "week": "Created less than a week before joining ({{count}})",
+                    "noAvatar": "Without avatar ({{count}})"
+                },
+                "filterNames": {
+                    "all": "all the accounts",
+                    "day": "created less than a day before joining",
+                    "week": "created less than a week before joining",
+                    "noAvatar": "without avatar"
+                },
+                "buttons": {
+                    "ban": "Ban ({{count}})",
+                    "kick": "Kick ({{count}})",
+                    "end": "End"
+                },
+                "waveDuringLockdown": "A wave of accounts has been detected during the lockdown"
+            },
+            "records": {
+                "raidDetected": {
+                    "author": "Wave of accounts detected",
+                    "joins": "Joins",
+                    "joinsValue": "{{count}} in {{seconds}} s",
+                    "measures": "Measures",
+                    "manage": "Manage",
+                    "goToMessage": "Go to the message"
+                },
+                "raidEnded": {
+                    "author": "The wave of accounts has ended",
+                    "duration": "Duration",
+                    "accounts": "Accounts that joined",
+                    "removed": "Removed",
+                    "removedValue": "{{banned}} banned · {{kicked}} kicked",
+                    "manage": "Manage",
+                    "goToMessage": "Go to the message"
+                },
+                "lockdownStarted": {
+                    "author": "{{memberTag}} has LOCKED DOWN the server",
+                    "reason": "Reason",
+                    "undefinedReason": "Undefined",
+                    "ends": "Ends",
+                    "measures": "Measures",
+                    "manage": "Manage",
+                    "goToMessage": "Go to the message"
+                },
+                "lockdownEnded": {
+                    "author": "The lockdown of the server has ended",
+                    "endedBy": "Ended by",
+                    "automatically": "Automatically",
+                    "duration": "Duration",
+                    "manage": "Manage",
+                    "goToMessage": "Go to the message"
+                }
             }
         }
     },

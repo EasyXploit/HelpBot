@@ -113,6 +113,28 @@
                 "answerSent": "¡Gracias! Tu respuesta se ha enviado al equipo de moderación",
                 "newInfoTitle": "Nueva información para el reporte {{reportId}}",
                 "answeredBy": "Respondido por {{userTag}}"
+            },
+            "antiRaid": {
+                "notFound": "Esta oleada o bloqueo ya no existe",
+                "noPermission": "No tienes permiso para hacer esto",
+                "noAccounts": "No hay cuentas que eliminar con este filtro",
+                "alreadyEnded": "Ya había terminado",
+                "error": "Ha ocurrido un error, inténtalo de nuevo",
+                "processing": "Eliminando las cuentas…",
+                "reason": "Oleada de cuentas ({{raidId}}), por {{moderatorTag}}",
+                "confirm": {
+                    "ban": "¿Quieres **banear a {{count}} cuentas** ({{filter}})?",
+                    "kick": "¿Quieres **expulsar a {{count}} cuentas** ({{filter}})?",
+                    "buttons": {
+                        "ban": "Sí, banearlas",
+                        "kick": "Sí, expulsarlas"
+                    }
+                },
+                "results": {
+                    "ban": "Se han baneado {{count}} cuentas",
+                    "kick": "Se han expulsado {{count}} cuentas",
+                    "failed": "{{count}} no se han podido eliminar, porque son bots o están por encima de ti o del bot"
+                }
             }
         },
         "commands": {
@@ -1063,6 +1085,43 @@
                         }
                     },
                     "notificationEmbed": "Se ha modificado la cantidad de puntos de experiencia del miembro **{{memberTag}}**"
+                },
+                "lockdown": {
+                    "appData": {
+                        "name": "bloqueo",
+                        "description": "Bloquea el servidor ante oleadas de cuentas",
+                        "options": {
+                            "start": {
+                                "name": "iniciar",
+                                "description": "Bloquea el servidor",
+                                "options": {
+                                    "duration": {
+                                        "name": "duración",
+                                        "description": "Minutos que dura (por defecto, los configurados)"
+                                    },
+                                    "reason": {
+                                        "name": "razón",
+                                        "description": "Aporta una razón para la acción"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "name": "terminar",
+                                "description": "Termina el bloqueo o la oleada de cuentas"
+                            }
+                        }
+                    },
+                    "alreadyActive": "El servidor ya está bloqueado",
+                    "raidActive": "Hay una oleada de cuentas en curso, y sus medidas ya están aplicadas",
+                    "noMeasures": "No hay medidas que aplicar. Activa la pausa de las invitaciones o la subida del nivel de verificación en la configuración",
+                    "noneActive": "El servidor no está bloqueado",
+                    "ended": "El bloqueo del servidor ha terminado",
+                    "raidEnded": "La oleada de cuentas ha terminado",
+                    "startedEmbed": {
+                        "title": "Servidor bloqueado",
+                        "description": "El bloqueo termina {{time}}",
+                        "measures": "Medidas"
+                    }
                 }
             },
             "messageCommands": {
@@ -1553,7 +1612,10 @@
                             "memberJoined": "Entrada de miembro",
                             "botJoined": "Entrada de bot",
                             "memberLeaved": "Salida de miembro",
-                            "voiceMoves": "Movimientos de voz"
+                            "voiceMoves": "Movimientos de voz",
+                            "raidDetected": "Oleada de cuentas detectada",
+                            "raidEnded": "Oleada de cuentas terminada",
+                            "lockdownChanged": "Bloqueo del servidor"
                         },
                         "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"
                     },
@@ -1581,6 +1643,7 @@
                             "sanctionRules": "Reglas de sanción",
                             "forbiddenNames": "Nombres prohibidos",
                             "newMembers": "Miembros nuevos",
+                            "antiRaid": "Oleadas de cuentas",
                             "setCommands": "Establecer comandos",
                             "return": "Volver"
                         },
@@ -1836,7 +1899,56 @@
                                 "enterBanDuration": "Introduce la duración del baneo, en minutos (1440 es un día)"
                             }
                         },
-                        "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"
+                        "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles",
+                        "antiRaidMenu": {
+                            "headerMessage": "Configura la detección de las oleadas de cuentas (muchas entradas en poco tiempo) y los bloqueos del servidor. Se detecta una oleada cuando, en la ventana, entran al menos el mínimo de cuentas, y además varias veces más de lo normal en la última semana. Sus medidas se deshacen al terminar. Los bloqueos se inician con el comando de bloqueo, y aplican las mismas medidas",
+                            "missingPermissionWarning": "El bot necesita el permiso Gestionar servidor para pausar las invitaciones y cambiar el nivel de verificación",
+                            "choices": {
+                                "enabled": "Detectar las oleadas",
+                                "channel": "Canal para gestionarlas",
+                                "mentions": "Menciones",
+                                "window": "Ventana",
+                                "minJoins": "Mínimo de cuentas",
+                                "multiplier": "Veces más de lo normal",
+                                "maxAccountAge": "Cuentas que cuentan",
+                                "calm": "Calma para terminar una oleada",
+                                "pauseInvites": "Pausar las invitaciones",
+                                "raiseVerification": "Subir la verificación",
+                                "joinAction": "Cuentas que entran durante una oleada",
+                                "joinTimeout": "Duración de su aislamiento",
+                                "lockdownDuration": "Duración por defecto de los bloqueos"
+                            },
+                            "daysText": "Creadas hace menos de {{days}} días",
+                            "allAccounts": "Todas",
+                            "noRaise": "No subirla",
+                            "levelDescriptions": {
+                                "1": "correo verificado",
+                                "2": "registrado en Discord hace más de 5 minutos",
+                                "3": "miembro del servidor desde hace más de 10 minutos",
+                                "4": "teléfono verificado"
+                            },
+                            "joinActions": {
+                                "none": "Nada",
+                                "timeout": "Aislarlas",
+                                "kick": "Expulsarlas"
+                            },
+                            "prompts": {
+                                "window": "Introduce los segundos de la ventana en la que se cuentan las entradas",
+                                "minJoins": "Introduce el mínimo de cuentas que tienen que entrar en la ventana",
+                                "multiplier": "Introduce cuántas veces más entradas de lo normal tienen que darse en la ventana",
+                                "maxAccountAge": "Introduce la antigüedad máxima, en días, de las cuentas que cuentan (0 para contarlas todas)",
+                                "calm": "Introduce los minutos sin oleada que tienen que pasar para que termine",
+                                "verificationLevel": "Selecciona el nivel de verificación durante las oleadas y los bloqueos",
+                                "joinAction": "Selecciona qué hacer con las cuentas que entran durante una oleada",
+                                "joinTimeout": "Introduce los minutos del aislamiento",
+                                "lockdownDuration": "Introduce los minutos por defecto de los bloqueos"
+                            },
+                            "mentionsHeader": "Roles y miembros que se mencionan en el canal cuando empieza una oleada o un bloqueo",
+                            "addMentionRole": "Añadir rol",
+                            "addMentionMember": "Añadir miembro",
+                            "removeMention": "Quitar rol o miembro",
+                            "selectMentionToRemove": "Selecciona el rol o miembro a quitar"
+                        }
                     },
                     "engagement": {
                         "headerMessage": "Este módulo te permite configurar las funciones de participación del bot",
@@ -2612,6 +2724,105 @@
                 "years": "año/s",
                 "months": "mes/es",
                 "days": "día/s"
+            }
+        },
+        "antiRaid": {
+            "joinActionReason": "Entró durante una oleada de cuentas ({{raidId}})",
+            "auditReasons": {
+                "raid": "Oleada de cuentas detectada",
+                "lockdown": "Bloqueo del servidor",
+                "ended": "Fin de la oleada de cuentas o del bloqueo"
+            },
+            "measures": {
+                "invitesPaused": "Invitaciones pausadas",
+                "verificationRaised": "Nivel de verificación: {{from}} → {{to}}",
+                "joinTimeout": "Las cuentas que entran se aíslan durante {{duration}}",
+                "joinKick": "Las cuentas que entran se expulsan",
+                "none": "Ninguna",
+                "verificationLevels": {
+                    "0": "Ninguno",
+                    "1": "Bajo",
+                    "2": "Medio",
+                    "3": "Alto",
+                    "4": "Máximo"
+                }
+            },
+            "card": {
+                "raidTitle": "Oleada de cuentas",
+                "lockdownTitle": "Bloqueo del servidor",
+                "activeSince": "Activo desde {{time}}",
+                "endedBy": "Terminado {{time}} por {{member}}",
+                "endedAutomatically": "Terminado {{time}} automáticamente",
+                "startedBy": "Iniciado por",
+                "reason": "Razón",
+                "noReason": "Indefinida",
+                "ends": "Termina",
+                "endsAfterCalm": "Tras {{minutes}} min sin oleada",
+                "endsAfterBoth": "{{time}}, y tras {{minutes}} min sin oleada",
+                "measures": "Medidas",
+                "accounts": "Cuentas que han entrado",
+                "accountsValue": "**{{total}}** en total · {{day}} creadas menos de un día antes de entrar · {{week}} menos de una semana antes · {{noAvatar}} sin avatar",
+                "noAccounts": "Ninguna todavía",
+                "removals": "Limpieza",
+                "removalTexts": {
+                    "ban": "{{moderator}} baneó {{count}} cuentas",
+                    "kick": "{{moderator}} expulsó {{count}} cuentas"
+                },
+                "filterPlaceholder": "Cuentas a eliminar",
+                "filters": {
+                    "all": "Todas las cuentas ({{count}})",
+                    "day": "Creadas menos de un día antes de entrar ({{count}})",
+                    "week": "Creadas menos de una semana antes de entrar ({{count}})",
+                    "noAvatar": "Sin avatar ({{count}})"
+                },
+                "filterNames": {
+                    "all": "todas las cuentas",
+                    "day": "creadas menos de un día antes de entrar",
+                    "week": "creadas menos de una semana antes de entrar",
+                    "noAvatar": "sin avatar"
+                },
+                "buttons": {
+                    "ban": "Banear ({{count}})",
+                    "kick": "Expulsar ({{count}})",
+                    "end": "Terminar"
+                },
+                "waveDuringLockdown": "Se ha detectado una oleada de cuentas durante el bloqueo"
+            },
+            "records": {
+                "raidDetected": {
+                    "author": "Oleada de cuentas detectada",
+                    "joins": "Entradas",
+                    "joinsValue": "{{count}} en {{seconds}} s",
+                    "measures": "Medidas",
+                    "manage": "Gestión",
+                    "goToMessage": "Ir al mensaje"
+                },
+                "raidEnded": {
+                    "author": "La oleada de cuentas ha terminado",
+                    "duration": "Duración",
+                    "accounts": "Cuentas que entraron",
+                    "removed": "Eliminadas",
+                    "removedValue": "{{banned}} baneadas · {{kicked}} expulsadas",
+                    "manage": "Gestión",
+                    "goToMessage": "Ir al mensaje"
+                },
+                "lockdownStarted": {
+                    "author": "{{memberTag}} ha BLOQUEADO el servidor",
+                    "reason": "Razón",
+                    "undefinedReason": "Indefinida",
+                    "ends": "Termina",
+                    "measures": "Medidas",
+                    "manage": "Gestión",
+                    "goToMessage": "Ir al mensaje"
+                },
+                "lockdownEnded": {
+                    "author": "El bloqueo del servidor ha terminado",
+                    "endedBy": "Terminado por",
+                    "automatically": "Automáticamente",
+                    "duration": "Duración",
+                    "manage": "Gestión",
+                    "goToMessage": "Ir al mensaje"
+                }
             }
         }
     },

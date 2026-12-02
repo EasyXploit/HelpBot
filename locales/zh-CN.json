@@ -113,6 +113,28 @@
                 "answerSent": "谢谢！你的回答已发送给管理团队",
                 "newInfoTitle": "举报 {{reportId}} 的新信息",
                 "answeredBy": "由 {{userTag}} 回答"
+            },
+            "antiRaid": {
+                "notFound": "该账号潮或锁定已不存在",
+                "noPermission": "你没有权限执行此操作",
+                "noAccounts": "此筛选条件下没有可移除的账号",
+                "alreadyEnded": "它已经结束了",
+                "error": "发生错误，请重试",
+                "processing": "正在移除账号…",
+                "reason": "账号潮（{{raidId}}），由 {{moderatorTag}} 执行",
+                "confirm": {
+                    "ban": "你要**封禁 {{count}} 个账号**（{{filter}}）吗？",
+                    "kick": "你要**踢出 {{count}} 个账号**（{{filter}}）吗？",
+                    "buttons": {
+                        "ban": "是的，封禁",
+                        "kick": "是的，踢出"
+                    }
+                },
+                "results": {
+                    "ban": "已封禁 {{count}} 个账号",
+                    "kick": "已踢出 {{count}} 个账号",
+                    "failed": "有 {{count}} 个无法移除，因为它们是机器人，或身份组高于你或机器人"
+                }
             }
         },
         "commands": {
@@ -1063,6 +1085,43 @@
                         }
                     },
                     "notificationEmbed": "**{{memberTag}}** 的经验值已更改"
+                },
+                "lockdown": {
+                    "appData": {
+                        "name": "锁定",
+                        "description": "在账号潮来袭时锁定服务器",
+                        "options": {
+                            "start": {
+                                "name": "开始",
+                                "description": "锁定服务器",
+                                "options": {
+                                    "duration": {
+                                        "name": "时长",
+                                        "description": "持续的分钟数（默认使用配置的时长）"
+                                    },
+                                    "reason": {
+                                        "name": "原因",
+                                        "description": "提供此操作的原因"
+                                    }
+                                }
+                            },
+                            "end": {
+                                "name": "结束",
+                                "description": "结束锁定或账号潮"
+                            }
+                        }
+                    },
+                    "alreadyActive": "服务器已处于锁定状态",
+                    "raidActive": "账号潮正在进行中，其措施已经生效",
+                    "noMeasures": "没有可应用的措施。请在配置中启用暂停邀请或提高验证等级",
+                    "noneActive": "服务器未处于锁定状态",
+                    "ended": "服务器锁定已结束",
+                    "raidEnded": "账号潮已结束",
+                    "startedEmbed": {
+                        "title": "服务器已锁定",
+                        "description": "锁定将于 {{time}} 结束",
+                        "measures": "措施"
+                    }
                 }
             },
             "messageCommands": {
@@ -1553,7 +1612,10 @@
                             "memberJoined": "成员加入",
                             "botJoined": "机器人加入",
                             "memberLeaved": "成员离开",
-                            "voiceMoves": "语音频道移动"
+                            "voiceMoves": "语音频道移动",
+                            "raidDetected": "检测到账号潮",
+                            "raidEnded": "账号潮已结束",
+                            "lockdownChanged": "服务器锁定"
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"
                     },
@@ -1581,6 +1643,7 @@
                             "sanctionRules": "处罚规则",
                             "forbiddenNames": "禁止的名称",
                             "newMembers": "新成员",
+                            "antiRaid": "账号潮",
                             "setCommands": "设置命令",
                             "return": "返回"
                         },
@@ -1836,7 +1899,56 @@
                                 "enterBanDuration": "请输入封禁时长（分钟，1440 为一天）"
                             }
                         },
-                        "errorMessage": "发生意外错误。请查看日志了解详情"
+                        "errorMessage": "发生意外错误。请查看日志了解详情",
+                        "antiRaidMenu": {
+                            "headerMessage": "配置账号潮（短时间内大量加入）的检测以及服务器锁定。当窗口内加入的账号至少达到最小数量，并且是过去一周平常数量的数倍时，即判定为账号潮。结束时会撤销其措施。锁定通过锁定命令开始，并应用相同的措施",
+                            "missingPermissionWarning": "机器人需要“管理服务器”权限才能暂停邀请和更改验证等级",
+                            "choices": {
+                                "enabled": "检测账号潮",
+                                "channel": "管理频道",
+                                "mentions": "提及",
+                                "window": "窗口",
+                                "minJoins": "最少账号数",
+                                "multiplier": "平常的倍数",
+                                "maxAccountAge": "计入的账号",
+                                "calm": "结束账号潮所需的平静时间",
+                                "pauseInvites": "暂停邀请",
+                                "raiseVerification": "提高验证等级",
+                                "joinAction": "账号潮期间加入的账号",
+                                "joinTimeout": "禁言时长",
+                                "lockdownDuration": "锁定的默认时长"
+                            },
+                            "daysText": "创建不到 {{days}} 天",
+                            "allAccounts": "全部",
+                            "noRaise": "不提高",
+                            "levelDescriptions": {
+                                "1": "已验证邮箱",
+                                "2": "在 Discord 注册超过 5 分钟",
+                                "3": "成为服务器成员超过 10 分钟",
+                                "4": "已验证手机"
+                            },
+                            "joinActions": {
+                                "none": "不处理",
+                                "timeout": "禁言",
+                                "kick": "踢出"
+                            },
+                            "prompts": {
+                                "window": "请输入统计加入次数的窗口秒数",
+                                "minJoins": "请输入窗口内必须加入的最少账号数",
+                                "multiplier": "请输入窗口内的加入次数需要达到平常的多少倍",
+                                "maxAccountAge": "请输入计入账号的最大账号年龄（天数，0 表示全部计入）",
+                                "calm": "请输入账号潮结束前必须经过的无账号潮分钟数",
+                                "verificationLevel": "选择账号潮和锁定期间的验证等级",
+                                "joinAction": "选择如何处理账号潮期间加入的账号",
+                                "joinTimeout": "请输入禁言的分钟数",
+                                "lockdownDuration": "请输入锁定的默认分钟数"
+                            },
+                            "mentionsHeader": "账号潮或锁定开始时在频道中提及的身份组和成员",
+                            "addMentionRole": "添加身份组",
+                            "addMentionMember": "添加成员",
+                            "removeMention": "移除身份组或成员",
+                            "selectMentionToRemove": "选择要移除的身份组或成员"
+                        }
                     },
                     "engagement": {
                         "headerMessage": "此模块可让你配置机器人的社区互动功能",
@@ -2612,6 +2724,105 @@
                 "years": "年",
                 "months": "个月",
                 "days": "天"
+            }
+        },
+        "antiRaid": {
+            "joinActionReason": "在账号潮期间加入（{{raidId}}）",
+            "auditReasons": {
+                "raid": "检测到账号潮",
+                "lockdown": "服务器锁定",
+                "ended": "账号潮或锁定结束"
+            },
+            "measures": {
+                "invitesPaused": "邀请已暂停",
+                "verificationRaised": "验证等级：{{from}} → {{to}}",
+                "joinTimeout": "加入的账号将被禁言 {{duration}}",
+                "joinKick": "加入的账号将被踢出",
+                "none": "无",
+                "verificationLevels": {
+                    "0": "无",
+                    "1": "低",
+                    "2": "中",
+                    "3": "高",
+                    "4": "最高"
+                }
+            },
+            "card": {
+                "raidTitle": "账号潮",
+                "lockdownTitle": "服务器锁定",
+                "activeSince": "自 {{time}} 起生效",
+                "endedBy": "已于 {{time}} 由 {{member}} 结束",
+                "endedAutomatically": "已于 {{time}} 自动结束",
+                "startedBy": "发起者",
+                "reason": "原因",
+                "noReason": "未指定",
+                "ends": "结束时间",
+                "endsAfterCalm": "在 {{minutes}} 分钟内没有账号潮后",
+                "endsAfterBoth": "{{time}}，并且在 {{minutes}} 分钟内没有账号潮后",
+                "measures": "措施",
+                "accounts": "已加入的账号",
+                "accountsValue": "共 **{{total}}** 个 · {{day}} 个在加入前不到一天创建 · {{week}} 个不到一周 · {{noAvatar}} 个没有头像",
+                "noAccounts": "暂无",
+                "removals": "清理",
+                "removalTexts": {
+                    "ban": "{{moderator}} 封禁了 {{count}} 个账号",
+                    "kick": "{{moderator}} 踢出了 {{count}} 个账号"
+                },
+                "filterPlaceholder": "要移除的账号",
+                "filters": {
+                    "all": "所有账号（{{count}}）",
+                    "day": "加入前不到一天创建（{{count}}）",
+                    "week": "加入前不到一周创建（{{count}}）",
+                    "noAvatar": "没有头像（{{count}}）"
+                },
+                "filterNames": {
+                    "all": "所有账号",
+                    "day": "加入前不到一天创建",
+                    "week": "加入前不到一周创建",
+                    "noAvatar": "没有头像"
+                },
+                "buttons": {
+                    "ban": "封禁（{{count}}）",
+                    "kick": "踢出（{{count}}）",
+                    "end": "结束"
+                },
+                "waveDuringLockdown": "锁定期间检测到账号潮"
+            },
+            "records": {
+                "raidDetected": {
+                    "author": "检测到账号潮",
+                    "joins": "加入次数",
+                    "joinsValue": "{{seconds}} 秒内 {{count}} 次",
+                    "measures": "措施",
+                    "manage": "管理",
+                    "goToMessage": "前往消息"
+                },
+                "raidEnded": {
+                    "author": "账号潮已结束",
+                    "duration": "持续时间",
+                    "accounts": "已加入的账号",
+                    "removed": "已移除",
+                    "removedValue": "封禁 {{banned}} 个 · 踢出 {{kicked}} 个",
+                    "manage": "管理",
+                    "goToMessage": "前往消息"
+                },
+                "lockdownStarted": {
+                    "author": "{{memberTag}} 已锁定服务器",
+                    "reason": "原因",
+                    "undefinedReason": "未指定",
+                    "ends": "结束时间",
+                    "measures": "措施",
+                    "manage": "管理",
+                    "goToMessage": "前往消息"
+                },
+                "lockdownEnded": {
+                    "author": "服务器锁定已结束",
+                    "endedBy": "结束者",
+                    "automatically": "自动",
+                    "duration": "持续时间",
+                    "manage": "管理",
+                    "goToMessage": "前往消息"
+                }
             }
         }
     },

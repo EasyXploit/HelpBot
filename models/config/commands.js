@@ -94,6 +94,18 @@ const schema = new mongoose.Schema({
             reasonNotNeeded: [String],
             botsAllowed: [String]
         },
+        lockdown: {
+            module: {
+                type: String,
+                default: 'moderation',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
+        },
         leaderboard: {
             module: {
                 type: String,

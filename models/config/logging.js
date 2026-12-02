@@ -242,6 +242,39 @@ const schema = new mongoose.Schema({
             type: String,
             default: ''
         }
+    },
+    raidDetected: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
+    raidEnded: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
+    lockdownChanged: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
     }
 });
 

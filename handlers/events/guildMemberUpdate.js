@@ -140,7 +140,7 @@ export default async (oldMember, newMember, locale) => {
                             .setAuthor({ name: previousExpiration ? locale.communicationDisabled.privateEmbed.modifiedAuthor : locale.communicationDisabled.privateEmbed.author, iconURL: newMember.guild.iconURL({ dynamic: true}) })
                             .setDescription(await client.functions.utils.parseLocale(previousExpiration ? locale.communicationDisabled.privateEmbed.modifiedDescription : locale.communicationDisabled.privateEmbed.description, { member: newMember, guildName: newMember.guild.name }))
                             .addFields(
-                                { name: locale.communicationDisabled.privateEmbed.moderator, value: executor ? executor.tag : locale.communicationDisabled.loggingEmbed.unknownModerator, inline: true },
+                                { name: locale.communicationDisabled.privateEmbed.moderator, value: executor ? await client.functions.moderation.getModeratorName(executor) : locale.communicationDisabled.loggingEmbed.unknownModerator, inline: true },
                                 { name: locale.communicationDisabled.privateEmbed.reason, value: reason || locale.communicationDisabled.privateEmbed.undefinedReason, inline: true },
                                 ...expirationFields(locale.communicationDisabled.privateEmbed)
                             )
@@ -189,7 +189,7 @@ export default async (oldMember, newMember, locale) => {
                             .setAuthor({ name: locale.communicationEnabled.privateEmbed.author, iconURL: newMember.guild.iconURL({ dynamic: true}) })
                             .setDescription(await client.functions.utils.parseLocale(locale.communicationEnabled.privateEmbed.description, { member: newMember, guildName: newMember.guild.name }))
                             .addFields(
-                                { name: locale.communicationEnabled.privateEmbed.moderator, value: executor ? executor.tag : locale.communicationEnabled.privateEmbed.unknownModerator, inline: true },
+                                { name: locale.communicationEnabled.privateEmbed.moderator, value: executor ? await client.functions.moderation.getModeratorName(executor) : locale.communicationEnabled.privateEmbed.unknownModerator, inline: true },
                                 { name: locale.communicationEnabled.privateEmbed.reason, value: reason || locale.communicationEnabled.privateEmbed.undefinedReason, inline: true }
                             )
                         ]});

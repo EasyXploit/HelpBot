@@ -1650,6 +1650,7 @@
                                 "enable": "Activează moderarea manuală",
                                 "disable": "Dezactivează moderarea manuală"
                             },
+                            "moderatorPrivacy": "Confidențialitatea moderatorului",
                             "reports": "Rapoarte",
                             "filters": "Filtre automate",
                             "sanctionRules": "Reguli de sancționare",
@@ -2641,7 +2642,8 @@
                     "otherReason": "Alt motiv",
                     "otherReasonPlaceholder": "Scrie motivul, dacă ai ales „Alt motiv”"
                 }
-            }
+            },
+            "genericModerator": "Echipa de moderare"
         },
         "reports": {
             "checkReport": {

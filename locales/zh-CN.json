@@ -1650,6 +1650,7 @@
                                 "enable": "启用手动审核",
                                 "disable": "禁用手动审核"
                             },
+                            "moderatorPrivacy": "版主隐私",
                             "reports": "举报",
                             "filters": "自动过滤器",
                             "sanctionRules": "处罚规则",
@@ -2641,7 +2642,8 @@
                     "otherReason": "其他原因",
                     "otherReasonPlaceholder": "如果选择了“其他原因”，请填写原因"
                 }
-            }
+            },
+            "genericModerator": "管理团队"
         },
         "reports": {
             "checkReport": {

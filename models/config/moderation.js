@@ -59,6 +59,12 @@ const schema = new mongoose.Schema({
         default: true,
         required: true
     },
+    // Whether a generic name is shown instead of the moderator in the private messages sent to the sanctioned members
+    moderatorPrivacy: {
+        type: Boolean,
+        default: false,
+        required: true
+    },
     // Settings of the reports sent by the members
     reports: {
         // Whether the reports are enabled

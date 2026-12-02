@@ -94,7 +94,7 @@ export async function run(interaction, commandConfig, locale) {
                 .setAuthor({ name: locale.privateEmbedAll.author, iconURL: interaction.guild.iconURL({ dynamic: true}) })
                 .setDescription(await client.functions.utils.parseLocale(locale.privateEmbedAll.description, { member: member }))
                 .addFields(
-                    { name: locale.privateEmbedAll.moderator, value: interaction.user.tag, inline: true },
+                    { name: locale.privateEmbedAll.moderator, value: await client.functions.moderation.getModeratorName(interaction.user), inline: true },
                     { name: locale.privateEmbedAll.reason, value: reason || locale.undefinedReason, inline: true }
                 );
 
@@ -167,7 +167,7 @@ export async function run(interaction, commandConfig, locale) {
                 .setAuthor({ name: locale.privateEmbedSingle.author, iconURL: interaction.guild.iconURL({ dynamic: true}) })
                 .setDescription(await client.functions.utils.parseLocale(locale.privateEmbedSingle.description, { member: member, warnId: warnId }))
                 .addFields(
-                    { name: locale.privateEmbedSingle.moderator, value: interaction.user.tag, inline: true },
+                    { name: locale.privateEmbedSingle.moderator, value: await client.functions.moderation.getModeratorName(interaction.user), inline: true },
                     { name: locale.privateEmbedSingle.warnId, value: warnId, inline: true },
                     { name: locale.privateEmbedSingle.warn, value: foundWarn.reason, inline: true },
                     { name: locale.privateEmbedSingle.reason, value: reason || locale.undefinedReason, inline: true }

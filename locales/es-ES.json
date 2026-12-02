@@ -1650,6 +1650,7 @@
                                 "enable": "Activar moderación manual",
                                 "disable": "Desactivar moderación manual"
                             },
+                            "moderatorPrivacy": "Privacidad del moderador",
                             "reports": "Reportes",
                             "filters": "Filtros automáticos",
                             "sanctionRules": "Reglas de sanción",
@@ -2641,7 +2642,8 @@
                     "otherReason": "Otro motivo",
                     "otherReasonPlaceholder": "Escribe el motivo, si has elegido «Otro motivo»"
                 }
-            }
+            },
+            "genericModerator": "Equipo de moderación"
         },
         "reports": {
             "checkReport": {

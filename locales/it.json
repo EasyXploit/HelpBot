@@ -439,7 +439,9 @@
                     "undefinedReason": "Indefinita",
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** è stato silenziato dovuto a __{{reason}}__",
-                        "withoutReason": "**{{memberTag}}** è stato silenziato"
+                        "withoutReason": "**{{memberTag}}** è stato silenziato",
+                        "modifiedWithReason": "Il silenziamento di **{{memberTag}}** è stato modificato dovuto a __{{reason}}__",
+                        "modifiedWithoutReason": "Il silenziamento di **{{memberTag}}** è stato modificato"
                     }
                 },
                 "notifications": {
@@ -1257,21 +1259,30 @@
                 "communicationDisabled": {
                     "loggingEmbed": {
                         "author": "{{memberTag}} è stato SILENZIATO",
+                        "modifiedAuthor": "Il silenziamento di {{memberTag}} è stato MODIFICATO",
                         "memberId": "ID del Membro",
                         "moderator": "Moderatore",
                         "unknownModerator": "Sconosciuto",
                         "reason": "Motivo",
                         "undefinedReason": "Indefinita",
-                        "expiration": "Scadenza"
+                        "expiration": "Scadenza",
+                        "previousExpiration": "Scadenza precedente",
+                        "newExpiration": "Nuova scadenza",
+                        "change": "Variazione"
                     },
                     "privateEmbed": {
                         "author": "[SILENZIATO]",
                         "description": "{{member}}, è stato silenziato in {{guildName}}",
+                        "modifiedAuthor": "[SILENZIAMENTO MODIFICATO]",
+                        "modifiedDescription": "{{member}}, il tuo silenziamento in {{guildName}} è stato modificato",
                         "moderator": "Moderatore",
                         "unknownModerator": "Sconosciuto",
                         "reason": "Motivo",
                         "undefinedReason": "Indefinita",
-                        "expiration": "Scadenza"
+                        "expiration": "Scadenza",
+                        "previousExpiration": "Scadenza precedente",
+                        "newExpiration": "Nuova scadenza",
+                        "change": "Variazione"
                     }
                 },
                 "communicationEnabled": {

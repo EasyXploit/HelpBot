@@ -439,7 +439,9 @@
                     "undefinedReason": "Nedefinit",
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** a fost amuțit din cauza __{{reason}}__",
-                        "withoutReason": "**{{memberTag}}** a fost amuțit"
+                        "withoutReason": "**{{memberTag}}** a fost amuțit",
+                        "modifiedWithReason": "Amuțirea lui **{{memberTag}}** a fost modificată din cauza __{{reason}}__",
+                        "modifiedWithoutReason": "Amuțirea lui **{{memberTag}}** a fost modificată"
                     }
                 },
                 "notifications": {
@@ -1257,21 +1259,30 @@
                 "communicationDisabled": {
                     "loggingEmbed": {
                         "author": "{{memberTag}} a fost amuțit",
+                        "modifiedAuthor": "Amuțirea lui {{memberTag}} a fost MODIFICATĂ",
                         "memberId": "ID-ul membrului",
                         "moderator": "Moderator",
                         "unknownModerator": "Necunoscut",
                         "reason": "Motiv",
                         "undefinedReason": "Nedefinit",
-                        "expiration": "Expirare"
+                        "expiration": "Expirare",
+                        "previousExpiration": "Expirarea anterioară",
+                        "newExpiration": "Noua expirare",
+                        "change": "Modificare"
                     },
                     "privateEmbed": {
                         "author": "[AMUȚIT]",
                         "description": "{{member}}, ați fost amuțit pe {{guildName}}",
+                        "modifiedAuthor": "[AMUȚIRE MODIFICATĂ]",
+                        "modifiedDescription": "{{member}}, amuțirea dvs. pe {{guildName}} a fost modificată",
                         "moderator": "Moderator",
                         "unknownModerator": "Necunoscut",
                         "reason": "Motiv",
                         "undefinedReason": "Nedefinit",
-                        "expiration": "Expirare"
+                        "expiration": "Expirare",
+                        "previousExpiration": "Expirarea anterioară",
+                        "newExpiration": "Noua expirare",
+                        "change": "Modificare"
                     }
                 },
                 "communicationEnabled": {

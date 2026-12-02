@@ -439,7 +439,9 @@
                     "undefinedReason": "未指定",
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** 因 __{{reason}}__ 被禁言",
-                        "withoutReason": "**{{memberTag}}** 被禁言了"
+                        "withoutReason": "**{{memberTag}}** 被禁言了",
+                        "modifiedWithReason": "因 __{{reason}}__ 修改了 **{{memberTag}}** 的禁言",
+                        "modifiedWithoutReason": "**{{memberTag}}** 的禁言已被修改"
                     }
                 },
                 "notifications": {
@@ -1257,21 +1259,30 @@
                 "communicationDisabled": {
                     "loggingEmbed": {
                         "author": "{{memberTag}} 已被禁言",
+                        "modifiedAuthor": "{{memberTag}} 的禁言已被修改",
                         "memberId": "成员 ID",
                         "moderator": "版主",
                         "unknownModerator": "未知",
                         "reason": "原因",
                         "undefinedReason": "未指定",
-                        "expiration": "到期时间"
+                        "expiration": "到期时间",
+                        "previousExpiration": "原到期时间",
+                        "newExpiration": "新到期时间",
+                        "change": "变化"
                     },
                     "privateEmbed": {
                         "author": "[已禁言]",
                         "description": "{{member}}，你已在 {{guildName}} 被禁言",
+                        "modifiedAuthor": "[禁言已修改]",
+                        "modifiedDescription": "{{member}}，你在 {{guildName}} 的禁言已被修改",
                         "moderator": "版主",
                         "unknownModerator": "未知",
                         "reason": "原因",
                         "undefinedReason": "未指定",
-                        "expiration": "到期时间"
+                        "expiration": "到期时间",
+                        "previousExpiration": "原到期时间",
+                        "newExpiration": "新到期时间",
+                        "change": "变化"
                     }
                 },
                 "communicationEnabled": {

@@ -439,7 +439,9 @@
                     "undefinedReason": "Undefined",
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** has been timeouted due to __{{reason}}__",
-                        "withoutReason": "**{{memberTag}}** has been timeouted"
+                        "withoutReason": "**{{memberTag}}** has been timeouted",
+                        "modifiedWithReason": "The timeout of **{{memberTag}}** has been modified due to __{{reason}}__",
+                        "modifiedWithoutReason": "The timeout of **{{memberTag}}** has been modified"
                     }
                 },
                 "notifications": {
@@ -1257,21 +1259,30 @@
                 "communicationDisabled": {
                     "loggingEmbed": {
                         "author": "{{memberTag}} has been TIMEOUTED",
+                        "modifiedAuthor": "The timeout of {{memberTag}} has been MODIFIED",
                         "memberId": "Member ID",
                         "moderator": "Moderator",
                         "unknownModerator": "Unknown",
                         "reason": "Reason",
                         "undefinedReason": "Undefined",
-                        "expiration": "Expiration"
+                        "expiration": "Expiration",
+                        "previousExpiration": "Previous expiration",
+                        "newExpiration": "New expiration",
+                        "change": "Change"
                     },
                     "privateEmbed": {
                         "author": "[TIMEOUTED]",
                         "description": "{{member}}, you have been timeouted on {{guildName}}",
+                        "modifiedAuthor": "[TIMEOUT MODIFIED]",
+                        "modifiedDescription": "{{member}}, your timeout on {{guildName}} has been modified",
                         "moderator": "Moderator",
                         "unknownModerator": "Unknown",
                         "reason": "Reason",
                         "undefinedReason": "Undefined",
-                        "expiration": "Expiration"
+                        "expiration": "Expiration",
+                        "previousExpiration": "Previous expiration",
+                        "newExpiration": "New expiration",
+                        "change": "Change"
                     }
                 },
                 "communicationEnabled": {

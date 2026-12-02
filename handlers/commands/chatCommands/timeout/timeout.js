@@ -77,11 +77,11 @@ export async function run(interaction, commandConfig, locale) {
             ], flags: discord.MessageFlags.Ephemeral});
         };
 
-        // Isolates the member temporarily
-        await client.functions.moderation.timeoutMember(member, { moderator: interaction.user, duration: expiresAfter, reason: reason });
+        // Isolates the member temporarily, and stores whether its timeout was modified, as it was already isolated
+        const modified = await client.functions.moderation.timeoutMember(member, { moderator: interaction.user, duration: expiresAfter, reason: reason });
 
         // Generates a description for the notification embed
-        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { memberTag: member.user.tag })
+        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithReason : locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithoutReason : locale.notificationEmbed.withoutReason, { memberTag: member.user.tag })
 
         // Notifies the action in the invocation channel
         await interaction.reply({ embeds: [ new discord.EmbedBuilder()

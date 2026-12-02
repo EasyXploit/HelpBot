@@ -91,6 +91,19 @@ export default async (oldMember, newMember, locale) => {
                 // Stores the member's timeout registered in the database (the timeouts made by the bot are registered before applying them)
                 const memberTimeout = await client.functions.db.getData('timeout', newMember.id);
 
+                // Stores the previous expiration, if the member was already isolated, so its timeout was modified (the bot stores it in the records cache, as it has already updated the database, and for the rest it is taken from the previous state of the member, or from the database)
+                const previousExpiration = loggingCache && loggingCache.action.includes('timeout')
+                    ? loggingCache.previousExpiration || null
+                    : (oldMember.communicationDisabledUntilTimestamp > Date.now() ? oldMember.communicationDisabledUntilTimestamp : null) || (memberTimeout && memberTimeout.untilTimestamp > Date.now() && memberTimeout.untilTimestamp !== expiration ? memberTimeout.untilTimestamp : null);
+
+                // Stores the fields of the expiration, which show the previous and the new expiration, and the change, if the timeout was modified
+                const expirationText = `<t:${Math.round(new Date(parseInt(expiration)) / 1000)}:R>`;
+                const expirationFields = (embedLocale) => previousExpiration ? [
+                    { name: embedLocale.previousExpiration, value: `<t:${Math.round(previousExpiration / 1000)}:R>`, inline: true },
+                    { name: embedLocale.newExpiration, value: expirationText, inline: true },
+                    { name: embedLocale.change, value: `\`${expiration >= previousExpiration ? '+' : '-'}${client.functions.utils.formatDuration(Math.abs(expiration - previousExpiration))}\``, inline: true }
+                ] : [{ name: embedLocale.expiration, value: expirationText, inline: true }];
+
                 // If the timeout is registered, updates its expiration (in case it was changed)
                 if (memberTimeout) {
                     if (memberTimeout.untilTimestamp !== expiration) await client.functions.db.setData('timeout', newMember.id, { untilTimestamp: expiration });
@@ -104,15 +117,15 @@ export default async (oldMember, newMember, locale) => {
                     });
                 };
 
-                // Sends a message to the records channel, unless it is quiet
+                // Sends a message to the records channel (a different one if the timeout was modified), unless it is quiet
                 if (!quiet) await client.functions.managers.sendLog('timeoutedMember', 'embed', new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setAuthor({ name: await client.functions.utils.parseLocale(locale.communicationDisabled.loggingEmbed.author, { memberTag: newMember.user.tag }), iconURL: newMember.user.displayAvatarURL() })
+                    .setColor(`${await client.functions.db.getConfig(previousExpiration ? 'colors.warning' : 'colors.error')}`)
+                    .setAuthor({ name: await client.functions.utils.parseLocale(previousExpiration ? locale.communicationDisabled.loggingEmbed.modifiedAuthor : locale.communicationDisabled.loggingEmbed.author, { memberTag: newMember.user.tag }), iconURL: newMember.user.displayAvatarURL() })
                     .addFields(
                         { name: locale.communicationDisabled.loggingEmbed.memberId, value: newMember.id, inline: true },
                         { name: locale.communicationDisabled.loggingEmbed.moderator, value: executor ? executor.tag : locale.communicationDisabled.loggingEmbed.unknownModerator, inline: true },
                         { name: locale.communicationDisabled.loggingEmbed.reason, value: reason || locale.communicationDisabled.loggingEmbed.undefinedReason, inline: true },
-                        { name: locale.communicationDisabled.loggingEmbed.expiration, value: `<t:${Math.round(new Date(parseInt(expiration)) / 1000)}:R>`, inline: true }
+                        ...expirationFields(locale.communicationDisabled.loggingEmbed)
                     )
                 );
 
@@ -121,15 +134,15 @@ export default async (oldMember, newMember, locale) => {
 
                     try {
 
-                        // Sends a notification to the member
+                        // Sends a notification to the member (a different one if the timeout was modified)
                         await newMember.send({ embeds: [ new discord.EmbedBuilder()
-                            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                            .setAuthor({ name: locale.communicationDisabled.privateEmbed.author, iconURL: newMember.guild.iconURL({ dynamic: true}) })
-                            .setDescription(await client.functions.utils.parseLocale(locale.communicationDisabled.privateEmbed.description, { member: newMember, guildName: newMember.guild.name }))
+                            .setColor(`${await client.functions.db.getConfig(previousExpiration ? 'colors.warning' : 'colors.error')}`)
+                            .setAuthor({ name: previousExpiration ? locale.communicationDisabled.privateEmbed.modifiedAuthor : locale.communicationDisabled.privateEmbed.author, iconURL: newMember.guild.iconURL({ dynamic: true}) })
+                            .setDescription(await client.functions.utils.parseLocale(previousExpiration ? locale.communicationDisabled.privateEmbed.modifiedDescription : locale.communicationDisabled.privateEmbed.description, { member: newMember, guildName: newMember.guild.name }))
                             .addFields(
                                 { name: locale.communicationDisabled.privateEmbed.moderator, value: executor ? executor.tag : locale.communicationDisabled.loggingEmbed.unknownModerator, inline: true },
                                 { name: locale.communicationDisabled.privateEmbed.reason, value: reason || locale.communicationDisabled.privateEmbed.undefinedReason, inline: true },
-                                { name: locale.communicationDisabled.privateEmbed.expiration, value: `<t:${Math.round(new Date(parseInt(expiration)) / 1000)}:R>`, inline: true }
+                                ...expirationFields(locale.communicationDisabled.privateEmbed)
                             )
                         ]});
 

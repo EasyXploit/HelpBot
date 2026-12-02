@@ -851,6 +851,8 @@
                     "userNotFound": "Usuario no encontrado. Debes mencionar a un miembro o escribir su ID.\nSi el usuario no está en el servidor, has de especificar su ID",
                     "noReason": "Debes proporcionar una razón",
                     "notBanned": "Este usuario no había sido baneado",
+                    "cantUnbanOthers": "Solo puedes desbanear a los usuarios que has baneado tú",
+                    "cantUnbanAutomatic": "No puedes desbanear a los usuarios baneados automáticamente",
                     "undefinedReason": "Indefinida",
                     "loggingEmbed": {
                         "author": "{{userTag}} ha sido DESBANEADO",
@@ -2378,6 +2380,9 @@
                         "maxRegularTime": "Duración máxima para el resto",
                         "maxRegularSeconds": "Segundos máximos para el resto",
                         "removeAny": "Pueden quitar los aplicados por otros",
+                        "onlyOwnBans": "Cada uno solo puede desbanear a quien haya baneado",
+                        "protectAutomaticBans": "Proteger los bans automáticos",
+                        "unbanAny": "Pueden desbanear a cualquiera",
                         "canSeeAny": "Pueden ver los datos de otros miembros",
                         "canEndAny": "Pueden finalizar las encuestas de otros",
                         "anonymousMode": "Pueden enviar los mensajes de forma anónima",

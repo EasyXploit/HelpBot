@@ -69,6 +69,11 @@ export default async (banData, locale) => {
                 delete client.loggingCache[banData.user.id];
             };
 
+            // Records who banned the user, if it was not recorded yet (as the bans of the bot are recorded when they are made) and the user is still banned, so it is known when unbanning it
+            if (executor && !await client.functions.db.getData('ban', banData.user.id) && await banData.guild.bans.fetch({ user: banData.user.id, force: true }).catch(() => null)) {
+                await client.functions.db.genData('ban', { userId: banData.user.id, moderatorId: executor.id });
+            };
+
             // If the banned member was a bot
             if (banData.user.bot) {
 

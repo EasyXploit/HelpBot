@@ -851,6 +851,8 @@
                     "userNotFound": "User not found. You must mention a member or write its ID.\nIf the user is not on the server, you must specify its ID",
                     "noReason": "You must provide a reason",
                     "notBanned": "This user has not been banned",
+                    "cantUnbanOthers": "You can only unban the users that you banned",
+                    "cantUnbanAutomatic": "You can not unban the users banned automatically",
                     "undefinedReason": "Undefined",
                     "loggingEmbed": {
                         "author": "{{userTag}} has been UNBANNED",
@@ -2378,6 +2380,9 @@
                         "maxRegularTime": "Maximum duration for the rest",
                         "maxRegularSeconds": "Maximum seconds for the rest",
                         "removeAny": "Can remove the ones applied by others",
+                        "onlyOwnBans": "Each member can only unban whom they banned",
+                        "protectAutomaticBans": "Protect the automatic bans",
+                        "unbanAny": "Can unban anyone",
                         "canSeeAny": "Can see the data of other members",
                         "canEndAny": "Can end the polls of others",
                         "anonymousMode": "Can send the messages anonymously",

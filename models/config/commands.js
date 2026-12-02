@@ -296,7 +296,21 @@ const schema = new mongoose.Schema({
                 default: true,
                 required: true
             },
-            reasonNotNeeded: [String]
+            reasonNotNeeded: [String],
+            // Whether each member can only unban the users that they banned (from the bot or from Discord)
+            onlyOwnBans: {
+                type: Boolean,
+                default: false,
+                required: true
+            },
+            // Whether the automatic bans (the ones made by the bot itself) can only be removed by the ones that can unban anyone
+            protectAutomaticBans: {
+                type: Boolean,
+                default: false,
+                required: true
+            },
+            // Roles and members that can unban anyone, when the previous options restrict the bans that can be removed
+            unbanAny: [String]
         },
         untimeout: {
             module: {

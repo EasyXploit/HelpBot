@@ -851,6 +851,8 @@
                     "userNotFound": "未找到该用户。你必须提及一位成员或输入其 ID。\n如果该用户不在服务器中，你必须指定其 ID",
                     "noReason": "你必须提供一个原因",
                     "notBanned": "该用户未被封禁",
+                    "cantUnbanOthers": "你只能解除由你封禁的用户",
+                    "cantUnbanAutomatic": "你不能解除自动封禁的用户",
                     "undefinedReason": "未指定",
                     "loggingEmbed": {
                         "author": "{{userTag}} 已被解除封禁",
@@ -2378,6 +2380,9 @@
                         "maxRegularTime": "其他人的最长时长",
                         "maxRegularSeconds": "其他人的最长秒数",
                         "removeAny": "可以移除他人执行的处罚",
+                        "onlyOwnBans": "每人只能解除自己封禁的用户",
+                        "protectAutomaticBans": "保护自动封禁",
+                        "unbanAny": "可以解除任何封禁",
                         "canSeeAny": "可以查看其他成员的数据",
                         "canEndAny": "可以结束他人的投票",
                         "anonymousMode": "可以匿名发送消息",

@@ -851,6 +851,8 @@
                     "userNotFound": "Utente non trovato. Devi menzionare un membro o scrivere il suo ID.\nSe l'utente non è nel server, devi indicare il suo ID",
                     "noReason": "Devi fornire un motivo",
                     "notBanned": "Questo utente non è stato bannato",
+                    "cantUnbanOthers": "Puoi revocare solo i ban che hai applicato tu",
+                    "cantUnbanAutomatic": "Non puoi revocare i ban automatici",
                     "undefinedReason": "Indefinita",
                     "loggingEmbed": {
                         "author": "{{userTag}} è stato SBANNATO",
@@ -2378,6 +2380,9 @@
                         "maxRegularTime": "Durata massima per gli altri",
                         "maxRegularSeconds": "Secondi massimi per gli altri",
                         "removeAny": "Possono rimuovere quelli applicati da altri",
+                        "onlyOwnBans": "Ognuno può revocare solo i ban che ha applicato",
+                        "protectAutomaticBans": "Proteggi i ban automatici",
+                        "unbanAny": "Possono revocare qualsiasi ban",
                         "canSeeAny": "Possono vedere i dati degli altri membri",
                         "canEndAny": "Possono terminare i sondaggi degli altri",
                         "anonymousMode": "Possono inviare i messaggi in modo anonimo",

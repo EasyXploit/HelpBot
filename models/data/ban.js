@@ -2,7 +2,7 @@
 // Library to interact with the database
 const mongoose = require('mongoose');
 
-// Creates a new scheme for the ban
+// Creates a new scheme for the ban, which records who made it, and when it expires if it is temporary
 const banSchema = new mongoose.Schema({
     userId: {
         type: String,
@@ -14,9 +14,10 @@ const banSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    // Moment in which the ban expires (none if it is permanent)
     untilTimestamp: {
         type: Number,
-        required: true
+        default: null
     }
 });
 

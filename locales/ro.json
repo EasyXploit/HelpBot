@@ -851,6 +851,8 @@
                     "userNotFound": "Utilizator nu a fost găsit. Trebuie să menționezi un membru sau să scrii ID-ul lui.\nDacă utilizatorul nu se află pe server, trebuie să specificați ID-ul acestuia",
                     "noReason": "Trebuie să oferiți un motiv",
                     "notBanned": "Acest utilizator nu a fost interzis",
+                    "cantUnbanOthers": "Poți ridica doar interdicțiile pe care le-ai aplicat tu",
+                    "cantUnbanAutomatic": "Nu poți ridica interdicțiile automate",
                     "undefinedReason": "Nedefinit",
                     "loggingEmbed": {
                         "author": "{{userTag}} a fost NEINTERZIS",
@@ -2378,6 +2380,9 @@
                         "maxRegularTime": "Durata maximă pentru ceilalți",
                         "maxRegularSeconds": "Secundele maxime pentru ceilalți",
                         "removeAny": "Le pot elimina pe cele aplicate de alții",
+                        "onlyOwnBans": "Fiecare poate ridica doar interdicțiile aplicate de el",
+                        "protectAutomaticBans": "Protejați interdicțiile automate",
+                        "unbanAny": "Pot ridica orice interdicție",
                         "canSeeAny": "Pot vedea datele altor membri",
                         "canEndAny": "Pot încheia sondajele altora",
                         "anonymousMode": "Pot trimite mesajele în mod anonim",

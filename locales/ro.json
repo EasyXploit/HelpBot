@@ -1537,10 +1537,10 @@
                             "allRecordsDisabled": "Au fost dezactivate {{count}} jurnale",
                             "recordsSkippedNoChannel": "{{count}} jurnale nu au fost activate deoarece nu au un canal. Setează un canal implicit pentru a le activa și pe ele",
                             "excludedChannels": "Canale excluse",
-                            "excludedChannelsHeader": "Mutările către, din sau între aceste canale vocale nu sunt înregistrate, iar aceste canale sunt ascunse în jurnale",
-                            "addExcludedChannel": "Adaugă canal",
-                            "removeExcludedChannel": "Elimină canal",
-                            "selectExcludedChannelToRemove": "Selectează canalul de eliminat",
+                            "excludedChannelsHeader": "Mutările către, din sau între aceste canale vocale, sau cele ale acestor categorii, nu sunt înregistrate, iar aceste canale sunt ascunse în jurnale",
+                            "addExcludedChannel": "Adaugă canal sau categorie",
+                            "removeExcludedChannel": "Elimină canal sau categorie",
+                            "selectExcludedChannelToRemove": "Selectează canalul sau categoria de eliminat",
                             "presenceAction": "Selectează un parametru al prezenței de configurat",
                             "changePresenceText": "Schimbă textul activității",
                             "toggleMembersCount": "Activează sau dezactivează numărul de membri în stare",
@@ -2059,10 +2059,10 @@
                                     "selectToRemove": "Selectează rolul de eliminat"
                                 },
                                 "nonXPChannels": {
-                                    "headerMessage": "În aceste canale nu se câștigă EXP",
-                                    "add": "Adaugă canal",
-                                    "remove": "Elimină canal",
-                                    "selectToRemove": "Selectează canalul de eliminat"
+                                    "headerMessage": "În aceste canale nu se câștigă EXP, nici în canalele acestor categorii",
+                                    "add": "Adaugă canal sau categorie",
+                                    "remove": "Elimină canal sau categorie",
+                                    "selectToRemove": "Selectează canalul sau categoria de eliminat"
                                 }
                             }
                         },

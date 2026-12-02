@@ -1537,10 +1537,10 @@
                             "allRecordsDisabled": "{{count}} records have been disabled",
                             "recordsSkippedNoChannel": "{{count}} records have not been enabled because they have no channel. Set a default channel to enable them too",
                             "excludedChannels": "Excluded channels",
-                            "excludedChannelsHeader": "The moves to, from or between these voice channels are not recorded, and these channels are hidden in the records",
-                            "addExcludedChannel": "Add channel",
-                            "removeExcludedChannel": "Remove channel",
-                            "selectExcludedChannelToRemove": "Select the channel to remove",
+                            "excludedChannelsHeader": "The moves to, from or between these voice channels, or the ones of these categories, are not recorded, and these channels are hidden in the records",
+                            "addExcludedChannel": "Add channel or category",
+                            "removeExcludedChannel": "Remove channel or category",
+                            "selectExcludedChannelToRemove": "Select the channel or category to remove",
                             "presenceAction": "Select a presence parameter to configure",
                             "changePresenceText": "Change activity text",
                             "toggleMembersCount": "Toggle members count in status",
@@ -2059,10 +2059,10 @@
                                     "selectToRemove": "Select the role to remove"
                                 },
                                 "nonXPChannels": {
-                                    "headerMessage": "No XP is earned in these channels",
-                                    "add": "Add channel",
-                                    "remove": "Remove channel",
-                                    "selectToRemove": "Select the channel to remove"
+                                    "headerMessage": "No XP is earned in these channels, nor in the channels of these categories",
+                                    "add": "Add channel or category",
+                                    "remove": "Remove channel or category",
+                                    "selectToRemove": "Select the channel or category to remove"
                                 }
                             }
                         },

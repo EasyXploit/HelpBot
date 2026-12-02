@@ -1537,10 +1537,10 @@
                             "allRecordsDisabled": "已禁用 {{count}} 项记录",
                             "recordsSkippedNoChannel": "有 {{count}} 项记录因没有频道而未启用。请设置默认频道以同时启用它们",
                             "excludedChannels": "排除的频道",
-                            "excludedChannelsHeader": "进入、离开这些语音频道或在它们之间移动不会被记录，且这些频道会在记录中隐藏",
-                            "addExcludedChannel": "添加频道",
-                            "removeExcludedChannel": "移除频道",
-                            "selectExcludedChannelToRemove": "选择要移除的频道",
+                            "excludedChannelsHeader": "进入、离开这些语音频道或这些类别下的语音频道，或在它们之间移动不会被记录，且这些频道会在记录中隐藏",
+                            "addExcludedChannel": "添加频道或类别",
+                            "removeExcludedChannel": "移除频道或类别",
+                            "selectExcludedChannelToRemove": "选择要移除的频道或类别",
                             "presenceAction": "选择要配置的在线状态参数",
                             "changePresenceText": "更改活动文本",
                             "toggleMembersCount": "切换状态中的成员数量显示",
@@ -2059,10 +2059,10 @@
                                     "selectToRemove": "选择要移除的身份组"
                                 },
                                 "nonXPChannels": {
-                                    "headerMessage": "在这些频道中不会获得经验值",
-                                    "add": "添加频道",
-                                    "remove": "移除频道",
-                                    "selectToRemove": "选择要移除的频道"
+                                    "headerMessage": "在这些频道以及这些类别下的频道中不会获得经验值",
+                                    "add": "添加频道或类别",
+                                    "remove": "移除频道或类别",
+                                    "selectToRemove": "选择要移除的频道或类别"
                                 }
                             }
                         },

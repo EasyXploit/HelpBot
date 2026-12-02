@@ -12,22 +12,23 @@ export default async (oldState, newState, locale) => {
         // If the voice moves record is enabled
         if (await client.functions.db.getConfig('logging.voiceMoves.enabled')) {
 
-            // Stores the excluded channels from the records of voice state changes
+            // Stores the excluded channels (or categories) from the records of voice state changes, and a function to know if a channel is excluded, by itself or through its category
             const excludedChannels = await client.functions.db.getConfig('moderation.voiceMovesExcludedChannels');
+            const isExcluded = (channelId) => client.functions.utils.isChannelListed(excludedChannels, channelId);
     
             // If a change between ignored channels did not occur
-            voiceMovesIf: if (!(excludedChannels.includes(oldState.channelId) && excludedChannels.includes(newState.channelId))) {
+            voiceMovesIf: if (!(isExcluded(oldState.channelId) && isExcluded(newState.channelId))) {
     
                 // Omits if it is only a change that does not imply channel change
                 if (oldState.channelId === newState.channelId) break voiceMovesIf;
     
                 // Omits if the member connects or disconnects from an excluded channel
-                if (!oldState.channelId && excludedChannels.includes(newState.channelId)) break voiceMovesIf;
-                if (!newState.channelId && excludedChannels.includes(oldState.channelId)) break voiceMovesIf;
+                if (!oldState.channelId && isExcluded(newState.channelId)) break voiceMovesIf;
+                if (!newState.channelId && isExcluded(oldState.channelId)) break voiceMovesIf;
     
                 // Stores the fields of previous and new channel, obfuscating the ignored channels
-                const oldChannel = oldState.channelId && !excludedChannels.includes(oldState.channelId) ? `<#${oldState.channel.id}>` : `\`${await client.functions.utils.parseLocale(locale.voiceMovesLogging.noChannel)}\``;
-                const newChannel = newState.channelId && !excludedChannels.includes(newState.channelId) ? `<#${newState.channel.id}>` : `\`${await client.functions.utils.parseLocale(locale.voiceMovesLogging.noChannel)}\``;
+                const oldChannel = oldState.channelId && !isExcluded(oldState.channelId) ? `<#${oldState.channel.id}>` : `\`${await client.functions.utils.parseLocale(locale.voiceMovesLogging.noChannel)}\``;
+                const newChannel = newState.channelId && !isExcluded(newState.channelId) ? `<#${newState.channel.id}>` : `\`${await client.functions.utils.parseLocale(locale.voiceMovesLogging.noChannel)}\``;
     
                 // Generates the fields of previous and new channel for the embed of records
                 let embedFields = [
@@ -36,7 +37,7 @@ export default async (oldState, newState, locale) => {
                 ];
     
                 // If there is a new channel for the member and this is not ignored
-                if (newState.channelId && !excludedChannels.includes(newState.channelId)) {
+                if (newState.channelId && !isExcluded(newState.channelId)) {
     
                     // Generates and stores a list with the mentions of the members of that channel (without exceeding the limit of 1024 characters of Discord for the value of a field)
                     let channelMembers = '';

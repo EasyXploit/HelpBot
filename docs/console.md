@@ -52,7 +52,7 @@ When a setting asks for a text or a number, the current value is written by defa
 | **Discord token** | Changes the token stored in the database, after checking it with Discord (and asking for confirmation if it belongs to another bot). It is applied when the bot restarts, and it can not be changed here when the `DISCORD_TOKEN` environment variable is set. |
 | **Ping threshold** | The response time, in milliseconds, from which the bot warns that it is responding slowly. |
 | **Bot managers** | The members and roles that can use all the commands and options of the bot, like the owner of the server. |
-| **Records** | The channels where the events of the server are recorded: a default channel, a channel for each record (or none to disable it), and the channels excluded from the voice moves record. |
+| **Records** | The channels where the events of the server are recorded: a default channel, a channel for each record (or none to disable it), and the channels (or whole categories) excluded from the voice moves record. |
 | **Presence** | The status and the activity of the bot, and whether it shows the member count. When the activity is a stream, also the URL of the stream (of Twitch or YouTube), without which Discord does not show it as a stream. |
 | **Ignored commands** | Commands that the bot leaves untouched in Discord, so another bot can use them. |
 | **Color palette** | The colors of the messages of the bot. |
@@ -74,7 +74,7 @@ When a setting asks for a text or a number, the current value is written by defa
 | Option | What it does |
 |---|---|
 | **Experience system** | Enables or disables the experience and the levels. When it stops, it offers to remove the reward roles, and when it starts again, to assign them again. |
-| **Experience** | The level rewards (roles assigned when reaching a level, and whether each one is kept when reaching the next ones), how the experience is earned (by writing, in voice channels, or both), the experience per reward and its intervals, the roles and channels without experience, the level up notifications, whether the experience of the members who leave is kept, and a reset of the experience of all the members. |
+| **Experience** | The level rewards (roles assigned when reaching a level, and whether each one is kept when reaching the next ones), how the experience is earned (by writing, in voice channels, or both), the experience per reward and its intervals, the roles and channels (or whole categories) without experience, the level up notifications, whether the experience of the members who leave is kept, and a reset of the experience of all the members. |
 | **Statistics** | Whether the sent messages and the voice time are counted, whether they are kept for the members who leave, and a reset of each one. |
 
 ### 👋 Greetings

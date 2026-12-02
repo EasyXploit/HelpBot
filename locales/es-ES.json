@@ -1537,10 +1537,10 @@
                             "allRecordsDisabled": "Se han desactivado {{count}} registros",
                             "recordsSkippedNoChannel": "No se han activado {{count}} registros porque no tienen canal. Configura un canal por defecto para activarlos también",
                             "excludedChannels": "Canales excluidos",
-                            "excludedChannelsHeader": "Los movimientos hacia, desde o entre estos canales de voz no se registran, y estos canales se ocultan en los registros",
-                            "addExcludedChannel": "Añadir canal",
-                            "removeExcludedChannel": "Quitar canal",
-                            "selectExcludedChannelToRemove": "Selecciona el canal a quitar",
+                            "excludedChannelsHeader": "Los movimientos hacia, desde o entre estos canales de voz, o los de estas categorías, no se registran, y estos canales se ocultan en los registros",
+                            "addExcludedChannel": "Añadir canal o categoría",
+                            "removeExcludedChannel": "Quitar canal o categoría",
+                            "selectExcludedChannelToRemove": "Selecciona el canal o categoría a quitar",
                             "presenceAction": "Selecciona un parámetro de presencia para configurar",
                             "changePresenceText": "Cambiar texto de actividad",
                             "toggleMembersCount": "Alternar cantidad de miembros en el estado",
@@ -2059,10 +2059,10 @@
                                     "selectToRemove": "Selecciona el rol a quitar"
                                 },
                                 "nonXPChannels": {
-                                    "headerMessage": "En estos canales no se gana experiencia",
-                                    "add": "Añadir canal",
-                                    "remove": "Quitar canal",
-                                    "selectToRemove": "Selecciona el canal a quitar"
+                                    "headerMessage": "En estos canales no se gana experiencia, ni en los canales de estas categorías",
+                                    "add": "Añadir canal o categoría",
+                                    "remove": "Quitar canal o categoría",
+                                    "selectToRemove": "Selecciona el canal o categoría a quitar"
                                 }
                             }
                         },

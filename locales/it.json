@@ -1537,10 +1537,10 @@
                             "allRecordsDisabled": "Sono stati disattivati {{count}} registri",
                             "recordsSkippedNoChannel": "{{count}} registri non sono stati attivati perché non hanno un canale. Imposta un canale predefinito per attivare anche quelli",
                             "excludedChannels": "Canali esclusi",
-                            "excludedChannelsHeader": "Gli spostamenti verso, da o tra questi canali vocali non vengono registrati, e questi canali vengono nascosti nei registri",
-                            "addExcludedChannel": "Aggiungi canale",
-                            "removeExcludedChannel": "Rimuovi canale",
-                            "selectExcludedChannelToRemove": "Seleziona il canale da rimuovere",
+                            "excludedChannelsHeader": "Gli spostamenti verso, da o tra questi canali vocali, o quelli di queste categorie, non vengono registrati, e questi canali vengono nascosti nei registri",
+                            "addExcludedChannel": "Aggiungi canale o categoria",
+                            "removeExcludedChannel": "Rimuovi canale o categoria",
+                            "selectExcludedChannelToRemove": "Seleziona il canale o la categoria da rimuovere",
                             "presenceAction": "Seleziona un parametro della presenza da configurare",
                             "changePresenceText": "Cambia il testo dell'attività",
                             "toggleMembersCount": "Attiva o disattiva il numero di membri nello stato",
@@ -2059,10 +2059,10 @@
                                     "selectToRemove": "Seleziona il ruolo da rimuovere"
                                 },
                                 "nonXPChannels": {
-                                    "headerMessage": "In questi canali non si guadagna EXP",
-                                    "add": "Aggiungi canale",
-                                    "remove": "Rimuovi canale",
-                                    "selectToRemove": "Seleziona il canale da rimuovere"
+                                    "headerMessage": "In questi canali non si guadagna EXP, né nei canali di queste categorie",
+                                    "add": "Aggiungi canale o categoria",
+                                    "remove": "Rimuovi canale o categoria",
+                                    "selectToRemove": "Seleziona il canale o la categoria da rimuovere"
                                 }
                             }
                         },

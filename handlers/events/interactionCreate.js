@@ -68,7 +68,13 @@ export default async (interaction, locale) => {
 
             // Gets the command information
             const command = client.commands.chatCommands.get(interaction.commandName);
-            if (!command || !command.autocomplete) return; // Aborts if could not find it
+            if (!command) return; // Aborts if could not find it
+
+            // If the focused option is the reason of a moderation command, suggests the predefined reasons and aborts
+            if (await client.functions.moderation.suggestReasons(interaction, command)) return;
+
+            // Aborts if the command does not suggest anything else
+            if (!command.autocomplete) return;
 
             // Executes the autocomplete method
             command.autocomplete(interaction, command, client.locale.handlers.commands.chatCommands[command.fileName]);

@@ -1644,6 +1644,7 @@
                             "forbiddenNames": "Nume interzise",
                             "newMembers": "Membri noi",
                             "antiRaid": "Valuri de conturi",
+                            "reasons": "Motive",
                             "setCommands": "Configurează comenzile",
                             "return": "Înapoi"
                         },
@@ -1948,6 +1949,18 @@
                             "addMentionMember": "Adăugați un membru",
                             "removeMention": "Eliminați un rol sau un membru",
                             "selectMentionToRemove": "Selectați rolul sau membrul de eliminat"
+                        },
+                        "reasonsMenu": {
+                            "headerMessage": "Configurați motivele predefinite ale comenzilor de moderare. Sunt sugerate la scrierea motivului comenzilor și oferite în formularele motivului, alături de un alt motiv care poate fi scris",
+                            "choices": {
+                                "add": "Adăugați un motiv",
+                                "remove": "Eliminați un motiv"
+                            },
+                            "prompts": {
+                                "enterReason": "Introduceți motivul",
+                                "tooLong": "Motivul nu poate avea mai mult de 100 de caractere",
+                                "selectToRemove": "Selectați motivul de eliminat"
+                            }
                         }
                     },
                     "engagement": {
@@ -2604,6 +2617,15 @@
             },
             "checkMessage": {
                 "filteredDm": "prin DM"
+            },
+            "reasons": {
+                "missingReason": "Trebuie să alegi sau să scrii un motiv",
+                "modal": {
+                    "templateLabel": "Motiv",
+                    "templatePlaceholder": "Alege un motiv",
+                    "otherReason": "Alt motiv",
+                    "otherReasonPlaceholder": "Scrie motivul, dacă ai ales „Alt motiv”"
+                }
             }
         },
         "reports": {
@@ -2863,6 +2885,14 @@
             "reportReplyTemplates": {
                 "measuresTaken": "Vă mulțumim pentru raport! L-am analizat și am luat măsurile corespunzătoare.",
                 "noInfraction": "Vă mulțumim pentru raport! După ce l-am analizat, nu am găsit nicio încălcare a regulilor."
+            },
+            "moderationReasonTemplates": {
+                "spam": "Spam",
+                "offensiveLanguage": "Limbaj ofensator sau insulte",
+                "inappropriateContent": "Conținut nepotrivit",
+                "harassment": "Hărțuirea altor membri",
+                "advertising": "Publicitate neautorizată",
+                "rules": "Încălcarea regulilor"
             }
         }
     }

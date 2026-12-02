@@ -247,20 +247,8 @@ export default async (interaction) => {
             const duration = action === 'timeout' ? parseInt(interaction.values[0]) : null;
             if (action === 'timeout' && !(await client.functions.db.getConfig('moderation.reports.timeoutDurations') || []).includes(duration)) return await respondError(locale.invalidDuration);
 
-            // Generates a modal to ask for the reason of the sanction, with the reason of the first report as default value
-            const reasonModal = new discord.ModalBuilder()
-                .setTitle(locale.reasonModal.title)
-                .setCustomId(`reportSanction:${interaction.id}`)
-                .addComponents(new discord.ActionRowBuilder().addComponents(
-                    new discord.TextInputBuilder()
-                        .setCustomId('reason')
-                        .setLabel(locale.reasonModal.fieldTitle)
-                        .setPlaceholder(locale.reasonModal.fieldPlaceholder)
-                        .setStyle(discord.TextInputStyle.Paragraph)
-                        .setMaxLength(500)
-                        .setRequired(true)
-                        .setValue(client.functions.utils.truncate(report.reports[0].reason, 500))
-                ));
+            // Generates the form of the reason of the sanction, with the predefined reasons, and the reason of the first report as the other reason by default
+            const reasonModal = await client.functions.moderation.buildReasonModal({ customId: `reportSanction:${interaction.id}`, title: locale.reasonModal.title, fieldLabel: locale.reasonModal.fieldTitle, fieldPlaceholder: locale.reasonModal.fieldPlaceholder, defaultText: report.reports[0].reason });
 
             // Shows the modal
             await interaction.showModal(reasonModal);
@@ -277,9 +265,9 @@ export default async (interaction) => {
             // Responds privately while the sanction is applied
             await modalInteraction.deferReply({ flags: discord.MessageFlags.Ephemeral });
 
-            // Stores the reason, capitalizing it
-            const providedReason = modalInteraction.fields.getTextInputValue('reason').trim();
-            const reason = `${providedReason.charAt(0).toUpperCase()}${providedReason.slice(1)}`;
+            // Stores the chosen or written reason, and responds with an error if none was given
+            const reason = await client.functions.moderation.readModalReason(modalInteraction);
+            if (!reason) return await modalInteraction.editReply({ ...await generateMessage('error', client.customEmojis.redTick, client.locale.lib.moderation.reasons.missingReason), flags: undefined });
 
             // Looks for the report again, in case it was closed while the reason was being written
             report = await client.functions.db.getData('report', reportId);

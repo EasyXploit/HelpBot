@@ -1644,6 +1644,7 @@
                             "forbiddenNames": "禁止的名称",
                             "newMembers": "新成员",
                             "antiRaid": "账号潮",
+                            "reasons": "原因",
                             "setCommands": "设置命令",
                             "return": "返回"
                         },
@@ -1948,6 +1949,18 @@
                             "addMentionMember": "添加成员",
                             "removeMention": "移除身份组或成员",
                             "selectMentionToRemove": "选择要移除的身份组或成员"
+                        },
+                        "reasonsMenu": {
+                            "headerMessage": "配置审核命令的预设原因。填写命令的原因时会提示这些原因，原因表单中也会提供它们，并可以填写其他原因",
+                            "choices": {
+                                "add": "添加原因",
+                                "remove": "移除原因"
+                            },
+                            "prompts": {
+                                "enterReason": "请输入原因",
+                                "tooLong": "原因不能超过 100 个字符",
+                                "selectToRemove": "选择要移除的原因"
+                            }
                         }
                     },
                     "engagement": {
@@ -2604,6 +2617,15 @@
             },
             "checkMessage": {
                 "filteredDm": "通过私信"
+            },
+            "reasons": {
+                "missingReason": "你必须选择或填写一个原因",
+                "modal": {
+                    "templateLabel": "原因",
+                    "templatePlaceholder": "选择一个原因",
+                    "otherReason": "其他原因",
+                    "otherReasonPlaceholder": "如果选择了“其他原因”，请填写原因"
+                }
             }
         },
         "reports": {
@@ -2863,6 +2885,14 @@
             "reportReplyTemplates": {
                 "measuresTaken": "感谢你的举报！我们已经审核并采取了相应的措施。",
                 "noInfraction": "感谢你的举报！经过审核，我们没有发现任何违反规则的行为。"
+            },
+            "moderationReasonTemplates": {
+                "spam": "刷屏",
+                "offensiveLanguage": "冒犯性语言或侮辱",
+                "inappropriateContent": "不当内容",
+                "harassment": "骚扰其他成员",
+                "advertising": "未经授权的广告",
+                "rules": "违反规则"
             }
         }
     }

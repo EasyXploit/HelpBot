@@ -1644,6 +1644,7 @@
                             "forbiddenNames": "Nomi vietati",
                             "newMembers": "Nuovi membri",
                             "antiRaid": "Ondate di account",
+                            "reasons": "Motivi",
                             "setCommands": "Configura i comandi",
                             "return": "Indietro"
                         },
@@ -1948,6 +1949,18 @@
                             "addMentionMember": "Aggiungi membro",
                             "removeMention": "Rimuovi ruolo o membro",
                             "selectMentionToRemove": "Seleziona il ruolo o il membro da rimuovere"
+                        },
+                        "reasonsMenu": {
+                            "headerMessage": "Configura i motivi predefiniti dei comandi di moderazione. Vengono suggeriti mentre si scrive il motivo dei comandi, e offerti nei moduli del motivo, insieme a un altro motivo che si può scrivere",
+                            "choices": {
+                                "add": "Aggiungi motivo",
+                                "remove": "Rimuovi motivo"
+                            },
+                            "prompts": {
+                                "enterReason": "Inserisci il motivo",
+                                "tooLong": "Il motivo non può avere più di 100 caratteri",
+                                "selectToRemove": "Seleziona il motivo da rimuovere"
+                            }
                         }
                     },
                     "engagement": {
@@ -2604,6 +2617,15 @@
             },
             "checkMessage": {
                 "filteredDm": "tramite messaggio privato"
+            },
+            "reasons": {
+                "missingReason": "Devi scegliere o scrivere un motivo",
+                "modal": {
+                    "templateLabel": "Motivo",
+                    "templatePlaceholder": "Scegli un motivo",
+                    "otherReason": "Altro motivo",
+                    "otherReasonPlaceholder": "Scrivi il motivo, se hai scelto «Altro motivo»"
+                }
             }
         },
         "reports": {
@@ -2863,6 +2885,14 @@
             "reportReplyTemplates": {
                 "measuresTaken": "Grazie per la tua segnalazione! L'abbiamo esaminata e abbiamo preso le misure opportune.",
                 "noInfraction": "Grazie per la tua segnalazione! Dopo averla esaminata, non abbiamo trovato alcuna violazione delle regole."
+            },
+            "moderationReasonTemplates": {
+                "spam": "Spam",
+                "offensiveLanguage": "Linguaggio offensivo o insulti",
+                "inappropriateContent": "Contenuto inappropriato",
+                "harassment": "Molestie ad altri membri",
+                "advertising": "Pubblicità non autorizzata",
+                "rules": "Violazione delle regole"
             }
         }
     }

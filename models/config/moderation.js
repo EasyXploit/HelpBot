@@ -13,6 +13,9 @@ const locale = require(`./locales/${localeConfig}.json`).models.config.automodFi
 // Stores the default templates of the replies to the reporters, in the configured language
 const replyTemplates = Object.values(require(`./locales/${localeConfig}.json`).models.config.reportReplyTemplates);
 
+// Stores the default reasons of the moderation commands, in the configured language
+const reasonTemplates = Object.values(require(`./locales/${localeConfig}.json`).models.config.moderationReasonTemplates);
+
 // Creates a new scheme for the automod rules
 const automodRuleSchema = new mongoose.Schema({ 
     action: {
@@ -231,6 +234,14 @@ const schema = new mongoose.Schema({
         type: Number,
         default: 1209600000,
         required: true
+    },
+    // Reasons of the moderation commands
+    reasons: {
+        // Predefined reasons, suggested when writing the reason of the commands and offered in the forms of the reason
+        templates: {
+            type: [String],
+            default: reasonTemplates
+        }
     },
     // Detection of the waves of accounts, and lockdowns of the server
     antiRaid: {

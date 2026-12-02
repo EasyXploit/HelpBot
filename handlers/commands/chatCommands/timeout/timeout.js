@@ -171,7 +171,8 @@ export let config = {
             {
                 optionName: 'reason',
                 type: discord.ApplicationCommandOptionType.String,
-                required: false
+                required: false,
+                autocomplete: true
             }
         ]
     }

@@ -62,25 +62,8 @@ export async function run(interaction, commandConfig, locale) {
             };
         };
 
-        // Generates a new modal
-        const reasonModal = new discord.ModalBuilder()
-            .setTitle(locale.bodyModal.title)
-            .setCustomId(`removeAndWarnReason:${interaction.id}`);
-
-        // Generates the only row of the modal
-        const bodyRow = new discord.ActionRowBuilder().addComponents(
-
-            // Adds a text field to the row
-            new discord.TextInputBuilder()
-                .setCustomId('body')
-                .setLabel(locale.bodyModal.fieldTitle)
-                .setPlaceholder(locale.bodyModal.fieldPlaceholder)
-                .setStyle(discord.TextInputStyle.Paragraph)
-                .setRequired(true)
-        );
-
-        // Attaches the components to the modal
-        reasonModal.addComponents([bodyRow]);
+        // Generates the form of the reason, with the predefined reasons
+        const reasonModal = await client.functions.moderation.buildReasonModal({ customId: `removeAndWarnReason:${interaction.id}`, title: locale.bodyModal.title, fieldLabel: locale.bodyModal.fieldTitle, fieldPlaceholder: locale.bodyModal.fieldPlaceholder });
 
         // Shows the modal to the user
         await interaction.showModal(reasonModal);
@@ -91,14 +74,26 @@ export async function run(interaction, commandConfig, locale) {
         // Waits for the modal to be filled
         const reason = await interaction.awaitModalSubmit({ filter: modalsFilter, time: 300000 }).then(async modalInteraction => {
 
+            // Stores the chosen or written reason
+            const obtainedReason = await client.functions.moderation.readModalReason(modalInteraction);
+
+            // If no reason was given, responds with an error and returns nothing
+            if (!obtainedReason) {
+                await modalInteraction.reply({ embeds: [ new discord.EmbedBuilder()
+                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
+                    .setDescription(`${client.customEmojis.redTick} ${client.locale.lib.moderation.reasons.missingReason}.`)
+                ], flags: discord.MessageFlags.Ephemeral});
+                return null;
+            };
+
             // Sends a confirmation message
             await modalInteraction.reply({ embeds: [ new discord.EmbedBuilder()
                 .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
                 .setDescription(`${client.customEmojis.greenTick} ${locale.correct}`)
             ], flags: discord.MessageFlags.Ephemeral});
 
-            // Returns the field of the body
-            return modalInteraction.fields.getField('body').value;
+            // Returns the reason
+            return obtainedReason;
             
         }).catch(error => {
 

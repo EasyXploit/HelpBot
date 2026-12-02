@@ -1644,6 +1644,7 @@
                             "forbiddenNames": "Forbidden names",
                             "newMembers": "New members",
                             "antiRaid": "Waves of accounts",
+                            "reasons": "Reasons",
                             "setCommands": "Set commands",
                             "return": "Return"
                         },
@@ -1948,6 +1949,18 @@
                             "addMentionMember": "Add member",
                             "removeMention": "Remove role or member",
                             "selectMentionToRemove": "Select the role or member to remove"
+                        },
+                        "reasonsMenu": {
+                            "headerMessage": "Configure the predefined reasons of the moderation commands. They are suggested when writing the reason of the commands, and offered in the forms of the reason, next to another reason that can be written",
+                            "choices": {
+                                "add": "Add reason",
+                                "remove": "Remove reason"
+                            },
+                            "prompts": {
+                                "enterReason": "Enter the reason",
+                                "tooLong": "The reason can not have more than 100 characters",
+                                "selectToRemove": "Select the reason to remove"
+                            }
                         }
                     },
                     "engagement": {
@@ -2604,6 +2617,15 @@
             },
             "checkMessage": {
                 "filteredDm": "via DM"
+            },
+            "reasons": {
+                "missingReason": "You must choose or write a reason",
+                "modal": {
+                    "templateLabel": "Reason",
+                    "templatePlaceholder": "Choose a reason",
+                    "otherReason": "Other reason",
+                    "otherReasonPlaceholder": "Write the reason, if you chose \"Other reason\""
+                }
             }
         },
         "reports": {
@@ -2863,6 +2885,14 @@
             "reportReplyTemplates": {
                 "measuresTaken": "Thank you for your report! We have reviewed it and taken the appropriate measures.",
                 "noInfraction": "Thank you for your report! After reviewing it, we have not found any infraction of the rules."
+            },
+            "moderationReasonTemplates": {
+                "spam": "Spam",
+                "offensiveLanguage": "Offensive language or insults",
+                "inappropriateContent": "Inappropriate content",
+                "harassment": "Harassment of other members",
+                "advertising": "Unauthorized advertising",
+                "rules": "Breaking the rules"
             }
         }
     }

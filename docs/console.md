@@ -110,6 +110,8 @@ The owner of the server and the bot managers can always do everything. Most opti
 | See the data of other members | `/infractions`, `/userinfo` | Seeing the information of other members. |
 | End the polls of others | `/poll` | Ending the polls created by other members. |
 | Send the messages anonymously | `/dm` | Sending private messages without showing who sent them. |
+| Change the images of the server | `/images` | Uploading the logo, the banner and the backgrounds of the server, and choosing when each one is used. |
+| Change the images of the bot | `/images` | Uploading the avatar and the banner of the bot, and choosing when each one is used. |
 | Warn without waiting the minimum time | `/warn`, **Warn**, **Remove and warn** | Warning the same member again before the minimum time between warnings, which is set in the same menu. |
 
 `/leaderboard` also has an option to hide the members who are no longer in the server. `/unban` has two options, disabled by default, to restrict the bans that can be removed: one so each member can only unban the users that they banned (from the bot or from Discord), and another one so the automatic bans (the ones made by the bot itself, like the ones of the sanction rules) can only be removed by the ones who can unban anyone. These options only apply to the command, so the members who can ban from Discord can still unban from there.

@@ -265,6 +265,17 @@ const schema = new mongoose.Schema({
             default: ''
         }
     },
+    imageChanged: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
     lockdownChanged: {
         enabled: {
             type: Boolean,

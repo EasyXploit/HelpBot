@@ -450,7 +450,7 @@
                         "description": "Configura le notificazioni di aumento di livello per EXP del bot",
                         "options": {
                             "modality": {
-                                "name": "modalità",
+                                "name": "modalita",
                                 "description": "Seleziona la modalità delle notificazioni a modificare",
                                 "choices": {
                                     "public": "Aumento di livello per messaggi",
@@ -538,7 +538,7 @@
                         "description": "Elimina un certo numero di messaggi in un canale (purché abbiano meno di 14 giorni)",
                         "options": {
                             "quantity": {
-                                "name": "quantità",
+                                "name": "quantita",
                                 "description": "Inserisci il numero di messaggi da eliminare (1-99)"
                             },
                             "channel": {
@@ -789,7 +789,7 @@
                 },
                 "slowmode": {
                     "appData": {
-                        "name": "modalità_lenta",
+                        "name": "modalita_lenta",
                         "description": "Attiva il modo lento in un canale di testo",
                         "options": {
                             "seconds": {
@@ -1000,7 +1000,7 @@
                                         "description": "Seleziona un utente o scrivi il suo ID"
                                     },
                                     "quantity": {
-                                        "name": "quantità",
+                                        "name": "quantita",
                                         "description": "Inserisci una quantità di punti esperienza"
                                     }
                                 }
@@ -1014,7 +1014,7 @@
                                         "description": "Seleziona un utente o scrivi il suo ID"
                                     },
                                     "quantity": {
-                                        "name": "quantità",
+                                        "name": "quantita",
                                         "description": "Inserisci una quantità di punti esperienza"
                                     }
                                 }
@@ -1042,7 +1042,7 @@
                                         "description": "Seleziona un utente o scrivi il suo ID"
                                     },
                                     "quantity": {
-                                        "name": "quantità",
+                                        "name": "quantita",
                                         "description": "Inserisci una quantità di punti esperienza"
                                     }
                                 }
@@ -1124,6 +1124,231 @@
                         "title": "Server bloccato",
                         "description": "Il blocco termina {{time}}",
                         "measures": "Misure"
+                    }
+                },
+                "images": {
+                    "appData": {
+                        "name": "immagini",
+                        "description": "Cambia le immagini del server e del bot, e le programma per date",
+                        "options": {
+                            "upload": {
+                                "name": "carica",
+                                "description": "Carica un'immagine per una destinazione",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "name": {
+                                        "name": "nome",
+                                        "description": "Nome per riconoscere l'immagine"
+                                    },
+                                    "file": {
+                                        "name": "file",
+                                        "description": "Immagine PNG, JPG, GIF o WebP, fino a 10 MB"
+                                    }
+                                }
+                            },
+                            "list": {
+                                "name": "vedi",
+                                "description": "Mostra le immagini, quella in uso e le date programmate",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    }
+                                }
+                            },
+                            "default": {
+                                "name": "predefinita",
+                                "description": "Sceglie l'immagine usata il resto dell'anno",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "immagine",
+                                        "description": "Immagine da usare"
+                                    }
+                                }
+                            },
+                            "schedule": {
+                                "name": "programma",
+                                "description": "Usa un'immagine ogni anno tra due date",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "immagine",
+                                        "description": "Immagine da usare"
+                                    },
+                                    "start": {
+                                        "name": "dal",
+                                        "description": "Primo giorno, come GG/MM"
+                                    },
+                                    "end": {
+                                        "name": "al",
+                                        "description": "Ultimo giorno, come GG/MM"
+                                    }
+                                }
+                            },
+                            "unschedule": {
+                                "name": "rimuovi_programma",
+                                "description": "Elimina un intervallo di date",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "schedule": {
+                                        "name": "intervallo",
+                                        "description": "Intervallo di date da eliminare"
+                                    }
+                                }
+                            },
+                            "activate": {
+                                "name": "attiva",
+                                "description": "Usa subito un'immagine, sopra quelle programmate",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "immagine",
+                                        "description": "Immagine da usare"
+                                    },
+                                    "days": {
+                                        "name": "giorni",
+                                        "description": "Giorni in cui si usa (finché non si disattiva, se vuoto)"
+                                    }
+                                }
+                            },
+                            "deactivate": {
+                                "name": "disattiva",
+                                "description": "Smette di usare l'immagine attivata a mano",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    }
+                                }
+                            },
+                            "delete": {
+                                "name": "elimina",
+                                "description": "Elimina un'immagine",
+                                "options": {
+                                    "target": {
+                                        "name": "destinazione",
+                                        "description": "Dove si usa l'immagine",
+                                        "choices": {
+                                            "guildIcon": "Logo del server",
+                                            "guildBanner": "Banner del server",
+                                            "inviteSplash": "Sfondo dell'invito",
+                                            "discoverySplash": "Sfondo di Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "immagine",
+                                        "description": "Immagine da usare"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "unauthorized": "Non puoi cambiare queste immagini",
+                    "invalidType": "Il file deve essere un'immagine PNG, JPG, GIF o WebP",
+                    "tooBig": "L'immagine non può pesare più di 10 MB",
+                    "duplicatedName": "C'è già un'immagine con quel nome in questa destinazione",
+                    "downloadFailed": "Non è stato possibile scaricare il file. Riprova",
+                    "notAnimated": "Questa destinazione non accetta immagini animate",
+                    "uploaded": "L'immagine **{{name}}** è stata salvata per **{{target}}**. Ora puoi impostarla come predefinita, programmarla o attivarla",
+                    "animatedLater": "Il server non può ancora animarla, quindi si vedrà ferma finché non raggiunge il livello di potenziamenti",
+                    "imageNotFound": "Quella immagine non esiste in questa destinazione",
+                    "defaultSet": "**{{name}}** è ora l'immagine predefinita di **{{target}}**",
+                    "defaultCleared": "**{{target}}** non ha più un'immagine predefinita, quindi fuori dalle date programmate si mantiene quella attuale",
+                    "invalidDay": "I giorni vanno scritti come GG/MM, per esempio 24/12",
+                    "tooManySchedules": "Questa destinazione ha già {{max}} intervalli di date",
+                    "scheduled": "**{{name}}** sarà usata in **{{target}}** dal {{start}} al {{end}}, ogni anno",
+                    "scheduleNotFound": "Quell'intervallo di date non esiste",
+                    "unscheduled": "L'intervallo di date è stato eliminato",
+                    "activated": "**{{name}}** è ora usata in **{{target}}** finché non la disattivi",
+                    "activatedUntil": "**{{name}}** è ora usata in **{{target}}** fino al {{until}}",
+                    "noneActivated": "Non c'è nessuna immagine attivata a mano in questa destinazione",
+                    "deactivated": "**{{target}}** torna a usare la sua immagine programmata o predefinita",
+                    "deleted": "L'immagine **{{name}}** è stata eliminata",
+                    "pending": "Sarà applicata appena possibile, perché {{reason}}",
+                    "noDefault": "Nessuna immagine predefinita",
+                    "listEmbed": {
+                        "title": "Immagini del server e del bot",
+                        "current": "In uso",
+                        "unchanged": "Nessuna (si mantiene quella attuale)",
+                        "manual": "Attivata a mano",
+                        "until": "fino al",
+                        "default": "Predefinita",
+                        "uploaded": "Caricate",
+                        "none": "Nessuna"
                     }
                 }
             },
@@ -1627,7 +1852,8 @@
                             "voiceMoves": "Spostamenti vocali",
                             "raidDetected": "Ondata di account rilevata",
                             "raidEnded": "Ondata di account terminata",
-                            "lockdownChanged": "Blocco del server"
+                            "lockdownChanged": "Blocco del server",
+                            "imageChanged": "Immagini del server e del bot"
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
                     },
@@ -2529,7 +2755,9 @@
                         "anonymousMode": "Possono inviare i messaggi in modo anonimo",
                         "minimumTimeDifference": "Tempo minimo tra gli avvisi allo stesso membro",
                         "unlimitedFrequency": "Possono avvisare senza aspettare il tempo minimo",
-                        "hideNotPresent": "Nascondi i membri che non sono più nel server"
+                        "hideNotPresent": "Nascondi i membri che non sono più nel server",
+                        "manageGuildImages": "Possono cambiare le immagini del server",
+                        "manageBotImages": "Possono cambiare le immagini del bot"
                     },
                     "prompts": {
                         "maxRegularTime": "Inserisci la durata massima, in minuti, per i membri che non possono superarla",
@@ -2862,6 +3090,33 @@
                     "manage": "Gestione",
                     "goToMessage": "Vai al messaggio"
                 }
+            }
+        },
+        "images": {
+            "targets": {
+                "guildIcon": "Logo del server",
+                "guildBanner": "Banner del server",
+                "inviteSplash": "Sfondo dell'invito",
+                "discoverySplash": "Sfondo di Discovery",
+                "botAvatar": "Avatar del bot",
+                "botBanner": "Banner del bot"
+            },
+            "sources": {
+                "manual": "attivata a mano",
+                "schedule": "programmata",
+                "default": "predefinita"
+            },
+            "pendingReasons": {
+                "missingPermissions": "il bot ha bisogno del permesso Gestire il server",
+                "missingBoost": "il server non ha il livello di potenziamenti necessario",
+                "notDiscoverable": "il server non è in Discovery",
+                "error": "Discord non l'ha accettata l'ultima volta, e si riproverà"
+            },
+            "loggingEmbed": {
+                "title": "Immagine cambiata",
+                "target": "Destinazione",
+                "image": "Immagine",
+                "source": "Motivo"
             }
         }
     },

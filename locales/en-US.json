@@ -1125,6 +1125,231 @@
                         "description": "The lockdown ends {{time}}",
                         "measures": "Measures"
                     }
+                },
+                "images": {
+                    "appData": {
+                        "name": "images",
+                        "description": "Changes the images of the server and of the bot, and schedules them by dates",
+                        "options": {
+                            "upload": {
+                                "name": "upload",
+                                "description": "Uploads an image for a place",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "name": {
+                                        "name": "name",
+                                        "description": "Name to recognise the image"
+                                    },
+                                    "file": {
+                                        "name": "file",
+                                        "description": "PNG, JPG, GIF or WebP image, up to 10 MB"
+                                    }
+                                }
+                            },
+                            "list": {
+                                "name": "list",
+                                "description": "Shows the images, the one in use and the scheduled dates",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    }
+                                }
+                            },
+                            "default": {
+                                "name": "default",
+                                "description": "Chooses the image used the rest of the year",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "image",
+                                        "description": "Image to use"
+                                    }
+                                }
+                            },
+                            "schedule": {
+                                "name": "schedule",
+                                "description": "Uses an image every year between two dates",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "image",
+                                        "description": "Image to use"
+                                    },
+                                    "start": {
+                                        "name": "start",
+                                        "description": "First day, as DD/MM"
+                                    },
+                                    "end": {
+                                        "name": "end",
+                                        "description": "Last day, as DD/MM"
+                                    }
+                                }
+                            },
+                            "unschedule": {
+                                "name": "unschedule",
+                                "description": "Deletes a range of dates",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "schedule": {
+                                        "name": "range",
+                                        "description": "Range of dates to delete"
+                                    }
+                                }
+                            },
+                            "activate": {
+                                "name": "activate",
+                                "description": "Uses an image now, over the scheduled ones",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "image",
+                                        "description": "Image to use"
+                                    },
+                                    "days": {
+                                        "name": "days",
+                                        "description": "Days it is used (until it is deactivated, if empty)"
+                                    }
+                                }
+                            },
+                            "deactivate": {
+                                "name": "deactivate",
+                                "description": "Stops using the image activated by hand",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    }
+                                }
+                            },
+                            "delete": {
+                                "name": "delete",
+                                "description": "Deletes an image",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "image",
+                                        "description": "Image to use"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "unauthorized": "You cannot change these images",
+                    "invalidType": "The file must be a PNG, JPG, GIF or WebP image",
+                    "tooBig": "The image cannot weigh more than 10 MB",
+                    "duplicatedName": "There is already an image with that name in this place",
+                    "downloadFailed": "The file could not be downloaded. Try again",
+                    "notAnimated": "This place does not accept animated images",
+                    "uploaded": "The image **{{name}}** has been saved for **{{target}}**. Now you can make it the default one, schedule it or activate it",
+                    "animatedLater": "The server cannot animate it yet, so it will be shown still until it reaches the level of boosts",
+                    "imageNotFound": "That image does not exist in this place",
+                    "defaultSet": "**{{name}}** is now the default image of **{{target}}**",
+                    "defaultCleared": "**{{target}}** no longer has a default image, so the current one is kept outside the scheduled dates",
+                    "invalidDay": "The days must be written as DD/MM, like 24/12",
+                    "tooManySchedules": "This place already has {{max}} ranges of dates",
+                    "scheduled": "**{{name}}** will be used in **{{target}}** from {{start}} to {{end}}, every year",
+                    "scheduleNotFound": "That range of dates does not exist",
+                    "unscheduled": "The range of dates has been deleted",
+                    "activated": "**{{name}}** is now used in **{{target}}** until you deactivate it",
+                    "activatedUntil": "**{{name}}** is now used in **{{target}}** until {{until}}",
+                    "noneActivated": "There is no image activated by hand in this place",
+                    "deactivated": "**{{target}}** uses its scheduled or default image again",
+                    "deleted": "The image **{{name}}** has been deleted",
+                    "pending": "It will be applied when it is possible, as {{reason}}",
+                    "noDefault": "No default image",
+                    "listEmbed": {
+                        "title": "Images of the server and of the bot",
+                        "current": "In use",
+                        "unchanged": "None (the current one is kept)",
+                        "manual": "Activated by hand",
+                        "until": "until",
+                        "default": "Default",
+                        "uploaded": "Uploaded",
+                        "none": "None"
+                    }
                 }
             },
             "messageCommands": {
@@ -1627,7 +1852,8 @@
                             "voiceMoves": "Voice moves",
                             "raidDetected": "Wave of accounts detected",
                             "raidEnded": "Wave of accounts ended",
-                            "lockdownChanged": "Lockdown of the server"
+                            "lockdownChanged": "Lockdown of the server",
+                            "imageChanged": "Images of the server and of the bot"
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"
                     },
@@ -2529,7 +2755,9 @@
                         "anonymousMode": "Can send the messages anonymously",
                         "minimumTimeDifference": "Minimum time between warnings to the same member",
                         "unlimitedFrequency": "Can warn without waiting the minimum time",
-                        "hideNotPresent": "Hide the members who are no longer in the server"
+                        "hideNotPresent": "Hide the members who are no longer in the server",
+                        "manageGuildImages": "Can change the images of the server",
+                        "manageBotImages": "Can change the images of the bot"
                     },
                     "prompts": {
                         "maxRegularTime": "Enter the maximum duration, in minutes, for the members who can not exceed it",
@@ -2862,6 +3090,33 @@
                     "manage": "Manage",
                     "goToMessage": "Go to the message"
                 }
+            }
+        },
+        "images": {
+            "targets": {
+                "guildIcon": "Server logo",
+                "guildBanner": "Server banner",
+                "inviteSplash": "Invitation background",
+                "discoverySplash": "Discovery background",
+                "botAvatar": "Bot avatar",
+                "botBanner": "Bot banner"
+            },
+            "sources": {
+                "manual": "activated by hand",
+                "schedule": "scheduled",
+                "default": "default"
+            },
+            "pendingReasons": {
+                "missingPermissions": "the bot needs the Manage Server permission",
+                "missingBoost": "the server does not have the level of boosts that it needs",
+                "notDiscoverable": "the server is not in Discovery",
+                "error": "Discord did not accept it the last time, and it will be tried again"
+            },
+            "loggingEmbed": {
+                "title": "Image changed",
+                "target": "Place",
+                "image": "Image",
+                "source": "Reason"
             }
         }
     },

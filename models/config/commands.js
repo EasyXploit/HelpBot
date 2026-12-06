@@ -10,6 +10,20 @@ const schema = new mongoose.Schema({
     },
     forceNameLocale: String,
     chatCommands: {
+        images: {
+            module: {
+                type: String,
+                default: 'utilities',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            },
+            manageGuildImages: [String],
+            manageBotImages: [String]
+        },
         ban: {
             module: {
                 type: String,

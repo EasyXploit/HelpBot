@@ -153,7 +153,7 @@
                                 "description": "Dați un motiv pentru acțiune"
                             },
                             "days": {
-                                "name": "zile_de_ștergere",
+                                "name": "zile_de_stergere",
                                 "description": "Scrieți o sumă între 1 și 7"
                             },
                             "expiration": {
@@ -253,7 +253,7 @@
                 },
                 "edit": {
                     "appData": {
-                        "name": "editează",
+                        "name": "editeaza",
                         "description": "Editează un mesaj trimis anterior de bot",
                         "options": {
                             "channel": {
@@ -265,7 +265,7 @@
                                 "description": "Introduceți ID-ul mesajului de editat"
                             },
                             "content": {
-                                "name": "conţinut",
+                                "name": "continut",
                                 "description": "Scrieți noul conținut al mesajului"
                             }
                         }
@@ -286,7 +286,7 @@
                 },
                 "infractions": {
                     "appData": {
-                        "name": "infracțiuni",
+                        "name": "infractiuni",
                         "description": "Afișează o listă cu infracțiunile unui membru și ID-urile respective",
                         "options": {
                             "user": {
@@ -315,7 +315,7 @@
                 },
                 "invitation": {
                     "appData": {
-                        "name": "invitație",
+                        "name": "invitatie",
                         "description": "Obține o invitație permanentă în canalul de reguli sau în primul canal de text care o permite"
                     },
                     "inviteReason": "rutina {{botTag}}",
@@ -327,7 +327,7 @@
                 },
                 "kick": {
                     "appData": {
-                        "name": "expulzează",
+                        "name": "expulzeaza",
                         "description": "Expulzează pe un membru",
                         "options": {
                             "user": {
@@ -373,7 +373,7 @@
                                 }
                             },
                             "page": {
-                                "name": "pagină",
+                                "name": "pagina",
                                 "description": "Introduceți numărul paginii de consultat"
                             }
                         }
@@ -398,7 +398,7 @@
                 },
                 "timeout": {
                     "appData": {
-                        "name": "amuțește",
+                        "name": "amuteste",
                         "description": "Dezactivați comunicațiile unui membru pe server pentru o perioadă limitată de timp",
                         "options": {
                             "user": {
@@ -446,7 +446,7 @@
                 },
                 "notifications": {
                     "appData": {
-                        "name": "notificări",
+                        "name": "notificari",
                         "description": "Ajustați notificările de creștere a nivelului XP ale botului",
                         "options": {
                             "modality": {
@@ -896,7 +896,7 @@
                 },
                 "untimeout": {
                     "appData": {
-                        "name": "dezamuțește",
+                        "name": "dezamuteste",
                         "description": "Desilențiază un membru",
                         "options": {
                             "user": {
@@ -967,7 +967,7 @@
                 },
                 "warn": {
                     "appData": {
-                        "name": "avertizează",
+                        "name": "avertizeaza",
                         "description": "Adăugați un avertisment unui membru",
                         "options": {
                             "user": {
@@ -1006,7 +1006,7 @@
                                 }
                             },
                             "add": {
-                                "name": "adăuga",
+                                "name": "adauga",
                                 "description": "Se adaugă la numărul actual de puncte de experiență",
                                 "options": {
                                     "user": {
@@ -1020,7 +1020,7 @@
                                 }
                             },
                             "addrandom": {
-                                "name": "adaugărandom",
+                                "name": "adaugarandom",
                                 "description": "Generează de X ori punctele de experiență câștigate prin scrierea mesajelor",
                                 "options": {
                                     "user": {
@@ -1099,7 +1099,7 @@
                                 "description": "Blochează serverul",
                                 "options": {
                                     "duration": {
-                                        "name": "durată",
+                                        "name": "durata",
                                         "description": "Minutele cât durează (implicit, cele configurate)"
                                     },
                                     "reason": {
@@ -1109,7 +1109,7 @@
                                 }
                             },
                             "end": {
-                                "name": "încheiere",
+                                "name": "incheiere",
                                 "description": "Încheie blocarea sau valul de conturi"
                             }
                         }
@@ -1124,6 +1124,231 @@
                         "title": "Server blocat",
                         "description": "Blocarea se încheie {{time}}",
                         "measures": "Măsuri"
+                    }
+                },
+                "images": {
+                    "appData": {
+                        "name": "imagini",
+                        "description": "Schimbă imaginile serverului și ale botului și le programează pe date",
+                        "options": {
+                            "upload": {
+                                "name": "incarca",
+                                "description": "Încarcă o imagine pentru o destinație",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "name": {
+                                        "name": "nume",
+                                        "description": "Nume pentru a recunoaște imaginea"
+                                    },
+                                    "file": {
+                                        "name": "fisier",
+                                        "description": "Imagine PNG, JPG, GIF sau WebP, de până la 10 MB"
+                                    }
+                                }
+                            },
+                            "list": {
+                                "name": "vezi",
+                                "description": "Arată imaginile, cea folosită și datele programate",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    }
+                                }
+                            },
+                            "default": {
+                                "name": "implicita",
+                                "description": "Alege imaginea folosită în restul anului",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagine",
+                                        "description": "Imaginea folosită"
+                                    }
+                                }
+                            },
+                            "schedule": {
+                                "name": "programeaza",
+                                "description": "Folosește o imagine în fiecare an între două date",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagine",
+                                        "description": "Imaginea folosită"
+                                    },
+                                    "start": {
+                                        "name": "de_la",
+                                        "description": "Prima zi, ca ZZ/LL"
+                                    },
+                                    "end": {
+                                        "name": "pana_la",
+                                        "description": "Ultima zi, ca ZZ/LL"
+                                    }
+                                }
+                            },
+                            "unschedule": {
+                                "name": "sterge_programare",
+                                "description": "Șterge un interval de date",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "schedule": {
+                                        "name": "interval",
+                                        "description": "Intervalul de date care se șterge"
+                                    }
+                                }
+                            },
+                            "activate": {
+                                "name": "activeaza",
+                                "description": "Folosește o imagine acum, peste cele programate",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagine",
+                                        "description": "Imaginea folosită"
+                                    },
+                                    "days": {
+                                        "name": "zile",
+                                        "description": "Zilele în care se folosește (până la dezactivare, dacă e gol)"
+                                    }
+                                }
+                            },
+                            "deactivate": {
+                                "name": "dezactiveaza",
+                                "description": "Nu mai folosește imaginea activată manual",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    }
+                                }
+                            },
+                            "delete": {
+                                "name": "sterge",
+                                "description": "Șterge o imagine",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagine",
+                                        "description": "Imaginea folosită"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "unauthorized": "Nu poți schimba aceste imagini",
+                    "invalidType": "Fișierul trebuie să fie o imagine PNG, JPG, GIF sau WebP",
+                    "tooBig": "Imaginea nu poate avea mai mult de 10 MB",
+                    "duplicatedName": "Există deja o imagine cu acest nume în această destinație",
+                    "downloadFailed": "Fișierul nu a putut fi descărcat. Încearcă din nou",
+                    "notAnimated": "Această destinație nu acceptă imagini animate",
+                    "uploaded": "Imaginea **{{name}}** a fost salvată pentru **{{target}}**. Acum o poți face implicită, o poți programa sau o poți activa",
+                    "animatedLater": "Serverul nu o poate anima încă, așa că se va vedea nemișcată până atinge nivelul de boost-uri",
+                    "imageNotFound": "Această imagine nu există în această destinație",
+                    "defaultSet": "**{{name}}** este acum imaginea implicită pentru **{{target}}**",
+                    "defaultCleared": "**{{target}}** nu mai are imagine implicită, așa că în afara datelor programate se păstrează cea actuală",
+                    "invalidDay": "Zilele trebuie scrise ca ZZ/LL, de exemplu 24/12",
+                    "tooManySchedules": "Această destinație are deja {{max}} intervale de date",
+                    "scheduled": "**{{name}}** va fi folosită pentru **{{target}}** de la {{start}} până la {{end}}, în fiecare an",
+                    "scheduleNotFound": "Acest interval de date nu există",
+                    "unscheduled": "Intervalul de date a fost șters",
+                    "activated": "**{{name}}** este acum folosită pentru **{{target}}** până o dezactivezi",
+                    "activatedUntil": "**{{name}}** este acum folosită pentru **{{target}}** până la {{until}}",
+                    "noneActivated": "Nu există nicio imagine activată manual în această destinație",
+                    "deactivated": "**{{target}}** folosește din nou imaginea programată sau implicită",
+                    "deleted": "Imaginea **{{name}}** a fost ștearsă",
+                    "pending": "Va fi aplicată când va fi posibil, deoarece {{reason}}",
+                    "noDefault": "Fără imagine implicită",
+                    "listEmbed": {
+                        "title": "Imaginile serverului și ale botului",
+                        "current": "Folosită",
+                        "unchanged": "Niciuna (se păstrează cea actuală)",
+                        "manual": "Activată manual",
+                        "until": "până la",
+                        "default": "Implicită",
+                        "uploaded": "Încărcate",
+                        "none": "Niciuna"
                     }
                 }
             },
@@ -1627,7 +1852,8 @@
                             "voiceMoves": "Mutări vocale",
                             "raidDetected": "Val de conturi detectat",
                             "raidEnded": "Val de conturi încheiat",
-                            "lockdownChanged": "Blocarea serverului"
+                            "lockdownChanged": "Blocarea serverului",
+                            "imageChanged": "Imaginile serverului și ale botului"
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
                     },
@@ -2529,7 +2755,9 @@
                         "anonymousMode": "Pot trimite mesajele în mod anonim",
                         "minimumTimeDifference": "Timpul minim între avertismentele aceluiași membru",
                         "unlimitedFrequency": "Pot avertiza fără a aștepta timpul minim",
-                        "hideNotPresent": "Ascundeți membrii care nu mai sunt pe server"
+                        "hideNotPresent": "Ascundeți membrii care nu mai sunt pe server",
+                        "manageGuildImages": "Pot schimba imaginile serverului",
+                        "manageBotImages": "Pot schimba imaginile botului"
                     },
                     "prompts": {
                         "maxRegularTime": "Introduceți durata maximă, în minute, pentru membrii care nu o pot depăși",
@@ -2862,6 +3090,33 @@
                     "manage": "Gestionare",
                     "goToMessage": "Mergi la mesaj"
                 }
+            }
+        },
+        "images": {
+            "targets": {
+                "guildIcon": "Logoul serverului",
+                "guildBanner": "Bannerul serverului",
+                "inviteSplash": "Fundalul invitației",
+                "discoverySplash": "Fundalul Discovery",
+                "botAvatar": "Avatarul botului",
+                "botBanner": "Bannerul botului"
+            },
+            "sources": {
+                "manual": "activată manual",
+                "schedule": "programată",
+                "default": "implicită"
+            },
+            "pendingReasons": {
+                "missingPermissions": "botul are nevoie de permisiunea Gestionează serverul",
+                "missingBoost": "serverul nu are nivelul de boost-uri necesar",
+                "notDiscoverable": "serverul nu este în Discovery",
+                "error": "Discord nu a acceptat-o ultima dată și se va încerca din nou"
+            },
+            "loggingEmbed": {
+                "title": "Imagine schimbată",
+                "target": "Destinație",
+                "image": "Imagine",
+                "source": "Motiv"
             }
         }
     },

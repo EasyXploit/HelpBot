@@ -1125,6 +1125,231 @@
                         "description": "锁定将于 {{time}} 结束",
                         "measures": "措施"
                     }
+                },
+                "images": {
+                    "appData": {
+                        "name": "图片",
+                        "description": "更换服务器和机器人的图片，并按日期安排",
+                        "options": {
+                            "upload": {
+                                "name": "上传",
+                                "description": "为某个位置上传图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "name": {
+                                        "name": "名称",
+                                        "description": "用于识别图片的名称"
+                                    },
+                                    "file": {
+                                        "name": "文件",
+                                        "description": "PNG、JPG、GIF 或 WebP 图片，最大 10 MB"
+                                    }
+                                }
+                            },
+                            "list": {
+                                "name": "查看",
+                                "description": "显示图片、当前使用的图片和已安排的日期",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    }
+                                }
+                            },
+                            "default": {
+                                "name": "默认",
+                                "description": "选择一年中其余时间使用的图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "图片",
+                                        "description": "要使用的图片"
+                                    }
+                                }
+                            },
+                            "schedule": {
+                                "name": "定时",
+                                "description": "每年在两个日期之间使用某张图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "图片",
+                                        "description": "要使用的图片"
+                                    },
+                                    "start": {
+                                        "name": "开始",
+                                        "description": "第一天，格式为 日/月"
+                                    },
+                                    "end": {
+                                        "name": "结束",
+                                        "description": "最后一天，格式为 日/月"
+                                    }
+                                }
+                            },
+                            "unschedule": {
+                                "name": "取消定时",
+                                "description": "删除一个日期范围",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "schedule": {
+                                        "name": "时间段",
+                                        "description": "要删除的日期范围"
+                                    }
+                                }
+                            },
+                            "activate": {
+                                "name": "启用",
+                                "description": "立即使用某张图片，优先于已安排的图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "图片",
+                                        "description": "要使用的图片"
+                                    },
+                                    "days": {
+                                        "name": "天数",
+                                        "description": "使用的天数（留空则一直使用，直到停用）"
+                                    }
+                                }
+                            },
+                            "deactivate": {
+                                "name": "停用",
+                                "description": "停止使用手动启用的图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    }
+                                }
+                            },
+                            "delete": {
+                                "name": "删除",
+                                "description": "删除一张图片",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "图片",
+                                        "description": "要使用的图片"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "unauthorized": "你无法更改这些图片",
+                    "invalidType": "文件必须是 PNG、JPG、GIF 或 WebP 图片",
+                    "tooBig": "图片不能超过 10 MB",
+                    "duplicatedName": "此位置已有同名图片",
+                    "downloadFailed": "无法下载该文件，请重试",
+                    "notAnimated": "此位置不接受动态图片",
+                    "uploaded": "图片 **{{name}}** 已为 **{{target}}** 保存。现在可以将其设为默认、安排日期或启用",
+                    "animatedLater": "服务器暂时无法播放动画，在达到所需的助力等级之前它会显示为静态",
+                    "imageNotFound": "此位置不存在该图片",
+                    "defaultSet": "**{{name}}** 现在是 **{{target}}** 的默认图片",
+                    "defaultCleared": "**{{target}}** 不再有默认图片，因此在已安排日期之外会保留当前图片",
+                    "invalidDay": "日期必须写成 日/月，例如 24/12",
+                    "tooManySchedules": "此位置已有 {{max}} 个日期范围",
+                    "scheduled": "**{{name}}** 将在每年 {{start}} 至 {{end}} 用于 **{{target}}**",
+                    "scheduleNotFound": "该日期范围不存在",
+                    "unscheduled": "日期范围已删除",
+                    "activated": "**{{name}}** 现在用于 **{{target}}**，直到你停用它",
+                    "activatedUntil": "**{{name}}** 现在用于 **{{target}}**，直到 {{until}}",
+                    "noneActivated": "此位置没有手动启用的图片",
+                    "deactivated": "**{{target}}** 重新使用已安排的图片或默认图片",
+                    "deleted": "图片 **{{name}}** 已删除",
+                    "pending": "将在可行时应用，因为{{reason}}",
+                    "noDefault": "无默认图片",
+                    "listEmbed": {
+                        "title": "服务器和机器人的图片",
+                        "current": "使用中",
+                        "unchanged": "无（保留当前图片）",
+                        "manual": "手动启用",
+                        "until": "直到",
+                        "default": "默认",
+                        "uploaded": "已上传",
+                        "none": "无"
+                    }
                 }
             },
             "messageCommands": {
@@ -1627,7 +1852,8 @@
                             "voiceMoves": "语音频道移动",
                             "raidDetected": "检测到账号潮",
                             "raidEnded": "账号潮已结束",
-                            "lockdownChanged": "服务器锁定"
+                            "lockdownChanged": "服务器锁定",
+                            "imageChanged": "服务器和机器人的图片"
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"
                     },
@@ -2529,7 +2755,9 @@
                         "anonymousMode": "可以匿名发送消息",
                         "minimumTimeDifference": "对同一成员两次警告之间的最短时间",
                         "unlimitedFrequency": "可以不等待最短时间就发出警告",
-                        "hideNotPresent": "隐藏已不在服务器中的成员"
+                        "hideNotPresent": "隐藏已不在服务器中的成员",
+                        "manageGuildImages": "可以更改服务器的图片",
+                        "manageBotImages": "可以更改机器人的图片"
                     },
                     "prompts": {
                         "maxRegularTime": "请输入不能超过最长时长的成员的最长时长（分钟）",
@@ -2862,6 +3090,33 @@
                     "manage": "管理",
                     "goToMessage": "前往消息"
                 }
+            }
+        },
+        "images": {
+            "targets": {
+                "guildIcon": "服务器图标",
+                "guildBanner": "服务器横幅",
+                "inviteSplash": "邀请背景",
+                "discoverySplash": "发现页背景",
+                "botAvatar": "机器人头像",
+                "botBanner": "机器人横幅"
+            },
+            "sources": {
+                "manual": "手动启用",
+                "schedule": "已安排",
+                "default": "默认"
+            },
+            "pendingReasons": {
+                "missingPermissions": "机器人需要“管理服务器”权限",
+                "missingBoost": "服务器没有所需的助力等级",
+                "notDiscoverable": "服务器不在发现页中",
+                "error": "Discord 上次没有接受，将再次尝试"
+            },
+            "loggingEmbed": {
+                "title": "图片已更换",
+                "target": "位置",
+                "image": "图片",
+                "source": "原因"
             }
         }
     },

@@ -22,7 +22,7 @@
   "homepage": "https://github.com/EasyXploit/HelpBot#readme",
   "dependencies": {
     "@sentry/node": "^7.29.0",
-    "@sentry/tracing": "^7.29.0",
+    "@sentry/tracing": "^7.120.4",
     "asciiart-logo": "^0.2.7",
     "bufferutil": "^4.2.0",
     "discord.js": "^13.17.1",

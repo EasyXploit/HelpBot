@@ -38,7 +38,7 @@
     "lodash": "^4.18.1",
     "md5": "^2.3.0",
     "migrate-mongo": "^14.0.7",
-    "mongoose": "^9.13.1",
+    "mongoose": "^9.13.2",
     "nanoid": "^6.0.2",
     "tar": "^8.0.4",
     "winston": "^3.19.0",

@@ -25,7 +25,7 @@
   "license": "MIT",
   "homepage": "https://github.com/EasyXploit/HelpBot#readme",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "dependencies": {
     "@inquirer/prompts": "^9.0.0",

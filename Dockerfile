@@ -1,5 +1,5 @@
 # Basa el Dockerfile en la imagen oficial de Node.js 24 con Debian Bookworm
-FROM node:24-bookworm-slim
+FROM node:25-bookworm-slim
 
 # Instala las herramientas de compilación para dependencias nativas y TMUX
 RUN apt-get update && apt-get install -y --no-install-recommends \

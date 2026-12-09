@@ -28,7 +28,7 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.8.1",
+    "@inquirer/prompts": "^9.0.0",
     "@sentry/node": "^11.23.0",
     "asciiart-logo": "^0.2.7",
     "bufferutil": "^4.2.0",

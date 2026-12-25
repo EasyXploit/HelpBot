@@ -48,10 +48,13 @@ export async function run(interaction, commandConfig, locale) {
         // Returns an error if the member cannot change the images of the chosen place
         if (target && !await canManage(interaction.member, target, commandConfig)) return await respond('error', `${locale.unauthorized}.`);
 
-        // Function to look for an image of the chosen place by its ID (the autocompletion gives the ID)
-        const findImage = async imageId => {
-            const image = imageId ? await client.functions.db.getData('image', imageId) : null;
-            return image && image.target === target ? image : null;
+        // Function to look for an image of the chosen place by its ID (the one the autocompletion gives), or by its name if it was written by hand
+        const findImage = async value => {
+            if (!value) return null;
+            const image = await client.functions.db.getData('image', value);
+            if (image && image.target === target) return image;
+            const imageByName = (await client.functions.images.listImages(target)).find(image => image.name.toLowerCase() === value.trim().toLowerCase());
+            return imageByName ? await client.functions.db.getData('image', imageByName.imageId) : null;
         };
 
         // Function to apply the changes, and to get the text that explains what happened in the place
@@ -264,7 +267,6 @@ export async function autocomplete(interaction, command, locale) {
         const choices = (await client.functions.images.listImages(target)).map(image => ({ name: client.functions.utils.truncate(`${image.name}${image.animated ? ' 🎞️' : ''}`, 100), value: image.imageId }));
         if (subcommand === 'default') choices.unshift({ name: `— ${locale.noDefault} —`, value: 'none' });
         await interaction.respond(choices.filter(choice => choice.name.toLowerCase().includes(written)).slice(0, 25));
-
     } catch (error) {
 
         // Executes the error handler

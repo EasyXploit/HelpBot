@@ -12,14 +12,14 @@ async function canManage(member, target, commandConfig) {
     return await client.functions.utils.checkAuthorization(member, { guildOwner: true, botManagers: true, bypassIds: list });
 };
 
-// Function to turn a day written as "DD/MM" into "MM-DD", which returns null if it is not a valid day
+// Function to turn a day written as "DD/MM" into "MM-DD", which returns the error instead if it is not written like that ("format") or the day does not exist ("nonexistent")
 function parseDay(text) {
     const match = /^\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*$/.exec(text || '');
-    if (!match) return null;
+    if (!match) return { error: 'format' };
     const day = parseInt(match[1]), month = parseInt(match[2]);
     const date = new Date(2000, month - 1, day);
-    if (date.getMonth() !== month - 1 || date.getDate() !== day) return null;
-    return `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    if (date.getMonth() !== month - 1 || date.getDate() !== day) return { error: 'nonexistent' };
+    return { day: `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}` };
 };
 
 // Function to show a day stored as "MM-DD" as "DD/MM"
@@ -117,12 +117,21 @@ export async function run(interaction, commandConfig, locale) {
             // If a range of dates has to be added
             case 'schedule': {
 
-                // Stores the image and the days, and returns an error if any is not valid
+                // Stores the image, and returns an error if it does not exist
                 const image = await findImage(interaction.options.getString(optionNames.image));
                 if (!image) return await respond('error', `${locale.imageNotFound}.`);
-                const start = parseDay(interaction.options.getString(optionNames.start));
-                const end = parseDay(interaction.options.getString(optionNames.end));
-                if (!start || !end) return await respond('error', `${locale.invalidDay}.`);
+
+                // Stores the days, and returns an error that says what is wrong in each one that is not valid
+                const days = {};
+                const dayErrors = [];
+                for (const key of ['start', 'end']) {
+                    const value = interaction.options.getString(optionNames[key]);
+                    const parsed = parseDay(value);
+                    if (parsed.error) dayErrors.push(`${await client.functions.utils.parseLocale(parsed.error === 'format' ? locale.invalidDayFormat : locale.nonexistentDay, { option: locale.appData.options.schedule.options[key].name, value: value })}.`);
+                    else days[key] = parsed.day;
+                };
+                if (dayErrors.length > 0) return await respond('error', dayErrors.join('\n'));
+                const { start, end } = days;
 
                 // Returns an error if the place already has the maximum of ranges
                 const schedules = await client.functions.db.getConfig(`images.${target}.schedules`) || [];

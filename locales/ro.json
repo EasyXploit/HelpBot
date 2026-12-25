@@ -1437,6 +1437,7 @@
                     "deleted": "Imaginea **{{name}}** a fost ștearsă",
                     "pending": "Va fi aplicată când va fi posibil, deoarece {{reason}}",
                     "noDefault": "Fără imagine implicită",
+                    "animated": "animată",
                     "listEmbed": {
                         "title": "Imaginile serverului și ale botului",
                         "current": "Folosită",

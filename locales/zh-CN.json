@@ -1437,6 +1437,7 @@
                     "deleted": "图片 **{{name}}** 已删除",
                     "pending": "将在可行时应用，因为{{reason}}",
                     "noDefault": "无默认图片",
+                    "animated": "动图",
                     "listEmbed": {
                         "title": "服务器和机器人的图片",
                         "current": "使用中",

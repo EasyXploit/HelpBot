@@ -1437,6 +1437,7 @@
                     "deleted": "Se ha borrado la imagen **{{name}}**",
                     "pending": "Se aplicará en cuanto sea posible, ya que {{reason}}",
                     "noDefault": "Sin imagen predeterminada",
+                    "animated": "animada",
                     "listEmbed": {
                         "title": "Imágenes del servidor y del bot",
                         "current": "En uso",

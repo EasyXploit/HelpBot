@@ -225,7 +225,7 @@ export async function run(interaction, commandConfig, locale) {
                     if (targetConfig.manualImageId) lines.push(`**${locale.listEmbed.manual}:** ${nameOf(targetConfig.manualImageId)}${targetConfig.manualUntilTimestamp ? ` (${locale.listEmbed.until} <t:${Math.round(targetConfig.manualUntilTimestamp / 1000)}:d>)` : ''}`);
                     lines.push(`**${locale.listEmbed.default}:** ${targetConfig.defaultImageId ? nameOf(targetConfig.defaultImageId) : locale.listEmbed.none}`);
                     for (const schedule of targetConfig.schedules || []) lines.push(`📅 ${showDay(schedule.start)} – ${showDay(schedule.end)}: ${nameOf(schedule.imageId)}`);
-                    const uploaded = images.filter(image => image.target === key).map(image => `${image.name}${image.animated ? ' 🎞️' : ''}`);
+                    const uploaded = images.filter(image => image.target === key).map(image => `${image.name}${image.animated ? ` (${locale.animated})` : ''}`);
                     lines.push(`**${locale.listEmbed.uploaded}:** ${uploaded.length > 0 ? uploaded.join(', ') : locale.listEmbed.none}`);
                     embed.addFields({ name: sharedLocale.targets[key], value: client.functions.utils.truncate(lines.join('\n'), 1024) });
                 };
@@ -264,7 +264,7 @@ export async function autocomplete(interaction, command, locale) {
         };
 
         // Suggests the images of the place (and the option to have no default image, when it is chosen)
-        const choices = (await client.functions.images.listImages(target)).map(image => ({ name: client.functions.utils.truncate(`${image.name}${image.animated ? ' 🎞️' : ''}`, 100), value: image.imageId }));
+        const choices = (await client.functions.images.listImages(target)).map(image => ({ name: client.functions.utils.truncate(`${image.name}${image.animated ? ` (${locale.animated})` : ''}`, 100), value: image.imageId }));
         if (subcommand === 'default') choices.unshift({ name: `— ${locale.noDefault} —`, value: 'none' });
         await interaction.respond(choices.filter(choice => choice.name.toLowerCase().includes(written)).slice(0, 25));
     } catch (error) {

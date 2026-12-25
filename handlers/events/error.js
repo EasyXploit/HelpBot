@@ -1,9 +1,13 @@
+// Imports the function to identify the errors that do not depend on the bot
+import { getExternalReason } from '../../lib/managers/externalError.js';
+
 // Exports the event management function
-export default (error, locale) => {
+export default async (error, locale) => {
 
-    // Shows a notice in the console if it is a closed connection error
-    if (error.message.includes('ECONNRESET')) return logger.error('The connection to Discord was closed unexpectedly');
+    // Manages as a warning the errors that do not depend on the bot (like a closed connection to Discord)
+    const reason = getExternalReason(error);
+    if (reason) return client.functions.managers.externalError(error, reason, 'The client found an error that does not depend on the bot');
 
-    // Shows a notice in the console
-    logger.error(error.stack);
+    // Manages the rest of errors as errors of the bot
+    await client.functions.managers.eventError(error, 'error');
 };

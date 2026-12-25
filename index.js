@@ -21,6 +21,9 @@ import { loadLogger, loadLocales, splashLogo, loadErrorTracker, loadDatabase, lo
 // Imports the function to shut down the bot gracefully
 import shutdown from './lib/utils/shutdown.js';
 
+// Imports the functions to manage the errors that do not depend on the bot
+import manageExternalError, { getExternalReason } from './lib/managers/externalError.js';
+
 // Imports the function to obtain the path of the local configuration file
 import configFile from './lib/utils/configFile.js';
 
@@ -77,8 +80,15 @@ process.on('unhandledRejection', error => {
     // Omits certain errors that are not expected to be handled
     if (error.toString().includes('Prompt was canceled')) return;
 
+    // Manages as a warning the errors that do not depend on the bot (like the timeouts of the Discord API)
+    const reason = getExternalReason(error);
+    if (reason) return manageExternalError(error, reason, 'A promise was rejected by an error that does not depend on the bot');
+
     // Sends an error message to the console
-    logger.error(`Unhandled rejected promise: ${error.stack}`);
+    logger.error(`Unhandled rejected promise: ${error?.stack ?? error}`);
+
+    // Sends the exception to the remote error handler
+    require('@sentry/node').captureException(error);
 });
 
 // Shuts down the bot gracefully when the process is stopped (when stopping or updating the container, or with Ctrl+C)

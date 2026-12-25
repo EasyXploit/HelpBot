@@ -3275,7 +3275,7 @@
                 "missingBoost": "serverul nu are nivelul de boost-uri necesar",
                 "notDiscoverable": "serverul nu este în Discovery",
                 "error": "Discord nu a acceptat-o ultima dată și se va încerca din nou",
-                "rateLimited": "Discord nu permite schimbarea acestei imagini atât de des"
+                "rateLimited": "se așteaptă ca Discord să o accepte"
             },
             "loggingEmbed": {
                 "title": "Imagine schimbată",

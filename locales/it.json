@@ -3275,7 +3275,7 @@
                 "missingBoost": "il server non ha il livello di potenziamenti necessario",
                 "notDiscoverable": "il server non è in Discovery",
                 "error": "Discord non l'ha accettata l'ultima volta, e si riproverà",
-                "rateLimited": "Discord non permette di cambiare questa immagine così spesso"
+                "rateLimited": "è in attesa che Discord la accetti"
             },
             "loggingEmbed": {
                 "title": "Immagine cambiata",

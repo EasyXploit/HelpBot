@@ -3279,7 +3279,12 @@
                 "title": "Imagen cambiada",
                 "target": "Destino",
                 "image": "Imagen",
-                "source": "Motivo"
+                "source": "Motivo",
+                "reasons": {
+                    "manual": "Se ha activado a mano",
+                    "schedule": "Está programada para estas fechas",
+                    "default": "Es la imagen predeterminada"
+                }
             }
         }
     },

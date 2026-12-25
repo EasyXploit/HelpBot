@@ -3279,7 +3279,12 @@
                 "title": "Image changed",
                 "target": "Place",
                 "image": "Image",
-                "source": "Reason"
+                "source": "Reason",
+                "reasons": {
+                    "manual": "It was activated by hand",
+                    "schedule": "It is scheduled for these dates",
+                    "default": "It is the default image"
+                }
             }
         }
     },

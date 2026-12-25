@@ -3279,7 +3279,12 @@
                 "title": "图片已更换",
                 "target": "位置",
                 "image": "图片",
-                "source": "原因"
+                "source": "原因",
+                "reasons": {
+                    "manual": "已手动启用",
+                    "schedule": "已安排在这些日期使用",
+                    "default": "这是默认图片"
+                }
             }
         }
     },

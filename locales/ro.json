@@ -3279,7 +3279,12 @@
                 "title": "Imagine schimbată",
                 "target": "Destinație",
                 "image": "Imagine",
-                "source": "Motiv"
+                "source": "Motiv",
+                "reasons": {
+                    "manual": "A fost activată manual",
+                    "schedule": "Este programată pentru aceste date",
+                    "default": "Este imaginea implicită"
+                }
             }
         }
     },

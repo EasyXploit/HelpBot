@@ -3274,7 +3274,8 @@
                 "missingPermissions": "机器人需要“管理服务器”权限",
                 "missingBoost": "服务器没有所需的助力等级",
                 "notDiscoverable": "服务器不在发现页中",
-                "error": "Discord 上次没有接受，将再次尝试"
+                "error": "Discord 上次没有接受，将再次尝试",
+                "rateLimited": "Discord 不允许如此频繁地更改此图片"
             },
             "loggingEmbed": {
                 "title": "图片已更换",

@@ -3274,7 +3274,8 @@
                 "missingPermissions": "il bot ha bisogno del permesso Gestire il server",
                 "missingBoost": "il server non ha il livello di potenziamenti necessario",
                 "notDiscoverable": "il server non è in Discovery",
-                "error": "Discord non l'ha accettata l'ultima volta, e si riproverà"
+                "error": "Discord non l'ha accettata l'ultima volta, e si riproverà",
+                "rateLimited": "Discord non permette di cambiare questa immagine così spesso"
             },
             "loggingEmbed": {
                 "title": "Immagine cambiata",

@@ -40,10 +40,7 @@ export async function run(interaction, commandConfig, locale) {
         const sharedLocale = client.locale.lib.images;
 
         // Functions to respond with an error or a confirmation (the response is already deferred)
-        const respond = async (kind, text) => interaction.editReply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig(kind === 'error' ? 'colors.error' : 'colors.correct')}`)
-            .setDescription(`${kind === 'error' ? client.customEmojis.redTick : client.customEmojis.greenTick} ${text}`)
-        ]});
+        const respond = async (kind, text) => interaction.editReply({ embeds: [ await client.functions.utils.statusEmbed(kind, text, locale.statusTitles[subcommand][kind === 'error' ? 'failed' : 'done']) ] });
 
         // Responds privately, as some actions can take a moment
         await interaction.deferReply({ flags: discord.MessageFlags.Ephemeral });
@@ -61,7 +58,7 @@ export async function run(interaction, commandConfig, locale) {
         const syncAndDescribe = async () => {
             await client.functions.images.sync({ targets: [target] });
             const targetConfig = await client.functions.db.getConfig(`images.${target}`);
-            return targetConfig.pendingReason ? `\n${await client.functions.utils.parseLocale(locale.pending, { reason: sharedLocale.pendingReasons[targetConfig.pendingReason] })}.` : '';
+            return targetConfig.pendingReason ? `\n\n${await client.functions.utils.parseLocale(locale.pending, { reason: sharedLocale.pendingReasons[targetConfig.pendingReason] })}.` : '';
         };
 
         switch (subcommand) {
@@ -96,7 +93,7 @@ export async function run(interaction, commandConfig, locale) {
 
                 // Responds, warning if the server cannot animate it yet
                 let text = `${await client.functions.utils.parseLocale(locale.uploaded, { name: name, target: sharedLocale.targets[target] })}.`;
-                if (animated && TARGETS[target].animatedFeature && !client.baseGuild.features.includes(TARGETS[target].animatedFeature)) text += `\n${locale.animatedLater}.`;
+                if (animated && TARGETS[target].animatedFeature && !client.baseGuild.features.includes(TARGETS[target].animatedFeature)) text += `\n\n${locale.animatedLater}.`;
                 return await respond('correct', text);
             };
 

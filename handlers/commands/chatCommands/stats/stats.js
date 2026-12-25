@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const member = await client.functions.utils.fetch('member', interaction.options.get(locale.appData.options.user.name)?.value ?? interaction.member.id);
 
         // If  not found, returns an error
-        if (!member) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.unknownMember}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.unknownMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Stores the member's profile, or one with empty statistics if the member does not have one yet (until they send messages or join a voice channel)
         const memberProfile = await client.functions.db.getData('profile', member.id) || { stats: { experience: 0, level: 0, aproxVoiceTime: 0, messagesCount: 0 } };

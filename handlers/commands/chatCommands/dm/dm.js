@@ -6,16 +6,10 @@ export async function run(interaction, commandConfig, locale) {
         const member = await client.functions.utils.fetch('member', interaction.options.get(locale.appData.options.user.name).value);
 
         // Returns an error if the member was not found
-        if (!member) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.unknownMember}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.unknownMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Returns an error if the member is a bot
-        if (member.user.bot) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the selected mode and type
         const mode = interaction.options.get(locale.appData.options.mode.name).value;
@@ -28,10 +22,7 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.anonymousMode});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.unauthorized, { interactionAuthor: interaction.user })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.unauthorized, { interactionAuthor: interaction.user })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Stores an authorship string (in case it was necessary)
@@ -155,10 +146,7 @@ export async function run(interaction, commandConfig, locale) {
             );
 
             // Sends a confirmation message
-            await bodyMessageModalInteraction.editReply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
-                .setDescription(`${client.customEmojis.greenTick} ${locale.notificationEmbed}`)
-            ]});
+            await bodyMessageModalInteraction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${locale.notificationEmbed}`, locale.statusTitles.done) ]});
 
         } catch (error) {
 
@@ -169,10 +157,7 @@ export async function run(interaction, commandConfig, locale) {
                 logger.warn(`The bot was unable to deliver a custom DM message to @${member.user.username} (${member.id}) due to an API restriction`);
     
                 // Shows an error to the user who tried to send the message
-                return await bodyMessageModalInteraction.editReply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.cantReceiveDms, { botUser: client.user })}.`)
-                ]});
+                return await bodyMessageModalInteraction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.cantReceiveDms, { botUser: client.user })}.`, locale.statusTitles.failed) ]});
             };
 
             // Throws the rest of errors, so the error handler logs them

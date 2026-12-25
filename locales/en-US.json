@@ -58,6 +58,9 @@
                 "newButon": {
                     "disable": "Disable notifications",
                     "enable": "Reactivate notifications"
+                },
+                "statusTitles": {
+                    "failed": "Could not change the notifications"
                 }
             },
             "report": {
@@ -100,7 +103,14 @@
                     "fieldTitle": "Question",
                     "fieldPlaceholder": "Write the question that the reporters will receive"
                 },
-                "infoRequested": "The question has been sent to {{count}} reporters"
+                "infoRequested": "The question has been sent to {{count}} reporters",
+                "statusTitles": {
+                    "failed": "Could not manage the report",
+                    "unavailable": "Report not available",
+                    "messageSent": "Message sent",
+                    "messageNotSent": "Could not send the message",
+                    "sanctionApplied": "Sanction applied"
+                }
             },
             "reportInfo": {
                 "notNeeded": "This report has already been closed, so no more information is needed",
@@ -112,7 +122,11 @@
                 },
                 "answerSent": "Thank you! Your answer has been sent to the moderation team",
                 "newInfoTitle": "New information for the report {{reportId}}",
-                "answeredBy": "Answered by {{userTag}}"
+                "answeredBy": "Answered by {{userTag}}",
+                "statusTitles": {
+                    "failed": "Could not send the answer",
+                    "done": "Answer sent"
+                }
             },
             "antiRaid": {
                 "notFound": "This wave or lockdown no longer exists",
@@ -134,6 +148,10 @@
                     "ban": "{{count}} accounts have been banned",
                     "kick": "{{count}} accounts have been kicked",
                     "failed": "{{count}} could not be removed, as they are bots or are above you or the bot"
+                },
+                "statusTitles": {
+                    "failed": "Could not manage the incident",
+                    "removed": "Accounts removed"
                 }
             }
         },
@@ -201,6 +219,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{userTag}}** got banned due to __{{reason}}__",
                         "withoutReason": "**{{userTag}}** got banned"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not ban the user",
+                        "done": "User banned"
                     }
                 },
                 "dm": {
@@ -249,7 +271,11 @@
                         "content": "Content"
                     },
                     "notificationEmbed": "Message sent!",
-                    "cantReceiveDms": "This member does not accept direct messages from {{botUser}}"
+                    "cantReceiveDms": "This member does not accept direct messages from {{botUser}}",
+                    "statusTitles": {
+                        "failed": "Could not send the message",
+                        "done": "Message sent"
+                    }
                 },
                 "edit": {
                     "appData": {
@@ -282,6 +308,9 @@
                     "correctEmbed": {
                         "title": "Operation completed",
                         "description": "The message has been edited successfully"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not edit the message"
                     }
                 },
                 "infractions": {
@@ -311,6 +340,9 @@
                         "list": "List of infractions",
                         "noList": "None",
                         "page": "Page {{actualPage}} of {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the infractions"
                     }
                 },
                 "invitation": {
@@ -323,6 +355,9 @@
                     "resultEmbed": {
                         "author": "Permanent invite",
                         "footer": "This link never expires and has unlimited uses"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not get the invitation"
                     }
                 },
                 "kick": {
@@ -355,6 +390,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** has been kicked due to __{{reason}}__",
                         "withoutReason": "**{{memberTag}}** has been kicked"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not kick the member",
+                        "done": "Member kicked"
                     }
                 },
                 "leaderboard": {
@@ -394,6 +433,9 @@
                             "level": "lvl"
                         },
                         "footer": "Page {{actualPage}} of {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the leaderboard"
                     }
                 },
                 "timeout": {
@@ -442,6 +484,10 @@
                         "withoutReason": "**{{memberTag}}** has been timeouted",
                         "modifiedWithReason": "The timeout of **{{memberTag}}** has been modified due to __{{reason}}__",
                         "modifiedWithoutReason": "The timeout of **{{memberTag}}** has been modified"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not time out the member",
+                        "done": "Member timed out"
                     }
                 },
                 "notifications": {
@@ -473,7 +519,11 @@
                     "publicEnabled": "You will now receive level-up notifications for text messages",
                     "publicDisabled": "You will no longer receive level-up notifications for text messages",
                     "privateEnabled": "You will now receive level-up notifications for voice time",
-                    "privateDisabled": "You will no longer receive level-up notifications for voice time"
+                    "privateDisabled": "You will no longer receive level-up notifications for voice time",
+                    "statusTitles": {
+                        "failed": "Could not change the notifications",
+                        "done": "Notifications changed"
+                    }
                 },
                 "ping": {
                     "appData": {
@@ -508,7 +558,7 @@
                     },
                     "durationEmbed": {
                         "title": "Duration",
-                        "description": "Provide a duration. For example: `1d 2h 3m 4s`.\nEnter `-` for no end"
+                        "description": "Provide a duration. For example: `1d 2h 3m 4s`.\n\nEnter `-` for no end"
                     },
                     "invalidDuration": "You must provide a unit of time measurement. For example: `5d 10h 2m`",
                     "firstFieldEmbed": {
@@ -530,6 +580,10 @@
                         "channel": "Channel",
                         "expiration": "Expiration",
                         "noExpiration": "Does not expire"
+                    },
+                    "statusTitles": {
+                        "endFailed": "Could not end the poll",
+                        "createFailed": "Could not create the poll"
                     }
                 },
                 "purge": {
@@ -562,6 +616,9 @@
                     "loggingEmbed": {
                         "title": "Logging - [MESSAGE PURGE]",
                         "description": "{{authorTag}} deleted {{deletedCount}} messages from channel {{channel}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not delete the messages"
                     }
                 },
                 "report": {
@@ -596,7 +653,10 @@
                             }
                         }
                     },
-                    "notAuthorized": "You are not allowed to handle the reports"
+                    "notAuthorized": "You are not allowed to handle the reports",
+                    "statusTitles": {
+                        "failed": "Could not show the reports"
+                    }
                 },
                 "rmwarn": {
                     "appData": {
@@ -671,6 +731,9 @@
                         "systemModerator": "System",
                         "unknownModerator": "Unknown",
                         "allWarns": "All the warnings"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not remove the warnings"
                     }
                 },
                 "roleinfo": {
@@ -702,6 +765,9 @@
                         "integration": "Integration",
                         "isIntegration": "Yes",
                         "isntIntegration": "No"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the role"
                     }
                 },
                 "send": {
@@ -730,7 +796,11 @@
                         "fieldTitle": "Message body",
                         "fieldPlaceholder": "Write a body for the message"
                     },
-                    "correct": "Done!"
+                    "correct": "Done!",
+                    "statusTitles": {
+                        "failed": "Could not send the message",
+                        "done": "Message sent"
+                    }
                 },
                 "serverinfo": {
                     "appData": {
@@ -828,6 +898,9 @@
                     "enabledNotificationEmbed": {
                         "title": "Operation completed",
                         "description": "Slow mode has been activated with a delay of `{{seconds}}s`"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not change the slow mode"
                     }
                 },
                 "stats": {
@@ -856,6 +929,9 @@
                         "nextRewards": "Next Rewards",
                         "level": "lvl",
                         "noNextRewards": "Cannot earn rewards"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the statistics"
                     }
                 },
                 "unban": {
@@ -892,6 +968,9 @@
                     "notificationEmbed": {
                         "title": "Operation completed",
                         "description": "Member **{{userTag}}** has been unbanned"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not unban the user"
                     }
                 },
                 "untimeout": {
@@ -924,6 +1003,9 @@
                     "notificationEmbed": {
                         "title": "Operation completed",
                         "description": "The member **{{member}}** has been un-timeouted"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not remove the timeout"
                     }
                 },
                 "userinfo": {
@@ -963,6 +1045,9 @@
                         "isntVerified": "Verification pending",
                         "actualSanction": "Current sanction",
                         "noSanction": "None"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the member"
                     }
                 },
                 "warn": {
@@ -984,7 +1069,10 @@
                     "noBots": "You cannot warn a bot",
                     "guildOwner": "You cannot warn the owner of the server",
                     "badHierarchy": "You cannot warn a member with a role equal to or higher than yours",
-                    "cooldown": "You have to wait before you can put a new warning on {{member}}"
+                    "cooldown": "You have to wait before you can put a new warning on {{member}}",
+                    "statusTitles": {
+                        "failed": "Could not warn the member"
+                    }
                 },
                 "xp": {
                     "appData": {
@@ -1076,18 +1164,22 @@
                     "privateEmbed": {
                         "reset": {
                             "author": "Your experience points have been RESET",
-                            "description": "**{{moderatorTag}}** has removed all your XP.\nYou now have `0` XP"
+                            "description": "**{{moderatorTag}}** has removed all your XP.\n\nYou now have `0` XP"
                         },
                         "increased": {
                             "author": "You have RECEIVED experience points",
-                            "description": "**{{moderatorTag}}** has given you `{{givenExp}}` XP.\nYou now have `{{newXP}}` XP"
+                            "description": "**{{moderatorTag}}** has given you `{{givenExp}}` XP.\n\nYou now have `{{newXP}}` XP"
                         },
                         "decreased": {
                             "author": "You have LOST experience points",
-                            "description": "**{{moderatorTag}}** has removed `{{removedXP}}` XP from you.\nYou now have `{{newXP}}` XP"
+                            "description": "**{{moderatorTag}}** has removed `{{removedXP}}` XP from you.\n\nYou now have `{{newXP}}` XP"
                         }
                     },
-                    "notificationEmbed": "The experience points amount of **{{memberTag}}** has changed"
+                    "notificationEmbed": "The experience points amount of **{{memberTag}}** has changed",
+                    "statusTitles": {
+                        "failed": "Could not change the XP",
+                        "done": "XP changed"
+                    }
                 },
                 "lockdown": {
                     "appData": {
@@ -1124,6 +1216,11 @@
                         "title": "Server locked down",
                         "description": "The lockdown ends {{time}}",
                         "measures": "Measures"
+                    },
+                    "statusTitles": {
+                        "startFailed": "Could not lock down the server",
+                        "endFailed": "Could not end the lockdown",
+                        "ended": "Lockdown ended"
                     }
                 },
                 "images": {
@@ -1349,6 +1446,39 @@
                         "default": "Default",
                         "uploaded": "Uploaded",
                         "none": "None"
+                    },
+                    "statusTitles": {
+                        "upload": {
+                            "done": "Image uploaded",
+                            "failed": "Could not upload the image"
+                        },
+                        "list": {
+                            "failed": "Could not show the images"
+                        },
+                        "default": {
+                            "done": "Default image changed",
+                            "failed": "Could not change the default image"
+                        },
+                        "schedule": {
+                            "done": "Image scheduled",
+                            "failed": "Could not schedule the image"
+                        },
+                        "unschedule": {
+                            "done": "Date range deleted",
+                            "failed": "Could not delete the date range"
+                        },
+                        "activate": {
+                            "done": "Image activated",
+                            "failed": "Could not activate the image"
+                        },
+                        "deactivate": {
+                            "done": "Image deactivated",
+                            "failed": "Could not deactivate the image"
+                        },
+                        "delete": {
+                            "done": "Image deleted",
+                            "failed": "Could not delete the image"
+                        }
                     }
                 }
             },
@@ -1363,6 +1493,9 @@
                         "title": "Report a member's message",
                         "fieldTitle": "Reason for the report",
                         "fieldPlaceholder": "What is your report?"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not report the message"
                     }
                 },
                 "removeAndWarn": {
@@ -1380,7 +1513,11 @@
                         "fieldTitle": "Reason for the warning",
                         "fieldPlaceholder": "Write a reason for the warning"
                     },
-                    "correct": "The member has been warned"
+                    "correct": "The member has been warned",
+                    "statusTitles": {
+                        "failed": "Could not delete the message and warn",
+                        "done": "Message deleted and member warned"
+                    }
                 }
             },
             "userCommands": {
@@ -1394,6 +1531,9 @@
                         "title": "Report a member",
                         "fieldTitle": "Reason for the report",
                         "fieldPlaceholder": "What is your report?"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not report the member"
                     }
                 },
                 "warn": {
@@ -1410,6 +1550,9 @@
                         "title": "Warn a member",
                         "fieldTitle": "Reason for the warning",
                         "fieldPlaceholder": "Write a reason for the warning"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not warn the member"
                     }
                 }
             }
@@ -1535,7 +1678,10 @@
                 "disabledManualModeration": "The manual moderation is disabled, so `{{commandName}}` can not be used",
                 "disabledExperienceSystem": "The experience system is disabled, so `{{commandName}}` can not be used",
                 "missingChannelPermissions": "The bot needs the following permissions on this channel to use this command: `{{missingPermissions}}`",
-                "missingGuildPermissions": "The bot needs the following permissions on the server to use this command: `{{missingPermissions}}`"
+                "missingGuildPermissions": "The bot needs the following permissions on the server to use this command: `{{missingPermissions}}`",
+                "statusTitles": {
+                    "unavailable": "Command not available"
+                }
             },
             "messageCreate": {
                 "filteredDm": "via DM"
@@ -1620,7 +1766,10 @@
         },
         "managers": {
             "buttonNavigation": {
-                "cantUseNavigation": "You cannot control a menu invoked by another member"
+                "cantUseNavigation": "You cannot control a menu invoked by another member",
+                "statusTitles": {
+                    "failed": "Could not use the navigation"
+                }
             },
             "interactionError": {
                 "notificationEmbed": {
@@ -2820,6 +2969,12 @@
                         "channel": "Channel",
                         "infractions": "Infractions"
                     }
+                },
+                "statusTitles": {
+                    "timedOut": "Member timed out",
+                    "kicked": "Member kicked",
+                    "banned": "Member banned",
+                    "warned": "Member warned"
                 }
             },
             "checkUsername": {
@@ -2878,14 +3033,21 @@
                 "featureDisabled": "This feature is not available at this time.\nPlease try again later",
                 "alreadyReported": "You have already reported this message",
                 "limitReached": "You have reached the limit of reports. You will be able to report again {{time}}",
-                "sameMemberCooldown": "You have already reported this member recently. You will be able to report it again {{time}}"
+                "sameMemberCooldown": "You have already reported this member recently. You will be able to report it again {{time}}",
+                "statusTitles": {
+                    "failed": "Could not send the report"
+                }
             },
             "autoModerate": {
                 "reason": "Automatic moderation: reported by {{count}} members"
             },
             "sendReport": {
                 "correct": "The report has been sent",
-                "temporaryError": "This feature is not available at this time.\nPlease try again later"
+                "temporaryError": "This feature is not available at this time.\nPlease try again later",
+                "statusTitles": {
+                    "failed": "Could not send the report",
+                    "done": "Report sent"
+                }
             },
             "renderReport": {
                 "title": "Report",

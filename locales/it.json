@@ -58,6 +58,9 @@
                 "newButon": {
                     "disable": "Disattivare notificazioni",
                     "enable": "Riattivare notificazioni"
+                },
+                "statusTitles": {
+                    "failed": "Impossibile modificare le notifiche"
                 }
             },
             "report": {
@@ -100,7 +103,14 @@
                     "fieldTitle": "Domanda",
                     "fieldPlaceholder": "Scrivi la domanda che riceveranno i segnalatori"
                 },
-                "infoRequested": "La domanda è stata inviata a {{count}} segnalatori"
+                "infoRequested": "La domanda è stata inviata a {{count}} segnalatori",
+                "statusTitles": {
+                    "failed": "Impossibile gestire la segnalazione",
+                    "unavailable": "Segnalazione non disponibile",
+                    "messageSent": "Messaggio inviato",
+                    "messageNotSent": "Impossibile inviare il messaggio",
+                    "sanctionApplied": "Sanzione applicata"
+                }
             },
             "reportInfo": {
                 "notNeeded": "Questa segnalazione è già stata chiusa, quindi non servono altre informazioni",
@@ -112,7 +122,11 @@
                 },
                 "answerSent": "Grazie! La tua risposta è stata inviata al team di moderazione",
                 "newInfoTitle": "Nuove informazioni per la segnalazione {{reportId}}",
-                "answeredBy": "Risposta di {{userTag}}"
+                "answeredBy": "Risposta di {{userTag}}",
+                "statusTitles": {
+                    "failed": "Impossibile inviare la risposta",
+                    "done": "Risposta inviata"
+                }
             },
             "antiRaid": {
                 "notFound": "Quest'ondata o blocco non esiste più",
@@ -134,6 +148,10 @@
                     "ban": "{{count}} account sono stati bannati",
                     "kick": "{{count}} account sono stati espulsi",
                     "failed": "{{count}} non sono stati rimossi, perché sono bot o sono sopra di te o del bot"
+                },
+                "statusTitles": {
+                    "failed": "Impossibile gestire l'incidente",
+                    "removed": "Account rimossi"
                 }
             }
         },
@@ -201,6 +219,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{userTag}}** è stato bannato con il motivo __{{reason}}__",
                         "withoutReason": "**{{userTag}}** è stato bannato"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile bannare l'utente",
+                        "done": "Utente bannato"
                     }
                 },
                 "dm": {
@@ -249,7 +271,11 @@
                         "content": "Contenuto"
                     },
                     "notificationEmbed": "Messaggio Inviato!",
-                    "cantReceiveDms": "Questo membro non accetta messaggi diretti da {{botUser}}"
+                    "cantReceiveDms": "Questo membro non accetta messaggi diretti da {{botUser}}",
+                    "statusTitles": {
+                        "failed": "Impossibile inviare il messaggio",
+                        "done": "Messaggio inviato"
+                    }
                 },
                 "edit": {
                     "appData": {
@@ -282,6 +308,9 @@
                     "correctEmbed": {
                         "title": "Operazione completata",
                         "description": "Il messggio è stato modificato correttamente"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile modificare il messaggio"
                     }
                 },
                 "infractions": {
@@ -311,6 +340,9 @@
                         "list": "Lista d'infrazioni",
                         "noList": "Nessuna",
                         "page": "Pagina {{actualPage}} di {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare le infrazioni"
                     }
                 },
                 "invitation": {
@@ -323,6 +355,9 @@
                     "resultEmbed": {
                         "author": "Invito permanente",
                         "footer": "Questo link non scade mai e ha utilizzi illimitati"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile ottenere l'invito"
                     }
                 },
                 "kick": {
@@ -355,6 +390,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** è stato espulso dovuto a __{{reason}}__",
                         "withoutReason": "**{{memberTag}}** è stato espulso"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile espellere il membro",
+                        "done": "Membro espulso"
                     }
                 },
                 "leaderboard": {
@@ -394,6 +433,9 @@
                             "level": "liv"
                         },
                         "footer": "Pagina {{actualPage}} de {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare la classifica"
                     }
                 },
                 "timeout": {
@@ -442,6 +484,10 @@
                         "withoutReason": "**{{memberTag}}** è stato silenziato",
                         "modifiedWithReason": "Il silenziamento di **{{memberTag}}** è stato modificato dovuto a __{{reason}}__",
                         "modifiedWithoutReason": "Il silenziamento di **{{memberTag}}** è stato modificato"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile silenziare il membro",
+                        "done": "Membro silenziato"
                     }
                 },
                 "notifications": {
@@ -473,7 +519,11 @@
                     "publicEnabled": "Ora riceverai le notificazioni per aumento di livello via messaggio di testo",
                     "publicDisabled": "E non riceverai più le notificazioni per aumento di livello via messaggio di testo",
                     "privateEnabled": "Ora riceverai le notificazioni per aumento di livello via tempo di voce",
-                    "privateDisabled": "E non riceverai più notificazioni per aumento di livello via tempo di voce"
+                    "privateDisabled": "E non riceverai più notificazioni per aumento di livello via tempo di voce",
+                    "statusTitles": {
+                        "failed": "Impossibile modificare le notifiche",
+                        "done": "Notifiche modificate"
+                    }
                 },
                 "ping": {
                     "appData": {
@@ -508,7 +558,7 @@
                     },
                     "durationEmbed": {
                         "title": "Durazione",
-                        "description": "Indica una durata. Per esempio: `1d 2h 3m 4s`.\nScrivi `-` per non impostare una fine"
+                        "description": "Indica una durata. Per esempio: `1d 2h 3m 4s`.\n\nScrivi `-` per non impostare una fine"
                     },
                     "invalidDuration": "Devi indicare un'unità di misura del tempo. Per esempio: `5d 10h 2m`",
                     "firstFieldEmbed": {
@@ -530,6 +580,10 @@
                         "channel": "Canale",
                         "expiration": "Scadenza",
                         "noExpiration": "Non scade"
+                    },
+                    "statusTitles": {
+                        "endFailed": "Impossibile terminare il sondaggio",
+                        "createFailed": "Impossibile creare il sondaggio"
                     }
                 },
                 "purge": {
@@ -562,6 +616,9 @@
                     "loggingEmbed": {
                         "title": "Registro - [ELIMINAZIONE DI MESSAGGI]",
                         "description": "{{authorTag}} ha eliminato {{deletedCount}} messaggi del canale {{channel}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile eliminare i messaggi"
                     }
                 },
                 "report": {
@@ -596,7 +653,10 @@
                             }
                         }
                     },
-                    "notAuthorized": "Non hai il permesso di gestire le segnalazioni"
+                    "notAuthorized": "Non hai il permesso di gestire le segnalazioni",
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare le segnalazioni"
+                    }
                 },
                 "rmwarn": {
                     "appData": {
@@ -671,6 +731,9 @@
                         "systemModerator": "Sistema",
                         "unknownModerator": "Sconosciuto",
                         "allWarns": "Tutte le avvertenze"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile rimuovere gli avvertimenti"
                     }
                 },
                 "roleinfo": {
@@ -702,6 +765,9 @@
                         "integration": "Integrazione",
                         "isIntegration": "Sì",
                         "isntIntegration": "No"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare il ruolo"
                     }
                 },
                 "send": {
@@ -730,7 +796,11 @@
                         "fieldTitle": "Corpo del messaggio",
                         "fieldPlaceholder": "Scrivi un corpo per il messaggio"
                     },
-                    "correct": "Fatto!"
+                    "correct": "Fatto!",
+                    "statusTitles": {
+                        "failed": "Impossibile inviare il messaggio",
+                        "done": "Messaggio inviato"
+                    }
                 },
                 "serverinfo": {
                     "appData": {
@@ -828,6 +898,9 @@
                     "enabledNotificationEmbed": {
                         "title": "Operazione completata",
                         "description": "La modalità lenta è stata attivata con un ritardo di `{{seconds}}s`"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile modificare la modalità lenta"
                     }
                 },
                 "stats": {
@@ -856,6 +929,9 @@
                         "nextRewards": "Prossime ricompense",
                         "level": "liv",
                         "noNextRewards": "Non può ottenere ricompense"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare le statistiche"
                     }
                 },
                 "unban": {
@@ -892,6 +968,9 @@
                     "notificationEmbed": {
                         "title": "Operazione completata",
                         "description": "Il ban del membro **{{userTag}}** è stato revocato"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile revocare il ban dell'utente"
                     }
                 },
                 "untimeout": {
@@ -924,6 +1003,9 @@
                     "notificationEmbed": {
                         "title": "Operazione completata",
                         "description": "Il membro **{{member}}** è stato smutato"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile togliere il silenziamento"
                     }
                 },
                 "userinfo": {
@@ -963,6 +1045,9 @@
                         "isntVerified": "Verifica in sospeso",
                         "actualSanction": "Sanzione attuale",
                         "noSanction": "Nessuna"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare il membro"
                     }
                 },
                 "warn": {
@@ -984,7 +1069,10 @@
                     "noBots": "Non puoi ammonire un bot",
                     "guildOwner": "Non puoi ammonire il proprietario del server",
                     "badHierarchy": "Non puoi ammonire un membro con un ruolo uguale o superiore al tuo",
-                    "cooldown": "Devi aspettare prima di poter dare una nuova avvertenza a {{member}}"
+                    "cooldown": "Devi aspettare prima di poter dare una nuova avvertenza a {{member}}",
+                    "statusTitles": {
+                        "failed": "Impossibile avvertire il membro"
+                    }
                 },
                 "xp": {
                     "appData": {
@@ -1076,18 +1164,22 @@
                     "privateEmbed": {
                         "reset": {
                             "author": "I tuoi punti esperienza sono stati AZZERATI",
-                            "description": "**{{moderatorTag}}** ha eliminato tutti i tuoi punti di EXP.\nOra hai `0` punti di EXP"
+                            "description": "**{{moderatorTag}}** ha eliminato tutti i tuoi punti di EXP.\n\nOra hai `0` punti di EXP"
                         },
                         "increased": {
                             "author": "Hai RICEVUTO punti esperienza",
-                            "description": "**{{moderatorTag}}** ti ha dato `{{givenExp}}` punti di EXP.\nOra hai `{{newXP}}` punti di EXP"
+                            "description": "**{{moderatorTag}}** ti ha dato `{{givenExp}}` punti di EXP.\n\nOra hai `{{newXP}}` punti di EXP"
                         },
                         "decreased": {
                             "author": "Hai PERSO punti esperienza",
-                            "description": "**{{moderatorTag}}** ti ha scontato `{{removedXP}}` punti di EXP.\nOra hai `{{newXP}}` punti di EXP"
+                            "description": "**{{moderatorTag}}** ti ha scontato `{{removedXP}}` punti di EXP.\n\nOra hai `{{newXP}}` punti di EXP"
                         }
                     },
-                    "notificationEmbed": "La quantità di punti esperienza di **{{memberTag}}** è cambiata"
+                    "notificationEmbed": "La quantità di punti esperienza di **{{memberTag}}** è cambiata",
+                    "statusTitles": {
+                        "failed": "Impossibile modificare l'EXP",
+                        "done": "EXP modificata"
+                    }
                 },
                 "lockdown": {
                     "appData": {
@@ -1124,6 +1216,11 @@
                         "title": "Server bloccato",
                         "description": "Il blocco termina {{time}}",
                         "measures": "Misure"
+                    },
+                    "statusTitles": {
+                        "startFailed": "Impossibile bloccare il server",
+                        "endFailed": "Impossibile terminare il blocco",
+                        "ended": "Blocco terminato"
                     }
                 },
                 "images": {
@@ -1349,6 +1446,39 @@
                         "default": "Predefinita",
                         "uploaded": "Caricate",
                         "none": "Nessuna"
+                    },
+                    "statusTitles": {
+                        "upload": {
+                            "done": "Immagine caricata",
+                            "failed": "Impossibile caricare l'immagine"
+                        },
+                        "list": {
+                            "failed": "Impossibile mostrare le immagini"
+                        },
+                        "default": {
+                            "done": "Immagine predefinita modificata",
+                            "failed": "Impossibile modificare l'immagine predefinita"
+                        },
+                        "schedule": {
+                            "done": "Immagine programmata",
+                            "failed": "Impossibile programmare l'immagine"
+                        },
+                        "unschedule": {
+                            "done": "Intervallo di date eliminato",
+                            "failed": "Impossibile eliminare l'intervallo di date"
+                        },
+                        "activate": {
+                            "done": "Immagine attivata",
+                            "failed": "Impossibile attivare l'immagine"
+                        },
+                        "deactivate": {
+                            "done": "Immagine disattivata",
+                            "failed": "Impossibile disattivare l'immagine"
+                        },
+                        "delete": {
+                            "done": "Immagine eliminata",
+                            "failed": "Impossibile eliminare l'immagine"
+                        }
                     }
                 }
             },
@@ -1363,6 +1493,9 @@
                         "title": "Segnala il messaggio di un membro",
                         "fieldTitle": "Motivo della segnalazione",
                         "fieldPlaceholder": "Qual è la tua segnalazione?"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile segnalare il messaggio"
                     }
                 },
                 "removeAndWarn": {
@@ -1380,7 +1513,11 @@
                         "fieldTitle": "Motivo di avvertenza",
                         "fieldPlaceholder": "Scrivi un motivo per l'avvertenza"
                     },
-                    "correct": "Il membro è stato ammonito"
+                    "correct": "Il membro è stato ammonito",
+                    "statusTitles": {
+                        "failed": "Impossibile eliminare il messaggio e avvertire",
+                        "done": "Messaggio eliminato e membro avvertito"
+                    }
                 }
             },
             "userCommands": {
@@ -1394,6 +1531,9 @@
                         "title": "Segnala un membro",
                         "fieldTitle": "Motivo della segnalazione",
                         "fieldPlaceholder": "Qual è la tua segnalazione?"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile segnalare il membro"
                     }
                 },
                 "warn": {
@@ -1410,6 +1550,9 @@
                         "title": "Avvisare un membro",
                         "fieldTitle": "Motivo di avvertenza",
                         "fieldPlaceholder": "Scrivi un motivo per l'avvertenza"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile avvertire il membro"
                     }
                 }
             }
@@ -1535,7 +1678,10 @@
                 "disabledManualModeration": "La moderazione manuale è disattivata, quindi non è possibile usare `{{commandName}}`",
                 "disabledExperienceSystem": "Il sistema di esperienza è disattivato, quindi non è possibile usare `{{commandName}}`",
                 "missingChannelPermissions": "Il bot ha bisogno dei seguenti permessi in questo canale per usare questo comando: `{{missingPermissions}}`",
-                "missingGuildPermissions": "Il bot ha bisogno dei seguenti permessi nel server per usare questo comando: `{{missingPermissions}}`"
+                "missingGuildPermissions": "Il bot ha bisogno dei seguenti permessi nel server per usare questo comando: `{{missingPermissions}}`",
+                "statusTitles": {
+                    "unavailable": "Comando non disponibile"
+                }
             },
             "messageCreate": {
                 "filteredDm": "tramite messaggio privato"
@@ -1620,7 +1766,10 @@
         },
         "managers": {
             "buttonNavigation": {
-                "cantUseNavigation": "Non puoi controllare un menu aperto da un altro membro"
+                "cantUseNavigation": "Non puoi controllare un menu aperto da un altro membro",
+                "statusTitles": {
+                    "failed": "Impossibile usare la navigazione"
+                }
             },
             "interactionError": {
                 "notificationEmbed": {
@@ -2820,6 +2969,12 @@
                         "channel": "Canale",
                         "infractions": "Infrazioni"
                     }
+                },
+                "statusTitles": {
+                    "timedOut": "Membro silenziato",
+                    "kicked": "Membro espulso",
+                    "banned": "Membro bannato",
+                    "warned": "Membro avvertito"
                 }
             },
             "checkUsername": {
@@ -2878,14 +3033,21 @@
                 "featureDisabled": "Questa funzione non è disponibile al momento.\nRiprova più tardi",
                 "alreadyReported": "Hai già segnalato questo messaggio",
                 "limitReached": "Hai raggiunto il limite di segnalazioni. Potrai segnalare di nuovo {{time}}",
-                "sameMemberCooldown": "Hai già segnalato questo membro di recente. Potrai segnalarlo di nuovo {{time}}"
+                "sameMemberCooldown": "Hai già segnalato questo membro di recente. Potrai segnalarlo di nuovo {{time}}",
+                "statusTitles": {
+                    "failed": "Impossibile inviare la segnalazione"
+                }
             },
             "autoModerate": {
                 "reason": "Moderazione automatica: segnalato da {{count}} membri"
             },
             "sendReport": {
                 "correct": "La segnalazione è stata inviata",
-                "temporaryError": "Questa funzione non è disponibile al momento.\nRiprova più tardi"
+                "temporaryError": "Questa funzione non è disponibile al momento.\nRiprova più tardi",
+                "statusTitles": {
+                    "failed": "Impossibile inviare la segnalazione",
+                    "done": "Segnalazione inviata"
+                }
             },
             "renderReport": {
                 "title": "Segnalazione",

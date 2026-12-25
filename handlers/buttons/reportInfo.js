@@ -7,10 +7,7 @@ export default async (interaction) => {
         const locale = client.locale.handlers.buttons.reportInfo;
 
         // Function to generate a private message
-        const generateMessage = async (color, emoji, text) => ({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig(`colors.${color}`)}`)
-            .setDescription(`${emoji} ${text}.`)
-        ], flags: discord.MessageFlags.Ephemeral });
+        const generateMessage = async (color, emoji, text, title) => ({ embeds: [ await client.functions.utils.statusEmbed(color, `${text}.`, title, emoji) ], flags: discord.MessageFlags.Ephemeral });
 
         // Stores the Id of the report and of the request
         const [, reportId, requestId] = interaction.customId.split(':');
@@ -36,7 +33,7 @@ export default async (interaction) => {
 
         // If the member can not answer the request, warns about it
         const requestError = await checkRequest(await client.functions.db.getData('report', reportId));
-        if (requestError) return await interaction.reply(await generateMessage('information', client.customEmojis.grayTick, requestError));
+        if (requestError) return await interaction.reply(await generateMessage('information', client.customEmojis.grayTick, requestError, locale.statusTitles.failed));
 
         // Shows a modal to write the answer
         await interaction.showModal(new discord.ModalBuilder()
@@ -65,7 +62,7 @@ export default async (interaction) => {
         // Looks for the report again, and checks again if the member can answer the request (in case something changed while it was written)
         const report = await client.functions.db.getData('report', reportId);
         const answerError = await checkRequest(report);
-        if (answerError) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, answerError), flags: undefined });
+        if (answerError) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, answerError, locale.statusTitles.failed), flags: undefined });
 
         // Stores the answer, records it in the request and saves the report
         const answerText = modalInteraction.fields.getTextInputValue('answer').trim();
@@ -91,7 +88,7 @@ export default async (interaction) => {
         }).catch(error => logger.warn(`The bot could not notify the answer of the report ${report.reportId}: ${error.message}`));
 
         // Responds with a confirmation
-        await modalInteraction.editReply({ ...await generateMessage('secondaryCorrect', client.customEmojis.greenTick, locale.answerSent), flags: undefined });
+        await modalInteraction.editReply({ ...await generateMessage('secondaryCorrect', client.customEmojis.greenTick, locale.answerSent, locale.statusTitles.done), flags: undefined });
 
     } catch (error) {
 

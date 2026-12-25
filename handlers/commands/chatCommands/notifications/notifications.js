@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const notAuthorizedToEarnXp = await client.functions.utils.checkAuthorization(interaction.member, { bypassIds: await client.functions.db.getConfig('leveling.wontEarnXP') });
 
         // If the member is not authorized to do so, returns an error message
-        if (notAuthorizedToEarnXp) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.warning')}`)
-            .setDescription(`${client.customEmojis.orangeTick} ${locale.cantGainXp}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (notAuthorizedToEarnXp) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('warning', `${locale.cantGainXp}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the selected modality
         const modality = interaction.options.get(locale.appData.options.modality.name).value;
@@ -27,10 +24,7 @@ export async function run(interaction, commandConfig, locale) {
         if (status === 'enabled') {
 
             // If it was already activated, it notifies the error
-            if (memberSettings[modality]) return interaction.reply({embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.alreadyEnabled}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (memberSettings[modality]) return interaction.reply({embeds: [ await client.functions.utils.statusEmbed('error', `${locale.alreadyEnabled}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Activates the adjustment
             memberSettings[modality] = true;
@@ -39,10 +33,7 @@ export async function run(interaction, commandConfig, locale) {
         } else if (status === 'disabled') {
 
             // If it was already disabled, notifies the error
-            if (!memberSettings[modality]) return interaction.reply({embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.alreadyDisabled}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!memberSettings[modality]) return interaction.reply({embeds: [ await client.functions.utils.statusEmbed('error', `${locale.alreadyDisabled}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Disables the adjustment
             memberSettings[modality] = false;
@@ -52,10 +43,7 @@ export async function run(interaction, commandConfig, locale) {
         await client.functions.db.setData('profile', interaction.member.id, memberProfile);
 
         // Notifies the result of the action
-        interaction.reply({embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.correct')}`)
-            .setDescription(`${client.customEmojis.greenTick} ${locale[`${modality}${status.charAt(0).toUpperCase()}${status.slice(1)}`]}.`)
-        ], flags: discord.MessageFlags.Ephemeral})
+        interaction.reply({embeds: [ await client.functions.utils.statusEmbed('correct', `${locale[`${modality}${status.charAt(0).toUpperCase()}${status.slice(1)}`]}.`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral})
         
     } catch (error) {
 

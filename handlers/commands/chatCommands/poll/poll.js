@@ -9,10 +9,7 @@ export async function run(interaction, commandConfig, locale) {
             const pollData = await client.functions.db.getData('poll', interaction.options.get(locale.appData.options.end.name).value);
 
             // If the poll does not exist, returns an error
-            if (!pollData) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.unknownPoll, { id: interaction.options.get(locale.appData.options.end.name).value })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!pollData) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.unknownPoll, { id: interaction.options.get(locale.appData.options.end.name).value })}.`, locale.statusTitles.endFailed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Searches and stores the polls channel
             const pollChannel = await client.functions.utils.fetch('channel', pollData.channelId);
@@ -27,10 +24,7 @@ export async function run(interaction, commandConfig, locale) {
                 await client.functions.db.delData('poll', interaction.options.get(locale.appData.options.end.name).value);
             
                 // Notifies the error to the member
-                return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.deletedPoll, { id: interaction.options.get(locale.appData.options.end.name).value })}.`)
-                ], flags: discord.MessageFlags.Ephemeral});
+                return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.deletedPoll, { id: interaction.options.get(locale.appData.options.end.name).value })}.`, locale.statusTitles.endFailed) ], flags: discord.MessageFlags.Ephemeral});
             };
 
             // Checks, if applicable, that the member has permission to finish any poll
@@ -40,10 +34,7 @@ export async function run(interaction, commandConfig, locale) {
                 const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.canEndAny});
 
                 // If the execution was not allowed, sends an error message
-                if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${locale.onlyYours}.`)
-                ], flags: discord.MessageFlags.Ephemeral});
+                if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.onlyYours}.`, locale.statusTitles.endFailed) ], flags: discord.MessageFlags.Ephemeral});
             };
 
             // Forces the expiration of the poll, so the polls interval ends it
@@ -132,10 +123,7 @@ export async function run(interaction, commandConfig, locale) {
                             interaction.deleteReply();
 
                             // Returns an error
-                            return interactionChannel.send({ embeds: [ new discord.EmbedBuilder()
-                                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                                .setDescription(`${client.customEmojis.redTick} ${locale.invalidDuration}.`)
-                            ]}).then(msg => { setTimeout(() => msg.delete(), 5000) });
+                            return interactionChannel.send({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidDuration}.`, locale.statusTitles.createFailed) ]}).then(msg => { setTimeout(() => msg.delete(), 5000) });
                         };
 
                     } else duration = 0; // If it is indefinite, "0" is established as duration
@@ -172,7 +160,7 @@ export async function run(interaction, commandConfig, locale) {
                             assistantEmbed.edit({ embeds: [ new discord.EmbedBuilder()
                                 .setColor(`${await client.functions.db.getConfig('colors.primary')}`)
                                 .setTitle(`${emojiOptions[index + 1]} ${locale.newFieldEmbed.title}`)
-                                .setDescription(`${await client.functions.utils.parseLocale(locale.newFieldEmbed.description, { remaining: 10 - index - 1 })}${ index > 0 ? `.\n${locale.newFieldEmbed.endAssistant}.` : ''}`)
+                                .setDescription(`${await client.functions.utils.parseLocale(locale.newFieldEmbed.description, { remaining: 10 - index - 1 })}${ index > 0 ? `.\n\n${locale.newFieldEmbed.endAssistant}.` : ''}`)
                             ]});
                         });
 

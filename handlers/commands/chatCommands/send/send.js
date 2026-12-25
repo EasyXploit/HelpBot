@@ -7,17 +7,11 @@ export async function run(interaction, commandConfig, locale) {
         const destinationChannel = await client.functions.utils.fetch('channel', destinationChannelId);
 
         // Checks if the channel exists
-        if (!destinationChannel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(destinationChannel.type)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.invalidChannel}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!destinationChannel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(destinationChannel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the member has permissions to execute this action
         const missingPermissions = await client.functions.utils.missingPermissions(destinationChannel, interaction.member, ['SendMessages'])
-        if (missingPermissions) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.noPermission, { channel: destinationChannel, missingPermissions: missingPermissions })}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: destinationChannel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the selected mode
         const type = interaction.options.get(locale.appData.options.type.name).value;
@@ -53,10 +47,7 @@ export async function run(interaction, commandConfig, locale) {
         const body = await interaction.awaitModalSubmit({ filter: modalsFilter, time: 300000 }).then(async modalInteraction => {
 
             // Sends a confirmation message
-            await modalInteraction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
-                .setDescription(`${client.customEmojis.greenTick} ${locale.correct}`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            await modalInteraction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${locale.correct}`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral});
 
             // Returns the field of the body
             return modalInteraction.fields.getField('body').value;

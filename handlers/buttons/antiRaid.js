@@ -9,7 +9,7 @@ export default async (interaction) => {
 
     // Function to respond with an error (editing the reply if it was already acknowledged)
     const respondError = async text => {
-        const payload = { embeds: [ new discord.EmbedBuilder().setColor(`${await client.functions.db.getConfig('colors.error')}`).setDescription(`${client.customEmojis.redTick} ${text}.`) ], components: [], flags: discord.MessageFlags.Ephemeral };
+        const payload = { embeds: [ await client.functions.utils.statusEmbed('error', `${text}.`, locale.statusTitles.failed) ], components: [], flags: discord.MessageFlags.Ephemeral };
         return interaction.deferred || interaction.replied ? interaction.editReply({ ...payload, flags: undefined }) : interaction.reply(payload);
     };
 
@@ -119,10 +119,7 @@ export default async (interaction) => {
                 await client.functions.antiRaid.updateCard(latest);
 
                 // Shows the result
-                return await interaction.editReply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig(removedIds.length > 0 ? 'colors.secondaryCorrect' : 'colors.error')}`)
-                    .setDescription(`${removedIds.length > 0 ? client.customEmojis.greenTick : client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.results[removal], { count: removedIds.length })}${failedIds.length > 0 ? `\n${await client.functions.utils.parseLocale(locale.results.failed, { count: failedIds.length })}` : ''}`)
-                ], components: [] });
+                return await interaction.editReply({ embeds: [ await client.functions.utils.statusEmbed(removedIds.length > 0 ? 'secondaryCorrect' : 'error', `${await client.functions.utils.parseLocale(locale.results[removal], { count: removedIds.length })}${failedIds.length > 0 ? `\n\n${await client.functions.utils.parseLocale(locale.results.failed, { count: failedIds.length })}` : ''}`, removedIds.length > 0 ? locale.statusTitles.removed : locale.statusTitles.failed) ], components: [] });
             };
 
             // If it has to end

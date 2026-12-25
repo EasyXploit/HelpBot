@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const user = await client.functions.utils.fetch('user', interaction.options.get(locale.appData.options.user.name).value);
 
         // Returns an error if the user has not been found
-        if (!user) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.userNotFound}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!user) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.userNotFound}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the reason
         let reason = interaction.options.get(locale.appData.options.reason.name)?.value ?? null;
@@ -24,20 +21,14 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.reasonNotNeeded});
 
             // If the member is not authorized, returns an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.noReason}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Checks if the user is banned, looking only for its ban (so it works no matter how many bans the guild has)
         const banned = !!await interaction.guild.bans.fetch({ user: user.id, force: true }).catch(() => null);
 
         // If the user was not banned, returns an error
-        if (!banned) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.notBanned}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!banned) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.notBanned}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // If the bans that can be removed are restricted (to the ones made by each member, or not the automatic ones), and the member can not unban anyone
         if ((commandConfig.onlyOwnBans || commandConfig.protectAutomaticBans) && !await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unbanAny })) {
@@ -57,16 +48,10 @@ export async function run(interaction, commandConfig, locale) {
             const automaticBan = bannerId === client.user.id;
 
             // Returns an error if it is an automatic ban and they are protected
-            if (automaticBan && commandConfig.protectAutomaticBans) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantUnbanAutomatic}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (automaticBan && commandConfig.protectAutomaticBans) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.cantUnbanAutomatic}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Returns an error if each member can only unban the users that they banned, and it was neither an automatic ban nor made by the member
-            if (commandConfig.onlyOwnBans && !automaticBan && bannerId !== interaction.member.id) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantUnbanOthers}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (commandConfig.onlyOwnBans && !automaticBan && bannerId !== interaction.member.id) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.cantUnbanOthers}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // If there is no records cache

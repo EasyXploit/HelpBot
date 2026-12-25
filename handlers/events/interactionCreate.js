@@ -25,10 +25,7 @@ export default async (interaction, locale) => {
             if (!command) return; // Aborts if could not find it
 
             // Function to reply that the command can not be used, with the translation of the reason
-            const replyDisabled = async reason => interaction.reply({embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.information')}`)
-                .setDescription(`${client.customEmojis.grayTick} ${await client.functions.utils.parseLocale(reason, { commandName: interaction.commandName, moduleName: client.locale.lib.menus.configure.choices[command.userConfig.module] })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            const replyDisabled = async reason => interaction.reply({embeds: [ await client.functions.utils.statusEmbed('information', `${await client.functions.utils.parseLocale(reason, { commandName: interaction.commandName, moduleName: client.locale.lib.menus.configure.choices[command.userConfig.module] })}.`, locale.statusTitles.unavailable) ], flags: discord.MessageFlags.Ephemeral});
 
             // Aborts if the module of the command is disabled
             if (!await client.functions.db.getConfig(`system.modules.${command.userConfig.module}`)) return replyDisabled(locale.disabledModule);

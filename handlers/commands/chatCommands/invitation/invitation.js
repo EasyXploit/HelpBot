@@ -50,9 +50,7 @@ export async function run(interaction, commandConfig, locale) {
             if (!targetChannel) {
 
                 // Shows an error to the user
-                await interaction.reply({ embeds: [new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${locale.noTargetChannel}`)
+                await interaction.reply({ embeds: [await client.functions.utils.statusEmbed('error', `${locale.noTargetChannel}`, locale.statusTitles.failed)
                 ]});
 
                 // Returns an erroneous state

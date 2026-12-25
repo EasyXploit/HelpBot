@@ -58,6 +58,9 @@
                 "newButon": {
                     "disable": "关闭通知",
                     "enable": "重新激活通知"
+                },
+                "statusTitles": {
+                    "failed": "无法更改通知"
                 }
             },
             "report": {
@@ -100,7 +103,14 @@
                     "fieldTitle": "问题",
                     "fieldPlaceholder": "编写举报人将收到的问题"
                 },
-                "infoRequested": "问题已发送给 {{count}} 位举报人"
+                "infoRequested": "问题已发送给 {{count}} 位举报人",
+                "statusTitles": {
+                    "failed": "无法处理该举报",
+                    "unavailable": "举报不可用",
+                    "messageSent": "消息已发送",
+                    "messageNotSent": "无法发送消息",
+                    "sanctionApplied": "已执行处罚"
+                }
             },
             "reportInfo": {
                 "notNeeded": "该举报已经关闭，因此不再需要更多信息",
@@ -112,7 +122,11 @@
                 },
                 "answerSent": "谢谢！你的回答已发送给管理团队",
                 "newInfoTitle": "举报 {{reportId}} 的新信息",
-                "answeredBy": "由 {{userTag}} 回答"
+                "answeredBy": "由 {{userTag}} 回答",
+                "statusTitles": {
+                    "failed": "无法发送回复",
+                    "done": "回复已发送"
+                }
             },
             "antiRaid": {
                 "notFound": "该账号潮或锁定已不存在",
@@ -134,6 +148,10 @@
                     "ban": "已封禁 {{count}} 个账号",
                     "kick": "已踢出 {{count}} 个账号",
                     "failed": "有 {{count}} 个无法移除，因为它们是机器人，或身份组高于你或机器人"
+                },
+                "statusTitles": {
+                    "failed": "无法处理该事件",
+                    "removed": "账号已移除"
                 }
             }
         },
@@ -201,6 +219,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{userTag}}** 因 __{{reason}}__ 被封禁",
                         "withoutReason": "**{{userTag}}** 被封禁了"
+                    },
+                    "statusTitles": {
+                        "failed": "无法封禁该用户",
+                        "done": "用户已被封禁"
                     }
                 },
                 "dm": {
@@ -249,7 +271,11 @@
                         "content": "内容"
                     },
                     "notificationEmbed": "消息已发送！",
-                    "cantReceiveDms": "该成员不接受来自 {{botUser}} 的私信"
+                    "cantReceiveDms": "该成员不接受来自 {{botUser}} 的私信",
+                    "statusTitles": {
+                        "failed": "无法发送消息",
+                        "done": "消息已发送"
+                    }
                 },
                 "edit": {
                     "appData": {
@@ -282,6 +308,9 @@
                     "correctEmbed": {
                         "title": "操作已完成",
                         "description": "消息已成功修改"
+                    },
+                    "statusTitles": {
+                        "failed": "无法编辑消息"
                     }
                 },
                 "infractions": {
@@ -311,6 +340,9 @@
                         "list": "违规列表",
                         "noList": "无",
                         "page": "第 {{actualPage}} 页，共 {{totalPages}} 页"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示违规记录"
                     }
                 },
                 "invitation": {
@@ -323,6 +355,9 @@
                     "resultEmbed": {
                         "author": "永久邀请",
                         "footer": "此链接永不过期，且可无限次使用"
+                    },
+                    "statusTitles": {
+                        "failed": "无法获取邀请"
                     }
                 },
                 "kick": {
@@ -355,6 +390,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** 因 __{{reason}}__ 被踢出",
                         "withoutReason": "**{{memberTag}}** 被踢出了"
+                    },
+                    "statusTitles": {
+                        "failed": "无法踢出该成员",
+                        "done": "成员已被踢出"
                     }
                 },
                 "leaderboard": {
@@ -394,6 +433,9 @@
                             "level": "级"
                         },
                         "footer": "第 {{actualPage}} 页，共 {{totalPages}} 页"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示排行榜"
                     }
                 },
                 "timeout": {
@@ -442,6 +484,10 @@
                         "withoutReason": "**{{memberTag}}** 被禁言了",
                         "modifiedWithReason": "因 __{{reason}}__ 修改了 **{{memberTag}}** 的禁言",
                         "modifiedWithoutReason": "**{{memberTag}}** 的禁言已被修改"
+                    },
+                    "statusTitles": {
+                        "failed": "无法禁言该成员",
+                        "done": "成员已被禁言"
                     }
                 },
                 "notifications": {
@@ -473,7 +519,11 @@
                     "publicEnabled": "你现在将收到文字消息的升级通知",
                     "publicDisabled": "你将不再收到文字消息的升级通知",
                     "privateEnabled": "你现在将收到语音时长的升级通知",
-                    "privateDisabled": "你将不再收到语音时长的升级通知"
+                    "privateDisabled": "你将不再收到语音时长的升级通知",
+                    "statusTitles": {
+                        "failed": "无法更改通知",
+                        "done": "通知已更改"
+                    }
                 },
                 "ping": {
                     "appData": {
@@ -508,7 +558,7 @@
                     },
                     "durationEmbed": {
                         "title": "持续时间",
-                        "description": "提供一个持续时间。例如：`1d 2h 3m 4s`。\n输入 `-` 表示不设结束时间"
+                        "description": "提供一个持续时间。例如：`1d 2h 3m 4s`。\n\n输入 `-` 表示不设结束时间"
                     },
                     "invalidDuration": "你必须提供时间单位。例如：`5d 10h 2m`",
                     "firstFieldEmbed": {
@@ -530,6 +580,10 @@
                         "channel": "频道",
                         "expiration": "到期时间",
                         "noExpiration": "永不过期"
+                    },
+                    "statusTitles": {
+                        "endFailed": "无法结束投票",
+                        "createFailed": "无法创建投票"
                     }
                 },
                 "purge": {
@@ -562,6 +616,9 @@
                     "loggingEmbed": {
                         "title": "日志 - [清理消息]",
                         "description": "{{authorTag}} 从频道 {{channel}} 中删除了 {{deletedCount}} 条消息"
+                    },
+                    "statusTitles": {
+                        "failed": "无法删除消息"
                     }
                 },
                 "report": {
@@ -596,7 +653,10 @@
                             }
                         }
                     },
-                    "notAuthorized": "你没有处理举报的权限"
+                    "notAuthorized": "你没有处理举报的权限",
+                    "statusTitles": {
+                        "failed": "无法显示举报"
+                    }
                 },
                 "rmwarn": {
                     "appData": {
@@ -671,6 +731,9 @@
                         "systemModerator": "系统",
                         "unknownModerator": "未知",
                         "allWarns": "全部警告"
+                    },
+                    "statusTitles": {
+                        "failed": "无法移除警告"
                     }
                 },
                 "roleinfo": {
@@ -702,6 +765,9 @@
                         "integration": "集成",
                         "isIntegration": "是",
                         "isntIntegration": "否"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示该身份组"
                     }
                 },
                 "send": {
@@ -730,7 +796,11 @@
                         "fieldTitle": "消息正文",
                         "fieldPlaceholder": "为消息写一段正文"
                     },
-                    "correct": "完成！"
+                    "correct": "完成！",
+                    "statusTitles": {
+                        "failed": "无法发送消息",
+                        "done": "消息已发送"
+                    }
                 },
                 "serverinfo": {
                     "appData": {
@@ -828,6 +898,9 @@
                     "enabledNotificationEmbed": {
                         "title": "操作已完成",
                         "description": "慢速模式已启用，间隔为 `{{seconds}}s`"
+                    },
+                    "statusTitles": {
+                        "failed": "无法更改慢速模式"
                     }
                 },
                 "stats": {
@@ -856,6 +929,9 @@
                         "nextRewards": "下一批奖励",
                         "level": "级",
                         "noNextRewards": "无法获得奖励"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示统计数据"
                     }
                 },
                 "unban": {
@@ -892,6 +968,9 @@
                     "notificationEmbed": {
                         "title": "操作已完成",
                         "description": "成员 **{{userTag}}** 已被解除封禁"
+                    },
+                    "statusTitles": {
+                        "failed": "无法解封该用户"
                     }
                 },
                 "untimeout": {
@@ -924,6 +1003,9 @@
                     "notificationEmbed": {
                         "title": "操作已完成",
                         "description": "成员 **{{member}}** 已被解除禁言"
+                    },
+                    "statusTitles": {
+                        "failed": "无法解除禁言"
                     }
                 },
                 "userinfo": {
@@ -963,6 +1045,9 @@
                         "isntVerified": "待验证",
                         "actualSanction": "当前处罚",
                         "noSanction": "无"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示该成员"
                     }
                 },
                 "warn": {
@@ -984,7 +1069,10 @@
                     "noBots": "你无法警告机器人",
                     "guildOwner": "你无法警告服务器所有者",
                     "badHierarchy": "你无法警告身份组等于或高于你的成员",
-                    "cooldown": "你必须等待一段时间才能再次警告 {{member}}"
+                    "cooldown": "你必须等待一段时间才能再次警告 {{member}}",
+                    "statusTitles": {
+                        "failed": "无法警告该成员"
+                    }
                 },
                 "xp": {
                     "appData": {
@@ -1076,18 +1164,22 @@
                     "privateEmbed": {
                         "reset": {
                             "author": "你的经验值已被重置",
-                            "description": "**{{moderatorTag}}** 移除了你的所有经验值。\n你现在有 `0` 经验值"
+                            "description": "**{{moderatorTag}}** 移除了你的所有经验值。\n\n你现在有 `0` 经验值"
                         },
                         "increased": {
                             "author": "你获得了经验值",
-                            "description": "**{{moderatorTag}}** 给了你 `{{givenExp}}` 经验值。\n你现在有 `{{newXP}}` 经验值"
+                            "description": "**{{moderatorTag}}** 给了你 `{{givenExp}}` 经验值。\n\n你现在有 `{{newXP}}` 经验值"
                         },
                         "decreased": {
                             "author": "你失去了经验值",
-                            "description": "**{{moderatorTag}}** 移除了你 `{{removedXP}}` 经验值。\n你现在有 `{{newXP}}` 经验值"
+                            "description": "**{{moderatorTag}}** 移除了你 `{{removedXP}}` 经验值。\n\n你现在有 `{{newXP}}` 经验值"
                         }
                     },
-                    "notificationEmbed": "**{{memberTag}}** 的经验值已更改"
+                    "notificationEmbed": "**{{memberTag}}** 的经验值已更改",
+                    "statusTitles": {
+                        "failed": "无法更改经验值",
+                        "done": "经验值已更改"
+                    }
                 },
                 "lockdown": {
                     "appData": {
@@ -1124,6 +1216,11 @@
                         "title": "服务器已锁定",
                         "description": "锁定将于 {{time}} 结束",
                         "measures": "措施"
+                    },
+                    "statusTitles": {
+                        "startFailed": "无法锁定服务器",
+                        "endFailed": "无法结束锁定",
+                        "ended": "锁定已结束"
                     }
                 },
                 "images": {
@@ -1349,6 +1446,39 @@
                         "default": "默认",
                         "uploaded": "已上传",
                         "none": "无"
+                    },
+                    "statusTitles": {
+                        "upload": {
+                            "done": "图片已上传",
+                            "failed": "无法上传图片"
+                        },
+                        "list": {
+                            "failed": "无法显示图片"
+                        },
+                        "default": {
+                            "done": "默认图片已更改",
+                            "failed": "无法更改默认图片"
+                        },
+                        "schedule": {
+                            "done": "图片已安排",
+                            "failed": "无法安排图片"
+                        },
+                        "unschedule": {
+                            "done": "日期范围已删除",
+                            "failed": "无法删除日期范围"
+                        },
+                        "activate": {
+                            "done": "图片已启用",
+                            "failed": "无法启用图片"
+                        },
+                        "deactivate": {
+                            "done": "图片已停用",
+                            "failed": "无法停用图片"
+                        },
+                        "delete": {
+                            "done": "图片已删除",
+                            "failed": "无法删除图片"
+                        }
                     }
                 }
             },
@@ -1363,6 +1493,9 @@
                         "title": "举报成员的消息",
                         "fieldTitle": "举报原因",
                         "fieldPlaceholder": "你要举报什么？"
+                    },
+                    "statusTitles": {
+                        "failed": "无法举报该消息"
                     }
                 },
                 "removeAndWarn": {
@@ -1380,7 +1513,11 @@
                         "fieldTitle": "警告原因",
                         "fieldPlaceholder": "写下警告的原因"
                     },
-                    "correct": "该成员已被警告"
+                    "correct": "该成员已被警告",
+                    "statusTitles": {
+                        "failed": "无法删除消息并警告",
+                        "done": "消息已删除，成员已被警告"
+                    }
                 }
             },
             "userCommands": {
@@ -1394,6 +1531,9 @@
                         "title": "举报成员",
                         "fieldTitle": "举报原因",
                         "fieldPlaceholder": "你要举报什么？"
+                    },
+                    "statusTitles": {
+                        "failed": "无法举报该成员"
                     }
                 },
                 "warn": {
@@ -1410,6 +1550,9 @@
                         "title": "警告成员",
                         "fieldTitle": "警告原因",
                         "fieldPlaceholder": "写下警告的原因"
+                    },
+                    "statusTitles": {
+                        "failed": "无法警告该成员"
                     }
                 }
             }
@@ -1535,7 +1678,10 @@
                 "disabledManualModeration": "手动审核已禁用，因此无法使用 `{{commandName}}`",
                 "disabledExperienceSystem": "经验值系统已禁用，因此无法使用 `{{commandName}}`",
                 "missingChannelPermissions": "机器人需要在此频道中拥有以下权限才能使用此命令：`{{missingPermissions}}`",
-                "missingGuildPermissions": "机器人需要在服务器中拥有以下权限才能使用此命令：`{{missingPermissions}}`"
+                "missingGuildPermissions": "机器人需要在服务器中拥有以下权限才能使用此命令：`{{missingPermissions}}`",
+                "statusTitles": {
+                    "unavailable": "命令不可用"
+                }
             },
             "messageCreate": {
                 "filteredDm": "通过私信"
@@ -1620,7 +1766,10 @@
         },
         "managers": {
             "buttonNavigation": {
-                "cantUseNavigation": "你无法操作其他成员打开的菜单"
+                "cantUseNavigation": "你无法操作其他成员打开的菜单",
+                "statusTitles": {
+                    "failed": "无法使用导航"
+                }
             },
             "interactionError": {
                 "notificationEmbed": {
@@ -2820,6 +2969,12 @@
                         "channel": "频道",
                         "infractions": "违规记录"
                     }
+                },
+                "statusTitles": {
+                    "timedOut": "成员已被禁言",
+                    "kicked": "成员已被踢出",
+                    "banned": "成员已被封禁",
+                    "warned": "成员已被警告"
                 }
             },
             "checkUsername": {
@@ -2878,14 +3033,21 @@
                 "featureDisabled": "此功能目前不可用。\n请稍后再试",
                 "alreadyReported": "你已经举报过这条消息",
                 "limitReached": "你已达到举报次数上限。你可以在 {{time}} 再次举报",
-                "sameMemberCooldown": "你最近已经举报过该成员。你可以在 {{time}} 再次举报"
+                "sameMemberCooldown": "你最近已经举报过该成员。你可以在 {{time}} 再次举报",
+                "statusTitles": {
+                    "failed": "无法发送举报"
+                }
             },
             "autoModerate": {
                 "reason": "自动管理：被 {{count}} 位成员举报"
             },
             "sendReport": {
                 "correct": "举报已发送",
-                "temporaryError": "此功能目前不可用。\n请稍后再试"
+                "temporaryError": "此功能目前不可用。\n请稍后再试",
+                "statusTitles": {
+                    "failed": "无法发送举报",
+                    "done": "举报已发送"
+                }
             },
             "renderReport": {
                 "title": "举报",

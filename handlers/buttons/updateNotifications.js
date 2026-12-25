@@ -15,10 +15,7 @@ export default async (interaction) => {
         const notAuthorized = member ? wontEarnXP.some(roleId => member.roles.cache.has(roleId)) : false;
 
         // If is not authorized to do so, returns an error message
-        if (notAuthorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.warning')}`)
-            .setDescription(`${client.customEmojis.orangeTick} ${locale.cantGainXp}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (notAuthorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('warning', `${locale.cantGainXp}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the action to be performed by the button style
         const buttonAction = interaction.message.components[0].components[0].style === discord.ButtonStyle.Secondary ? false : true;

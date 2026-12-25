@@ -4,37 +4,22 @@ export async function run(interaction, commandConfig, locale) {
 
         // If the executor has no permissions to erase messages, sends an error
         const missingPermissions = await client.functions.utils.missingPermissions(interaction.channel, interaction.member, ['ManageMessages'])
-        if (missingPermissions) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.cantDeleteMessages}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantDeleteMessages}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Looks for the target member
         const member = await client.functions.utils.fetch('member', interaction.options._hoistedOptions[0].message.author.id);
 
         // Returns an error if the member has not been found
-        if (!member) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.memberNotFound}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.memberNotFound}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Returns an error if a bot has been provided
-        if (member.user.bot) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Returns an error if the owner of the guild has been provided, as it can not be sanctioned
-        if (member.id === interaction.guild.ownerId) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.guildOwner}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member.id === interaction.guild.ownerId) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.guildOwner}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // It is checked if the role of the executing member is lower than that of the target member
-        if (interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.badHierarchy}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Stores the member's profile
         const memberProfile = await client.functions.db.getData('profile', member.id);
@@ -55,10 +40,7 @@ export async function run(interaction, commandConfig, locale) {
                 const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unlimitedFrequency});
 
                 // If the member is not authorized, returns an error message
-                if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.cooldown, { member: member })}.`)
-                ], flags: discord.MessageFlags.Ephemeral});
+                if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.cooldown, { member: member })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
             };
         };
 
@@ -79,18 +61,12 @@ export async function run(interaction, commandConfig, locale) {
 
             // If no reason was given, responds with an error and returns nothing
             if (!obtainedReason) {
-                await modalInteraction.reply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${client.locale.lib.moderation.reasons.missingReason}.`)
-                ], flags: discord.MessageFlags.Ephemeral});
+                await modalInteraction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${client.locale.lib.moderation.reasons.missingReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
                 return null;
             };
 
             // Sends a confirmation message
-            await modalInteraction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
-                .setDescription(`${client.customEmojis.greenTick} ${locale.correct}`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            await modalInteraction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${locale.correct}`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral});
 
             // Returns the reason
             return obtainedReason;

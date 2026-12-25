@@ -58,6 +58,9 @@
                 "newButon": {
                     "disable": "Dezactivați notificările",
                     "enable": "Reactivați notificările"
+                },
+                "statusTitles": {
+                    "failed": "Nu s-au putut modifica notificările"
                 }
             },
             "report": {
@@ -100,7 +103,14 @@
                     "fieldTitle": "Întrebare",
                     "fieldPlaceholder": "Scrieți întrebarea pe care o vor primi cei care au raportat"
                 },
-                "infoRequested": "Întrebarea a fost trimisă către {{count}} persoane care au raportat"
+                "infoRequested": "Întrebarea a fost trimisă către {{count}} persoane care au raportat",
+                "statusTitles": {
+                    "failed": "Nu s-a putut gestiona raportarea",
+                    "unavailable": "Raportare indisponibilă",
+                    "messageSent": "Mesaj trimis",
+                    "messageNotSent": "Nu s-a putut trimite mesajul",
+                    "sanctionApplied": "Sancțiune aplicată"
+                }
             },
             "reportInfo": {
                 "notNeeded": "Acest raport a fost deja închis, așa că nu mai sunt necesare informații",
@@ -112,7 +122,11 @@
                 },
                 "answerSent": "Vă mulțumim! Răspunsul dvs. a fost trimis echipei de moderare",
                 "newInfoTitle": "Informații noi pentru raportul {{reportId}}",
-                "answeredBy": "Răspuns de {{userTag}}"
+                "answeredBy": "Răspuns de {{userTag}}",
+                "statusTitles": {
+                    "failed": "Nu s-a putut trimite răspunsul",
+                    "done": "Răspuns trimis"
+                }
             },
             "antiRaid": {
                 "notFound": "Acest val sau această blocare nu mai există",
@@ -134,6 +148,10 @@
                     "ban": "{{count}} conturi au fost interzise",
                     "kick": "{{count}} conturi au fost date afară",
                     "failed": "{{count}} nu au putut fi eliminate, deoarece sunt boți sau sunt deasupra ta sau a botului"
+                },
+                "statusTitles": {
+                    "failed": "Nu s-a putut gestiona incidentul",
+                    "removed": "Conturi eliminate"
                 }
             }
         },
@@ -201,6 +219,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{userTag}}** a fost exclus din cauza __{{reason}}__",
                         "withoutReason": "**{{userTag}}** a fost interzis"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut interzice utilizatorul",
+                        "done": "Utilizator interzis"
                     }
                 },
                 "dm": {
@@ -249,7 +271,11 @@
                         "content": "Conținut"
                     },
                     "notificationEmbed": "Mesaj trimis!",
-                    "cantReceiveDms": "Acest membru nu acceptă mesaje directe de la {{botUser}}"
+                    "cantReceiveDms": "Acest membru nu acceptă mesaje directe de la {{botUser}}",
+                    "statusTitles": {
+                        "failed": "Nu s-a putut trimite mesajul",
+                        "done": "Mesaj trimis"
+                    }
                 },
                 "edit": {
                     "appData": {
@@ -282,6 +308,9 @@
                     "correctEmbed": {
                         "title": "Operațiune completata",
                         "description": "Mesajul a fost modificat corect"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut edita mesajul"
                     }
                 },
                 "infractions": {
@@ -311,6 +340,9 @@
                         "list": "Lista infracțiunilor",
                         "noList": "Nici una",
                         "page": "Pagina {{actualPage}} din {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-au putut afișa infracțiunile"
                     }
                 },
                 "invitation": {
@@ -323,6 +355,9 @@
                     "resultEmbed": {
                         "author": "Invitație permanentă",
                         "footer": "Acest link nu expiră niciodată și are utilizări nelimitate"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut obține invitația"
                     }
                 },
                 "kick": {
@@ -355,6 +390,10 @@
                     "notificationEmbed": {
                         "withReason": "**{{memberTag}}** a fost dat afară din cauza __{{reason}}__",
                         "withoutReason": "**{{memberTag}}** a fost dat afară"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut da afară membrul",
+                        "done": "Membru dat afară"
                     }
                 },
                 "leaderboard": {
@@ -394,6 +433,9 @@
                             "level": "nivel"
                         },
                         "footer": "Pagina {{actualPage}} din {{totalPages}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut afișa clasamentul"
                     }
                 },
                 "timeout": {
@@ -442,6 +484,10 @@
                         "withoutReason": "**{{memberTag}}** a fost amuțit",
                         "modifiedWithReason": "Amuțirea lui **{{memberTag}}** a fost modificată din cauza __{{reason}}__",
                         "modifiedWithoutReason": "Amuțirea lui **{{memberTag}}** a fost modificată"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut silenția membrul",
+                        "done": "Membru silențiat"
                     }
                 },
                 "notifications": {
@@ -473,7 +519,11 @@
                     "publicEnabled": "Acum veți primi notificări de nivel superior pentru mesajele de text",
                     "publicDisabled": "Nu veți mai primi notificări de nivel superior pentru mesajele de text",
                     "privateEnabled": "Acum veți primi notificări de creștere a nivelului pentru timpul vocal",
-                    "privateDisabled": "Nu veți mai primi notificări de creștere a nivelului pentru timpul vocal"
+                    "privateDisabled": "Nu veți mai primi notificări de creștere a nivelului pentru timpul vocal",
+                    "statusTitles": {
+                        "failed": "Nu s-au putut modifica notificările",
+                        "done": "Notificări modificate"
+                    }
                 },
                 "ping": {
                     "appData": {
@@ -508,7 +558,7 @@
                     },
                     "durationEmbed": {
                         "title": "Durată",
-                        "description": "Furnizați o durată. De exemplu: `1d 2h 3m 4s`.\nIntroduceți `-` pentru fără sfârșit"
+                        "description": "Furnizați o durată. De exemplu: `1d 2h 3m 4s`.\n\nIntroduceți `-` pentru fără sfârșit"
                     },
                     "invalidDuration": "Trebuie să furnizați o unitate de măsură a timpului. De exemplu: `5d 10h 2m`",
                     "firstFieldEmbed": {
@@ -530,6 +580,10 @@
                         "channel": "Canal",
                         "expiration": "Expirare",
                         "noExpiration": "Nu expiră"
+                    },
+                    "statusTitles": {
+                        "endFailed": "Nu s-a putut încheia sondajul",
+                        "createFailed": "Nu s-a putut crea sondajul"
                     }
                 },
                 "purge": {
@@ -562,6 +616,9 @@
                     "loggingEmbed": {
                         "title": "Înregistrare - [MESSAGE PURGE]",
                         "description": "{{authorTag}} a șters {{deletedCount}} mesaje de pe canalul {{channel}}"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-au putut șterge mesajele"
                     }
                 },
                 "report": {
@@ -596,7 +653,10 @@
                             }
                         }
                     },
-                    "notAuthorized": "Nu aveți permisiunea de a gestiona rapoartele"
+                    "notAuthorized": "Nu aveți permisiunea de a gestiona rapoartele",
+                    "statusTitles": {
+                        "failed": "Nu s-au putut afișa raportările"
+                    }
                 },
                 "rmwarn": {
                     "appData": {
@@ -671,6 +731,9 @@
                         "systemModerator": "Sistem",
                         "unknownModerator": "Necunoscut",
                         "allWarns": "Toate avertismentele"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-au putut elimina avertismentele"
                     }
                 },
                 "roleinfo": {
@@ -702,6 +765,9 @@
                         "integration": "Integrare",
                         "isIntegration": "Da",
                         "isntIntegration": "Nu"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut afișa rolul"
                     }
                 },
                 "send": {
@@ -730,7 +796,11 @@
                         "fieldTitle": "Conținutul mesajului",
                         "fieldPlaceholder": "Scrieți un text pentru mesaj"
                     },
-                    "correct": "S-a făcut!"
+                    "correct": "S-a făcut!",
+                    "statusTitles": {
+                        "failed": "Nu s-a putut trimite mesajul",
+                        "done": "Mesaj trimis"
+                    }
                 },
                 "serverinfo": {
                     "appData": {
@@ -828,6 +898,9 @@
                     "enabledNotificationEmbed": {
                         "title": "Operațiunea finalizată",
                         "description": "Modul lent a fost activat cu o întârziere de `{{seconds}}s`"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut modifica modul lent"
                     }
                 },
                 "stats": {
@@ -856,6 +929,9 @@
                         "nextRewards": "Următoarele recompense",
                         "level": "nivel",
                         "noNextRewards": "Nu puteți câștiga recompense"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-au putut afișa statisticile"
                     }
                 },
                 "unban": {
@@ -892,6 +968,9 @@
                     "notificationEmbed": {
                         "title": "Operațiunea finalizată",
                         "description": "Membrul **{{userTag}}** a fost neinterzis"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut anula interdicția utilizatorului"
                     }
                 },
                 "untimeout": {
@@ -924,6 +1003,9 @@
                     "notificationEmbed": {
                         "title": "Operațiunea finalizată",
                         "description": "Membrul **{{member}}** a fost dezamuțit"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut desilenția membrul"
                     }
                 },
                 "userinfo": {
@@ -963,6 +1045,9 @@
                         "isntVerified": "Verificare în așteptare",
                         "actualSanction": "Sancțiunea actuală",
                         "noSanction": "Nici una"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut afișa membrul"
                     }
                 },
                 "warn": {
@@ -984,7 +1069,10 @@
                     "noBots": "Nu poți avertiza un bot",
                     "guildOwner": "Nu puteți avertiza proprietarul serverului",
                     "badHierarchy": "Nu puteți avertiza un membru cu un rol egal sau superior al dumneavoastră",
-                    "cooldown": "Trebuie să așteptați înainte de a putea pune un nou avertisment pe {{member}}"
+                    "cooldown": "Trebuie să așteptați înainte de a putea pune un nou avertisment pe {{member}}",
+                    "statusTitles": {
+                        "failed": "Nu s-a putut avertiza membrul"
+                    }
                 },
                 "xp": {
                     "appData": {
@@ -1076,18 +1164,22 @@
                     "privateEmbed": {
                         "reset": {
                             "author": "Punctele dumneavoastră de experiență au fost RESETATE",
-                            "description": "**{{moderatorTag}}** a eliminat toate XP-urile.\nAcum ai `0` XP"
+                            "description": "**{{moderatorTag}}** a eliminat toate XP-urile.\n\nAcum ai `0` XP"
                         },
                         "increased": {
                             "author": "Ați PRIMIT puncte de experiență",
-                            "description": "**{{moderatorTag}}** v-a oferit `{{givenExp}}` XP.\nAcum ai `{{newXP}}` XP"
+                            "description": "**{{moderatorTag}}** v-a oferit `{{givenExp}}` XP.\n\nAcum ai `{{newXP}}` XP"
                         },
                         "decreased": {
                             "author": "Ai PIERDUT puncte de experiență",
-                            "description": "**{{moderatorTag}}** a eliminat `{{removedXP}}` XP de la tine.\nAcum ai `{{newXP}}` XP"
+                            "description": "**{{moderatorTag}}** a eliminat `{{removedXP}}` XP de la tine.\n\nAcum ai `{{newXP}}` XP"
                         }
                     },
-                    "notificationEmbed": "S-a modificat cantitatea de EXP al membrului **{{memberTag}}**"
+                    "notificationEmbed": "S-a modificat cantitatea de EXP al membrului **{{memberTag}}**",
+                    "statusTitles": {
+                        "failed": "Nu s-a putut modifica XP-ul",
+                        "done": "XP modificat"
+                    }
                 },
                 "lockdown": {
                     "appData": {
@@ -1124,6 +1216,11 @@
                         "title": "Server blocat",
                         "description": "Blocarea se încheie {{time}}",
                         "measures": "Măsuri"
+                    },
+                    "statusTitles": {
+                        "startFailed": "Nu s-a putut bloca serverul",
+                        "endFailed": "Nu s-a putut încheia blocarea",
+                        "ended": "Blocare încheiată"
                     }
                 },
                 "images": {
@@ -1349,6 +1446,39 @@
                         "default": "Implicită",
                         "uploaded": "Încărcate",
                         "none": "Niciuna"
+                    },
+                    "statusTitles": {
+                        "upload": {
+                            "done": "Imagine încărcată",
+                            "failed": "Nu s-a putut încărca imaginea"
+                        },
+                        "list": {
+                            "failed": "Nu s-au putut afișa imaginile"
+                        },
+                        "default": {
+                            "done": "Imagine implicită modificată",
+                            "failed": "Nu s-a putut modifica imaginea implicită"
+                        },
+                        "schedule": {
+                            "done": "Imagine programată",
+                            "failed": "Nu s-a putut programa imaginea"
+                        },
+                        "unschedule": {
+                            "done": "Interval de date șters",
+                            "failed": "Nu s-a putut șterge intervalul de date"
+                        },
+                        "activate": {
+                            "done": "Imagine activată",
+                            "failed": "Nu s-a putut activa imaginea"
+                        },
+                        "deactivate": {
+                            "done": "Imagine dezactivată",
+                            "failed": "Nu s-a putut dezactiva imaginea"
+                        },
+                        "delete": {
+                            "done": "Imagine ștearsă",
+                            "failed": "Nu s-a putut șterge imaginea"
+                        }
                     }
                 }
             },
@@ -1363,6 +1493,9 @@
                         "title": "Raportați mesajul unui membru",
                         "fieldTitle": "Motivul raportului",
                         "fieldPlaceholder": "Care este raportul tău?"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut raporta mesajul"
                     }
                 },
                 "removeAndWarn": {
@@ -1380,7 +1513,11 @@
                         "fieldTitle": "Motivul avertismentului",
                         "fieldPlaceholder": "Scrieți un motiv pentru avertisment"
                     },
-                    "correct": "Membrul a fost avertizat"
+                    "correct": "Membrul a fost avertizat",
+                    "statusTitles": {
+                        "failed": "Nu s-a putut șterge mesajul și avertiza",
+                        "done": "Mesaj șters și membru avertizat"
+                    }
                 }
             },
             "userCommands": {
@@ -1394,6 +1531,9 @@
                         "title": "Raportați un membru",
                         "fieldTitle": "Motivul raportului",
                         "fieldPlaceholder": "Care este raportul tău?"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut raporta membrul"
                     }
                 },
                 "warn": {
@@ -1410,6 +1550,9 @@
                         "title": "Avertizați un membru",
                         "fieldTitle": "Motivul avertismentului",
                         "fieldPlaceholder": "Scrieți un motiv pentru avertisment"
+                    },
+                    "statusTitles": {
+                        "failed": "Nu s-a putut avertiza membrul"
                     }
                 }
             }
@@ -1535,7 +1678,10 @@
                 "disabledManualModeration": "Moderarea manuală este dezactivată, așa că `{{commandName}}` nu poate fi folosită",
                 "disabledExperienceSystem": "Sistemul de experiență este dezactivat, așa că `{{commandName}}` nu poate fi folosită",
                 "missingChannelPermissions": "Botul are nevoie de următoarele permisiuni în acest canal pentru a folosi această comandă: `{{missingPermissions}}`",
-                "missingGuildPermissions": "Botul are nevoie de următoarele permisiuni pe server pentru a folosi această comandă: `{{missingPermissions}}`"
+                "missingGuildPermissions": "Botul are nevoie de următoarele permisiuni pe server pentru a folosi această comandă: `{{missingPermissions}}`",
+                "statusTitles": {
+                    "unavailable": "Comandă indisponibilă"
+                }
             },
             "messageCreate": {
                 "filteredDm": "prin DM"
@@ -1620,7 +1766,10 @@
         },
         "managers": {
             "buttonNavigation": {
-                "cantUseNavigation": "Nu puteți controla un meniu invocat de un alt membru"
+                "cantUseNavigation": "Nu puteți controla un meniu invocat de un alt membru",
+                "statusTitles": {
+                    "failed": "Nu s-a putut folosi navigarea"
+                }
             },
             "interactionError": {
                 "notificationEmbed": {
@@ -2820,6 +2969,12 @@
                         "channel": "Canal",
                         "infractions": "Infracțiuni"
                     }
+                },
+                "statusTitles": {
+                    "timedOut": "Membru silențiat",
+                    "kicked": "Membru dat afară",
+                    "banned": "Membru interzis",
+                    "warned": "Membru avertizat"
                 }
             },
             "checkUsername": {
@@ -2878,14 +3033,21 @@
                 "featureDisabled": "Această funcție nu este disponibilă momentan.\nÎncearcă din nou mai târziu",
                 "alreadyReported": "Ați raportat deja acest mesaj",
                 "limitReached": "Ați atins limita de rapoarte. Veți putea raporta din nou {{time}}",
-                "sameMemberCooldown": "Ați raportat deja acest membru recent. Îl veți putea raporta din nou {{time}}"
+                "sameMemberCooldown": "Ați raportat deja acest membru recent. Îl veți putea raporta din nou {{time}}",
+                "statusTitles": {
+                    "failed": "Nu s-a putut trimite raportarea"
+                }
             },
             "autoModerate": {
                 "reason": "Moderare automată: raportat de {{count}} membri"
             },
             "sendReport": {
                 "correct": "Raportul a fost trimis",
-                "temporaryError": "Această funcție nu este disponibilă momentan.\nÎncearcă din nou mai târziu"
+                "temporaryError": "Această funcție nu este disponibilă momentan.\nÎncearcă din nou mai târziu",
+                "statusTitles": {
+                    "failed": "Nu s-a putut trimite raportarea",
+                    "done": "Raportare trimisă"
+                }
             },
             "renderReport": {
                 "title": "Raport",

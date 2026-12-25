@@ -13,19 +13,13 @@ export async function run(interaction, commandConfig, locale) {
         const member = await client.functions.utils.fetch('member', userOption.value);
 
         // Checks if a valid member has been provided
-        if (!member && !await client.functions.db.getData('profile', userOption.value)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.invalidMember}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!member && !await client.functions.db.getData('profile', userOption.value)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the member Id
         const memberId = member ? member.id : userOption.value;
 
         // If the member was a bot
-        if (member && member.user.bot) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the value for its modification
         const providedValue = valueOption ? valueOption.value : null;
@@ -37,16 +31,10 @@ export async function run(interaction, commandConfig, locale) {
         let memberStats = memberProfile.stats;
 
         // Checks if that amount can be subtracted from the member
-        if (subcommand === locale.appData.options.remove.name && memberStats.experience < providedValue) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.invalidQuantity}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (subcommand === locale.appData.options.remove.name && memberStats.experience < providedValue) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidQuantity}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the XP can be removed from the member
-        if (subcommand === locale.appData.options.clear.name && memberStats.experience === 0) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.hasNoXp}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (subcommand === locale.appData.options.clear.name && memberStats.experience === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.hasNoXp}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores if the hierarchy check is omitted
         const byPassed = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true });
@@ -55,10 +43,7 @@ export async function run(interaction, commandConfig, locale) {
         if (!byPassed && member && interaction.member.roles.highest.position <= member.roles.highest.position) {
 
             // Returns an error message
-            return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.unauthorizedModify}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.unauthorizedModify}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
         
         // Variables are declared to store the amounts of XP (old and new) and the modified level
@@ -169,10 +154,7 @@ export async function run(interaction, commandConfig, locale) {
         );
 
         // Notifies the action in the invocation channel
-        await interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
-            .setDescription(`${client.customEmojis.greenTick} ${await client.functions.utils.parseLocale(locale.notificationEmbed, { memberTag: member ? member.user.tag : memberId })}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${await client.functions.utils.parseLocale(locale.notificationEmbed, { memberTag: member ? member.user.tag : memberId })}.`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral});
 
         // Aborts if the member is no longer in the guild, as it can not be notified
         if (!member) return;

@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const user = await client.functions.utils.fetch('user', interaction.options.get(locale.appData.options.user.name).value);
 
         // Returns an error if the user has not been found
-        if (!user) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.userNotFound}`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!user) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.userNotFound}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // If the user was a bot
         if (user.bot) {
@@ -18,35 +15,23 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.botsAllowed});
 
             // If is not authorized to do so, returns an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.noBots}`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Looks for the member provided
         const member = await client.functions.utils.fetch('member', user.id);
 
         // It is checked if the role of the executing member is lower than that of the target member
-        if (member && ((interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) || !member.bannable)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.badHierarchy}`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && ((interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) || !member.bannable)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // It is checked if the role of the bot is lower than that of the target member
-        if (member && (interaction.guild.members.me.roles.highest.position <= member.roles.highest.position)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.badBotHierarchy}`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && (interaction.guild.members.me.roles.highest.position <= member.roles.highest.position)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badBotHierarchy}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Checks if the user was already banned, looking only for its ban (so it works no matter how many bans the guild has)
         const alreadyBanned = !!await interaction.guild.bans.fetch({ user: user.id, force: true }).catch(() => null);
 
         // If the user was already banned, returns an error
-        if (alreadyBanned) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.alreadyBanned}`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (alreadyBanned) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.alreadyBanned}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the duration provided
         const durationOption = interaction.options.get(locale.appData.options.expiration.name);
@@ -59,10 +44,7 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unlimitedTime});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantPermaBan}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantPermaBan}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // If a duration for the ban has been provided
@@ -72,10 +54,7 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unlimitedTime});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized && providedDuration > commandConfig.maxRegularTime) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.exceededDuration, { time: await client.functions.utils.msToTime(commandConfig.maxRegularTime) })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized && providedDuration > commandConfig.maxRegularTime) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.exceededDuration, { time: await client.functions.utils.msToTime(commandConfig.maxRegularTime) })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Stores the days of erased messages
@@ -89,10 +68,7 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.canSoftBan});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantSoftBan}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantSoftBan}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
         
         // Stores the reason
@@ -109,20 +85,14 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.reasonNotNeeded});
 
             // If the member is not authorized, returns an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.noReason}`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noReason}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Generates a description for the notification embed
         const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { userTag: user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { userTag: user.tag })
 
         // Sends a confirmation in response to the interaction
-        await interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.warning')}`)
-            .setDescription(`${client.customEmojis.orangeTick} ${notificationEmbedDescription}`)
-        ]});
+        await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('warning', `${notificationEmbedDescription}`, locale.statusTitles.done) ]});
 
         // Bans the user, notifying it
         await client.functions.moderation.banUser(user, { moderator: interaction.user, reason: reason, duration: providedDuration, deletedDays: deletedDays });

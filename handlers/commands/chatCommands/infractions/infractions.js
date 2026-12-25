@@ -15,17 +15,11 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.canSeeAny});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.nonPrivileged, { interactionAuthor: interaction.member })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.nonPrivileged, { interactionAuthor: interaction.member })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Checks if it is a bot
-        if (member && member.user.bot) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the current page
         let actualPage = 1, totalPages = 1;
@@ -37,10 +31,7 @@ export async function run(interaction, commandConfig, locale) {
         let memberProfile = await client.functions.db.getData('profile', memberId);
 
         // If the member is not on the server and has no profile, returns an error
-        if (!memberProfile && !member) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.memberNotFound}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!memberProfile && !member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.memberNotFound}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Creates the member's profile if is not already created
         if (!memberProfile) memberProfile = await client.functions.db.genData('profile', { userId: memberId });

@@ -12,10 +12,7 @@ export async function run(interaction, commandConfig, locale) {
         if (argument === 0) {
 
             // If the slow mode was not activated, sends an error
-            if (!interactionChannel.rateLimitPerUser) return await interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.notEnabled}`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!interactionChannel.rateLimitPerUser) return await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.notEnabled}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Disables the slow mode
             await interactionChannel.setRateLimitPerUser(0);
@@ -44,10 +41,7 @@ export async function run(interaction, commandConfig, locale) {
             const canUseUnlimitedTime = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unlimitedTime});
 
             // Checks if the seconds exceeded the maximum configured
-            if (!canUseUnlimitedTime && argument > commandConfig.maxRegularSeconds) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.maximumConfiguredLengthError, { max: commandConfig.maxRegularSeconds })}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!canUseUnlimitedTime && argument > commandConfig.maxRegularSeconds) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.maximumConfiguredLengthError, { max: commandConfig.maxRegularSeconds })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Stores the reason
             let reason = interaction.options.get(locale.appData.options.reason.name)?.value ?? null;
@@ -62,10 +56,7 @@ export async function run(interaction, commandConfig, locale) {
                 const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.reasonNotNeeded});
 
                 // If the member is not authorized, returns an error message
-                if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                    .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                    .setDescription(`${client.customEmojis.redTick} ${locale.noReason}`)
-                ], flags: discord.MessageFlags.Ephemeral});
+                if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noReason}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
             };
 
             // Activates the slow mode on the channel

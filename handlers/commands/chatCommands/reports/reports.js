@@ -9,10 +9,7 @@ export async function run(interaction, commandConfig, locale) {
         const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: await client.functions.db.getConfig('moderation.reports.handlers') || [] });
 
         // If not, returns an error
-        if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.notAuthorized}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.notAuthorized}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the Id of the member (it may no longer be in the guild)
         const userId = interaction.options.get(locale.appData.options.user.name).value;

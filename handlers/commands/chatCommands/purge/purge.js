@@ -7,26 +7,17 @@ export async function run(interaction, commandConfig, locale) {
         const channel = await client.functions.utils.fetch('channel', channelId);
 
         // Checks if the channel exists
-        if (!channel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(channel.type)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.invalidChannel}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!channel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(channel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the member has permissions to execute this action
         const missingPermissions = await client.functions.utils.missingPermissions(channel, interaction.member, ['ManageMessages', 'ReadMessageHistory'])
-        if (missingPermissions) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.noPermission, { channel: channel, missingPermissions: missingPermissions })}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: channel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // The specified number of messages is obtained (including the invocation)
         const messages = await channel.messages.fetch({limit: parseInt(interaction.options.get(locale.appData.options.quantity.name).value)});
 
         // If messages were not found on the channel, returns an error
-        if (messages.size === 0) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.noMessages, { channel: channel })}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (messages.size === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noMessages, { channel: channel })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the messages that will be deleted
         const msgsToDelete = new discord.Collection();
@@ -39,10 +30,7 @@ export async function run(interaction, commandConfig, locale) {
         });
 
         // If no message was recent enough, returns an error
-        if (msgsToDelete.size === 0) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.expiredMessages}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (msgsToDelete.size === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.expiredMessages}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Purges the messages of the selected channel
         await channel.bulkDelete(msgsToDelete);
@@ -60,7 +48,7 @@ export async function run(interaction, commandConfig, locale) {
         if (msgsToDelete.size < messages.size) successEmbed.setFooter({  text: `${await client.functions.utils.parseLocale(locale.successEmbed.footer, { omittedCount: messages.size - msgsToDelete.size })}.` });
 
         // If the purge channel is the same as the invocation, warns of confirmation elimination
-        if (channel.id === interaction.channelId) successEmbed.setDescription(`${successEmbedDescription}\n${await client.functions.utils.parseLocale(locale.successEmbed.willBeDeleted, { inSeconds: `<t:${Math.round(new Date(parseInt(Date.now() + 5000)) / 1000)}:R>` })}`)
+        if (channel.id === interaction.channelId) successEmbed.setDescription(`${successEmbedDescription}\n\n${await client.functions.utils.parseLocale(locale.successEmbed.willBeDeleted, { inSeconds: `<t:${Math.round(new Date(parseInt(Date.now() + 5000)) / 1000)}:R>` })}`)
 
         // Sends a confirmation message
         await interaction.reply({ embeds: [successEmbed] })

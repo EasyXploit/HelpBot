@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const member = await client.functions.utils.fetch('member', interaction.options.get(locale.appData.options.user.name)?.value ?? interaction.member.id);
 
         // Checks if a valid member has been provided
-        if (!member) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.invalidMember}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks, if applicable, that the member has permission to see the data of others
         if (interaction.member.id !== member.id) {
@@ -18,10 +15,7 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.canSeeAny});
 
             // If the execution was not allowed, sends an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantSeeAny}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.cantSeeAny}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
         // Checks the status available to the member

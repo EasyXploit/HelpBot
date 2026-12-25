@@ -6,10 +6,7 @@ export async function run(interaction, commandConfig, locale) {
         const memberProfiles = await client.functions.db.getData('profile');
 
         // Returns an error if there is no classification table
-        if (!memberProfiles || memberProfiles.length === 0) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noLeaderboard}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!memberProfiles || memberProfiles.length === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noLeaderboard}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the rankings that are available, which are the experience one (only if the experience system is enabled) and the ones of the statistics (only if they are collected)
         const leveling = await client.functions.db.getConfig('leveling');
@@ -25,10 +22,7 @@ export async function run(interaction, commandConfig, locale) {
         const type = typeOption ? typeOption.value : availableTypes[0];
 
         // Returns an error if the chosen ranking is not available
-        if (!availableTypes.includes(type)) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.unavailableType}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!availableTypes.includes(type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.unavailableType}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the entries of the leaderboard
         let entries = [];

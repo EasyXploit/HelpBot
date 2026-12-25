@@ -6,16 +6,10 @@ export async function run(interaction, commandConfig, locale) {
         const reportedMember = await client.functions.utils.fetch('member', interaction.options._hoistedOptions[0].value) || interaction.options._hoistedOptions[0].user;
 
         // Returns an error if the member has not been found
-        if (!reportedMember) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.memberNotFound}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!reportedMember) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.memberNotFound}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Returns an error if the member has tried to report himself
-        if (reportedMember.id === interaction.member.id) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.cantReportYourself}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (reportedMember.id === interaction.member.id) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantReportYourself}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the member can make the report before asking for the reason, and responds with the reason if not
         const blockedReply = await client.functions.reports.checkReport(interaction.member, { targetUserId: reportedMember.id });

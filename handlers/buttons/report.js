@@ -7,19 +7,16 @@ export default async (interaction) => {
         const locale = client.locale.handlers.buttons.report;
 
         // Function to generate a private message
-        const generateMessage = async (color, emoji, text) => ({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig(`colors.${color}`)}`)
-            .setDescription(`${emoji} ${text}.`)
-        ], flags: discord.MessageFlags.Ephemeral });
+        const generateMessage = async (color, emoji, text, title) => ({ embeds: [ await client.functions.utils.statusEmbed(color, `${text}.`, title, emoji) ], flags: discord.MessageFlags.Ephemeral });
 
         // Function to respond privately with an error message
-        const respondError = async text => await interaction.reply(await generateMessage('error', client.customEmojis.redTick, text));
+        const respondError = async text => await interaction.reply(await generateMessage('error', client.customEmojis.redTick, text, locale.statusTitles.failed));
 
         // Stores the Id of the report and the action to perform
         const [, reportId, action] = interaction.customId.split(':');
 
         // If the moderation module or the reports are disabled, warns about it
-        if (!await client.functions.db.getConfig('system.modules.moderation') || !await client.functions.db.getConfig('moderation.reports.enabled')) return await interaction.reply(await generateMessage('information', client.customEmojis.grayTick, locale.disabled));
+        if (!await client.functions.db.getConfig('system.modules.moderation') || !await client.functions.db.getConfig('moderation.reports.enabled')) return await interaction.reply(await generateMessage('information', client.customEmojis.grayTick, locale.disabled, locale.statusTitles.unavailable));
 
         // Stores if the member is the owner of the guild or a bot manager, and if it is allowed to handle the reports
         const isManager = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true });
@@ -44,7 +41,7 @@ export default async (interaction) => {
         // If the report has changed and the action can no longer be performed, warns about it and updates the message of the report
         if (!allowedStatuses[action].includes(report.status)) {
             await interaction.update(await client.functions.reports.renderReport(report));
-            return await interaction.followUp(await generateMessage('information', client.customEmojis.grayTick, locale.outdated));
+            return await interaction.followUp(await generateMessage('information', client.customEmojis.grayTick, locale.outdated, locale.statusTitles.unavailable));
         };
 
         // If the history of reports of the member has to be shown
@@ -106,7 +103,7 @@ export default async (interaction) => {
 
             // Looks for the report again, in case it was closed while the question was being written
             report = await client.functions.db.getData('report', reportId);
-            if (!report || !openStatuses.includes(report.status)) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, locale.outdated), flags: undefined });
+            if (!report || !openStatuses.includes(report.status)) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, locale.outdated, locale.statusTitles.unavailable), flags: undefined });
 
             // Stores the question, and generates an Id for the request
             const question = modalInteraction.fields.getTextInputValue('question').trim();
@@ -133,7 +130,7 @@ export default async (interaction) => {
 
             // Responds with the result
             const resultText = `${await client.functions.utils.parseLocale(locale.infoRequested, { count: result.delivered })}${result.notDelivered > 0 ? `. ${await client.functions.utils.parseLocale(locale.replyNotDelivered, { count: result.notDelivered })}` : ''}`;
-            return await modalInteraction.editReply({ ...await generateMessage(result.delivered > 0 ? 'secondaryCorrect' : 'warning', result.delivered > 0 ? client.customEmojis.greenTick : client.customEmojis.orangeTick, resultText), flags: undefined });
+            return await modalInteraction.editReply({ ...await generateMessage(result.delivered > 0 ? 'secondaryCorrect' : 'warning', result.delivered > 0 ? client.customEmojis.greenTick : client.customEmojis.orangeTick, resultText, result.delivered > 0 ? locale.statusTitles.messageSent : locale.statusTitles.messageNotSent), flags: undefined });
         };
 
         // If a reply has to be sent to the reporters
@@ -190,7 +187,7 @@ export default async (interaction) => {
 
             // Responds with the result
             const resultText = `${await client.functions.utils.parseLocale(locale.replySent, { count: result.delivered })}${result.notDelivered > 0 ? `. ${await client.functions.utils.parseLocale(locale.replyNotDelivered, { count: result.notDelivered })}` : ''}`;
-            return await replyInteraction.editReply({ ...await generateMessage(result.delivered > 0 ? 'secondaryCorrect' : 'warning', result.delivered > 0 ? client.customEmojis.greenTick : client.customEmojis.orangeTick, resultText), flags: undefined });
+            return await replyInteraction.editReply({ ...await generateMessage(result.delivered > 0 ? 'secondaryCorrect' : 'warning', result.delivered > 0 ? client.customEmojis.greenTick : client.customEmojis.orangeTick, resultText, result.delivered > 0 ? locale.statusTitles.messageSent : locale.statusTitles.messageNotSent), flags: undefined });
         };
 
         // If the action is a sanction
@@ -267,11 +264,11 @@ export default async (interaction) => {
 
             // Stores the chosen or written reason, and responds with an error if none was given
             const reason = await client.functions.moderation.readModalReason(modalInteraction);
-            if (!reason) return await modalInteraction.editReply({ ...await generateMessage('error', client.customEmojis.redTick, client.locale.lib.moderation.reasons.missingReason), flags: undefined });
+            if (!reason) return await modalInteraction.editReply({ ...await generateMessage('error', client.customEmojis.redTick, client.locale.lib.moderation.reasons.missingReason, locale.statusTitles.failed), flags: undefined });
 
             // Looks for the report again, in case it was closed while the reason was being written
             report = await client.functions.db.getData('report', reportId);
-            if (!report || !openStatuses.includes(report.status)) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, locale.outdated), flags: undefined });
+            if (!report || !openStatuses.includes(report.status)) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, locale.outdated, locale.statusTitles.unavailable), flags: undefined });
 
             try {
 
@@ -303,7 +300,7 @@ export default async (interaction) => {
 
                 // Logs the error, responds with an error message and aborts
                 logger.error(error.stack);
-                return await modalInteraction.editReply({ ...await generateMessage('error', client.customEmojis.redTick, locale.sanctionFailed), flags: undefined });
+                return await modalInteraction.editReply({ ...await generateMessage('error', client.customEmojis.redTick, locale.sanctionFailed, locale.statusTitles.failed), flags: undefined });
             };
 
             // Records the sanction, saves the report and updates its message
@@ -312,7 +309,7 @@ export default async (interaction) => {
             await client.functions.reports.updateCard(report);
 
             // Responds with a confirmation (the warns respond by themselves)
-            if (action !== 'warn') await modalInteraction.editReply({ ...await generateMessage('secondaryCorrect', client.customEmojis.greenTick, locale.sanctionApplied[action]), flags: undefined });
+            if (action !== 'warn') await modalInteraction.editReply({ ...await generateMessage('secondaryCorrect', client.customEmojis.greenTick, locale.sanctionApplied[action], locale.statusTitles.sanctionApplied), flags: undefined });
             return;
         };
 

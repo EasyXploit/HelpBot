@@ -9,10 +9,7 @@ export async function run(interaction, commandConfig, locale) {
         const memberId = member ? member.id : interaction.options.get(locale.appData.options.user.name).value;
 
         // Returns an error if a bot has been provided
-        if (member && member.user.bot) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noBots}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Stores the warning to remove, which is "*" when all of them have to be removed
         const warnId = interaction.options.get(locale.appData.options.warn.name).value;
@@ -28,26 +25,17 @@ export async function run(interaction, commandConfig, locale) {
             const authorized = await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.reasonNotNeeded});
 
             // If the member is not authorized, returns an error message
-            if (!authorized) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.noReason}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
         
         // It is checked if the role of the executing member is lower than that of the target member
-        if (member && interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.badHierarchy}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (member && interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         
         // Stores the member's profile
         let memberProfile = await client.functions.db.getData('profile', memberId);
 
         // Checks if the member has warns
-        if (!memberProfile || memberProfile.moderationLog.warnsHistory.length === 0) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-            .setDescription(`${client.customEmojis.redTick} ${locale.noWarns}`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        if (!memberProfile || memberProfile.moderationLog.warnsHistory.length === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noWarns}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the member's warnings
         let memberWarns = memberProfile.moderationLog.warnsHistory;
@@ -62,10 +50,7 @@ export async function run(interaction, commandConfig, locale) {
         if (warnId === '*') {
 
             // Checks if the member can delete any warning
-            if (!canRemoveAny) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantRemoveAny}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if (!canRemoveAny) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.cantRemoveAny}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Generates a message for the records channel
             loggingEmbed = new discord.EmbedBuilder()
@@ -127,16 +112,11 @@ export async function run(interaction, commandConfig, locale) {
             };
 
             // Sends an error message if the warning was not found
-            if (!foundWarn) return interaction.reply({ embeds: [new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
-                .setDescription(`${client.customEmojis.redTick} ${await client.functions.utils.parseLocale(locale.warnNotFound, { warnId: warnId })}`)
+            if (!foundWarn) return interaction.reply({ embeds: [await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.warnNotFound, { warnId: warnId })}`, locale.statusTitles.failed)
             ], flags: discord.MessageFlags.Ephemeral});
 
             // Checks if can erase this warning
-            if ((foundWarn.executor.type === 'system' || foundWarn.executor.memberId !== interaction.member.id) && !canRemoveAny) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
-                .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-                .setDescription(`${client.customEmojis.redTick} ${locale.cantRemoveAny}.`)
-            ], flags: discord.MessageFlags.Ephemeral});
+            if ((foundWarn.executor.type === 'system' || foundWarn.executor.memberId !== interaction.member.id) && !canRemoveAny) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.cantRemoveAny}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Generates a message for the records channel
             loggingEmbed = new discord.EmbedBuilder()

@@ -7,18 +7,15 @@ export async function run(interaction, commandConfig, locale) {
         const config = await client.functions.db.getConfig('moderation.antiRaid');
         const incident = await client.functions.antiRaid.getActiveIncident();
 
-        // Function to respond with an error
-        const respondError = async text => interaction.reply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.error')}`)
-            .setDescription(`${client.customEmojis.redTick} ${text}.`)
-        ], flags: discord.MessageFlags.Ephemeral});
+        // Function to respond with an error, with the title of the subcommand
+        const respondError = async (text, title) => interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${text}.`, title) ], flags: discord.MessageFlags.Ephemeral});
 
         // If the server has to be locked down
         if (subcommand === locale.appData.options.start.name) {
 
             // Returns an error if there is already an active lockdown or wave, or if there are no measures to apply
-            if (incident) return await respondError(incident.kind === 'raid' ? locale.raidActive : locale.alreadyActive);
-            if (!config.pauseInvites && !config.raiseVerification) return await respondError(locale.noMeasures);
+            if (incident) return await respondError(incident.kind === 'raid' ? locale.raidActive : locale.alreadyActive, locale.statusTitles.startFailed);
+            if (!config.pauseInvites && !config.raiseVerification) return await respondError(locale.noMeasures, locale.statusTitles.startFailed);
 
             // Stores the duration (the provided one, in minutes, or the default one) and the reason
             const minutes = interaction.options.getInteger(locale.appData.options.start.options.duration.name);
@@ -41,17 +38,14 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // If the lockdown (or the wave) has to end, returns an error if there is none
-        if (!incident) return await respondError(locale.noneActive);
+        if (!incident) return await respondError(locale.noneActive, locale.statusTitles.endFailed);
 
         // Acknowledges the command, as undoing the measures can take a moment
         await interaction.deferReply();
 
         // Ends it, and notifies it
         await client.functions.antiRaid.endIncident(incident, { moderator: interaction.user });
-        await interaction.editReply({ embeds: [ new discord.EmbedBuilder()
-            .setColor(`${await client.functions.db.getConfig('colors.secondaryCorrect')}`)
-            .setDescription(`${client.customEmojis.greenTick} ${incident.kind === 'raid' ? locale.raidEnded : locale.ended}.`)
-        ]});
+        await interaction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${incident.kind === 'raid' ? locale.raidEnded : locale.ended}.`, locale.statusTitles.ended) ]});
 
     } catch (error) {
 

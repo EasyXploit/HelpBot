@@ -45,9 +45,9 @@ jobs:
       - id: list
         run: node tests/migrations/versions.js >> "$GITHUB_OUTPUT"
 
-  # Tests the migration from each of them, with a MongoDB of the same version as the one of the Docker Compose project
+  # Tests the migration from each of them, with the MongoDB of the Docker Compose project (7) and with the oldest one that the bot supports (4.4, which is the one for the processors without AVX instructions)
   migrate:
-    name: From ${{ matrix.version }}
+    name: From ${{ matrix.version }} (${{ matrix.mongo }})
     needs: versions
     if: needs.versions.outputs.versions != '[]'
     runs-on: ubuntu-latest
@@ -55,13 +55,14 @@ jobs:
       fail-fast: false
       matrix:
         version: ${{ fromJSON(needs.versions.outputs.versions) }}
+        mongo: ['mongo:7', 'mongo:4.4']
     services:
       mongodb:
-        image: mongo:7
+        image: ${{ matrix.mongo }}
         ports:
           - 27017:27017
         options: >-
-          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })' || mongo --quiet --eval 'db.runCommand({ ping: 1 })'"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 12

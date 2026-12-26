@@ -24,7 +24,7 @@ When the bot starts in production, before loading anything else, `lib/db/migrate
 - Restores the backup and stops the bot if a migration fails, or if the bot stopped in the middle of the previous migration. A migration that failed is not tried again with the same version of the bot.
 
 ## How they are tested
-The "Migrations" workflow (`.github/workflows/migrations.yml`) runs `tests/migrations/test.js` whenever the migrations, the models or the database code change. For every published version from `9.0.0-beta.1` (the first one with MongoDB), it generates the database that version would have left (with its own models, filling every field with values that are not the default ones), migrates it with the current code, and checks that:
+The "Migrations" workflow (`.github/workflows/migrations.yml`) runs `tests/migrations/test.js` whenever the migrations, the models or the database code change, with MongoDB 7 (the one of the Docker Compose project) and 4.4 (the oldest one that the bot supports, used by the processors without AVX instructions). For every published version from `9.0.0-beta.1` (the first one with MongoDB), it generates the database that version would have left (with its own models, filling every field with values that are not the default ones), migrates it with the current code, and checks that:
 - The changelog has all the migrations of the current version.
 - No document was lost, every document is valid in the current models, and every value that the current models still use was kept.
 - Undoing the applied migrations (with their `down` functions) and applying them again leaves the database as it was.

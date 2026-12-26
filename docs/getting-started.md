@@ -124,3 +124,11 @@ Open the bot's [console](console.md) to follow its first start:
 ## Updates
 - **With Docker Compose**, Watchtower checks for a new version every minute and updates the bot automatically. To disable it, set `AUTO_UPDATE=false` in the `.env` file and run `docker compose up -d` again.
 - **With only the bot image**, run `docker pull ghcr.io/easyxploit/helpbot:latest` (or `:beta`), remove the container with `docker rm -f HelpBot` and create it again with the same `docker run` command. Your files in `data/` and `logs/` are kept.
+
+### Data protection
+When a new version needs to change the data stored in the database, the bot makes a backup of the whole database first, in `data/backups/` (or in a `backups` folder next to the local configuration file, outside Docker), and keeps the last five backups.
+
+- **If the change fails**, or the bot stops in the middle of it, the database is restored from that backup, and the bot does not start until a version that fixes it is installed. The data is never left half changed.
+- **If you go back to an older version** after the data was changed by a newer one, the bot does not start, as the older version could lose data. Use the newer version again, or restore a backup.
+
+The backups are in the format of `mongodump`, so they can also be restored by hand with `mongorestore`.

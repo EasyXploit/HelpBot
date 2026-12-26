@@ -1,0 +1,9 @@
+# Settings of the chooser of the issue templates
+blank_issues_enabled: false
+contact_links:
+  - name: Support server
+    url: https://discord.gg/g2PNKhT8Zr
+    about: Ask questions about how to use or set up the bot.
+  - name: Discussions
+    url: https://github.com/EasyXploit/HelpBot/discussions
+    about: Share ideas or talk about the bot with the community.

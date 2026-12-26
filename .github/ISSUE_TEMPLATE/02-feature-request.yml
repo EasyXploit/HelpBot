@@ -1,0 +1,43 @@
+# Form to propose a new feature or an improvement of the bot
+name: Feature request
+description: Propose a new feature or an improvement of an existing one
+labels: ["new feature"]
+assignees: ["EasyXploit"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What do you want to do that the bot does not allow yet, or what could work better?
+      placeholder: There is no way to pause the invites of the server during a raid.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How would you like it to work?
+      placeholder: A command that pauses the invites for a set time.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve it that you have thought of, if any.
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links to the documentation of Discord or discord.js, or to other bots that already do it, if any.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have searched the existing issues, and this has not been proposed yet.
+          required: true

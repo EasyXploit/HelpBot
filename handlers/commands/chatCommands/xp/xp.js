@@ -64,7 +64,7 @@ export async function run(interaction, commandConfig, locale) {
                 // Stores the new XP value
                 newValue = parseInt(providedValue);
 
-                // Stops the switch
+                // Exits the switch
                 break;
 
             // If has to add XP to the current amount
@@ -76,7 +76,7 @@ export async function run(interaction, commandConfig, locale) {
                 // Stores the new XP value
                 newValue = parseInt(oldValue) + parseInt(providedValue);
 
-                // Stops the switch
+                // Exits the switch
                 break;
 
             // If has to add random XP to the current amount
@@ -98,7 +98,7 @@ export async function run(interaction, commandConfig, locale) {
                 // Stores the new XP value
                 newValue = parseInt(oldValue) + parseInt(generatedXp);
 
-                // Stops the switch
+                // Exits the switch
                 break;
 
             // If has to remove XP from the current amount
@@ -110,7 +110,7 @@ export async function run(interaction, commandConfig, locale) {
                 // Stores the new XP value
                 newValue = parseInt(oldValue) - parseInt(providedValue);
 
-                // Stops the switch
+                // Exits the switch
                 break;
 
             // If has to empty the entire XP
@@ -119,7 +119,7 @@ export async function run(interaction, commandConfig, locale) {
                 // Updates the total XP of the member
                 memberStats.experience = 0;
 
-                // Stops the switch
+                // Exits the switch
                 break;
         };
 

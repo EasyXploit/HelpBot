@@ -1,8 +1,11 @@
 // Configuration of ESLint, which checks the code for mistakes and keeps its style
-import js from '@eslint/js';
-import stylistic from '@stylistic/eslint-plugin';
-import globals from 'globals';
 
+// Imports the necessary libraries
+import js from '@eslint/js';                         // Recommended rules of ESLint
+import stylistic from '@stylistic/eslint-plugin';    // Rules of the style of the code
+import globals from 'globals';                       // Global variables of each environment
+
+// Exports the configuration
 export default [
 
     // Omits the dependencies

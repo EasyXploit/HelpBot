@@ -4,8 +4,10 @@ export async function up(db) {
     // Stores the collection of the configurations
     const configs = db.collection('configs');
 
-    // Stores the current logging and moderation configurations
+    // Stores the current logging configuration
     const logging = await configs.findOne({ docType: 'logging' });
+
+    // Stores the current moderation configuration
     const moderation = await configs.findOne({ docType: 'moderation' });
 
     // Stores the previous settings of the reports record
@@ -33,8 +35,10 @@ export async function down(db) {
     // Stores the collection of the configurations
     const configs = db.collection('configs');
 
-    // Stores the current moderation configuration, and the settings of the reports
+    // Stores the current moderation configuration
     const moderation = await configs.findOne({ docType: 'moderation' });
+
+    // Stores the settings of the reports
     const reports = moderation && moderation.reports ? moderation.reports : {};
 
     // Restores the setting of the moderation module

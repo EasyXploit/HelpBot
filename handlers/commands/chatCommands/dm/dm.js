@@ -112,7 +112,7 @@ export async function run(interaction, commandConfig, locale) {
                         await member.user.send({ content: authoryString + messageBody });
                     };
 
-                    // Stops the switch
+                    // Exits the switch
                     break;
 
                 // If wanted to be sent in "anonymous" mode
@@ -133,7 +133,7 @@ export async function run(interaction, commandConfig, locale) {
                         await member.user.send({ content: messageBody });
                     };
 
-                    // Stops the switch
+                    // Exits the switch
                     break;
             };
 

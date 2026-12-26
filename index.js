@@ -1,5 +1,7 @@
-// Globally imports the ability to require CommonJS modules
+// Imports the ability to require CommonJS modules
 import { createRequire } from 'module';
+
+// Makes it available globally
 global.require = createRequire(import.meta.url);
 
 // Stores the global availability status of the bot
@@ -8,8 +10,10 @@ global.readyStatus = false;
 // Loads the environment variables from the .env file (if it exists), without showing a message
 require('dotenv').config({ quiet: true });
 
-// Globally imports the ability to access the file system
+// Imports the ability to access the file system
 import * as fs from 'fs';
+
+// Makes it available globally
 global.fs = fs;
 
 // If the "NODE_ENV" environment variable is not established, it establishes it in development mode
@@ -77,8 +81,10 @@ process.on('unhandledRejection', error => {
     // Omits certain errors that are not expected to be handled
     if (error.toString().includes('Prompt was canceled')) return;
 
-    // Manages as a warning the errors that do not depend on the bot (like the timeouts of the Discord API)
+    // Stores the reason, if the error does not depend on the bot (like the timeouts of the Discord API)
     const reason = getExternalReason(error);
+
+    // Manages it as a warning
     if (reason) return manageExternalError(error, reason, 'A promise was rejected by an error that does not depend on the bot');
 
     // Sends an error message to the console

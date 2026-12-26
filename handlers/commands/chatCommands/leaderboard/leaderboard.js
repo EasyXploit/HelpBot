@@ -126,7 +126,7 @@ export async function run(interaction, commandConfig, locale) {
                         // Generates the experience table
                         board += `\n**#${index + 1}** • \`${entry.experience} ${locale.embed.board.experience}\` • \`${locale.embed.board.level} ${entry.lvl}\` • ${entry.memberTag}`;
 
-                        // Stops the switch
+                        // Exits the switch
                         break;
 
                     // If wanted to show the voice time
@@ -135,7 +135,7 @@ export async function run(interaction, commandConfig, locale) {
                         // Generates the voice time table
                         board += `\n**#${index + 1}** • \`${await client.functions.utils.msToTime(entry.aproxVoiceTime)}\` • ${entry.memberTag}`;
 
-                        // Stops the switch
+                        // Exits the switch
                         break;
 
                     // If wanted to show the table of messages sent
@@ -144,7 +144,7 @@ export async function run(interaction, commandConfig, locale) {
                         // Generates the table of messages sent
                         board += `\n**#${index + 1}** • \`${entry.messagesCount} ${locale.embed.board.messagesCount}\` • ${entry.memberTag}`;
 
-                        // Stops the switch
+                        // Exits the switch
                         break;
 
                     // If wanted to show the seniority table
@@ -153,7 +153,7 @@ export async function run(interaction, commandConfig, locale) {
                         // Generates the seniority table
                         board += `\n**#${index + 1}** • \`${await client.functions.utils.msToTime(Date.now() - entry.antiquity)}\` • ${entry.memberTag}`;
 
-                        // Stops the switch
+                        // Exits the switch
                         break;
                 };
             };

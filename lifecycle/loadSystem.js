@@ -167,6 +167,23 @@ exports.run = async (locale) => {
 
             //Notifica la correcta carga del bot
             console.log(`\n 》${await client.functions.utilities.parseLocale.run(locale.loadedCorrectly, { botUsername: client.user.username })}.`);
+
+            //Comprueba si ya se ha publicado la versión 9 estable (o una posterior), para avisar de cómo actualizar a ella
+            try {
+
+                //Obtiene la última versión estable publicada (GitHub no incluye las betas en esta consulta)
+                const response = await fetch('https://api.github.com/repos/EasyXploit/HelpBot/releases/latest', { headers: { 'User-Agent': 'HelpBot', 'Accept': 'application/vnd.github+json' }, signal: AbortSignal.timeout(10000) });
+
+                //Almacena el número de su versión mayor (o 0, si no se pudo obtener)
+                const latestMajor = response.ok ? parseInt(String((await response.json()).tag_name).replace(/^v/, '')) || 0 : 0;
+
+                //Si es la versión 9 o una posterior, avisa de que está disponible y de cómo actualizar a ella
+                if (latestMajor >= 9) console.warn(`\n 》${await client.functions.utilities.parseLocale.run(locale.version9Notice, { guideURL: 'https://github.com/EasyXploit/HelpBot/blob/master/docs/getting-started.md#updating-from-version-8' })}\n`);
+
+            } catch (error) {
+
+                //Omite el aviso si no se pudo comprobar (por ejemplo, sin conexión a internet)
+            };
         });
 
     } catch (error) {

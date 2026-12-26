@@ -1378,7 +1378,8 @@
             "error": "ERROR",
             "functionsLoaded": "Global functions loading completed",
             "membersCacheLoaded": "Members cache loading completed",
-            "membersCacheNotLoaded": "Could not load the members cache, retrying in {{seconds}} seconds"
+            "membersCacheNotLoaded": "Could not load the members cache, retrying in {{seconds}} seconds",
+            "version9Notice": "HelpBot 9 is available, with many new features and its data stored in MongoDB. This version will keep working, but it will no longer receive new features. To update to version 9 whenever you want (your configuration and data are imported), follow the steps of {{guideURL}}"
         },
         "loadTimers": {
             "configLoaded": "Timers loading completed"

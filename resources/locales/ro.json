@@ -1378,7 +1378,8 @@
             "error": "EROARE",
             "functionsLoaded": "Încărcarea funcțiilor globale a fost finalizată",
             "membersCacheLoaded": "Încărcarea memoriei cache a membrilor a fost finalizată",
-            "membersCacheNotLoaded": "Nu s-a putut încărca memoria cache a membrilor, se reîncearcă în {{seconds}} secunde"
+            "membersCacheNotLoaded": "Nu s-a putut încărca memoria cache a membrilor, se reîncearcă în {{seconds}} secunde",
+            "version9Notice": "HelpBot 9 este disponibil, cu multe noutăți și datele sale stocate în MongoDB. Această versiune va continua să funcționeze, dar nu va mai primi noutăți. Pentru a actualiza la versiunea 9 când dorești (configurația și datele tale sunt importate), urmează pașii de la {{guideURL}}"
         },
         "loadTimers": {
             "configLoaded": "Încărcarea temporizatoarelor s-a încheiat"

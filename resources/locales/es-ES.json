@@ -1378,7 +1378,8 @@
             "error": "ERROR",
             "functionsLoaded": "Carga de funciones globales completada",
             "membersCacheLoaded": "Carga de la caché de miembros completada",
-            "membersCacheNotLoaded": "No se pudo cargar la caché de miembros, reintentando en {{seconds}} segundos"
+            "membersCacheNotLoaded": "No se pudo cargar la caché de miembros, reintentando en {{seconds}} segundos",
+            "version9Notice": "HelpBot 9 ya está disponible, con muchas novedades y sus datos guardados en MongoDB. Esta versión seguirá funcionando, pero ya no recibirá novedades. Para actualizar a la versión 9 cuando quieras (tu configuración y tus datos se importan), sigue los pasos de {{guideURL}}"
         },
         "loadTimers": {
             "configLoaded": "Carga de temporizadores completada"

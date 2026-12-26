@@ -1,7 +1,8 @@
 # Despliega HelpBot desde su imagen publicada, junto a un Watchtower que lo actualiza automáticamente cada vez que se publica una imagen nueva
 services:
   helpbot:
-    image: ghcr.io/easyxploit/helpbot:latest
+    # Usa la última versión 8 (la versión 9 necesita MongoDB, así que se instala con su propio Docker Compose)
+    image: ghcr.io/easyxploit/helpbot:8
     container_name: HelpBot
     restart: unless-stopped
     mem_limit: 1024m

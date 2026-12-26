@@ -1,8 +1,11 @@
-# Checks the code with ESLint on every push and pull request
+# Checks the code with ESLint on every push to a branch and on every pull request
 name: Lint
 
+# Only on the pushes to branches, so the tags of the releases (which point to commits that were already checked) do not run it again
 on:
   push:
+    branches:
+      - '**'
   pull_request:
 
 permissions:

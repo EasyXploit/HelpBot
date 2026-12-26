@@ -1,8 +1,11 @@
 # Checks that the databases of all the published versions of the bot (from the first one with MongoDB) are migrated to the current version without losing data, and that the files of the last version 8 are imported
 name: Migrations
 
+# Only on the pushes to branches, so the tags of the releases (which point to commits that were already checked) do not run it again
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'migrations/**'
       - 'models/**'

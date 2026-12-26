@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Looks for the member provided
@@ -10,7 +10,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // Returns an error if a bot has been provided
         if (member && member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Stores the warning to remove, which is "*" when all of them have to be removed
         const warnId = interaction.options.get(locale.appData.options.warn.name).value;
 
@@ -27,10 +27,10 @@ export async function run(interaction, commandConfig, locale) {
             // If the member is not authorized, returns an error message
             if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
         // It is checked if the role of the executing member is lower than that of the target member
         if (member && interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Stores the member's profile
         let memberProfile = await client.functions.db.getData('profile', memberId);
 
@@ -174,7 +174,7 @@ export async function run(interaction, commandConfig, locale) {
             if (error.toString().includes('Cannot send messages to this user')) logger.warn(`The bot was unable to deliver a "removed warn log" message to @${member.user.username} (${member.id}) due to an API restriction`);
             else logger.error(error.stack);
         };
-        
+
     } catch (error) {
 
         // Executes the error handler
@@ -201,7 +201,7 @@ export async function autocomplete(interaction, command, locale) {
 
         // Stores the member's warnings
         let memberWarns = memberProfile ? memberProfile.moderationLog.warnsHistory : null;
-        
+
         // Sends an empty list if the user does not have warns
         if (!memberWarns || memberWarns.length === 0) return await interaction.respond([]);
 
@@ -222,7 +222,7 @@ export async function autocomplete(interaction, command, locale) {
 
             // Generates a date from the warning
             const warnDate = new Date(warnData.timestamp);
-    
+
             // Gets a string from the warning date
             const dateString = `${warnDate.getDate()}/${warnDate.getMonth() + 1}/${warnDate.getFullYear()} ${warnDate.getHours()}:${warnDate.getMinutes()}:${warnDate.getSeconds()}`;
 

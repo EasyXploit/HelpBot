@@ -2,7 +2,7 @@
 const mongoose = require('mongoose');
 
 // Creates a new scheme for the rewards for leveling
-const levelingRewardSchema = new mongoose.Schema({ 
+const levelingRewardSchema = new mongoose.Schema({
     requiredLevel: {
         type: Number,
         required: true,

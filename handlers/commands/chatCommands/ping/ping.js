@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Measures the response time of the bot
@@ -30,7 +30,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // Sends the generated embeds
         await interaction.reply({ embeds: [ botPingEmbed, websocketPingEmbed] });
-        
+
     } catch (error) {
 
         // Executes the error handler

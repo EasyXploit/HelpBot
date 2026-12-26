@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores the interaction's text channel
@@ -82,7 +82,7 @@ export async function run(interaction, commandConfig, locale) {
                 .setDescription(await client.functions.utils.parseLocale(locale.enabledNotificationEmbed.description, { seconds: argument }))
             ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
     } catch (error) {
 
         // Executes the error handler

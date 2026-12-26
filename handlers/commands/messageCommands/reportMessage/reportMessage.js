@@ -55,7 +55,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Executes the reports manager
             await client.functions.reports.sendReport(interaction, modalInteraction, reportReason, reportedMember);
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it

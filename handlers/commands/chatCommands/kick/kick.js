@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Looks for the member provided
@@ -17,7 +17,7 @@ export async function run(interaction, commandConfig, locale) {
             // If the member is not authorized to do so, returns an error message
             if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
         // It is checked if the role of the executing member is lower than that of the target member
         if ((interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) || !member.kickable) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
@@ -41,14 +41,14 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // Generates a description for the notification embed
-        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { memberTag: member.user.tag })
+        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { memberTag: member.user.tag });
 
         // Notifies the action in the invocation channel
         await interaction.reply({embeds: [ await client.functions.utils.statusEmbed('warning', `${notificationEmbedDescription}`, locale.statusTitles.done) ]});
 
         // Kicks the member, notifying it
         await client.functions.moderation.kickMember(member, { moderator: interaction.user, reason: reason });
-        
+
     } catch (error) {
 
         // Executes the error handler

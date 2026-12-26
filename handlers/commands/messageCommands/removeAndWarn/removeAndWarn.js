@@ -3,7 +3,7 @@ export async function run(interaction, commandConfig, locale) {
     try {
 
         // If the executor has no permissions to erase messages, sends an error
-        const missingPermissions = await client.functions.utils.missingPermissions(interaction.channel, interaction.member, ['ManageMessages'])
+        const missingPermissions = await client.functions.utils.missingPermissions(interaction.channel, interaction.member, ['ManageMessages']);
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantDeleteMessages}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Looks for the target member
@@ -14,13 +14,13 @@ export async function run(interaction, commandConfig, locale) {
 
         // Returns an error if a bot has been provided
         if (member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Returns an error if the owner of the guild has been provided, as it can not be sanctioned
         if (member.id === interaction.guild.ownerId) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.guildOwner}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // It is checked if the role of the executing member is lower than that of the target member
         if (interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Stores the member's profile
         const memberProfile = await client.functions.db.getData('profile', member.id);
 
@@ -70,7 +70,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Returns the reason
             return obtainedReason;
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it

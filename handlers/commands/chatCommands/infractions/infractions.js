@@ -60,7 +60,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // Stores the last interaction of the command
         let latestInteraction;
-        
+
         do {
 
             // Stores the first pages range index

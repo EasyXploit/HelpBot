@@ -4,3 +4,5 @@ root = true
 # Ends every file with a line break
 [*]
 insert_final_newline = true
+# Removes the spaces at the end of the lines
+trim_trailing_whitespace = true

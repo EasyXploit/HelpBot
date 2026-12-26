@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const pollSchema = new mongoose.Schema({
     pollId: {
         type: String,
-        required: true, 
+        required: true,
         unique: true
     },
     channelId: {

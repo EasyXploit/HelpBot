@@ -14,7 +14,7 @@ async function canManage(member, target, commandConfig) {
 
 // Function to turn a day written as "DD/MM" into "MM-DD", which returns the error instead if it is not written like that ("format") or the day does not exist ("nonexistent")
 function parseDay(text) {
-    const match = /^\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*$/.exec(text || '');
+    const match = /^\s*(\d{1,2})\s*[/\-.]\s*(\d{1,2})\s*$/.exec(text || '');
     if (!match) return { error: 'format' };
     const day = parseInt(match[1]), month = parseInt(match[2]);
     const date = new Date(2000, month - 1, day);

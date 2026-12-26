@@ -5,7 +5,7 @@ export default async (interaction, locale) => {
 
         // Checks if the bot is ready to handle events
         if (!global.readyStatus) return;
-        
+
         // Aborts if it is not an event from the base guild
         if (interaction.guild && interaction.guild.id !== client.baseGuild.id) return;
 
@@ -16,9 +16,9 @@ export default async (interaction, locale) => {
             let commandType;
 
             // Depending on the type of interaction, the appropriate type will be stored
-            if (interaction.isMessageContextMenuCommand()) commandType = 'messageCommands'
+            if (interaction.isMessageContextMenuCommand()) commandType = 'messageCommands';
             else if (interaction.isUserContextMenuCommand()) commandType = 'userCommands';
-            else commandType = 'chatCommands'
+            else commandType = 'chatCommands';
 
             // Looks for the command by name
             const command = client.commands[commandType].get(interaction.commandName);
@@ -55,7 +55,7 @@ export default async (interaction, locale) => {
                 .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
                 .setDescription(`${await client.functions.utils.parseLocale(locale.missingGuildPermissions, { missingPermissions: missingGuildPermissions })}.`)
             ], flags: discord.MessageFlags.Ephemeral});
-            
+
             // Executes the command
             command.run(interaction, command.userConfig, client.locale.handlers.commands[commandType][command.fileName]);
         };

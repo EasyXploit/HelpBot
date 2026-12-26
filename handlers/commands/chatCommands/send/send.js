@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores the Id of the channel provided, or the current one
@@ -10,7 +10,7 @@ export async function run(interaction, commandConfig, locale) {
         if (!destinationChannel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(destinationChannel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the member has permissions to execute this action
-        const missingPermissions = await client.functions.utils.missingPermissions(destinationChannel, interaction.member, ['SendMessages'])
+        const missingPermissions = await client.functions.utils.missingPermissions(destinationChannel, interaction.member, ['SendMessages']);
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: destinationChannel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the selected mode
@@ -51,7 +51,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Returns the field of the body
             return modalInteraction.fields.getField('body').value;
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it

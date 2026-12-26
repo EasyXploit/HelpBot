@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Looks for the member provided
@@ -17,7 +17,7 @@ export async function run(interaction, commandConfig, locale) {
             // If the member is not authorized to do so, returns an error message
             if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
         // Returns an error if the owner of the guild has been provided, as it can not be sanctioned
         if (member.id === interaction.guild.ownerId) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.guildOwner}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
@@ -60,11 +60,11 @@ export async function run(interaction, commandConfig, locale) {
         const modified = await client.functions.moderation.timeoutMember(member, { moderator: interaction.user, duration: expiresAfter, reason: reason });
 
         // Generates a description for the notification embed
-        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithReason : locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithoutReason : locale.notificationEmbed.withoutReason, { memberTag: member.user.tag })
+        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithReason : locale.notificationEmbed.withReason, { memberTag: member.user.tag, reason: reason }) : await client.functions.utils.parseLocale(modified ? locale.notificationEmbed.modifiedWithoutReason : locale.notificationEmbed.withoutReason, { memberTag: member.user.tag });
 
         // Notifies the action in the invocation channel
         await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('warning', `${notificationEmbedDescription}`, locale.statusTitles.done) ]});
-        
+
     } catch (error) {
 
         // Executes the error handler

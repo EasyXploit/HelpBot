@@ -7,7 +7,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // Stores the guild channels
         const guildChannels = await interaction.guild.channels.fetch();
-        
+
         // Stores the amount of categories in the guild
         const totalCategories = guildChannels.filter(channel => channel && channel.type === discord.ChannelType.GuildCategory).size;
 
@@ -45,10 +45,10 @@ export async function run(interaction, commandConfig, locale) {
             .addFields({ name: `🎟️ ${locale.embed.invitations}`, value: await client.functions.utils.parseLocale(locale.embed.totalInvites, { totalInvites: totalInvites }), inline: true })
             .addFields({ name: `🔖 ${locale.embed.roles}`, value: await client.functions.utils.parseLocale(locale.embed.totalRoles, { totalRoles: (await interaction.guild.roles.fetch()).size.toString() }), inline: true })
             .addFields({ name: `🌝 ${locale.embed.stickersAndEmojis}`, value: `${await client.functions.utils.parseLocale(locale.embed.totalEmojis, { totalEmojis: (await interaction.guild.emojis.fetch()).size.toString() })}\n${await client.functions.utils.parseLocale(locale.embed.totalStickers, { totalStickers: (await interaction.guild.stickers.fetch()).size.toString() })}`, inline: true })
-            .addFields({ name: `👥 ${locale.embed.members}`, value: `${await client.functions.utils.parseLocale(locale.embed.totalMembers, { totalMembers: guildMembers.size })}\n${await client.functions.utils.parseLocale(locale.embed.totalHumans, { totalHumans: guildMembers.filter(member => !member.user.bot).size })}\n${await client.functions.utils.parseLocale(locale.embed.totalBots, { totalBots: guildMembers.filter(member => member.user.bot).size })}`, inline: true },)
+            .addFields({ name: `👥 ${locale.embed.members}`, value: `${await client.functions.utils.parseLocale(locale.embed.totalMembers, { totalMembers: guildMembers.size })}\n${await client.functions.utils.parseLocale(locale.embed.totalHumans, { totalHumans: guildMembers.filter(member => !member.user.bot).size })}\n${await client.functions.utils.parseLocale(locale.embed.totalBots, { totalBots: guildMembers.filter(member => member.user.bot).size })}`, inline: true })
             .addFields({ name: `🔨 ${locale.embed.bans}`, value: await client.functions.utils.parseLocale(locale.embed.bannedUsers, { bannedUsers: bannedUsers }), inline: true })
             .addFields({ name: `🕗 ${locale.embed.afk}`, value: await client.functions.utils.parseLocale(locale.embed.afkTime, { afkTime: interaction.guild.afkTimeout / 60 }), inline: true })
-            .addFields({ name: `💬 ${locale.embed.channels}`, value: `${await client.functions.utils.parseLocale(locale.embed.totalCategories, { totalCategories: totalCategories })}\n${await client.functions.utils.parseLocale(locale.embed.totalTextChannels, { totalTextChannels: guildChannels.filter(c => c.type === discord.ChannelType.GuildText).size })}\n${await client.functions.utils.parseLocale(locale.embed.totalVoiceChannels, { totalVoiceChannels: guildChannels.filter(c => c.type === discord.ChannelType.GuildVoice).size })}`, inline: true })
+            .addFields({ name: `💬 ${locale.embed.channels}`, value: `${await client.functions.utils.parseLocale(locale.embed.totalCategories, { totalCategories: totalCategories })}\n${await client.functions.utils.parseLocale(locale.embed.totalTextChannels, { totalTextChannels: guildChannels.filter(c => c.type === discord.ChannelType.GuildText).size })}\n${await client.functions.utils.parseLocale(locale.embed.totalVoiceChannels, { totalVoiceChannels: guildChannels.filter(c => c.type === discord.ChannelType.GuildVoice).size })}`, inline: true });
 
         // Adds a description if the server has it
         if (interaction.guild.description) resultEmbed.setDescription(interaction.guild.description);

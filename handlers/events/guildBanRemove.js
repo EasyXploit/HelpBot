@@ -34,7 +34,7 @@ export default async (banData, locale) => {
             // Looks for the last unban in the audit registry
             const fetchedLogs = await banData.guild.fetchAuditLogs({
                 limit: 1,
-                type: discord.AuditLogEvent.MemberBanRemove,
+                type: discord.AuditLogEvent.MemberBanRemove
             });
 
             // Stores the first search result

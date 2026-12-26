@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Looks for the user provided
@@ -66,7 +66,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // Unbans the member
         await interaction.guild.members.unban(user.id, reason || locale.undefinedReason);
-        
+
         // If the ban was registered in the database
         if (await client.functions.db.getData('ban', user.id)) {
 
@@ -80,7 +80,7 @@ export async function run(interaction, commandConfig, locale) {
             .setTitle(`${client.customEmojis.greenTick} ${locale.notificationEmbed.title}`)
             .setDescription(await client.functions.utils.parseLocale(locale.loggingEmbed.author, { userTag: user.tag }))
         ]});
-        
+
     } catch (error) {
 
         // Executes the error handler

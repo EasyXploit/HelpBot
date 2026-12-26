@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node index.js",
     "devStart": "nodemon index.js",
-    "webConsole": "sh .devcontainer/web-console.sh"
+    "webConsole": "sh .devcontainer/web-console.sh",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -45,6 +46,10 @@
     "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "nodemon": "^3.1.14"
   },
   "nodemonConfig": {

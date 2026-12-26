@@ -1,6 +1,6 @@
 // Exports the event management function
 export default async (oldMember, newMember, locale) => {
-    
+
     try {
 
         // Checks if the bot is ready to handle events
@@ -38,7 +38,7 @@ export default async (oldMember, newMember, locale) => {
 
             // Stores the timeout expiration
             let expiration = newMember.communicationDisabledUntilTimestamp;
-            
+
             // Generates variables to store the embeds fields
             let executor = null, reason = null;
 
@@ -48,7 +48,7 @@ export default async (oldMember, newMember, locale) => {
                 // Looks for the last member updates in the audit registry
                 const fetchedLogs = await newMember.guild.fetchAuditLogs({
                     limit: 5,
-                    type: discord.AuditLogEvent.MemberUpdate,
+                    type: discord.AuditLogEvent.MemberUpdate
                 });
 
                 // Stores the last timeout change of the member, if less than 5 seconds have passed
@@ -68,7 +68,7 @@ export default async (oldMember, newMember, locale) => {
 
             // Stores whether it must not be recorded nor notified (like the timeouts of the accounts of a wave, which are shown by the wave)
             const quiet = !!(loggingCache && loggingCache.quiet);
-        
+
             // If it is a timeouted or untimeouted user cache
             if (loggingCache && loggingCache.action.includes('timeout')) {
 
@@ -147,7 +147,7 @@ export default async (oldMember, newMember, locale) => {
                         ]});
 
                     } catch (error) {
-            
+
                         // Handles the errors that occur when a private message cannot be delivered
                         if (error.toString().includes('Cannot send messages to this user')) logger.warn(`The bot was unable to deliver a "timeouted log" message to @${newMember.user.username} (${newMember.id}) due to an API restriction`);
                         else logger.error(error.stack);
@@ -195,7 +195,7 @@ export default async (oldMember, newMember, locale) => {
                         ]});
 
                     } catch (error) {
-            
+
                         // Handles the errors that occur when a private message cannot be delivered
                         if (error.toString().includes('Cannot send messages to this user')) logger.warn(`The bot was unable to deliver a "untimeouted log" message to @${newMember.user.username} (${newMember.id}) due to an API restriction`);
                         else logger.error(error.stack);

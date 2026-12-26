@@ -18,12 +18,12 @@ export default async (banData, locale) => {
         // Looks for the last ban in the audit registry (if the bot can read it)
         const fetchedLogs = canViewAuditLog ? await banData.guild.fetchAuditLogs({
             limit: 1,
-            type: discord.AuditLogEvent.MemberBanAdd,
+            type: discord.AuditLogEvent.MemberBanAdd
         }) : null;
 
         // Stores the first search result
         const banLog = fetchedLogs ? fetchedLogs.entries.first() : null;
-        
+
         // If there was no record, or this was inconclusive
         if (!loggingCache && (!banLog || banLog.target.id !== banData.user.id)) {
 
@@ -52,7 +52,7 @@ export default async (banData, locale) => {
 
             // Stores whether the ban must not be recorded one by one (like the ones of the accounts of a wave, which are shown by the wave)
             const quiet = !!(loggingCache && loggingCache.quiet);
-        
+
             // If it's a ban cache
             if (loggingCache && loggingCache.action.includes('ban')) {
 

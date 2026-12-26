@@ -3,7 +3,7 @@ import { newBaseGuild, loadSystem } from 'helpbot/loaders';
 
 // Exports the event management function
 export default async (guild, locale) => {
-    
+
     try {
 
         // List of guilds to which the bot is joined
@@ -53,7 +53,7 @@ export default async (guild, locale) => {
 
             // If there is no base guild, or the base guild is not the first on the list
             if (baseGuildId !== elegibleGuilds.first().id) {
-                
+
                 // Notifies through the console that a new base guild has been registered
                 logger.debug(`A new base guild has been registered: ${elegibleGuilds.first().name} (${elegibleGuilds.first().id})`);
 

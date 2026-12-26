@@ -2,7 +2,7 @@
 const mongoose = require('mongoose');
 
 // Creates a new scheme for a scheduled message field
-const scheduledButtonBuilderSchema = new mongoose.Schema({ 
+const scheduledButtonBuilderSchema = new mongoose.Schema({
     label: {
         type: String,
         min: 1,
@@ -20,7 +20,7 @@ const scheduledButtonBuilderSchema = new mongoose.Schema({
 });
 
 // Creates a new scheme for a scheduled message button
-const scheduledMessageRowSchema = new mongoose.Schema({ 
+const scheduledMessageRowSchema = new mongoose.Schema({
     buttons: {
         type: [scheduledButtonBuilderSchema],
         max: 5
@@ -28,7 +28,7 @@ const scheduledMessageRowSchema = new mongoose.Schema({
 });
 
 // Creates a new scheme for a scheduled message field
-const scheduledMessageFieldSchema = new mongoose.Schema({ 
+const scheduledMessageFieldSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
@@ -91,20 +91,20 @@ const scheduledMessageSchema = new mongoose.Schema({
             },
             iconURL: {
                 type: String,
-                min: 1,
+                min: 1
             },
             url: {
                 type: String,
-                min: 1,
+                min: 1
             }
         },
         url: {
             type: String,
-            min: 1,
+            min: 1
         },
         thumbnail: {
             type: String,
-            min: 1,
+            min: 1
         },
         title: {
             type: String,
@@ -122,11 +122,11 @@ const scheduledMessageSchema = new mongoose.Schema({
         },
         image: {
             type: String,
-            min: 1,
+            min: 1
         },
         timestamp: {
             type: Boolean,
-            default: false,
+            default: false
         },
         footer: {
             type: String,

@@ -1,7 +1,7 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
-            
+
         // Looks for the channel in the guild
         const channel = await client.functions.utils.fetch('channel', interaction.options.get(locale.appData.options.channel.name)?.value ?? interaction.channelId);
 
@@ -11,7 +11,7 @@ export async function run(interaction, commandConfig, locale) {
         // Stores if permissions are missing on the target channel
         const missingPermissions = await client.functions.utils.missingPermissions(channel, client.baseGuild.members.me, ['ViewChannel', 'ReadMessageHistory']);
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noBotPermission, { channel: channel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Looks for the message on the channel
         const msg = await client.functions.utils.fetch('message', interaction.options.get(locale.appData.options.id.name).value, channel);
         if (!msg) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.msgNotFound, { msgId: interaction.options.get(locale.appData.options.id.name).value })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
@@ -61,7 +61,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Returns the field of the body
             return modalInteraction.fields.getField('body').value;
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it

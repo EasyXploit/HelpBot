@@ -17,7 +17,7 @@ const replyTemplates = Object.values(require(`./locales/${localeConfig}.json`).m
 const reasonTemplates = Object.values(require(`./locales/${localeConfig}.json`).models.config.moderationReasonTemplates);
 
 // Creates a new scheme for the automod rules
-const automodRuleSchema = new mongoose.Schema({ 
+const automodRuleSchema = new mongoose.Schema({
     action: {
         type: String,
         enum: ['timeout', 'kick', 'tempban', 'ban'],

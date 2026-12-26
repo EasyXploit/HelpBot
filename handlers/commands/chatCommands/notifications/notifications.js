@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores if the member can win XP
@@ -43,8 +43,8 @@ export async function run(interaction, commandConfig, locale) {
         await client.functions.db.setData('profile', interaction.member.id, memberProfile);
 
         // Notifies the result of the action
-        interaction.reply({embeds: [ await client.functions.utils.statusEmbed('correct', `${locale[`${modality}${status.charAt(0).toUpperCase()}${status.slice(1)}`]}.`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral})
-        
+        interaction.reply({embeds: [ await client.functions.utils.statusEmbed('correct', `${locale[`${modality}${status.charAt(0).toUpperCase()}${status.slice(1)}`]}.`, locale.statusTitles.done) ], flags: discord.MessageFlags.Ephemeral});
+
     } catch (error) {
 
         // Executes the error handler

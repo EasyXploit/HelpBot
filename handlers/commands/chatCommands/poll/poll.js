@@ -22,7 +22,7 @@ export async function run(interaction, commandConfig, locale) {
 
                 // Deletes the poll from the database
                 await client.functions.db.delData('poll', interaction.options.get(locale.appData.options.end.name).value);
-            
+
                 // Notifies the error to the member
                 return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.deletedPoll, { id: interaction.options.get(locale.appData.options.end.name).value })}.`, locale.statusTitles.endFailed) ], flags: discord.MessageFlags.Ephemeral});
             };
@@ -123,7 +123,7 @@ export async function run(interaction, commandConfig, locale) {
                             interaction.deleteReply();
 
                             // Returns an error
-                            return interactionChannel.send({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidDuration}.`, locale.statusTitles.createFailed) ]}).then(msg => { setTimeout(() => msg.delete(), 5000) });
+                            return interactionChannel.send({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidDuration}.`, locale.statusTitles.createFailed) ]}).then(msg => { setTimeout(() => msg.delete(), 5000); });
                         };
 
                     } else duration = 0; // If it is indefinite, "0" is established as duration
@@ -164,7 +164,7 @@ export async function run(interaction, commandConfig, locale) {
                             ]});
                         });
 
-                        
+
 
                         // If a field has not been provided, stops the loop
                         if (!options[index]) break;
@@ -201,12 +201,12 @@ export async function run(interaction, commandConfig, locale) {
                         const remainingMinutes = Math.floor((duration - (remainingHours * 3600000) - (remainingDays * 86400000)) / (60 * 1000));
 
                         // Stores the remaining time string
-                        remainingTime = `${remainingDays}d ${remainingHours}h ${remainingMinutes}m`
+                        remainingTime = `${remainingDays}d ${remainingHours}h ${remainingMinutes}m`;
                     };
 
                     // Stores a new Id for the poll
                     const pollId = await client.functions.utils.generateSid();
-                    
+
                     // Sends the poll generated to the invocation channel
                     interactionChannel.send({ embeds: [ new discord.EmbedBuilder()
                         .setColor(`${await client.functions.db.getConfig('colors.polls')}`)
@@ -251,7 +251,7 @@ export async function run(interaction, commandConfig, locale) {
 
                         // If the poll expires, stores this timestamp
                         if (duration !== 0) await client.functions.db.setData('poll', pollId, { expirationTimestamp: Date.now() + duration });
-                        
+
                         // Sends a message to the records channel
                         await client.functions.managers.sendLog('pollStarted', 'embed', new discord.EmbedBuilder()
                             .setColor(`${await client.functions.db.getConfig('colors.logging')}`)

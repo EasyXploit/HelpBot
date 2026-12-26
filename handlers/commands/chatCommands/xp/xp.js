@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores the chosen subcommand
@@ -45,7 +45,7 @@ export async function run(interaction, commandConfig, locale) {
             // Returns an error message
             return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.unauthorizedModify}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
         // Variables are declared to store the amounts of XP (old and new) and the modified level
         let oldValue = memberStats.experience, newValue = 0, newLevel = memberStats.level;
 
@@ -163,27 +163,27 @@ export async function run(interaction, commandConfig, locale) {
 
             // If XP have been emptied to the member
             if (newValue === 0) {
-    
+
                 // Sends the member a notification by private message
                 await member.send({ embeds: [ new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.primary')}`)
                     .setAuthor({ name: locale.privateEmbed.reset.author, iconURL: interaction.guild.iconURL({ dynamic: true}) })
                     .setDescription(`${await client.functions.utils.parseLocale(locale.privateEmbed.reset.description, { moderatorTag: interaction.user.tag })}.`)
                 ]});
-    
+
             // If XP have been increased to the member
             } else if (newValue > oldValue) {
-    
+
                 // Sends the member a notification by private message
                 await member.send({ embeds: [ new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.primary')}`)
                     .setAuthor({ name: locale.privateEmbed.increased.author, iconURL: interaction.guild.iconURL({ dynamic: true}) })
                     .setDescription(`${await client.functions.utils.parseLocale(locale.privateEmbed.increased.description, { moderatorTag: interaction.user.tag, givenExp: providedValue, newXP: newValue.toString() })}.`)
                 ]});
-    
+
             // If the XP has been reduced to the member
             } else if (newValue < oldValue) {
-    
+
                 // Sends the member a notification by private message
                 await member.send({ embeds: [ new discord.EmbedBuilder()
                     .setColor(`${await client.functions.db.getConfig('colors.primary')}`)
@@ -198,7 +198,7 @@ export async function run(interaction, commandConfig, locale) {
             if (error.toString().includes('Cannot send messages to this user')) logger.warn(`The bot was unable to deliver a "changed xp" message to @${member.user.username} (${member.id}) due to an API restriction`);
             else logger.error(error.stack);
         };
-        
+
     } catch (error) {
 
         // Executes the error handler

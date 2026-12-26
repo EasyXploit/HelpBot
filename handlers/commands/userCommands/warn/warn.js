@@ -10,13 +10,13 @@ export async function run(interaction, commandConfig, locale) {
 
         // Returns an error if a bot has been provided
         if (member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Returns an error if the owner of the guild has been provided, as it can not be sanctioned
         if (member.id === interaction.guild.ownerId) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.guildOwner}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // It is checked if the role of the executing member is lower than that of the target member
         if (interaction.member.id !== interaction.guild.ownerId && interaction.member.roles.highest.position <= member.roles.highest.position) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badHierarchy}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Stores the member's profile
         const memberProfile = await client.functions.db.getData('profile', member.id);
 
@@ -61,7 +61,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Executes the infractions handler
             await client.functions.moderation.manageWarn(member, obtainedReason, 2, interaction.user, null, modalInteraction, interaction.channel);
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it

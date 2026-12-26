@@ -1,6 +1,6 @@
 // Exports the event management function
 export default async (member, locale) => {
-    
+
     try {
 
         // Checks if the bot is ready to handle events

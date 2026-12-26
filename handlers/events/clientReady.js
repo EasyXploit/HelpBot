@@ -5,7 +5,7 @@ import { newBaseGuild, loadSystem } from 'helpbot/loaders';
 export default async (event, locale) => {
 
     try {
-        
+
         // Loads the list of guilds to which the bot is joined
         const cachedGuilds = client.guilds.cache;
 
@@ -25,14 +25,14 @@ export default async (event, locale) => {
         if (elegibleGuilds.size === 0) {
 
             // Help URLs to join the bot to a guild
-            const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;	
+            const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;
             const waitingNewGuildHelpURL = client.functions.utils.docsURL('getting-started.md#invite-the-bot-to-your-server');
 
             // Notifies that the bot is waiting to be joined to a guild
             console.log(`\n⏳ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHeader, { botUsername: client.user.username })} ...`);
             console.log(`➕ ${await client.functions.utils.parseLocale(locale.joinNewGuildHelp, { joinNewGuildURL: joinNewGuildURL })}`);
             console.log(`❔ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHelp, { waitingNewGuildHelpURL: waitingNewGuildHelpURL })}\n`);
-            
+
             // Finishes by sending a debug message to the console
             return logger.debug('Waiting for the bot to be joined to a guild');
         };
@@ -77,7 +77,7 @@ export default async (event, locale) => {
 
         // If there is no base guild, or the base guild is not the first on the list
         if (!baseGuildId || baseGuildId !== elegibleGuilds.first().id) {
-            
+
             // Notifies through the console that a new base guild has been registered
             logger.debug(`A new base guild has been registered: ${elegibleGuilds.first().name} (${elegibleGuilds.first().id})`);
 

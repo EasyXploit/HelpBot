@@ -30,7 +30,7 @@ export default async (message, locale) => {
 
     // If the message has content
     if (automodEnabled && message.content.length > 0) {
-        
+
         // A hash is generated from the content of the message
         const messageHash = await client.md5(message.content);
 
@@ -42,10 +42,10 @@ export default async (message, locale) => {
             channelId: message.channel.id,
             channelType: message.channel.type,
             content: message.content,
-            hash: messageHash,
+            hash: messageHash
         });
     };
-    
+
     // Stores the settings of the cross-posting filter, the only one that checks the attachments
     const crossPostConfig = automodEnabled && message.attachments.size > 0 ? await client.functions.db.getConfig('moderation.filters.crossPost') : null;
 
@@ -111,26 +111,26 @@ export default async (message, locale) => {
 
             // Stores the member's profile, or creates it
             let memberProfile = await client.functions.db.getData('profile', message.member.id) || await client.functions.db.genData('profile', { userId: message.member.id });
-    
+
             // If the sent messages are counted
             if (await client.functions.db.getConfig('leveling.collectMessagesCount')) {
 
                 // Increases the sent messages count of the member
                 memberProfile.stats.messagesCount++;
-                
+
                 // Saves the new statistics of the member in the database
                 await client.functions.db.setData('profile', message.member.id, memberProfile);
             };
-    
+
             // Checks if the experience system is enabled
             const xpEnabled = await client.functions.db.getConfig('leveling.experienceSystemEnabled');
 
             // If the last message tha generated XP was more old than the established period, and the experience system is enabled
             if (xpEnabled && await client.functions.db.getConfig('leveling.rewardMessages') && ((message.createdTimestamp - userMessages.lastValidTimestamp) > await client.functions.db.getConfig('leveling.minimumTimeBetweenMessages'))) {
-    
+
                 // Updates the last timestamp of XP gaining
                 userMessages.lastValidTimestamp = message.createdTimestamp;
-    
+
                 // Increases the amount of XP of the member
                 await client.functions.leveling.addExperience(message.member, 'message', message.channel);
             };

@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Looks for the member in the guild
@@ -7,7 +7,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // If  not found, returns an error
         if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.unknownMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Stores the member's profile, or one with empty statistics if the member does not have one yet (until they send messages or join a voice channel)
         const memberProfile = await client.functions.db.getData('profile', member.id) || { stats: { experience: 0, level: 0, aproxVoiceTime: 0, messagesCount: 0 } };
 
@@ -67,7 +67,7 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // Stores the approximate voice time
-        const aproxVoiceTime = memberProfile.stats.aproxVoiceTime > 0 ? `\`${await client.functions.utils.msToTime(memberProfile.stats.aproxVoiceTime)}\`` : '\`00:00:00\`';
+        const aproxVoiceTime = memberProfile.stats.aproxVoiceTime > 0 ? `\`${await client.functions.utils.msToTime(memberProfile.stats.aproxVoiceTime)}\`` : '`00:00:00`';
 
         // Calculates the necessary XP by default for the next level
         const neededExperience = await client.functions.leveling.getNeededExperience(memberProfile.stats.experience);

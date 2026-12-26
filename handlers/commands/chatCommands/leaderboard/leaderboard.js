@@ -47,7 +47,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Omits if it is ancient classification and the member is no longer on the server
             if (type === 'antiquity' && !member) continue;
-                
+
             // Uploads an entry to the array of entries
             entries.push({
                 memberId: memberProfile.userId,
@@ -111,34 +111,34 @@ export async function run(interaction, commandConfig, locale) {
 
                         // Generates the experience table
                         board += `\n**#${index + 1}** • \`${entry.experience} ${locale.embed.board.experience}\` • \`${locale.embed.board.level} ${entry.lvl}\` • ${entry.memberTag}`;
-                        
+
                         // Stops the switch
                         break;
-                
+
                     // If wanted to show the voice time
                     case 'aproxVoiceTime':
 
                         // Generates the voice time table
                         board += `\n**#${index + 1}** • \`${await client.functions.utils.msToTime(entry.aproxVoiceTime)}\` • ${entry.memberTag}`;
-                        
+
                         // Stops the switch
                         break;
-                
+
                     // If wanted to show the table of messages sent
                     case 'messagesCount':
 
                         // Generates the table of messages sent
                         board += `\n**#${index + 1}** • \`${entry.messagesCount} ${locale.embed.board.messagesCount}\` • ${entry.memberTag}`;
-                        
+
                         // Stops the switch
                         break;
-                
+
                     // If wanted to show the seniority table
                     case 'antiquity':
 
                         // Generates the seniority table
                         board += `\n**#${index + 1}** • \`${await client.functions.utils.msToTime(Date.now() - entry.antiquity)}\` • ${entry.memberTag}`;
-                        
+
                         // Stops the switch
                         break;
                 };

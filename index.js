@@ -62,11 +62,8 @@ if (!fs.existsSync(`./locales/${targetLocale}.json`)) {
     };
 };
 
-// Stores the translations to the configured language
-let locale = await require(`./locales/${targetLocale}.json`);
-
-// Uniforms the translations if they do not correspond to those of the default language
-locale = await loadLocales(targetLocale);
+// Stores the translations to the configured language, completed with the ones of the default language that it is missing
+const locale = await loadLocales(targetLocale);
 
 // Rejected and not managed promises management
 process.on('unhandledRejection', error => {
@@ -130,11 +127,11 @@ global.client = new discord.Client({
         discord.GatewayIntentBits.GuildPresences
     ],
     partials: [
-        discord.Partials.Message, 
-        discord.Partials.Channel, 
+        discord.Partials.Message,
+        discord.Partials.Channel,
         discord.Partials.Reaction
     ],
-    enforceNonce: true 
+    enforceNonce: true
 });
 
 // Indicates the completion of client loading in the console

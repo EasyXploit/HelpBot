@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores the Id of the channel provided, or the current one
@@ -10,7 +10,7 @@ export async function run(interaction, commandConfig, locale) {
         if (!channel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(channel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the member has permissions to execute this action
-        const missingPermissions = await client.functions.utils.missingPermissions(channel, interaction.member, ['ManageMessages', 'ReadMessageHistory'])
+        const missingPermissions = await client.functions.utils.missingPermissions(channel, interaction.member, ['ManageMessages', 'ReadMessageHistory']);
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: channel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // The specified number of messages is obtained (including the invocation)
@@ -48,12 +48,12 @@ export async function run(interaction, commandConfig, locale) {
         if (msgsToDelete.size < messages.size) successEmbed.setFooter({  text: `${await client.functions.utils.parseLocale(locale.successEmbed.footer, { omittedCount: messages.size - msgsToDelete.size })}.` });
 
         // If the purge channel is the same as the invocation, warns of confirmation elimination
-        if (channel.id === interaction.channelId) successEmbed.setDescription(`${successEmbedDescription}\n\n${await client.functions.utils.parseLocale(locale.successEmbed.willBeDeleted, { inSeconds: `<t:${Math.round(new Date(parseInt(Date.now() + 5000)) / 1000)}:R>` })}`)
+        if (channel.id === interaction.channelId) successEmbed.setDescription(`${successEmbedDescription}\n\n${await client.functions.utils.parseLocale(locale.successEmbed.willBeDeleted, { inSeconds: `<t:${Math.round(new Date(parseInt(Date.now() + 5000)) / 1000)}:R>` })}`);
 
         // Sends a confirmation message
-        await interaction.reply({ embeds: [successEmbed] })
-        
-        //Si el canal de la purga es el mismo que el de invocación, elimina la confirmación a los 5 segundos
+        await interaction.reply({ embeds: [successEmbed] });
+
+        // Si el canal de la purga es el mismo que el de invocación, elimina la confirmación a los 5 segundos
         if (channel.id === interaction.channelId) setTimeout(async () => {
 
             try {
@@ -62,11 +62,11 @@ export async function run(interaction, commandConfig, locale) {
                 await interaction.deleteReply();
 
             } catch (error) {
-    
+
                 // Si el mensaje ya fue eliminado, no hace nada
                 if (!error.toString().includes('DiscordAPIError: Unknown Message')) throw error;
             };
-            
+
         }, 5000);
 
         // Sends a record to the records channel
@@ -83,7 +83,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
-//"<cantidad> [#canal | id]"
+// "<cantidad> [#canal | id]"
 
 export let config = {
     type: 'global',

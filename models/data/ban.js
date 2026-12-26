@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 const banSchema = new mongoose.Schema({
     userId: {
         type: String,
-        required: true, 
+        required: true,
         unique: true,
         immutable: true
     },

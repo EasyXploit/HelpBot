@@ -31,7 +31,7 @@ const warnDataSchema = new mongoose.Schema({
 const profileSchema = new mongoose.Schema({
     userId: {
         type: String,
-        required: true, 
+        required: true,
         unique: true,
         immutable: true
     },
@@ -70,7 +70,7 @@ const profileSchema = new mongoose.Schema({
         }
     },
     moderationLog: {
-        warnsHistory: [warnDataSchema],
+        warnsHistory: [warnDataSchema]
     }
 });
 

@@ -37,7 +37,7 @@ export default async (member, locale) => {
                 // Looks for the last kicks in the audit registry
                 const fetchedLogs = await member.guild.fetchAuditLogs({
                     limit: 5,
-                    type: discord.AuditLogEvent.MemberKick,
+                    type: discord.AuditLogEvent.MemberKick
                 });
 
                 // Stores the kick of the member, if there is a recent one
@@ -100,7 +100,7 @@ export default async (member, locale) => {
                     // Looks for the last ban in the audit registry
                     const fetchedBans = await member.guild.fetchAuditLogs({
                         limit: 1,
-                        type: discord.AuditLogEvent.MemberBanAdd,
+                        type: discord.AuditLogEvent.MemberBanAdd
                     });
 
                     // Stores the first search result
@@ -123,7 +123,7 @@ export default async (member, locale) => {
                     .addFields(
                         { name: `🆔 ${locale.goodbyeEmbed.memberId}`, value: member.user.id, inline: true },
                         { name: `📆 ${locale.goodbyeEmbed.antiquity}`, value: `\`${await client.functions.utils.msToTime(Date.now() - member.joinedTimestamp)}\``, inline: true }
-                ), ['./assets/images/out.png']);
+                    ), ['./assets/images/out.png']);
             };
         };
 

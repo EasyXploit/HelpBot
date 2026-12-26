@@ -3,11 +3,11 @@ import { stopAllIntervals } from '../../lib/loaders/intervals.js';
 
 // Exports the event management function
 export default async (guild, locale) => {
-    
+
     try {
 
         // Notifies the abandonment of the guild
-        logger.debug(`The bot has been removed from \"${guild.name}\"`);
+        logger.debug(`The bot has been removed from "${guild.name}"`);
 
         // Loads the list of guilds to which the bot is linked
         const cachedGuilds = client.guilds.cache;
@@ -23,12 +23,12 @@ export default async (guild, locale) => {
 
             // If there is a current prompt, it is canceled
             if (global.currentPromptController) global.currentPromptController.abort();
-            
+
             // Notifies that the bot is waiting to be joined to a guild
             logger.warn('The bot must be joined to a guild in order to work, so the program will wait until it occurs');
 
             // Help URLs to join the bot to a guild
-            const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;	
+            const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;
             const waitingNewGuildHelpURL = client.functions.utils.docsURL('getting-started.md#invite-the-bot-to-your-server');
 
             // Shows the help URLs to join the bot to a guild

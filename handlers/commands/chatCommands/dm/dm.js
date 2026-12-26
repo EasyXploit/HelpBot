@@ -1,13 +1,13 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
-        
+
         // Searches and stores the member
         const member = await client.functions.utils.fetch('member', interaction.options.get(locale.appData.options.user.name).value);
 
         // Returns an error if the member was not found
         if (!member) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.unknownMember}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Returns an error if the member is a bot
         if (member.user.bot) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.noBots}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
@@ -63,7 +63,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Returns the resulting interaction
             return modalInteraction;
-            
+
         }).catch(error => {
 
             // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
@@ -152,10 +152,10 @@ export async function run(interaction, commandConfig, locale) {
 
             // Handles the errors that occur when a private message cannot be delivered
             if (error.toString().includes('Cannot send messages to this user')) {
-    
+
                 // Sends a log to the console
                 logger.warn(`The bot was unable to deliver a custom DM message to @${member.user.username} (${member.id}) due to an API restriction`);
-    
+
                 // Shows an error to the user who tried to send the message
                 return await bodyMessageModalInteraction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.cantReceiveDms, { botUser: client.user })}.`, locale.statusTitles.failed) ]});
             };
@@ -163,7 +163,7 @@ export async function run(interaction, commandConfig, locale) {
             // Throws the rest of errors, so the error handler logs them
             throw error;
         };
-        
+
     } catch (error) {
 
         // Executes the error handler

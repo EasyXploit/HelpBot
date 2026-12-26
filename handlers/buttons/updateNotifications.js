@@ -1,5 +1,5 @@
 export default async (interaction) => {
-    
+
     try {
 
         // Stores the translations of the script
@@ -30,7 +30,7 @@ export default async (interaction) => {
         if ((!buttonAction && !memberSetting) || (buttonAction && memberSetting)) {
 
             // Warns of this situation to the user
-            interaction.user.send({ content: `${client.customEmojis.orangeTick} | ${locale.alreadyApplied}.` }).then(msg => { setTimeout(() => msg.delete(), 3000) });
+            interaction.user.send({ content: `${client.customEmojis.orangeTick} | ${locale.alreadyApplied}.` }).then(msg => { setTimeout(() => msg.delete(), 3000); });
 
         } else {
 

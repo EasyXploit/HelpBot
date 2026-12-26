@@ -1,5 +1,5 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
 
         // Stores the invitation code in the database
@@ -13,7 +13,7 @@ export async function run(interaction, commandConfig, locale) {
 
             // Stores if permissions are missing in the rules channel
             const missingPermissionOnRulesChannel = await client.functions.utils.missingPermissions(client.baseGuild.rulesChannel, client.baseGuild.members.me, ['CreateInstantInvite'], true);
-            
+
             // Checks if there are rules channel and if has permission to create the invitation
             if (client.baseGuild.rulesChannel && !missingPermissionOnRulesChannel) {
 
@@ -103,7 +103,7 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // Abort the rest of the command if an invitation could not be generated
-        if (!inviteCode) return 
+        if (!inviteCode) return;
 
         // Stores the invitation url
         const resultInviteURL = `https://discord.gg/${inviteCode}`;

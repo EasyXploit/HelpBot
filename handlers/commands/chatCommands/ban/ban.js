@@ -1,7 +1,7 @@
 export async function run(interaction, commandConfig, locale) {
-    
+
     try {
-        
+
         // Looks for the user provided
         const user = await client.functions.utils.fetch('user', interaction.options.get(locale.appData.options.user.name).value);
 
@@ -26,7 +26,7 @@ export async function run(interaction, commandConfig, locale) {
 
         // It is checked if the role of the bot is lower than that of the target member
         if (member && (interaction.guild.members.me.roles.highest.position <= member.roles.highest.position)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.badBotHierarchy}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
-        
+
         // Checks if the user was already banned, looking only for its ban (so it works no matter how many bans the guild has)
         const alreadyBanned = !!await interaction.guild.bans.fetch({ user: user.id, force: true }).catch(() => null);
 
@@ -70,7 +70,7 @@ export async function run(interaction, commandConfig, locale) {
             // If the execution was not allowed, sends an error message
             if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantSoftBan}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
-        
+
         // Stores the reason
         const reasonOption = interaction.options.get(locale.appData.options.reason.name);
         let reason = reasonOption ? reasonOption.value : null;
@@ -89,14 +89,14 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // Generates a description for the notification embed
-        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { userTag: user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { userTag: user.tag })
+        const notificationEmbedDescription = reason ? await client.functions.utils.parseLocale(locale.notificationEmbed.withReason, { userTag: user.tag, reason: reason }) : await client.functions.utils.parseLocale(locale.notificationEmbed.withoutReason, { userTag: user.tag });
 
         // Sends a confirmation in response to the interaction
         await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('warning', `${notificationEmbedDescription}`, locale.statusTitles.done) ]});
 
         // Bans the user, notifying it
         await client.functions.moderation.banUser(user, { moderator: interaction.user, reason: reason, duration: providedDuration, deletedDays: deletedDays });
-        
+
     } catch (error) {
 
         // Executes the error handler

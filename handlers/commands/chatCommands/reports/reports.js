@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -20,17 +21,22 @@ export async function run(interaction, commandConfig, locale) {
         // Obtains the history of reports of the member
         const history = await client.functions.reports.getHistory(userId);
 
-        // Stores the amount of reports per page, and the total of pages
+        // Stores the amount of reports per page
         const reportsPerPage = 5;
+
+        // Stores the total of pages
         const totalPages = Math.max(1, Math.ceil(history.reports.length / reportsPerPage));
 
         // Stores the current page and the latest interaction of the navigation
         let actualPage = 1, latestInteraction;
 
+        // Shows the reports until the navigation ends
         do {
 
-            // Generates the texts of the reports of the page
+            // Creates an array to store the texts of the reports of the page
             const entries = [];
+
+            // Generates the text of each report of the page
             for (const report of history.reports.slice((actualPage - 1) * reportsPerPage, actualPage * reportsPerPage)) entries.push(await client.functions.reports.formatHistoryEntry(report, { detailed: true }));
 
             // Generates the embed of the page
@@ -50,8 +56,10 @@ export async function run(interaction, commandConfig, locale) {
             // Shows the page, with the navigation buttons
             const navigationResult = await client.functions.managers.buttonNavigation(interaction, 'reports', actualPage, totalPages, pageEmbed, latestInteraction, null);
 
-            // Stores the new page and the latest interaction
+            // Stores the latest interaction
             latestInteraction = navigationResult.latestInteraction;
+
+            // Stores the new page
             actualPage = navigationResult.newActualPage;
 
         } while (actualPage !== false);
@@ -63,6 +71,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

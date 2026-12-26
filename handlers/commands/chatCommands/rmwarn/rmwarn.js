@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -14,8 +15,10 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the warning to remove, which is "*" when all of them have to be removed
         const warnId = interaction.options.get(locale.appData.options.warn.name).value;
 
-        // Stores the reason and capitalizes it, if it has been provided
+        // Stores the option of the reason
         const reasonOption = interaction.options.get(locale.appData.options.reason.name);
+
+        // Stores the reason, capitalized, if it has been provided
         const reason = reasonOption ? `${reasonOption.value.charAt(0).toUpperCase()}${reasonOption.value.slice(1)}` : null;
 
         // If a reason has not been provided and the member is not the owner
@@ -245,8 +248,10 @@ export async function autocomplete(interaction, command, locale) {
         // Maps the array of warnings in a name-value manner
         let mappedList = arrayOfWarns.map(warn => ({ name: Object.values(warn)[0], value: Object.keys(warn)[0] }));
 
-        // If the member can remove any warning, adds the option to remove all of them at the beginning, if it fits what has been written
+        // Stores the name of the option to remove all the warnings
         const allWarnsName = `🗑️ ${locale.autocomplete.allWarns}`;
+
+        // If the member can remove any warning, adds that option at the beginning, if it fits what has been written
         if (canRemoveAny && (focusedValue.length === 0 || allWarnsName.toLowerCase().includes(focusedValue.toLowerCase()))) mappedList.unshift({ name: allWarnsName, value: '*' });
 
         // Cuts the list if it's too big
@@ -262,6 +267,7 @@ export async function autocomplete(interaction, command, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

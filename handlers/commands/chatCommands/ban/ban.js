@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -33,8 +34,10 @@ export async function run(interaction, commandConfig, locale) {
         // If the user was already banned, returns an error
         if (alreadyBanned) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.alreadyBanned}`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Stores the duration provided
+        // Stores the option of the duration
         const durationOption = interaction.options.get(locale.appData.options.expiration.name);
+
+        // Stores the duration provided, if any
         const providedDuration = durationOption ? durationOption.value : null;
 
         // If a duration has not been provided
@@ -57,8 +60,10 @@ export async function run(interaction, commandConfig, locale) {
             if (!authorized && providedDuration > commandConfig.maxRegularTime) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.exceededDuration, { time: await client.functions.utils.msToTime(commandConfig.maxRegularTime) })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
-        // Stores the days of erased messages
+        // Stores the option of the days of messages to erase
         const deletedDaysOption = interaction.options.get(locale.appData.options.days.name);
+
+        // Stores the days of messages to erase, if provided
         const deletedDays = deletedDaysOption ? deletedDaysOption.value : null;
 
         // If a duration has not been provided
@@ -71,8 +76,10 @@ export async function run(interaction, commandConfig, locale) {
             if (!authorized) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantSoftBan}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
         };
 
-        // Stores the reason
+        // Stores the option of the reason
         const reasonOption = interaction.options.get(locale.appData.options.reason.name);
+
+        // Stores the reason, if provided
         let reason = reasonOption ? reasonOption.value : null;
 
         // Capitalizes the reason
@@ -104,6 +111,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

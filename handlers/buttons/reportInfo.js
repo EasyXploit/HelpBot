@@ -31,8 +31,10 @@ export default async (interaction) => {
             return null;
         };
 
-        // If the member can not answer the request, warns about it
+        // Stores why the member can not answer the request, if it can not
         const requestError = await checkRequest(await client.functions.db.getData('report', reportId));
+
+        // Warns about it
         if (requestError) return await interaction.reply(await generateMessage('information', client.customEmojis.grayTick, requestError, locale.statusTitles.failed));
 
         // Shows a modal to write the answer
@@ -49,33 +51,53 @@ export default async (interaction) => {
                     .setRequired(true)
             )));
 
-        // Waits for the modal to be submitted (10 minutes at most), and aborts if it was not
+        // Waits for the modal to be submitted (10 minutes at most)
         const modalInteraction = await interaction.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `reportInfoAnswer:${interaction.id}`, time: 600000 }).catch(error => {
+
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
+
+        // Aborts if the modal was not submitted
         if (!modalInteraction) return;
 
         // Responds privately while the answer is sent
         await modalInteraction.deferReply({ flags: discord.MessageFlags.Ephemeral });
 
-        // Looks for the report again, and checks again if the member can answer the request (in case something changed while it was written)
+        // Looks for the report again
         const report = await client.functions.db.getData('report', reportId);
+
+        // Checks again if the member can answer the request (in case something changed while it was written)
         const answerError = await checkRequest(report);
+
+        // Warns if it can not
         if (answerError) return await modalInteraction.editReply({ ...await generateMessage('information', client.customEmojis.grayTick, answerError, locale.statusTitles.failed), flags: undefined });
 
-        // Stores the answer, records it in the request and saves the report
+        // Stores the answer
         const answerText = modalInteraction.fields.getTextInputValue('answer').trim();
+
+        // Looks for the request
         const infoRequest = report.infoRequests.find(otherRequest => otherRequest.requestId === requestId);
+
+        // Records the answer in the request
         infoRequest.answers.push({ reporterId: interaction.user.id, text: answerText, timestamp: Date.now() });
+
+        // Saves the report
         await report.save();
 
         // Updates the message of the report
         await client.functions.reports.updateCard(report);
 
-        // Looks for the message of the report, and replies to it mentioning the moderator who asked, so it gets notified
+        // Looks for the channel of the message of the report
         const cardChannel = report.card && report.card.channelId ? await client.functions.utils.fetch('channel', report.card.channelId) : null;
+
+        // Looks for the message of the report
         const cardMessage = cardChannel ? await client.functions.utils.fetch('message', report.card.messageId, cardChannel) : null;
+
+        // Replies to it mentioning the moderator who asked, so it gets notified
         if (cardMessage) await cardMessage.reply({
             content: `<@${infoRequest.moderatorId}>`,
             embeds: [ new discord.EmbedBuilder()

@@ -9,9 +9,13 @@ export default async (event, locale) => {
         // Loads the list of guilds to which the bot is joined
         const cachedGuilds = client.guilds.cache;
 
-        // Show through the console a list of the guilds to which the bot is joined
+        // Shows through the console the header of the list of the guilds to which the bot is joined
         logger.debug('List of guilds the bot is attached to');
+
+        // For each guild
         await cachedGuilds.forEach(async guild => {
+
+            // Shows its name and its ID through the console
             logger.debug(`⤷ ${guild.name} (${guild.id})`);
         });
 
@@ -24,13 +28,19 @@ export default async (event, locale) => {
         // If the bot is not joined to any guild
         if (elegibleGuilds.size === 0) {
 
-            // Help URLs to join the bot to a guild
+            // Help URL to join the bot to a guild
             const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;
+
+            // Help URL of the documentation to join the bot to a guild
             const waitingNewGuildHelpURL = client.functions.utils.docsURL('getting-started.md#invite-the-bot-to-your-server');
 
             // Notifies that the bot is waiting to be joined to a guild
             console.log(`\n⏳ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHeader, { botUsername: client.user.username })} ...`);
+
+            // Shows how to join the bot to a guild
             console.log(`➕ ${await client.functions.utils.parseLocale(locale.joinNewGuildHelp, { joinNewGuildURL: joinNewGuildURL })}`);
+
+            // Shows where the documentation is
             console.log(`❔ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHelp, { waitingNewGuildHelpURL: waitingNewGuildHelpURL })}\n`);
 
             // Finishes by sending a debug message to the console

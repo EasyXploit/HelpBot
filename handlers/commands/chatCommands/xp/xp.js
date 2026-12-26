@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -5,8 +6,10 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the chosen subcommand
         const subcommand = interaction.options._subcommand;
 
-        // Stores the options of the subcommand, which are the user and the quantity (if it has one)
+        // Stores the option of the user
         const userOption = interaction.options._hoistedOptions.find(option => option.type === discord.ApplicationCommandOptionType.User);
+
+        // Stores the option of the quantity, if the subcommand has it
         const valueOption = interaction.options._hoistedOptions.find(option => option.type === discord.ApplicationCommandOptionType.Integer);
 
         // Stores the member provided
@@ -206,6 +209,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

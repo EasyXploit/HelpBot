@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -14,8 +15,10 @@ export async function run(interaction, commandConfig, locale) {
         // Returns an error if the member has tried to report himself
         if (reportedMember.id === interaction.member.id) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantReportYourself}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Checks if the member can make the report before asking for the reason, and responds with the reason if not
+        // Checks if the member can make the report before asking for the reason
         const blockedReply = await client.functions.reports.checkReport(interaction.member, { targetUserId: messageAuthor.id, messageId: interaction.options._hoistedOptions[0].message.id });
+
+        // Responds with the reason if not
         if (blockedReply) return interaction.reply(blockedReply);
 
         // Generates a new modal
@@ -58,8 +61,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -73,6 +78,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

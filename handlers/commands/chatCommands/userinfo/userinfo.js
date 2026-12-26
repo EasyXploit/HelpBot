@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -20,9 +21,17 @@ export async function run(interaction, commandConfig, locale) {
 
         // Checks the status available to the member
         let status = [];
+
+        // Adds the owner status, if the member is the owner of the server
         if (member.id === interaction.guild.ownerId) status.push(locale.memberType.owner);
+
+        // Adds the administrator status, if the member is an administrator
         if (member.permissions.has('Administrator')) status.push(locale.memberType.administrator);
+
+        // Adds the moderator status, if the member can manage messages
         if (member.permissions.has('ManageMessages')) status.push(locale.memberType.moderator);
+
+        // Adds the regular status, if the member has none of the others
         if (status.length < 1) status.push(locale.memberType.regular);
 
         // Stores the current sanction, if applied
@@ -60,6 +69,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

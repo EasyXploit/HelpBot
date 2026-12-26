@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -8,8 +9,10 @@ export async function run(interaction, commandConfig, locale) {
         // Returns an error if there is no classification table
         if (!memberProfiles || memberProfiles.length === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.noLeaderboard}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Stores the rankings that are available, which are the experience one (only if the experience system is enabled) and the ones of the statistics (only if they are collected)
+        // Stores the settings of the leveling
         const leveling = await client.functions.db.getConfig('leveling');
+
+        // Stores the rankings that are available, which are the experience one (only if the experience system is enabled) and the ones of the statistics
         const availableTypes = [
             ...(leveling.experienceSystemEnabled ? ['experience'] : []),
             ...(leveling.collectMessagesCount ? ['messagesCount'] : []),
@@ -17,8 +20,10 @@ export async function run(interaction, commandConfig, locale) {
             'antiquity'
         ];
 
-        // Stores the type of classification to be displayed, if provided (or the first available one)
+        // Stores the option of the type of ranking
         const typeOption = interaction.options.get(locale.appData.options.type.name);
+
+        // Stores the type of ranking to show, if provided (or the first available one)
         const type = typeOption ? typeOption.value : availableTypes[0];
 
         // Returns an error if the chosen ranking is not available
@@ -62,8 +67,14 @@ export async function run(interaction, commandConfig, locale) {
 
         // Sorts the entries from greatest to minor
         function compare(a, b) {
+
+            // Places the first entry later if its value is lower (or earlier, if the order is inverted)
             if (a[type] < b[type]) return invertedOrder ? -1 : 1;
+
+            // Places the first entry earlier if its value is greater (or later, if the order is inverted)
             if (a[type] > b[type]) return invertedOrder ? 1 : -1;
+
+            // Keeps the order if both values are equal
             return 0;
         };
 
@@ -73,8 +84,10 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the total pages
         const totalPages = Math.ceil(entries.length / 10);
 
-        // Stores the page number to be displayed, if provided
+        // Stores the option of the page
         const providedactualPageOption = interaction.options.get(locale.appData.options.page.name);
+
+        // Stores the page to show, if provided
         const providedactualPage = providedactualPageOption ? providedactualPageOption.value : null;
 
         // Stores the current page (if one is provided, that is chosen)
@@ -83,6 +96,7 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the last interaction of the command
         let latestInteraction;
 
+        // Shows the ranking until the navigation ends
         do {
 
             // Stores the first pages range index
@@ -170,6 +184,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

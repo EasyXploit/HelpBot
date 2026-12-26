@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -14,18 +15,32 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the amount of invitations, if the bot can see them (it needs the "Manage Server" permission)
         const totalInvites = await client.functions.utils.missingPermissions(null, interaction.guild.members.me, ['ManageGuild']) ? '?' : (await interaction.guild.invites.fetch()).size.toString();
 
-        // Stores the amount of banned users, if the bot can see them (it needs the "Ban Members" permission)
+        // Stores the amount of banned users, which is unknown until they are counted
         let bannedUsers = '?';
+
+        // If the bot can see the bans (it needs the "Ban Members" permission)
         if (!await client.functions.utils.missingPermissions(null, interaction.guild.members.me, ['BanMembers'])) {
 
-            // Counts the bans in pages of 1000, as it is the maximum that Discord returns at once
+            // Creates a counter of the bans, and stores the last ban of each page
             let bansCount = 0, lastBanId;
+
+            // Counts the bans in pages of 1000, as it is the maximum that Discord returns at once
             while (true) {
+
+                // Fetches the next page of bans
                 const bans = await interaction.guild.bans.fetch({ limit: 1000, after: lastBanId, cache: false });
+
+                // Counts them
                 bansCount += bans.size;
+
+                // Stops if it was the last page
                 if (bans.size < 1000) break;
+
+                // Stores the last ban of the page, to fetch the next one
                 lastBanId = bans.lastKey();
             };
+
+            // Stores the amount of bans
             bannedUsers = bansCount.toString();
         };
 
@@ -63,6 +78,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

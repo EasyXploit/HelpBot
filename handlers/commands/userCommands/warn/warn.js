@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -52,8 +53,10 @@ export async function run(interaction, commandConfig, locale) {
         // Waits for the modal to be filled
         const reason = await interaction.awaitModalSubmit({ filter: modalsFilter, time: 300000 }).then(async modalInteraction => {
 
-            // Stores the chosen or written reason, and responds with an error if none was given
+            // Stores the chosen or written reason
             const obtainedReason = await client.functions.moderation.readModalReason(modalInteraction);
+
+            // Responds with an error if no reason was given
             if (!obtainedReason) return await modalInteraction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${client.locale.lib.moderation.reasons.missingReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
             // Acknowledges the modal at once, as applying the warning can take longer than Discord allows to respond
@@ -64,8 +67,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -79,6 +84,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

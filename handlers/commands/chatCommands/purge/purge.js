@@ -1,16 +1,21 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // Stores the Id of the channel provided, or the current one
+        // Stores the ID of the channel provided, or the current one
         const channelId = interaction.options.get(locale.appData.options.channel.name)?.value ?? interaction.channelId;
+
+        // Looks for the channel
         const channel = await client.functions.utils.fetch('channel', channelId);
 
         // Checks if the channel exists
         if (!channel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(channel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Checks if the member has permissions to execute this action
+        // Stores the permissions that the member is missing on the channel
         const missingPermissions = await client.functions.utils.missingPermissions(channel, interaction.member, ['ManageMessages', 'ReadMessageHistory']);
+
+        // Returns an error if any permission is missing
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: channel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // The specified number of messages is obtained (including the invocation)
@@ -83,8 +88,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
-// "<cantidad> [#canal | id]"
-
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

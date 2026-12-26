@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -33,14 +34,22 @@ export async function run(interaction, commandConfig, locale) {
         // If the bans that can be removed are restricted (to the ones made by each member, or not the automatic ones), and the member can not unban anyone
         if ((commandConfig.onlyOwnBans || commandConfig.protectAutomaticBans) && !await client.functions.utils.checkAuthorization(interaction.member, { guildOwner: true, botManagers: true, bypassIds: commandConfig.unbanAny })) {
 
-            // Stores who banned the user, as recorded in the database
+            // Stores the record of the ban in the database
             const banRecord = await client.functions.db.getData('ban', user.id);
+
+            // Stores who banned the user, as recorded in the database
             let bannerId = banRecord ? banRecord.moderatorId : null;
 
             // If it was not recorded (like the bans made before it was), looks for it in the audit registry, if the bot can read it
             if (!bannerId && !await client.functions.utils.missingPermissions(null, client.baseGuild.members.me, ['ViewAuditLog'])) {
+
+                // Fetches the latest bans of the audit registry
                 const fetchedLogs = await interaction.guild.fetchAuditLogs({ limit: 100, type: discord.AuditLogEvent.MemberBanAdd }).catch(() => null);
+
+                // Looks for the ban of the user
                 const banLog = fetchedLogs ? fetchedLogs.entries.find(entry => entry.target && entry.target.id === user.id) : null;
+
+                // Stores who banned the user, if it was found
                 if (banLog && banLog.executor) bannerId = banLog.executor.id;
             };
 
@@ -88,6 +97,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

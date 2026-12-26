@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -61,6 +62,7 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the last interaction of the command
         let latestInteraction;
 
+        // Shows the board until the navigation ends
         do {
 
             // Stores the first pages range index
@@ -90,7 +92,11 @@ export async function run(interaction, commandConfig, locale) {
 
             // Splits the rows into fields of up to 1024 characters, as it is the limit of Discord for the value of a field
             let boardFields = [];
+
+            // For each row
             for (const entry of boardEntries) {
+
+                // Adds it to the last field if it fits, or to a new field otherwise
                 if (boardFields.length > 0 && `${boardFields[boardFields.length - 1]}\n\n${entry}`.length <= 1024) boardFields[boardFields.length - 1] += `\n\n${entry}`;
                 else boardFields.push(entry);
             };
@@ -134,6 +140,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

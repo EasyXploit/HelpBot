@@ -12,8 +12,10 @@ export default async (oldMember, newMember, locale) => {
         // If the member has passed the verification screen
         if (oldMember.pending && !newMember.pending) {
 
-            // Removes the member from the members that have not accepted the rules
+            // Stores the members that have not accepted the rules yet
             const pendingMembers = await client.functions.db.getConfig('welcomes.pendingMembers') || [];
+
+            // Removes the member from them, as it has accepted the rules
             if (pendingMembers.includes(newMember.id)) await client.functions.db.setConfig('welcomes.pendingMembers', pendingMembers.filter(memberId => memberId !== newMember.id));
 
             // Restores the reward roles of the member (if it returns to the guild)
@@ -57,8 +59,10 @@ export default async (oldMember, newMember, locale) => {
                 // If a timeout change was found
                 if (timeoutLog) {
 
-                    // Updates the executor and reason fields
+                    // Updates the executor
                     executor = timeoutLog.executor;
+
+                    // Updates the reason
                     reason = timeoutLog.reason;
                 };
             };
@@ -96,8 +100,10 @@ export default async (oldMember, newMember, locale) => {
                     ? loggingCache.previousExpiration || null
                     : (oldMember.communicationDisabledUntilTimestamp > Date.now() ? oldMember.communicationDisabledUntilTimestamp : null) || (memberTimeout && memberTimeout.untilTimestamp > Date.now() && memberTimeout.untilTimestamp !== expiration ? memberTimeout.untilTimestamp : null);
 
-                // Stores the fields of the expiration, which show the previous and the new expiration, and the change, if the timeout was modified
+                // Stores the text of the new expiration
                 const expirationText = `<t:${Math.round(new Date(parseInt(expiration)) / 1000)}:R>`;
+
+                // Function to generate the fields of the expiration, which show the previous and the new expiration, and the change, if the timeout was modified
                 const expirationFields = (embedLocale) => previousExpiration ? [
                     { name: embedLocale.previousExpiration, value: `<t:${Math.round(previousExpiration / 1000)}:R>`, inline: true },
                     { name: embedLocale.newExpiration, value: expirationText, inline: true },
@@ -106,10 +112,14 @@ export default async (oldMember, newMember, locale) => {
 
                 // If the timeout is registered, updates its expiration (in case it was changed)
                 if (memberTimeout) {
+
+                    // Updates its expiration, if it was changed
                     if (memberTimeout.untilTimestamp !== expiration) await client.functions.db.setData('timeout', newMember.id, { untilTimestamp: expiration });
 
                 // If it was made outside the bot (for example, from Discord), registers it, so it is not removed if the member leaves and returns, and its expiration is recorded
                 } else {
+
+                    // Registers the timeout
                     await client.functions.db.genData('timeout', {
                         userId: newMember.id,
                         moderatorId: executor ? executor.id : client.user.id,

@@ -27,13 +27,19 @@ export default async (guild, locale) => {
             // Notifies that the bot is waiting to be joined to a guild
             logger.warn('The bot must be joined to a guild in order to work, so the program will wait until it occurs');
 
-            // Help URLs to join the bot to a guild
+            // Help URL to join the bot to a guild
             const joinNewGuildURL = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot&permissions=8`;
+
+            // Help URL of the documentation to join the bot to a guild
             const waitingNewGuildHelpURL = client.functions.utils.docsURL('getting-started.md#invite-the-bot-to-your-server');
 
-            // Shows the help URLs to join the bot to a guild
+            // Notifies that the bot is waiting to be joined to a guild
             console.log(`\n⏳ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHeader, { botUsername: client.user.username })} ...`);
+
+            // Shows how to join the bot to a guild
             console.log(`➕ ${await client.functions.utils.parseLocale(locale.joinNewGuildHelp, { joinNewGuildURL: joinNewGuildURL })}`);
+
+            // Shows where the documentation is
             console.log(`❔ ${await client.functions.utils.parseLocale(locale.waitingNewGuildHelp, { waitingNewGuildHelpURL: waitingNewGuildHelpURL })}\n`);
         };
 

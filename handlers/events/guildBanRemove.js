@@ -21,8 +21,10 @@ export default async (banData, locale) => {
         // If the bot unbanned the user
         if (loggingCache && loggingCache.action === 'unban') {
 
-            // Stores the executor and the reason from the records cache
+            // Stores the executor from the records cache
             executor = await client.users.fetch(loggingCache.executor);
+
+            // Stores the reason from the records cache
             reason = loggingCache.reason;
 
             // Deletes the user's records cache
@@ -43,8 +45,10 @@ export default async (banData, locale) => {
             // If an unban of the user was found in the first result, and less than 5 seconds have passed
             if (unbanLog && unbanLog.target.id === banData.user.id && unbanLog.createdTimestamp > (Date.now() - 5000)) {
 
-                // Stores the executor and the reason
+                // Stores the executor
                 executor = unbanLog.executor;
+
+                // Stores the reason
                 reason = unbanLog.reason;
             };
         };

@@ -21,8 +21,10 @@ export default async (member, locale) => {
         // If the member has to accept the rules first
         if (member.pending) {
 
-            // Stores the member as pending, so its acceptance can be recovered if it happens while the bot is offline
+            // Stores the members that have not accepted the rules yet
             const pendingMembers = await client.functions.db.getConfig('welcomes.pendingMembers') || [];
+
+            // Stores the member as pending, so its acceptance can be recovered if it happens while the bot is offline
             if (!pendingMembers.includes(member.id)) await client.functions.db.setConfig('welcomes.pendingMembers', [...pendingMembers, member.id]);
 
         // If the member does not have to accept the rules, restores its reward roles (if it returns to the guild)

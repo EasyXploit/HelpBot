@@ -1,9 +1,12 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // If the executor has no permissions to erase messages, sends an error
+        // Stores the permissions that the executor is missing to erase messages
         const missingPermissions = await client.functions.utils.missingPermissions(interaction.channel, interaction.member, ['ManageMessages']);
+
+        // Returns an error if any permission is missing
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.cantDeleteMessages}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Looks for the target member
@@ -61,7 +64,11 @@ export async function run(interaction, commandConfig, locale) {
 
             // If no reason was given, responds with an error and returns nothing
             if (!obtainedReason) {
+
+                // Responds with an error
                 await modalInteraction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${client.locale.lib.moderation.reasons.missingReason}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
+
+                // Returns nothing
                 return null;
             };
 
@@ -73,8 +80,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -94,6 +103,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

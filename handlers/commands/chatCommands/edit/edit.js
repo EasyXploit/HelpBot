@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -8,12 +9,16 @@ export async function run(interaction, commandConfig, locale) {
         // Returns an error if the channel has not been found
         if (interaction.options.get(locale.appData.options.channel.name) && !channel) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.noChannel, { id: interaction.options.get(locale.appData.options.channel.name).value })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Stores if permissions are missing on the target channel
+        // Stores the permissions that the bot is missing on the target channel
         const missingPermissions = await client.functions.utils.missingPermissions(channel, client.baseGuild.members.me, ['ViewChannel', 'ReadMessageHistory']);
+
+        // Returns an error if any permission is missing
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noBotPermission, { channel: channel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Looks for the message on the channel
         const msg = await client.functions.utils.fetch('message', interaction.options.get(locale.appData.options.id.name).value, channel);
+
+        // Returns an error if the message was not found
         if (!msg) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${await client.functions.utils.parseLocale(locale.msgNotFound, { msgId: interaction.options.get(locale.appData.options.id.name).value })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Checks if the message is from the bot
@@ -64,8 +69,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -94,6 +101,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

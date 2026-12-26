@@ -1,16 +1,21 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // Stores the Id of the channel provided, or the current one
+        // Stores the ID of the channel provided, or the current one
         const destinationChannelId = interaction.options.get(locale.appData.options.channel.name)?.value ?? interaction.channelId;
+
+        // Looks for the channel
         const destinationChannel = await client.functions.utils.fetch('channel', destinationChannelId);
 
         // Checks if the channel exists
         if (!destinationChannel || ![discord.ChannelType.GuildText, discord.ChannelType.GuildNews, discord.ChannelType.GuildNewsThread, discord.ChannelType.GuildPublicThread, discord.ChannelType.GuildPrivateThread].includes(destinationChannel.type)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${locale.invalidChannel}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
-        // Checks if the member has permissions to execute this action
+        // Stores the permissions that the member is missing on the channel
         const missingPermissions = await client.functions.utils.missingPermissions(destinationChannel, interaction.member, ['SendMessages']);
+
+        // Returns an error if any permission is missing
         if (missingPermissions) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('secondaryError', `${await client.functions.utils.parseLocale(locale.noPermission, { channel: destinationChannel, missingPermissions: missingPermissions })}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral});
 
         // Stores the selected mode
@@ -54,8 +59,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -84,6 +91,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

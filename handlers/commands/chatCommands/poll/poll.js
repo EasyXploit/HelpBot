@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -195,9 +196,13 @@ export async function run(interaction, commandConfig, locale) {
                     // If the duration is different from 0
                     if (duration !== 0) {
 
-                        // Calculates the remaining time format
+                        // Calculates the remaining days
                         const remainingDays = Math.floor((duration) / (60 * 60 * 24 * 1000));
+
+                        // Calculates the remaining hours
                         const remainingHours = Math.floor((duration - (remainingDays * 86400000)) / (60 * 60 * 1000));
+
+                        // Calculates the remaining minutes
                         const remainingMinutes = Math.floor((duration - (remainingHours * 3600000) - (remainingDays * 86400000)) / (60 * 1000));
 
                         // Stores the remaining time string
@@ -274,6 +279,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

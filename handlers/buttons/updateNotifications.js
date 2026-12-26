@@ -1,3 +1,4 @@
+// Exports the function to handle the buttons of the notifications of the experience
 export default async (interaction) => {
 
     try {
@@ -34,8 +35,10 @@ export default async (interaction) => {
 
         } else {
 
-            // If not, modify the database with the changes
+            // If not, changes the setting
             memberProfile.notifications.private = buttonAction;
+
+            // Saves the profile of the member
             await client.functions.db.setData('profile', interaction.user.id, memberProfile);
         };
 

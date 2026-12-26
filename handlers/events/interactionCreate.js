@@ -22,7 +22,9 @@ export default async (interaction, locale) => {
 
             // Looks for the command by name
             const command = client.commands[commandType].get(interaction.commandName);
-            if (!command) return; // Aborts if could not find it
+
+            // Aborts if the command could not be found
+            if (!command) return;
 
             // Function to reply that the command can not be used, with the translation of the reason
             const replyDisabled = async reason => interaction.reply({embeds: [ await client.functions.utils.statusEmbed('information', `${await client.functions.utils.parseLocale(reason, { commandName: interaction.commandName, moduleName: client.locale.lib.menus.configure.choices[command.userConfig.module] })}.`, locale.statusTitles.unavailable) ], flags: discord.MessageFlags.Ephemeral});
@@ -44,6 +46,8 @@ export default async (interaction, locale) => {
 
             // Checks if the bot has the required channel permissions
             const missingChannelPermissions = await client.functions.utils.missingPermissions(interaction.channel, client.baseGuild.members.me, command.config.neededBotPermissions.channel);
+
+            // Responds with an error if any permission is missing
             if (missingChannelPermissions) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
                 .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
                 .setDescription(`${await client.functions.utils.parseLocale(locale.missingChannelPermissions, { missingPermissions: missingChannelPermissions })}.`)
@@ -51,6 +55,8 @@ export default async (interaction, locale) => {
 
             // Checks if the bot has the required guild permissions
             const missingGuildPermissions = await client.functions.utils.missingPermissions(null, client.baseGuild.members.me, command.config.neededBotPermissions.guild);
+
+            // Responds with an error if any permission is missing
             if (missingGuildPermissions) return interaction.reply({ embeds: [ new discord.EmbedBuilder()
                 .setColor(`${await client.functions.db.getConfig('colors.secondaryError')}`)
                 .setDescription(`${await client.functions.utils.parseLocale(locale.missingGuildPermissions, { missingPermissions: missingGuildPermissions })}.`)
@@ -65,7 +71,9 @@ export default async (interaction, locale) => {
 
             // Gets the command information
             const command = client.commands.chatCommands.get(interaction.commandName);
-            if (!command) return; // Aborts if could not find it
+
+            // Aborts if the command could not be found
+            if (!command) return;
 
             // If the focused option is the reason of a moderation command, suggests the predefined reasons and aborts
             if (await client.functions.moderation.suggestReasons(interaction, command)) return;

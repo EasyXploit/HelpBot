@@ -1,3 +1,4 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
@@ -16,8 +17,14 @@ export async function run(interaction, commandConfig, locale) {
 
         // Function to compare an array
         function compare(a, b) {
+
+            // Places the first reward later if it needs a higher level
             if (a.requiredLevel > b.requiredLevel) return 1;
+
+            // Places the first reward earlier if it needs a lower level
             if (a.requiredLevel < b.requiredLevel) return -1;
+
+            // Keeps the order if both need the same level
             return 0;
         };
 
@@ -38,7 +45,11 @@ export async function run(interaction, commandConfig, locale) {
 
             // If there is any, stores them as the next reward and stops the loop
             if (newRoles.length > 0) {
+
+                // Stores the roles as the next reward, with its level
                 nextRewardedRoles = { roles: newRoles, requiredLevel: reward.requiredLevel };
+
+                // Stops the loop
                 break;
             };
         };
@@ -104,6 +115,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

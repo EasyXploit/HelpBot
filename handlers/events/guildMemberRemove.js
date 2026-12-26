@@ -15,8 +15,10 @@ export default async (member, locale) => {
         // Stores the records cache of the member, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[member.id]) ? client.loggingCache[member.id] : null;
 
-        // Stores whether the member was kicked or banned by the bot, based on the records cache
+        // Stores whether the member was kicked by the bot, based on the records cache
         const kickedByTheBot = loggingCache && loggingCache.action === 'kick';
+
+        // Stores whether the member was banned by the bot, based on the records cache
         const bannedByTheBot = loggingCache && loggingCache.action.includes('ban');
 
         // Stores whether the bot can read the audit registry
@@ -61,8 +63,10 @@ export default async (member, locale) => {
             // If it was a member
             } else {
 
-                // Stores the executor and the reason, from the records cache if the bot kicked the member, or from the kick log otherwise
+                // Stores the executor, from the records cache if the bot kicked the member, or from the kick log otherwise
                 const executor = kickedByTheBot ? await client.users.fetch(loggingCache.executor) : kickLog.executor;
+
+                // Stores the reason, from the same place
                 const reason = kickedByTheBot ? loggingCache.reason : kickLog.reason;
 
                 // Sends a record to the records channel, unless the kick must not be recorded one by one (like the ones of the accounts of a wave, which are shown by the wave)
@@ -127,8 +131,10 @@ export default async (member, locale) => {
             };
         };
 
-        // If the member had not accepted the rules, removes it from the pending members
+        // Stores the members that have not accepted the rules yet
         const pendingMembers = await client.functions.db.getConfig('welcomes.pendingMembers') || [];
+
+        // Removes the member from them, if it had not accepted the rules
         if (pendingMembers.includes(member.id)) await client.functions.db.setConfig('welcomes.pendingMembers', pendingMembers.filter(memberId => memberId !== member.id));
 
         // Stores the statistics to reset of the members who leave, which are the experience and the level, and the sent messages and the voice time if they are not preserved

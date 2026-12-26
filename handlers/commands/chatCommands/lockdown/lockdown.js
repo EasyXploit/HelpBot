@@ -1,10 +1,15 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // Stores the chosen subcommand, the settings of the system and the active incident
+        // Stores the chosen subcommand
         const subcommand = interaction.options.getSubcommand();
+
+        // Stores the settings of the anti-raid system
         const config = await client.functions.db.getConfig('moderation.antiRaid');
+
+        // Stores the active incident, if any
         const incident = await client.functions.antiRaid.getActiveIncident();
 
         // Function to respond with an error, with the title of the subcommand
@@ -13,13 +18,19 @@ export async function run(interaction, commandConfig, locale) {
         // If the server has to be locked down
         if (subcommand === locale.appData.options.start.name) {
 
-            // Returns an error if there is already an active lockdown or wave, or if there are no measures to apply
+            // Returns an error if there is already an active lockdown or wave
             if (incident) return await respondError(incident.kind === 'raid' ? locale.raidActive : locale.alreadyActive, locale.statusTitles.startFailed);
+
+            // Returns an error if there are no measures to apply
             if (!config.pauseInvites && !config.raiseVerification) return await respondError(locale.noMeasures, locale.statusTitles.startFailed);
 
-            // Stores the duration (the provided one, in minutes, or the default one) and the reason
+            // Stores the duration provided, in minutes
             const minutes = interaction.options.getInteger(locale.appData.options.start.options.duration.name);
+
+            // Stores the reason provided
             let reason = interaction.options.getString(locale.appData.options.start.options.reason.name);
+
+            // Capitalizes the reason, if any
             if (reason) reason = `${reason.charAt(0).toUpperCase()}${reason.slice(1)}`;
 
             // Acknowledges the command, as applying the measures can take a moment
@@ -43,8 +54,10 @@ export async function run(interaction, commandConfig, locale) {
         // Acknowledges the command, as undoing the measures can take a moment
         await interaction.deferReply();
 
-        // Ends it, and notifies it
+        // Ends the lockdown or the wave
         await client.functions.antiRaid.endIncident(incident, { moderator: interaction.user });
+
+        // Notifies that it has ended
         await interaction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${incident.kind === 'raid' ? locale.raidEnded : locale.ended}.`, locale.statusTitles.ended) ]});
 
     } catch (error) {
@@ -54,6 +67,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

@@ -1,13 +1,18 @@
+// Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // Stores the reported member if it is provided as parameter
+        // Stores the option of the reported member
         const reportedMemberOption = interaction.options.get(locale.appData.options.member.name);
+
+        // Looks for the reported member, if it was provided
         const reportedMember = reportedMemberOption ? (await client.functions.utils.fetch('member', reportedMemberOption.value) || reportedMemberOption.user) : null;
 
-        // Checks if the member can make the report before asking for the reason, and responds with the reason if not
+        // Checks if the member can make the report before asking for the reason
         const blockedReply = await client.functions.reports.checkReport(interaction.member, { targetUserId: reportedMember ? reportedMember.id : null });
+
+        // Responds with the reason if not
         if (blockedReply) return interaction.reply(blockedReply);
 
         // Stores the report if it is provided as parameter
@@ -56,8 +61,10 @@ export async function run(interaction, commandConfig, locale) {
 
         }).catch(error => {
 
-            // Returns nothing if the modal was not submitted in time, or throws the error so the error handler logs it
+            // Returns nothing if the modal was not submitted in time
             if (error.code === 'InteractionCollectorError') return null;
+
+            // Throws the error otherwise, so the error handler logs it
             throw error;
         });
 
@@ -71,6 +78,7 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the configuration of the command
 export let config = {
     type: 'global',
     neededBotPermissions: {

@@ -155,7 +155,13 @@ if (isV8) {
         check(report.warnings.length === 0, `The import had no warnings${report.warnings.length > 0 ? ` (${report.warnings.join(' | ')})` : ''}`);
 
         // Checks that the expected documents were imported
-        check(toComparableText(report.counts) === toComparableText(expected), `The expected documents were imported (${Object.entries(report.counts).map(([modelName, count]) => `${count} ${modelName}`).join(', ')})`);
+        check(toComparableText(report.counts) === toComparableText(expected.counts), `The expected documents were imported (${Object.entries(report.counts).map(([modelName, count]) => `${count} ${modelName}`).join(', ')})`);
+
+        // Stores the imported scheduled message that was sent as an embed
+        const embedMessage = (((after.configs || []).find(document => document.docType === 'scheduledMessages') || {}).configuredMessages || []).find(message => message.channelId === expected.embedMessage.channelId);
+
+        // Checks that its text is the description of the embed, and not the text of the message, as version 8 sent it
+        check(!!embedMessage && !embedMessage.content && !!embedMessage.embed && embedMessage.embed.description === expected.embedMessage.description, 'The text of the scheduled message sent as an embed was imported as the description of the embed');
     };
 };
 

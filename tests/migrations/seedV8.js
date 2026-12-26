@@ -79,8 +79,8 @@ for (const [name, content] of Object.entries(configs)) fs.writeFileSync(path.joi
 // Writes the databases
 for (const [name, content] of Object.entries(databases)) fs.writeFileSync(path.join(outputDirectory, 'storage', 'databases', `${name}.json`), JSON.stringify(content, null, 4));
 
-// Writes the amount of documents that must be imported of each model (the expired mute is not imported)
-fs.writeFileSync(path.join(outputDirectory, 'expected.json'), JSON.stringify({ profile: 3, ban: 1, timeout: 1, poll: 1 }));
+// Writes the amount of documents that must be imported of each model (the expired mute is not imported), and the scheduled message that is sent as an embed, whose text must be the description of the embed (as version 8 sent it)
+fs.writeFileSync(path.join(outputDirectory, 'expected.json'), JSON.stringify({ counts: { profile: 3, ban: 1, timeout: 1, poll: 1 }, embedMessage: { channelId: id(11), description: configs.timers[0].content } }));
 
 // Shows the generated files
 console.log(`Generated ${Object.keys(configs).length} configuration files and ${Object.keys(databases).length} databases of version 8 in "${outputDirectory}"`);

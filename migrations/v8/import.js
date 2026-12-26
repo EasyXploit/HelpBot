@@ -266,18 +266,31 @@ export function convertV8Files(files, { now = Date.now() } = {}) {
     // Stores the scheduled messages, without the examples of version 8
     const timers = (read('timers') || []).filter(timer => timer.channelId !== EXAMPLE_TIMERS_CHANNEL);
 
-    // Generates the configuration of the scheduled messages (with "#" before the colors of the embeds, as the menu of version 9 writes them)
+    // Generates the configuration of the scheduled messages
     configs.scheduledMessages = {
-        configuredMessages: timers.map(timer => ({
-            enabled: true,
-            channelId: timer.channelId,
-            interval: timer.interval,
-            weekDays: timer.weekDays,
-            minimumMessagesSinceLast: timer.minimumMessagesSinceLast,
-            content: timer.content || undefined,
-            embed: timer.embed && timer.embed.enabled ? { ...timer.embed, enabled: undefined, color: timer.embed.color && /^[0-9A-Fa-f]{6}$/.test(timer.embed.color) ? `#${timer.embed.color}` : timer.embed.color } : undefined,
-            actionRows: timer.linkButton && timer.linkButton.label && timer.linkButton.url ? [{ buttons: [{ label: timer.linkButton.label, emoji: timer.linkButton.emoji || undefined, url: timer.linkButton.url }] }] : []
-        }))
+        configuredMessages: timers.map(timer => {
+
+            // Stores whether it was sent as an embed, in which case version 8 used its text as the description of the embed (and only used its color, title, footer and fields)
+            const isEmbed = !!(timer.embed && timer.embed.enabled);
+
+            // Returns the scheduled message (with "#" before the color of the embed, as the menu of version 9 writes it)
+            return {
+                enabled: true,
+                channelId: timer.channelId,
+                interval: timer.interval,
+                weekDays: timer.weekDays,
+                minimumMessagesSinceLast: timer.minimumMessagesSinceLast,
+                content: !isEmbed && timer.content ? timer.content : undefined,
+                embed: isEmbed ? {
+                    color: timer.embed.color && /^[0-9A-Fa-f]{6}$/.test(timer.embed.color) ? `#${timer.embed.color}` : timer.embed.color || undefined,
+                    title: timer.embed.title || undefined,
+                    description: timer.content || undefined,
+                    footer: timer.embed.footer || undefined,
+                    fields: (timer.embed.fields || []).filter(field => field.name && field.value).slice(0, 25).map(field => ({ name: field.name, value: field.value, inline: !!field.inline }))
+                } : undefined,
+                actionRows: timer.linkButton && timer.linkButton.label && timer.linkButton.url ? [{ buttons: [{ label: timer.linkButton.label, emoji: timer.linkButton.emoji || undefined, url: timer.linkButton.url }] }] : []
+            };
+        })
     };
 
     // Enables the module of the scheduled messages, if they were enabled and there is any

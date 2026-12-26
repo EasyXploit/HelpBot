@@ -33,23 +33,20 @@ services:
     image: ${MONGO_IMAGE:-mongo:7}
     container_name: HelpBot-MongoDB
     restart: unless-stopped
-    # Before creating the database on its first start, waits for the user and password of its administrator, which are the ones from the .env file or the ones of data/config.json (where the bot stores the generated ones)
+    # Before creating the database on its first start, waits for the user and password of its administrator, which are the ones from the .env file or the ones that the bot writes to data/database-credentials (the generated ones, or the ones of data/config.json)
     entrypoint:
       - sh
       - -c
       - |
         if [ -n "$$(ls -A /data/db 2>/dev/null)" ]; then exec docker-entrypoint.sh mongod; fi
-        read_setting() {
-          code="var p = '/helpbot-data/config.json'; var t = typeof require === 'function' ? require('fs').readFileSync(p, 'utf8') : cat(p); print((JSON.parse(t).database || {})['$$1'] || '')"
-          mongosh --nodb --quiet --eval "$$code" 2>/dev/null || mongo --nodb --quiet --eval "$$code" 2>/dev/null
-        }
+        read_setting() { sed -n "$$1p" /helpbot-data/database-credentials 2>/dev/null | tr -d '\r\n'; }
         USERNAME="$$DB_USERNAME"; PASSWORD="$$DB_PASSWORD"; WAITED=0
         while [ -z "$$USERNAME" ] || [ -z "$$PASSWORD" ]; do
-          [ -z "$$DB_USERNAME" ] && USERNAME="$$(read_setting username)"
-          [ -z "$$DB_PASSWORD" ] && PASSWORD="$$(read_setting password)"
+          [ -z "$$DB_USERNAME" ] && USERNAME="$$(read_setting 1)"
+          [ -z "$$DB_PASSWORD" ] && PASSWORD="$$(read_setting 2)"
           if [ -n "$$USERNAME" ] && [ -n "$$PASSWORD" ]; then break; fi
           WAITED=$$((WAITED + 1))
-          if [ "$$WAITED" -ge 120 ]; then echo "The database user and password were not found in the .env file nor in data/config.json"; exit 1; fi
+          if [ "$$WAITED" -ge 120 ]; then echo "The database user and password were not found in the .env file nor in data/database-credentials"; exit 1; fi
           sleep 1
         done
         export MONGO_INITDB_ROOT_USERNAME="$$USERNAME" MONGO_INITDB_ROOT_PASSWORD="$$PASSWORD"

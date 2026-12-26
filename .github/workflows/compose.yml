@@ -1,0 +1,73 @@
+# Checks that the Docker Compose project starts as a user would start it: the database creates its user with the generated password and the bot connects to it, with MongoDB 7 (the default one) and 4.4 (the one for the processors without AVX instructions)
+name: Docker Compose
+
+# Only on the pushes to branches, so the tags of the releases (which point to commits that were already checked) do not run it again
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'docker/**'
+      - 'Dockerfile'
+      - 'package-lock.json'
+      - 'lib/loaders/database.js'
+      - 'lib/db/**'
+      - '.github/workflows/compose.yml'
+  pull_request:
+    paths:
+      - 'docker/**'
+      - 'Dockerfile'
+      - 'package-lock.json'
+      - 'lib/loaders/database.js'
+      - 'lib/db/**'
+      - '.github/workflows/compose.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    name: Start (${{ matrix.mongo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mongo: ['mongo:7', 'mongo:4.4']
+    steps:
+      - uses: actions/checkout@v7
+
+      # Builds the image of the bot from the current code, with a tag that the Docker Compose file can use
+      - run: docker build -t ghcr.io/easyxploit/helpbot:ci .
+
+      # Prepares the folder of the project as a user would, with the Docker Compose file and an empty .env file
+      - run: |
+          mkdir -p "$RUNNER_TEMP/helpbot"
+          cp docker/docker-compose.yml "$RUNNER_TEMP/helpbot/"
+          touch "$RUNNER_TEMP/helpbot/.env"
+
+      # Starts the bot and its database (without Watchtower, which is not needed), with the image that was built and the MongoDB of the job
+      - name: Start the project
+        working-directory: ${{ runner.temp }}/helpbot
+        env:
+          HELPBOT_TAG: ci
+          MONGO_IMAGE: ${{ matrix.mongo }}
+        run: docker compose up -d helpbot mongodb
+
+      # Waits until the bot asks for its token, which it does after connecting to the database and migrating it, or fails if it does not get there in 3 minutes
+      - name: Wait for the bot to connect to the database
+        working-directory: ${{ runner.temp }}/helpbot
+        env:
+          HELPBOT_TAG: ci
+          MONGO_IMAGE: ${{ matrix.mongo }}
+        run: |
+          for attempt in $(seq 1 90); do
+            if docker compose logs helpbot 2>&1 | grep -q "Enter a login token"; then
+              echo "The bot connected to the database and asked for its token"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::The bot did not connect to the database in 3 minutes"
+          docker compose logs
+          exit 1

@@ -1,8 +1,10 @@
 // Fills the empty database settings of the local configuration with the MongoDB service of the Docker Compose project, and a random password, so they do not have to be set by hand
 // It is run by docker/entrypoint.sh before starting the bot (only in Docker Compose), and it does not fill the settings that are set in the environment variables, as they take precedence
+// It also writes the user and the password to "database-credentials", next to the local configuration file, from where the MongoDB service reads them to create its user on its first start (as a plain file, so it does not need a MongoDB shell to read them)
 
 // Imports the necessary libraries
 import fs from 'fs';                                    // File system
+import path from 'path';                                // Paths of the files
 import crypto from 'crypto';                            // Generator of random values
 import configFile from '../lib/utils/configFile.js';    // Path of the local configuration file
 
@@ -53,3 +55,15 @@ if (filled) {
     // Notifies it through the console
     console.log(`Filled the empty database settings of ${configPath}`);
 };
+
+// Stores the path of the file of the credentials, next to the real local configuration file (as config.json can be a link)
+const credentialsPath = path.join(path.dirname(fs.realpathSync(configPath)), 'database-credentials');
+
+// Stores the user that the bot uses (the one of the environment variable, or the one of the local configuration)
+const username = process.env.DB_USERNAME && process.env.DB_USERNAME.length > 0 ? process.env.DB_USERNAME : String(localConfig.database.username || '');
+
+// Stores the password that the bot uses (the one of the environment variable, or the one of the local configuration)
+const password = process.env.DB_PASSWORD && process.env.DB_PASSWORD.length > 0 ? process.env.DB_PASSWORD : String(localConfig.database.password || '');
+
+// Writes them to the file of the credentials, one per line, so only its owner can read it
+fs.writeFileSync(credentialsPath, `${username}\n${password}\n`, { mode: 0o600 });

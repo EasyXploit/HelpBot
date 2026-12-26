@@ -1,0 +1,86 @@
+# Checks that the databases of all the published versions of the bot (from the first one with MongoDB) are migrated to the current version without losing data
+name: Migrations
+
+on:
+  push:
+    paths:
+      - 'migrations/**'
+      - 'models/**'
+      - 'lib/db/**'
+      - 'lib/loaders/database.js'
+      - 'tests/migrations/**'
+      - 'package-lock.json'
+      - '.github/workflows/migrations.yml'
+  pull_request:
+    paths:
+      - 'migrations/**'
+      - 'models/**'
+      - 'lib/db/**'
+      - 'lib/loaders/database.js'
+      - 'tests/migrations/**'
+      - 'package-lock.json'
+      - '.github/workflows/migrations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # Lists the published versions to test the migrations from
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.list.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - id: list
+        run: node tests/migrations/versions.js >> "$GITHUB_OUTPUT"
+
+  # Tests the migration from each of them, with a MongoDB of the same version as the one of the Docker Compose project
+  migrate:
+    name: From ${{ matrix.version }}
+    needs: versions
+    if: needs.versions.outputs.versions != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.versions.outputs.versions) }}
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      MONGO_URL: mongodb://127.0.0.1:27017/helpbot
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Installs the version of Node.js of the Docker image, and the dependencies
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      # Prepares the code of the previous version in another folder, with its own dependencies
+      - name: Prepare ${{ matrix.version }}
+        run: |
+          git worktree add ../previous "${{ matrix.version }}"
+          npm ci --ignore-scripts --omit=dev --prefix ../previous
+
+      # Generates the database of the previous version, migrates it and checks it
+      - run: node tests/migrations/test.js ../previous

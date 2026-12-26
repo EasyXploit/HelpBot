@@ -9,3 +9,4 @@ docker/.env.example
 *.md
 data
 logs
+tests

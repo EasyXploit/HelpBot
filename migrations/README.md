@@ -23,6 +23,15 @@ When the bot starts in production, before loading anything else, `lib/db/migrate
 - Makes a backup of the whole database (in `data/backups/`) if there are pending migrations, and applies them.
 - Restores the backup and stops the bot if a migration fails, or if the bot stopped in the middle of the previous migration. A migration that failed is not tried again with the same version of the bot.
 
+## How they are tested
+The "Migrations" workflow (`.github/workflows/migrations.yml`) runs `tests/migrations/test.js` whenever the migrations, the models or the database code change. For every published version from `9.0.0-beta.1` (the first one with MongoDB), it generates the database that version would have left (with its own models, filling every field with values that are not the default ones), migrates it with the current code, and checks that:
+- The changelog has all the migrations of the current version.
+- No document was lost, every document is valid in the current models, and every value that the current models still use was kept.
+- Undoing the applied migrations (with their `down` functions) and applying them again leaves the database as it was.
+- A migration that fails restores the database exactly as it was, stops the bot, and is not tried again with the same version.
+
+If a migration changes a value on purpose (without moving it), add its model and path to `EXPECTED_CHANGES` in `tests/migrations/test.js`, so it is not reported as lost.
+
 ## Rules
 - Every change of the models that renames, moves, removes or changes the type of a field, or that needs to fill a new field from the existing data, must have a migration. New fields with a default value do not need it.
 - Never edit or delete a migration that has been published in a release, as the databases that already applied it would not apply the changes. Add a new migration instead.

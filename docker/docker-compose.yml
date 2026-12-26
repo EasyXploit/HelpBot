@@ -2,7 +2,7 @@
 # Requires a .env file next to this one (see .env.example)
 services:
   helpbot:
-    image: ghcr.io/easyxploit/helpbot:${HELPBOT_TAG:-latest}
+    image: ghcr.io/easyxploit/helpbot:${HELPBOT_TAG:-stable}
     container_name: HelpBot
     restart: unless-stopped
     mem_limit: 1024m

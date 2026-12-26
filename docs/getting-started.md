@@ -25,9 +25,11 @@ If the bot is not in any server when it starts, it waits and shows this same inv
 
 ## Deploy with Docker
 The bot image is published in the GitHub Container Registry as [`ghcr.io/easyxploit/helpbot`](https://github.com/EasyXploit/HelpBot/pkgs/container/helpbot), with these tags:
-- `latest`: the stable version.
+- `stable`: the stable version.
 - `beta`: the development version.
-- The number of a specific version (for example, `8.5.6` or `9.0.0-beta.1`), to keep using it or to go back to it.
+- The number of a major version (for example, `9`), to get only its updates.
+- The number of a specific version (for example, `9.0.0` or `9.0.0-beta.1`), to keep using it or to go back to it.
+- `latest`: the last version 8, which stays there so the installations of version 8 (that update this tag) keep working. Do not use it for new installations.
 
 A new image is published with every release of the bot.
 
@@ -50,7 +52,7 @@ You can deploy it in two ways:
    | `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` | No | Leave them empty to let the bot take care of the database: on the first start, it stores in `data/config.json` the name and user `helpbot` and a random password, and the database creates its user with them. To choose them yourself, fill them in before the first start (here, or in `data/config.json`). The database only creates its user on the first start, so changing them afterwards also requires changing the user inside MongoDB. |
    | `DB_TARGET`, `DB_PORT`, `DB_AUTH_SOURCE` | No | Only to use a MongoDB of your own instead of the one of this project: its address, its port and the database where its user is defined (usually `admin`). In that case, also fill in `DB_NAME`, `DB_USERNAME` and `DB_PASSWORD` with its details. |
    | `LOCALE` | No | The bot language: `en-US` (default), `es-ES`, `it`, `ro` or `zh-CN`. Leave it empty to choose it from the bot menu, as setting it here locks it there. |
-   | `HELPBOT_TAG` | No | The bot image tag: leave it empty for `latest` (the stable version), or use `beta` or the number of a specific version. |
+   | `HELPBOT_TAG` | No | The bot image tag: leave it empty for `stable` (the stable version), or use `beta`, the number of a major version or the number of a specific version. |
    | `MONGO_IMAGE` | No | The MongoDB image (`mongo:7` by default). Use `mongo:4.4` if your processor does not support AVX instructions, which MongoDB 5 and later require. |
    | `AUTO_UPDATE` | No | `false` to disable automatic updates (enabled by default). |
    | `WEB_CONSOLE_PASSWORD`, `WEB_CONSOLE_USERNAME`, `WEB_CONSOLE_PORT` | No | To open the console from a web browser, disabled unless a password is set. See [Open the console from a web browser](console.md#open-the-console-from-a-web-browser). |
@@ -80,7 +82,7 @@ docker run -d -it --name HelpBot --restart unless-stopped \
   -e DB_PASSWORD=your-mongodb-password \
   -v "$(pwd)/data:/app/data" \
   -v "$(pwd)/logs:/app/logs" \
-  ghcr.io/easyxploit/helpbot:latest
+  ghcr.io/easyxploit/helpbot:stable
 ```
 
 Besides `DISCORD_TOKEN`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` and the optional `LOCALE`, `SENTRY_DSN` and `SENTRY_TRACES_SAMPLE_RATE` from the [table above](#option-1-docker-compose-recommended), the bot needs these settings to connect to your database:
@@ -91,7 +93,7 @@ Besides `DISCORD_TOKEN`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` and the optiona
 | `DB_PORT` | Yes | The port of your MongoDB server (usually `27017`). |
 | `DB_AUTH_SOURCE` | Yes | The database where the MongoDB user is defined (usually `admin`). |
 
-To use the development version, replace `latest` with `beta` at the end of the command.
+To use the development version, replace `stable` with `beta` at the end of the command.
 
 ## Run without Docker
 Docker is the recommended way, but you can also run the bot directly with [Node.js](https://nodejs.org/) 24 (the version used by the image), with a MongoDB server that it can reach.
@@ -123,7 +125,7 @@ Open the bot's [console](console.md) to follow its first start:
 
 ## Updates
 - **With Docker Compose**, Watchtower checks for a new version every minute and updates the bot automatically. To disable it, set `AUTO_UPDATE=false` in the `.env` file and run `docker compose up -d` again.
-- **With only the bot image**, run `docker pull ghcr.io/easyxploit/helpbot:latest` (or `:beta`), remove the container with `docker rm -f HelpBot` and create it again with the same `docker run` command. Your files in `data/` and `logs/` are kept.
+- **With only the bot image**, run `docker pull ghcr.io/easyxploit/helpbot:stable` (or `:beta`), remove the container with `docker rm -f HelpBot` and create it again with the same `docker run` command. Your files in `data/` and `logs/` are kept.
 
 ### Data protection
 When a new version needs to change the data stored in the database, the bot makes a backup of the whole database first, in `data/backups/` (or in a `backups` folder next to the local configuration file, outside Docker), and keeps the last five backups.
@@ -138,7 +140,9 @@ Version 8 stored its configuration and its data in JSON files (in the `configs` 
 - **The configuration**, including the token, the language, the records, the moderation and leveling settings, the commands and the scheduled messages. As version 8 had no modules, the ones of the features that it had are enabled.
 - **The data**: the statistics and warnings of the members, the temporary bans, the timeouts that have not expired yet and the polls.
 
-The files of version 8 are only read, never changed, so they are kept as a backup. The database is also backed up before the import, and restored if the import fails. The console shows a summary of what was imported, and lists anything that has no equivalent in version 9. The import is tested with the last version 8 (8.5.6), so update to it first if you use an older one.
+The files of version 8 are only read, never changed, so they are kept as a backup. The database is also backed up before the import, and restored if the import fails. The console shows a summary of what was imported, and lists anything that has no equivalent in version 9. The import is tested with the last version 8, so update to it first if you use an older one.
+
+Version 9 is never published with the `latest` tag, which the Docker Compose file of version 8 uses, so the installations of version 8 keep working and are not updated to version 9 by themselves. To keep using version 8 with a tag that will not change, use `8`. To update to version 9:
 
 - **With Docker Compose:**
   1. Stop version 8 with `docker compose down`, in its folder.

@@ -21,7 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Reads the version from package.json, checks that it matches the tag of the release, and chooses the channel (the pre-releases, which are the versions with a hyphen like 1.0.0-beta.1, go to beta, and the rest to the stable one)
+      # Reads the version from package.json, checks that it matches the tag of the release, and chooses the tags of the image (the pre-releases, which are the versions with a hyphen like 1.0.0-beta.1, go to "beta", and the rest to "stable" and to the tag of their major version, like "9")
+      # The stable versions are never published as "latest", which stays at the last version 8, as the installations of version 8 update that tag automatically and version 9 needs MongoDB
       - name: Read the version
         id: version
         run: |
@@ -31,13 +32,20 @@ jobs:
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          IMAGE=ghcr.io/easyxploit/helpbot
           if [[ "$VERSION" == *-* ]]; then
-            echo "channel=beta" >> "$GITHUB_OUTPUT"
+            TAGS="$IMAGE:beta"
             echo "branch=beta" >> "$GITHUB_OUTPUT"
           else
-            echo "channel=latest" >> "$GITHUB_OUTPUT"
+            TAGS="$IMAGE:stable"$'\n'"$IMAGE:${VERSION%%.*}"
             echo "branch=master" >> "$GITHUB_OUTPUT"
           fi
+          TAGS="$TAGS"$'\n'"$IMAGE:$VERSION"$'\n'"$IMAGE:$GITHUB_SHA"
+          {
+            echo "tags<<EOF"
+            echo "$TAGS"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       # Emulates ARM so that the arm64 image can be built on x86 machines
       - uses: docker/setup-qemu-action@v4
@@ -52,7 +60,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Builds and publishes the image with the channel tag ("latest" or "beta"), the version tag (to be able to use a specific version) and the commit hash
+      # Builds and publishes the image with the tags of its channel, the version tag (to be able to use a specific version) and the commit hash
       - uses: docker/build-push-action@v7
         with:
           context: .
@@ -61,10 +69,7 @@ jobs:
           # Indicates the branch to the image, so that the bot links to the documentation of its version
           build-args: |
             HELPBOT_BRANCH=${{ steps.version.outputs.branch }}
-          tags: |
-            ghcr.io/easyxploit/helpbot:${{ steps.version.outputs.channel }}
-            ghcr.io/easyxploit/helpbot:${{ steps.version.outputs.version }}
-            ghcr.io/easyxploit/helpbot:${{ github.sha }}
+          tags: ${{ steps.version.outputs.tags }}
           labels: |
             org.opencontainers.image.source=https://github.com/EasyXploit/HelpBot
             org.opencontainers.image.version=${{ steps.version.outputs.version }}

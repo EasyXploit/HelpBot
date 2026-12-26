@@ -1,0 +1,83 @@
+# Form to report a bug of the bot
+name: Bug report
+description: Report something that is not working as it should
+labels: ["bug"]
+assignees: ["EasyXploit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. If you only have a question about how to use the bot, ask in the [support server](https://discord.gg/g2PNKhT8Zr) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is happening?
+      placeholder: When I use /ban with a duration, the member is banned permanently.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can the bug be reproduced?
+      placeholder: |
+        1. Use /ban on a member with a duration of 1 hour.
+        2. Wait for an hour.
+        3. The member is still banned.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of the bot
+      description: You can see it when the bot starts, or in the "View information" option of the console.
+      placeholder: 9.0.0-beta.7
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation
+      description: How do you run the bot?
+      options:
+        - Docker image (stable channel)
+        - Docker image (beta channel)
+        - Node.js, from the source code
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error trace
+      description: If there is an error in the console, paste it here. Remove the tokens, passwords and personal data first.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, the settings involved, or anything else that helps to understand the problem.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have searched the existing issues, and this bug has not been reported yet.
+          required: true
+        - label: I have removed the tokens, passwords and personal data from this report.
+          required: true

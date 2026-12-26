@@ -1,7 +1,7 @@
 {
   "name": "helpbot",
   "normalizedName": "HelpBot",
-  "version": "8.5.6",
+  "version": "8.5.7",
   "description": "I'm a bot designed for automated community moderation, music reproduction, leveling, and much more!",
   "main": "index.js",
   "scripts": {

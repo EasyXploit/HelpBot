@@ -132,3 +132,19 @@ When a new version needs to change the data stored in the database, the bot make
 - **If you go back to an older version** after the data was changed by a newer one, the bot does not start, as the older version could lose data. Use the newer version again, or restore a backup.
 
 The backups are in the format of `mongodump`, so they can also be restored by hand with `mongorestore`.
+
+### Updating from version 8
+Version 8 stored its configuration and its data in JSON files (in the `configs` and `storage` folders), and version 9 stores them in MongoDB. On its first start with an empty database, version 9 looks for those files, and if it finds them, imports them automatically:
+- **The configuration**, including the token, the language, the records, the moderation and leveling settings, the commands and the scheduled messages. As version 8 had no modules, the ones of the features that it had are enabled.
+- **The data**: the statistics and warnings of the members, the temporary bans, the timeouts that have not expired yet and the polls.
+
+The files of version 8 are only read, never changed, so they are kept as a backup. The database is also backed up before the import, and restored if the import fails. The console shows a summary of what was imported, and lists anything that has no equivalent in version 9. The import is tested with the last version 8 (8.5.6), so update to it first if you use an older one.
+
+- **With Docker Compose:**
+  1. Stop version 8 with `docker compose down`, in its folder.
+  2. In that same folder (keeping its `configs` and `storage` folders), replace `docker-compose.yml` with the one of version 9 and create its `.env` file, as in [Option 1](#option-1-docker-compose-recommended).
+  3. In the new `docker-compose.yml`, uncomment the two lines that mount `./configs` and `./storage`.
+  4. Start it with `docker compose up -d`, and check in its [console](console.md) or in its logs that the import finished.
+- **Without Docker:** put the code of version 9 in the folder of version 8 (keeping its `configs` and `storage` folders), or set the `V8_DIRECTORY` setting of the `.env` file to the folder of version 8. Then follow the steps to [run it without Docker](#run-without-docker).
+
+The import is only done when the database has no configuration, so it is never repeated, and it does not overwrite a bot that was already configured.

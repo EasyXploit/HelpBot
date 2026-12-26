@@ -30,7 +30,14 @@ The "Migrations" workflow (`.github/workflows/migrations.yml`) runs `tests/migra
 - Undoing the applied migrations (with their `down` functions) and applying them again leaves the database as it was.
 - A migration that fails restores the database exactly as it was, stops the bot, and is not tried again with the same version.
 
+It also generates the files of the last version 8 (which did not use MongoDB), and checks that `v8/import.js` imports all their values into an empty database, without warnings, and that the imported documents are valid. A value of version 8 that has no equivalent in version 9 must be added to `IGNORED_VALUES` in that file, with the reason.
+
 If a migration changes a value on purpose (without moving it), add its model and path to `EXPECTED_CHANGES` in `tests/migrations/test.js`, so it is not reported as lost.
+
+## Import from version 8
+The `v8` folder contains the importer of the configuration and the data of version 8, which stored them in JSON files. It is not a migration (`migrate-mongo` only applies the files of this folder, not of its subfolders), as it creates the documents with the current models: if it were applied in the middle of the migrations, the later ones would change data that already has their new shape. So it runs after all the migrations, when the database has no configuration and the files of version 8 are found (see `lib/loaders/database.js`).
+
+It can be removed when updating directly from version 8 is no longer supported (for example, in version 10, which would require updating to version 9 first), along with its call, its test (`tests/migrations/seedV8.js` and the version 8 parts of the other scripts) and the section of the documentation.
 
 ## Rules
 - Every change of the models that renames, moves, removes or changes the type of a field, or that needs to fill a new field from the existing data, must have a migration. New fields with a default value do not need it.

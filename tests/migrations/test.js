@@ -1,5 +1,6 @@
 // Checks that the database of a previous version of the bot is migrated to the current version without losing data
 // It generates the database of that version, migrates it, checks it, undoes and redoes the migrations, and checks that a migration that fails restores the database
+// For version 8 (which did not use MongoDB), it generates its files and checks that they are imported into an empty database
 // Usage: node tests/migrations/test.js <folder of the previous version> (with the database in MONGO_URL, which is emptied)
 
 // Imports the necessary libraries
@@ -102,8 +103,20 @@ for (const kind of ['config', 'data']) {
 // Function to get the model of a document of a collection
 const getModel = (collectionName, document) => collectionName === 'configs' ? configModels[document.docType] : dataModels[collectionName];
 
-// 1. Generates the database of the previous version
-check(runScript('seed.js', [previousDirectory]) === 0, 'The database of the previous version was generated');
+// Stores whether the previous version is a version 8, whose files are imported instead of migrated (it has no models, as it did not use MongoDB)
+const isV8 = !fs.existsSync(path.join(previousDirectory, 'models'));
+
+// Stores the folder where the files of version 8 are generated
+const v8Directory = path.join(temporaryDirectory, 'v8');
+
+// Stores the file where the result of their import is written
+const reportFile = path.join(temporaryDirectory, 'import-report.json');
+
+// 1. Generates the files of version 8, if it is that version
+if (isV8) check(runScript('seedV8.js', [previousDirectory, v8Directory]) === 0, 'The files of version 8 were generated');
+
+// Otherwise, generates the database of the previous version
+else check(runScript('seed.js', [previousDirectory]) === 0, 'The database of the previous version was generated');
 
 // Stores the database before the migration
 const before = await takeSnapshot(db);
@@ -114,14 +127,66 @@ const previouslyApplied = (before.changelog || []).map(entry => entry.fileName);
 // Stores the migrations that are pending
 const pending = migrations.filter(fileName => !previouslyApplied.includes(fileName));
 
-// 2. Migrates the database
-check(runScript('runMigrations.js') === 0, `The database was migrated (${pending.length} pending migrations)`);
+// 2. Migrates the database, and imports the files of version 8 if it is that version
+check(runScript('runMigrations.js', isV8 ? ['--import-v8', v8Directory, '--report', reportFile] : []) === 0, `The database was migrated (${pending.length} pending migrations)${isV8 ? ', and the files of version 8 were imported' : ''}`);
 
 // Stores the database after the migration
 const after = await takeSnapshot(db);
 
 // 3. Checks that the changelog has all the migrations of the current version, and only them
 check(toComparableText((after.changelog || []).map(entry => entry.fileName).sort()) === toComparableText(migrations), 'The changelog has all the migrations of the current version');
+
+// If the files of version 8 were imported
+if (isV8) {
+
+    // Stores the result of the import
+    const report = fs.existsSync(reportFile) ? JSON.parse(fs.readFileSync(reportFile, 'utf8')) : null;
+
+    // Stores the amount of documents of each model that must have been imported
+    const expected = JSON.parse(fs.readFileSync(path.join(v8Directory, 'expected.json'), 'utf8'));
+
+    // If the files were imported
+    if (check(!!report, 'The importer found the files of version 8 and imported them')) {
+
+        // Checks that every value was imported (or is not imported on purpose)
+        check(report.notImported.length === 0, `Every value of version 8 was imported${report.notImported.length > 0 ? ` (not imported: ${report.notImported.join(', ')})` : ''}`);
+
+        // Checks that there were no warnings, like values that could not be imported
+        check(report.warnings.length === 0, `The import had no warnings${report.warnings.length > 0 ? ` (${report.warnings.join(' | ')})` : ''}`);
+
+        // Checks that the expected documents were imported
+        check(toComparableText(report.counts) === toComparableText(expected), `The expected documents were imported (${Object.entries(report.counts).map(([modelName, count]) => `${count} ${modelName}`).join(', ')})`);
+    };
+};
+
+// For each collection of the database after the migration (except the changelog)
+for (const collectionName of Object.keys(after).filter(name => name !== 'changelog')) {
+
+    // For each of its documents
+    for (const document of after[collectionName]) {
+
+        // Stores the model of the document in the current version
+        const Model = getModel(collectionName, document);
+
+        // Stores the name of the document in the results
+        const documentName = `${collectionName}/${document.docType || document._id}`;
+
+        // Checks that the current version has a model for the document, and omits it otherwise
+        if (!check(!!Model, `The document ${documentName} has a model in the current version`)) continue;
+
+        // Validates the document with the model of the current version, as the bot reads it
+        const validationError = await Model.hydrate(document).validate().then(() => null, error => error);
+
+        // Checks that it is valid
+        check(!validationError, `The document ${documentName} is valid in the current version${validationError ? ` (${Object.values(validationError.errors || {}).map(error => error.message).join('; ') || validationError.message})` : ''}`);
+
+        // Stores the values of the document that the current version does not use
+        const unusedValues = Object.keys(listValues(document)).filter(valuePath => !schemaHasPath(Model.schema, valuePath));
+
+        // Warns about them, as a migration may have forgotten to delete them (it does not lose data, so it is not a problem)
+        if (unusedValues.length > 0) console.log(`⚠️  The document ${documentName} has values that the current version does not use: ${unusedValues.join(', ')}`);
+    };
+};
 
 // For each collection of the database before the migration (except the changelog)
 for (const collectionName of Object.keys(before).filter(name => name !== 'changelog')) {
@@ -138,23 +203,11 @@ for (const collectionName of Object.keys(before).filter(name => name !== 'change
         // Stores the document after the migration
         const afterDocument = afterDocuments.get(String(beforeDocument._id));
 
-        // Omits the document, if it was lost
-        if (!afterDocument) continue;
+        // Stores its model in the current version
+        const Model = afterDocument ? getModel(collectionName, afterDocument) : null;
 
-        // Stores the model of the document in the current version
-        const Model = getModel(collectionName, afterDocument);
-
-        // Stores the name of the document in the results
-        const documentName = `${collectionName}/${afterDocument.docType || afterDocument._id}`;
-
-        // Checks that the current version has a model for the document, and omits it otherwise
-        if (!check(!!Model, `The document ${documentName} has a model in the current version`)) continue;
-
-        // Validates the document with the model of the current version, as the bot reads it
-        const validationError = await Model.hydrate(afterDocument).validate().then(() => null, error => error);
-
-        // Checks that it is valid
-        check(!validationError, `The document ${documentName} is valid in the current version${validationError ? ` (${Object.values(validationError.errors || {}).map(error => error.message).join('; ') || validationError.message})` : ''}`);
+        // Omits it, if it was lost or has no model (which was already reported)
+        if (!Model) continue;
 
         // Stores the values of the document after the migration
         const afterValues = listValues(afterDocument);
@@ -163,18 +216,12 @@ for (const collectionName of Object.keys(before).filter(name => name !== 'change
         const changedValues = Object.entries(listValues(beforeDocument)).filter(([valuePath, value]) => schemaHasPath(Model.schema, valuePath) && afterValues[valuePath] !== value && !EXPECTED_CHANGES.includes(`${Model.modelName}:${valuePath.replace(/\.\d+(?=\.|$)/g, '')}`)).map(([valuePath]) => valuePath);
 
         // Checks that there are none
-        check(changedValues.length === 0, `The values of the document ${documentName} were kept${changedValues.length > 0 ? ` (lost or changed: ${changedValues.join(', ')})` : ''}`);
-
-        // Stores the values of the document that the current version does not use
-        const unusedValues = Object.keys(afterValues).filter(valuePath => !schemaHasPath(Model.schema, valuePath));
-
-        // Warns about them, as a migration may have forgotten to delete them (it does not lose data, so it is not a problem)
-        if (unusedValues.length > 0) console.log(`⚠️  The document ${documentName} has values that the current version does not use: ${unusedValues.join(', ')}`);
+        check(changedValues.length === 0, `The values of the document ${collectionName}/${afterDocument.docType || afterDocument._id} were kept${changedValues.length > 0 ? ` (lost or changed: ${changedValues.join(', ')})` : ''}`);
     };
 };
 
-// 4. If any migration was applied, undoes them and applies them again, which must leave the database as it was
-if (pending.length > 0) {
+// 4. If any migration was applied to the data, undoes them and applies them again, which must leave the database as it was (with version 8 they are applied to the empty database, before the import)
+if (pending.length > 0 && !isV8) {
 
     // Undoes the applied migrations
     check(runScript('runMigrations.js', ['--down', String(pending.length)]) === 0, `The ${pending.length} applied migrations were undone`);

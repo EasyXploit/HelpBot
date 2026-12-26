@@ -1,4 +1,5 @@
 // Lists the published versions of the bot that the migrations are tested from, which are all the ones from the first one with MongoDB (9.0.0-beta.1) that are not newer than the current one (the current one too, as the code may have changed since it was published)
+// It also lists the last version 8, whose files are imported instead of migrated
 // Usage: node tests/migrations/versions.js (prints "versions=<JSON array of tags>", to be added to the outputs of a GitHub Actions step)
 
 // Imports the necessary libraries
@@ -18,5 +19,8 @@ const tags = execSync('git tag --list "v*"').toString().split('\n').map(tag => t
 // Stores the ones from the first version that uses MongoDB that are older than the current one, sorted
 const versions = tags.filter(tag => compareVersions(tag, FIRST_VERSION) >= 0 && compareVersions(tag, currentVersion) <= 0).sort(compareVersions);
 
-// Prints them
-console.log(`versions=${JSON.stringify(versions)}`);
+// Stores the last version 8
+const lastV8 = tags.filter(tag => parseVersion(tag).numbers[0] === 8).sort(compareVersions).pop();
+
+// Prints them, with the last version 8 first (if there is one)
+console.log(`versions=${JSON.stringify(lastV8 ? [lastV8, ...versions] : versions)}`);

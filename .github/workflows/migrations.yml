@@ -1,4 +1,4 @@
-# Checks that the databases of all the published versions of the bot (from the first one with MongoDB) are migrated to the current version without losing data
+# Checks that the databases of all the published versions of the bot (from the first one with MongoDB) are migrated to the current version without losing data, and that the files of the last version 8 are imported
 name: Migrations
 
 on:
@@ -76,11 +76,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
 
-      # Prepares the code of the previous version in another folder, with its own dependencies
+      # Prepares the code of the previous version in another folder, with its own dependencies (version 8 only needs its default files, as it did not use MongoDB)
       - name: Prepare ${{ matrix.version }}
         run: |
           git worktree add ../previous "${{ matrix.version }}"
-          npm ci --ignore-scripts --omit=dev --prefix ../previous
+          if [ -d ../previous/models ]; then npm ci --ignore-scripts --omit=dev --prefix ../previous; fi
 
-      # Generates the database of the previous version, migrates it and checks it
+      # Generates the database of the previous version (or the files of version 8), migrates it (or imports them) and checks it
       - run: node tests/migrations/test.js ../previous

@@ -24,6 +24,9 @@ services:
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
+      # To import the configuration and the data of version 8 on the first start, uncomment these two lines (the files are only read, so these lines can be removed after the import)
+      # - ./configs:/app/configs:ro
+      # - ./storage:/app/storage:ro
 
   mongodb:
     # Uses the image from the .env file, or MongoDB 7 by default

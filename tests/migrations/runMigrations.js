@@ -1,7 +1,8 @@
 // Migrates the database of the tests with the current version of the bot, as it does when it starts in production
-// Usage: node tests/migrations/runMigrations.js [--migrations <folder of the migrations>] [--down <amount of migrations to undo>]
+// Usage: node tests/migrations/runMigrations.js [--migrations <folder of the migrations>] [--down <amount of migrations to undo>] [--import-v8 <folder of version 8> --report <file of the result>]
 
 // Imports the necessary libraries
+import fs from 'fs';                                     // File system
 import path from 'path';                                 // Paths of the files
 import { MONGO_URL, setGlobalRequire } from './utils.js';    // Shared functions of the tests
 
@@ -16,6 +17,12 @@ const migrationsDirectory = args.includes('--migrations') ? path.resolve(args[ar
 
 // Stores the amount of migrations to undo, if they have to be undone
 const downCount = args.includes('--down') ? parseInt(args[args.indexOf('--down') + 1]) : 0;
+
+// Stores the folder of version 8, if its files have to be imported after migrating
+const v8Directory = args.includes('--import-v8') ? path.resolve(args[args.indexOf('--import-v8') + 1]) : null;
+
+// Stores the file where the result of the import is written
+const reportFile = args.includes('--report') ? path.resolve(args[args.indexOf('--report') + 1]) : null;
 
 // Makes a logger available globally, as the bot does
 global.logger = { debug: console.log, info: console.log, warn: console.warn, error: console.error };
@@ -46,6 +53,22 @@ if (downCount > 0) {
 
     // Migrates the database (the function stops the process with an error if the migration can not be done)
     await migrate(mongoose.connection.db, mongoose.connection.getClient(), { migrationsDirectory: migrationsDirectory });
+
+    // If the files of version 8 have to be imported
+    if (v8Directory) {
+
+        // Indicates where they are, as the bot finds them
+        process.env.V8_DIRECTORY = v8Directory;
+
+        // Imports the function of the bot that imports them
+        const importV8 = (await import('../../migrations/v8/import.js')).default;
+
+        // Imports them, storing the result
+        const result = await importV8(mongoose.connection.db);
+
+        // Writes the result, if a file was provided
+        if (reportFile) fs.writeFileSync(reportFile, JSON.stringify(result || null));
+    };
 };
 
 // Disconnects from the database

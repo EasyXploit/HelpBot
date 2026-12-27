@@ -406,6 +406,18 @@ const schema = new mongoose.Schema({
                 default: true,
                 required: true
             }
+        },
+        suggestions: {
+            module: {
+                type: String,
+                default: 'suggestions',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
         }
     },
     messageCommands: {

@@ -1545,6 +1545,48 @@
                         "fieldTitle": "Sugestia ta",
                         "fieldPlaceholder": "Ce ai îmbunătăți în comunitate?"
                     }
+                },
+                "suggestions": {
+                    "appData": {
+                        "name": "sugestii",
+                        "description": "Arată arhiva sugestiilor comunității",
+                        "options": {
+                            "status": {
+                                "name": "stare",
+                                "description": "Starea sugestiilor de afișat",
+                                "choices": {
+                                    "pending": "În vot",
+                                    "approved": "Aprobate",
+                                    "rejected": "Respinse",
+                                    "implemented": "Implementate",
+                                    "removed": "Șterse"
+                                }
+                            },
+                            "user": {
+                                "name": "utilizator",
+                                "description": "Membrul ale cărui sugestii se afișează"
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID-ul unei sugestii, pentru a o vedea în întregime"
+                            }
+                        }
+                    },
+                    "notFound": "Nu a fost găsită nicio sugestie cu acest ID",
+                    "removedStaffOnly": "Doar echipa poate vedea sugestiile șterse",
+                    "noSuggestions": "Nu există sugestii de afișat",
+                    "ofMember": "Sugestiile lui {{member}}",
+                    "ofEverybody": "Sugestiile comunității",
+                    "history": "Istoric",
+                    "goToSuggestion": "Mergi la sugestie",
+                    "embed": {
+                        "title": "Sugestii",
+                        "page": "Pagina {{actualPage}} din {{totalPages}} • {{total}} sugestii"
+                    },
+                    "statusTitles": {
+                        "failed": "Sugestiile nu au putut fi afișate",
+                        "empty": "Nicio sugestie"
+                    }
                 }
             },
             "messageCommands": {
@@ -2841,12 +2883,15 @@
                             "channel": "Canalul de sugestii",
                             "createFromChannel": "Scrierea în canal creează sugestii",
                             "allowSelfVote": "Autorii își pot vota propriile sugestii",
+                            "threads": "Fir pentru a discuta fiecare sugestie",
                             "managers": "Cine poate rezolva sugestiile",
                             "moderators": "Cine poate modera sugestiile",
                             "limits": "Limite",
                             "notifyAuthor": "Notificări către autori",
                             "rejectTemplates": "Motive de respingere",
+                            "resolvedAction": "Când o sugestie este rezolvată",
                             "removeOnBan": "Când autorul este banat",
+                            "removeOnLeave": "Șterge sugestiile în vot ale celor care părăsesc serverul",
                             "setCommands": "Configurează comenzile",
                             "minLength": "Lungime minimă",
                             "maxLength": "Lungime maximă",
@@ -2859,6 +2904,10 @@
                             "none": "Păstrează sugestiile lui",
                             "pending": "Șterge sugestiile lui în vot",
                             "all": "Șterge toate sugestiile lui"
+                        },
+                        "resolvedActionOptions": {
+                            "keep": "Păstreaz-o în canal",
+                            "delete": "Șterge-o din canal"
                         },
                         "notifiedStatuses": {
                             "approved": "Aprobată",
@@ -2895,7 +2944,8 @@
                             "reasonTooLong": "Motivul poate avea cel mult 100 de caractere",
                             "selectReasonToRemove": "Selectează motivul de eliminat",
                             "selectRemoveOnBan": "Selectează ce se întâmplă cu sugestiile unui membru banat",
-                            "commandsHeader": "Activează sau dezactivează comenzile modulului"
+                            "commandsHeader": "Activează sau dezactivează comenzile modulului",
+                            "selectResolvedAction": "Selectează ce se întâmplă cu mesajul unei sugestii când este rezolvată"
                         }
                     }
                 },

@@ -1545,6 +1545,48 @@
                         "fieldTitle": "Your suggestion",
                         "fieldPlaceholder": "What would you improve in the community?"
                     }
+                },
+                "suggestions": {
+                    "appData": {
+                        "name": "suggestions",
+                        "description": "Shows the archive of the suggestions of the community",
+                        "options": {
+                            "status": {
+                                "name": "status",
+                                "description": "Status of the suggestions to show",
+                                "choices": {
+                                    "pending": "In voting",
+                                    "approved": "Approved",
+                                    "rejected": "Rejected",
+                                    "implemented": "Implemented",
+                                    "removed": "Removed"
+                                }
+                            },
+                            "user": {
+                                "name": "user",
+                                "description": "Member whose suggestions are shown"
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID of a suggestion, to see it in full"
+                            }
+                        }
+                    },
+                    "notFound": "No suggestion has been found with that ID",
+                    "removedStaffOnly": "Only the staff can see the removed suggestions",
+                    "noSuggestions": "There are no suggestions to show",
+                    "ofMember": "Suggestions of {{member}}",
+                    "ofEverybody": "Suggestions of the community",
+                    "history": "History",
+                    "goToSuggestion": "Go to the suggestion",
+                    "embed": {
+                        "title": "Suggestions",
+                        "page": "Page {{actualPage}} of {{totalPages}} • {{total}} suggestions"
+                    },
+                    "statusTitles": {
+                        "failed": "Could not show the suggestions",
+                        "empty": "No suggestions"
+                    }
                 }
             },
             "messageCommands": {
@@ -2841,12 +2883,15 @@
                             "channel": "Suggestions channel",
                             "createFromChannel": "Writing in the channel creates suggestions",
                             "allowSelfVote": "Authors can vote their own suggestions",
+                            "threads": "Thread to discuss each suggestion",
                             "managers": "Who can resolve the suggestions",
                             "moderators": "Who can moderate the suggestions",
                             "limits": "Limits",
                             "notifyAuthor": "Notifications to the authors",
                             "rejectTemplates": "Reasons to reject",
+                            "resolvedAction": "When a suggestion is resolved",
                             "removeOnBan": "When the author is banned",
+                            "removeOnLeave": "Delete the suggestions in voting of the members who leave",
                             "setCommands": "Set commands",
                             "minLength": "Minimum length",
                             "maxLength": "Maximum length",
@@ -2859,6 +2904,10 @@
                             "none": "Keep their suggestions",
                             "pending": "Delete their suggestions in voting",
                             "all": "Delete all their suggestions"
+                        },
+                        "resolvedActionOptions": {
+                            "keep": "Keep it in the channel",
+                            "delete": "Delete it from the channel"
                         },
                         "notifiedStatuses": {
                             "approved": "Approved",
@@ -2895,7 +2944,8 @@
                             "reasonTooLong": "The reason can have up to 100 characters",
                             "selectReasonToRemove": "Select the reason to remove",
                             "selectRemoveOnBan": "Select what happens to the suggestions of a banned member",
-                            "commandsHeader": "Enable or disable the commands of the module"
+                            "commandsHeader": "Enable or disable the commands of the module",
+                            "selectResolvedAction": "Select what happens to the message of a suggestion when it is resolved"
                         }
                     }
                 },

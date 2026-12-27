@@ -3,8 +3,14 @@ export async function run(interaction, commandConfig, locale) {
 
     try {
 
-        // Stores the author of the reported message
-        const messageAuthor = interaction.options._hoistedOptions[0].message.author;
+        // Stores the reported message
+        const reportedMessage = interaction.options._hoistedOptions[0].message;
+
+        // Looks for its suggestion, if it is a message of the bot (as the suggestions are published by the bot, but written by their authors)
+        const suggestion = reportedMessage.author.id === client.user.id ? await client.functions.suggestions.getByMessage(reportedMessage.id) : null;
+
+        // Stores the author of the reported message, which is the author of the suggestion if it is one
+        const messageAuthor = suggestion ? await client.users.fetch(suggestion.authorId).catch(() => reportedMessage.author) : reportedMessage.author;
 
         // Looks for the target member or, if it is no longer in the guild, uses its user to be able to report it anyway
         const reportedMember = await client.functions.utils.fetch('member', messageAuthor.id) || messageAuthor;

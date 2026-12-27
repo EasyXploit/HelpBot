@@ -112,11 +112,8 @@ export default async (interaction) => {
             // Stores the translations of the history
             const historyLocale = locale.history;
 
-            // Creates an array to store the texts of the entries
-            const entries = [];
-
-            // Generates the text of each of the latest 15 entries, from the newest
-            for (const entry of [...suggestion.history].reverse().slice(0, 15)) entries.push(`• ${await client.functions.utils.parseLocale(historyLocale.entry, { action: historyLocale.actions[entry.action], member: `<@${entry.memberId}>`, time: `<t:${Math.floor(entry.timestamp / 1000)}:R>` })}${entry.reason ? `\n  ↳ ${client.functions.utils.truncate(entry.reason, 200)}` : ''}${entry.sanction ? `\n  ↳ ${entry.sanction}` : ''}`);
+            // Generates the texts of the latest entries of the history
+            const entries = await client.functions.suggestions.formatHistory(suggestion);
 
             // Shows the history in the panel, with the button to go back to it
             return await interaction.update({ components: [backButton()], embeds: [ new discord.EmbedBuilder()
@@ -164,32 +161,14 @@ export default async (interaction) => {
                 if (!suggestion || suggestion.status === 'removed') return await showInPanel(panelInteraction, 'error', locale.notFound, locale.statusTitles.failed, { back: false });
             };
 
-            // Changes the status
-            suggestion.status = newStatus;
+            // Acknowledges the interaction while the status is changed, as moving the message of the suggestion can take longer than Discord allows to respond
+            await panelInteraction.deferUpdate();
 
-            // Stores the reason, which is shown on the suggestion
-            suggestion.reason = reason;
-
-            // Stores when it was resolved, or deletes it if it is reopened
-            suggestion.resolvedTimestamp = newStatus === 'pending' ? null : Date.now();
-
-            // Records the change
-            suggestion.history.push({ action: newStatus === 'pending' ? 'reopened' : newStatus, memberId: interaction.user.id, reason: reason, timestamp: Date.now() });
-
-            // Saves the suggestion
-            await suggestion.save();
+            // Changes the status, which also updates the message of the suggestion and notifies its author
+            await client.functions.suggestions.changeStatus(suggestion, newStatus, { moderator: interaction.user, reason: reason });
 
             // Updates the panel
-            await panelInteraction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
-
-            // Updates the message of the suggestion at once
-            await client.functions.suggestions.updateMessage(suggestionId, { immediate: true });
-
-            // Notifies the author, unless the suggestion was reopened
-            if (newStatus !== 'pending') await client.functions.suggestions.notifyAuthor(suggestion, newStatus, { moderator: interaction.user, reason: reason });
-
-            // Aborts
-            return;
+            return await panelInteraction.editReply({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
         };
 
         // If the suggestion has to be removed as inappropriate

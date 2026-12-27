@@ -1545,6 +1545,48 @@
                         "fieldTitle": "Il tuo suggerimento",
                         "fieldPlaceholder": "Cosa miglioreresti della comunità?"
                     }
+                },
+                "suggestions": {
+                    "appData": {
+                        "name": "suggerimenti",
+                        "description": "Mostra l'archivio dei suggerimenti della comunità",
+                        "options": {
+                            "status": {
+                                "name": "stato",
+                                "description": "Stato dei suggerimenti da mostrare",
+                                "choices": {
+                                    "pending": "In votazione",
+                                    "approved": "Approvati",
+                                    "rejected": "Rifiutati",
+                                    "implemented": "Realizzati",
+                                    "removed": "Eliminati"
+                                }
+                            },
+                            "user": {
+                                "name": "utente",
+                                "description": "Membro di cui mostrare i suggerimenti"
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID di un suggerimento, per vederlo per intero"
+                            }
+                        }
+                    },
+                    "notFound": "Non è stato trovato nessun suggerimento con quell'ID",
+                    "removedStaffOnly": "Solo lo staff può vedere i suggerimenti eliminati",
+                    "noSuggestions": "Non ci sono suggerimenti da mostrare",
+                    "ofMember": "Suggerimenti di {{member}}",
+                    "ofEverybody": "Suggerimenti della comunità",
+                    "history": "Cronologia",
+                    "goToSuggestion": "Vai al suggerimento",
+                    "embed": {
+                        "title": "Suggerimenti",
+                        "page": "Pagina {{actualPage}} di {{totalPages}} • {{total}} suggerimenti"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare i suggerimenti",
+                        "empty": "Nessun suggerimento"
+                    }
                 }
             },
             "messageCommands": {
@@ -2841,12 +2883,15 @@
                             "channel": "Canale dei suggerimenti",
                             "createFromChannel": "Scrivere nel canale crea suggerimenti",
                             "allowSelfVote": "Gli autori possono votare i propri suggerimenti",
+                            "threads": "Thread per discutere ogni suggerimento",
                             "managers": "Chi può risolvere i suggerimenti",
                             "moderators": "Chi può moderare i suggerimenti",
                             "limits": "Limiti",
                             "notifyAuthor": "Notifiche agli autori",
                             "rejectTemplates": "Motivi di rifiuto",
+                            "resolvedAction": "Quando un suggerimento viene risolto",
                             "removeOnBan": "Quando l'autore viene bannato",
+                            "removeOnLeave": "Eliminare i suggerimenti in votazione di chi lascia il server",
                             "setCommands": "Configura comandi",
                             "minLength": "Lunghezza minima",
                             "maxLength": "Lunghezza massima",
@@ -2859,6 +2904,10 @@
                             "none": "Conservare i suoi suggerimenti",
                             "pending": "Eliminare i suoi suggerimenti in votazione",
                             "all": "Eliminare tutti i suoi suggerimenti"
+                        },
+                        "resolvedActionOptions": {
+                            "keep": "Mantenerlo nel canale",
+                            "delete": "Eliminarlo dal canale"
                         },
                         "notifiedStatuses": {
                             "approved": "Approvato",
@@ -2895,7 +2944,8 @@
                             "reasonTooLong": "Il motivo può avere al massimo 100 caratteri",
                             "selectReasonToRemove": "Seleziona il motivo da rimuovere",
                             "selectRemoveOnBan": "Seleziona cosa succede ai suggerimenti di un membro bannato",
-                            "commandsHeader": "Attiva o disattiva i comandi del modulo"
+                            "commandsHeader": "Attiva o disattiva i comandi del modulo",
+                            "selectResolvedAction": "Seleziona cosa succede al messaggio di un suggerimento quando viene risolto"
                         }
                     }
                 },

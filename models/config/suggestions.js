@@ -117,6 +117,25 @@ const schema = new mongoose.Schema({
         enum: ['none', 'pending', 'all'],
         default: 'pending',
         required: true
+    },
+    // Whether the suggestions in voting of the members who leave the server (or are kicked) are deleted
+    removeOnLeave: {
+        type: Boolean,
+        default: false,
+        required: true
+    },
+    // Whether a thread is opened to discuss each suggestion
+    threads: {
+        type: Boolean,
+        default: false,
+        required: true
+    },
+    // What happens to the message of a suggestion when it is resolved (kept in the channel, or deleted from it, as the old suggestions can be seen with a command)
+    resolvedAction: {
+        type: String,
+        enum: ['keep', 'delete'],
+        default: 'keep',
+        required: true
     }
 });
 

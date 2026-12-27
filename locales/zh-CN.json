@@ -1545,6 +1545,48 @@
                         "fieldTitle": "你的建议",
                         "fieldPlaceholder": "你想改进社区的哪些方面?"
                     }
+                },
+                "suggestions": {
+                    "appData": {
+                        "name": "建议列表",
+                        "description": "显示社区建议的归档",
+                        "options": {
+                            "status": {
+                                "name": "状态",
+                                "description": "要显示的建议的状态",
+                                "choices": {
+                                    "pending": "投票中",
+                                    "approved": "已通过",
+                                    "rejected": "已拒绝",
+                                    "implemented": "已实施",
+                                    "removed": "已删除"
+                                }
+                            },
+                            "user": {
+                                "name": "用户",
+                                "description": "要显示其建议的成员"
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "建议的 ID,用于查看完整内容"
+                            }
+                        }
+                    },
+                    "notFound": "未找到该 ID 的建议",
+                    "removedStaffOnly": "只有管理团队可以查看已删除的建议",
+                    "noSuggestions": "没有可显示的建议",
+                    "ofMember": "{{member}} 的建议",
+                    "ofEverybody": "社区的建议",
+                    "history": "历史",
+                    "goToSuggestion": "前往建议",
+                    "embed": {
+                        "title": "建议",
+                        "page": "第 {{actualPage}} 页,共 {{totalPages}} 页 • {{total}} 条建议"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示建议",
+                        "empty": "没有建议"
+                    }
                 }
             },
             "messageCommands": {
@@ -2841,12 +2883,15 @@
                             "channel": "建议频道",
                             "createFromChannel": "在频道中发言即创建建议",
                             "allowSelfVote": "作者可以给自己的建议投票",
+                            "threads": "为每条建议开设讨论子区",
                             "managers": "谁可以处理建议",
                             "moderators": "谁可以审核建议",
                             "limits": "限制",
                             "notifyAuthor": "通知作者",
                             "rejectTemplates": "拒绝原因",
+                            "resolvedAction": "建议处理后",
                             "removeOnBan": "作者被封禁时",
+                            "removeOnLeave": "删除离开服务器的成员的投票中建议",
                             "setCommands": "设置命令",
                             "minLength": "最小长度",
                             "maxLength": "最大长度",
@@ -2859,6 +2904,10 @@
                             "none": "保留其建议",
                             "pending": "删除其投票中的建议",
                             "all": "删除其所有建议"
+                        },
+                        "resolvedActionOptions": {
+                            "keep": "保留在频道中",
+                            "delete": "从频道中删除"
                         },
                         "notifiedStatuses": {
                             "approved": "已通过",
@@ -2895,7 +2944,8 @@
                             "reasonTooLong": "原因最多可以有 100 个字符",
                             "selectReasonToRemove": "选择要移除的原因",
                             "selectRemoveOnBan": "选择被封禁成员的建议如何处理",
-                            "commandsHeader": "启用或禁用模块的命令"
+                            "commandsHeader": "启用或禁用模块的命令",
+                            "selectResolvedAction": "选择建议处理后其消息如何处理"
                         }
                     }
                 },

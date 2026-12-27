@@ -106,14 +106,19 @@ The staff manages a suggestion with **Apps > Manage suggestion** (by right-click
 | #️⃣ **Suggestions channel** | The channel where the suggestions are published. It is needed to enable the module. |
 | ✍️ **Writing in the channel creates suggestions** | Turns the messages written in the channel into suggestions. Otherwise, they can only be made with `/suggest`. |
 | 🗳️ **Authors can vote their own suggestions** | Disabled by default. |
+| 🧵 **Thread to discuss each suggestion** | Opens a thread on each new suggestion, which is closed when the suggestion is resolved. The bot needs the **Create Public Threads** permission. |
 | ✅ **Who can resolve the suggestions** | The members and roles that can approve, reject, mark as implemented and reopen the suggestions, besides the owner of the server and the bot managers. If there are none, the members with the **Manage messages** permission can. |
 | 🛡️ **Who can moderate the suggestions** | The members and roles that can remove the suggestions as inappropriate, besides the owner of the server and the bot managers. If there are none, the members with the **Manage messages** permission can. Both can see the history. |
 | 📏 **Limits** | The minimum and maximum length, the time between the suggestions of the same member, the maximum of suggestions in voting of each member, and the minimum time in the server and age of the account to make suggestions. |
 | 📨 **Notifications to the authors** | The changes of status (approved, rejected, implemented or removed) that are notified to the authors by private message, with the reason. If the moderator privacy is enabled, a generic name is shown instead of the member of the staff. |
 | 📝 **Reasons to reject** | The predefined reasons offered when rejecting a suggestion, next to another reason that can be written. |
+| 📦 **When a suggestion is resolved** | Whether its message is kept in the channel (by default) or deleted from it, so only the suggestions in voting are left. The old suggestions can still be seen with `/suggestions`, and a deleted suggestion that is reopened is published again. |
+| 🚪 **Delete the suggestions in voting of the members who leave** | Also when they are kicked. Disabled by default. |
 | 🔨 **When the author is banned** | Whether the suggestions of a banned member are kept, or their suggestions in voting (by default) or all of them are deleted, so the spam published as suggestions is removed with the ban. The votes of the banned members are always removed from the suggestions in voting. |
 
-Deleting the message of a suggestion (by hand or with `/purge`) also deletes the suggestion.
+Deleting the message of a suggestion (by hand or with `/purge`) also deletes the suggestion. Reporting the message of a suggestion with **Report message** reports its author, not the bot.
+
+`/suggestions` is the archive of the suggestions: it lists them with their status, votes and a link to their message (if they still have one), filtered by status or by member, and shows one in full by its ID. Any member can see the suggestions of everybody, except the ones removed as inappropriate and the history of the actions of the staff, which only the ones who can resolve or moderate the suggestions can see.
 
 ### Options of the commands
 The owner of the server and the bot managers can always do everything. Most options are lists of the roles and members who can also do something:

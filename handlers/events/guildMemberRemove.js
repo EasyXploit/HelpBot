@@ -12,6 +12,9 @@ export default async (member, locale) => {
         // Deletes the warning for having a forbidden name, if the member had one
         await client.functions.db.delData('nameWarning', member.id);
 
+        // Deletes the suggestions in voting of the member, if it is configured (without stopping the rest if it fails)
+        await client.functions.suggestions.handleLeave(member.id).catch(error => logger.error(error.stack));
+
         // Stores the records cache of the member, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[member.id]) ? client.loggingCache[member.id] : null;
 

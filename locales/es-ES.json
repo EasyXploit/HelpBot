@@ -1545,6 +1545,48 @@
                         "fieldTitle": "Tu sugerencia",
                         "fieldPlaceholder": "¿Qué mejorarías de la comunidad?"
                     }
+                },
+                "suggestions": {
+                    "appData": {
+                        "name": "sugerencias",
+                        "description": "Muestra el archivo de sugerencias de la comunidad",
+                        "options": {
+                            "status": {
+                                "name": "estado",
+                                "description": "Estado de las sugerencias a mostrar",
+                                "choices": {
+                                    "pending": "En votación",
+                                    "approved": "Aprobadas",
+                                    "rejected": "Rechazadas",
+                                    "implemented": "Implementadas",
+                                    "removed": "Eliminadas"
+                                }
+                            },
+                            "user": {
+                                "name": "usuario",
+                                "description": "Miembro cuyas sugerencias se muestran"
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID de una sugerencia, para verla completa"
+                            }
+                        }
+                    },
+                    "notFound": "No se ha encontrado ninguna sugerencia con ese ID",
+                    "removedStaffOnly": "Solo el equipo puede ver las sugerencias eliminadas",
+                    "noSuggestions": "No hay sugerencias que mostrar",
+                    "ofMember": "Sugerencias de {{member}}",
+                    "ofEverybody": "Sugerencias de la comunidad",
+                    "history": "Historial",
+                    "goToSuggestion": "Ir a la sugerencia",
+                    "embed": {
+                        "title": "Sugerencias",
+                        "page": "Página {{actualPage}} de {{totalPages}} • {{total}} sugerencias"
+                    },
+                    "statusTitles": {
+                        "failed": "No se han podido mostrar las sugerencias",
+                        "empty": "Sin sugerencias"
+                    }
                 }
             },
             "messageCommands": {
@@ -2841,12 +2883,15 @@
                             "channel": "Canal de sugerencias",
                             "createFromChannel": "Escribir en el canal crea sugerencias",
                             "allowSelfVote": "Los autores pueden votar sus propias sugerencias",
+                            "threads": "Hilo para debatir cada sugerencia",
                             "managers": "Quién puede resolver las sugerencias",
                             "moderators": "Quién puede moderar las sugerencias",
                             "limits": "Límites",
                             "notifyAuthor": "Avisos a los autores",
                             "rejectTemplates": "Motivos de rechazo",
+                            "resolvedAction": "Cuando se resuelve una sugerencia",
                             "removeOnBan": "Cuando se banea al autor",
+                            "removeOnLeave": "Borrar las sugerencias en votación de quien sale del servidor",
                             "setCommands": "Configurar comandos",
                             "minLength": "Longitud mínima",
                             "maxLength": "Longitud máxima",
@@ -2859,6 +2904,10 @@
                             "none": "Conservar sus sugerencias",
                             "pending": "Borrar sus sugerencias en votación",
                             "all": "Borrar todas sus sugerencias"
+                        },
+                        "resolvedActionOptions": {
+                            "keep": "Mantenerla en el canal",
+                            "delete": "Borrarla del canal"
                         },
                         "notifiedStatuses": {
                             "approved": "Aprobada",
@@ -2895,7 +2944,8 @@
                             "reasonTooLong": "El motivo puede tener como máximo 100 caracteres",
                             "selectReasonToRemove": "Selecciona el motivo a quitar",
                             "selectRemoveOnBan": "Selecciona qué pasa con las sugerencias de un miembro baneado",
-                            "commandsHeader": "Activa o desactiva los comandos del módulo"
+                            "commandsHeader": "Activa o desactiva los comandos del módulo",
+                            "selectResolvedAction": "Selecciona qué pasa con el mensaje de una sugerencia cuando se resuelve"
                         }
                     }
                 },

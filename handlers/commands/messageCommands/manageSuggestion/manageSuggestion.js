@@ -6,8 +6,11 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the message on which the command was used
         const message = interaction.options._hoistedOptions[0].message;
 
-        // If the member can not manage the suggestions, warns about it
-        if (!await client.functions.suggestions.checkManager(interaction.member)) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.notAuthorized}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral });
+        // Stores what the member can do with the suggestions
+        const { canResolve, canModerate } = await client.functions.suggestions.checkPermissions(interaction.member);
+
+        // If the member can not resolve nor moderate the suggestions, warns about it
+        if (!canResolve && !canModerate) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${locale.notAuthorized}.`, locale.statusTitles.failed) ], flags: discord.MessageFlags.Ephemeral });
 
         // Looks for the suggestion of the message
         const suggestion = (await client.functions.db.getData('suggestion', null, { 'message.messageId': message.id }) || [])[0];
@@ -16,7 +19,7 @@ export async function run(interaction, commandConfig, locale) {
         if (!suggestion || suggestion.status === 'removed') return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('information', `${locale.notSuggestion}.`, locale.statusTitles.unavailable) ], flags: discord.MessageFlags.Ephemeral });
 
         // Responds privately with the panel to manage it
-        await interaction.reply(await client.functions.suggestions.renderPanel(suggestion));
+        await interaction.reply(await client.functions.suggestions.renderPanel(suggestion, interaction.member));
 
     } catch (error) {
 

@@ -94,11 +94,17 @@ export default async (interaction) => {
             return await client.functions.suggestions.updateMessage(suggestionId);
         };
 
-        // If the member can not manage the suggestions, warns about it
-        if (!await client.functions.suggestions.checkManager(interaction.member)) return await respondError(locale.notAuthorized);
+        // Stores what the member can do with the suggestions
+        const { canResolve, canModerate } = await client.functions.suggestions.checkPermissions(interaction.member);
+
+        // Stores the actions that change the status of the suggestions, which need to be able to resolve them
+        const resolveActions = ['approve', 'reject', 'implement', 'reopen'];
+
+        // If the member can not perform the action (resolving, moderating, or seeing the panel and the history, which need any of both), warns about it
+        if (resolveActions.includes(action) ? !canResolve : action === 'remove' ? !canModerate : !canResolve && !canModerate) return await respondError(locale.notAuthorized);
 
         // If the member wants to go back to the panel, shows it again
-        if (action === 'panel') return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
+        if (action === 'panel') return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
 
         // If the history of the suggestion has to be shown
         if (action === 'history') {
@@ -131,7 +137,7 @@ export default async (interaction) => {
             const newStatus = newStatuses[action];
 
             // If the suggestion already has it, updates the panel and aborts
-            if (suggestion.status === newStatus) return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
+            if (suggestion.status === newStatus) return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
 
             // Stores the interaction that has to update the panel, and the reason of the change
             let panelInteraction = interaction, reason = null;
@@ -174,7 +180,7 @@ export default async (interaction) => {
             await suggestion.save();
 
             // Updates the panel
-            await panelInteraction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
+            await panelInteraction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
 
             // Updates the message of the suggestion at once
             await client.functions.suggestions.updateMessage(suggestionId, { immediate: true });

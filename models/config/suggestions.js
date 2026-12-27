@@ -34,8 +34,10 @@ const schema = new mongoose.Schema({
         default: false,
         required: true
     },
-    // Members and roles that can manage the suggestions (if empty, the ones with the permission to manage messages)
+    // Members and roles that can resolve the suggestions, approving, rejecting, marking as implemented and reopening them (if empty, the ones with the permission to manage messages)
     managers: [String],
+    // Members and roles that can moderate the suggestions, removing them as inappropriate (if empty, the ones with the permission to manage messages)
+    moderators: [String],
     // Limits to create suggestions
     limits: {
         minLength: {

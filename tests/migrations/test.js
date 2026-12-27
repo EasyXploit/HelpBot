@@ -162,6 +162,12 @@ if (isV8) {
 
         // Checks that its text is the description of the embed, and not the text of the message, as version 8 sent it
         check(!!embedMessage && !embedMessage.content && !!embedMessage.embed && embedMessage.embed.description === expected.embedMessage.description, 'The text of the scheduled message sent as an embed was imported as the description of the embed');
+
+        // Stores the imported configuration of the moderation
+        const moderation = (after.configs || []).find(document => document.docType === 'moderation') || {};
+
+        // Checks that its default texts are in the language of version 8, and not in the language that was loaded during the import
+        check(toComparableText((moderation.reasons || {}).templates) === toComparableText(expected.reasonTemplates), 'The default texts of the moderation were imported in the language of version 8');
     };
 };
 

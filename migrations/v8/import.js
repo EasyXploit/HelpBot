@@ -408,6 +408,38 @@ async function buildDocument(Model, content) {
     throw new Error(`A valid document of the model "${Model.modelName}" could not be generated`);
 };
 
+// Function to fill the default texts of the moderation configuration in a language, as the models generate them in the language that was loaded when they were first imported
+function fillDefaultTexts(moderation, language) {
+
+    // Stores the default texts of the models in the language
+    const texts = JSON.parse(fs.readFileSync(path.resolve('locales', `${language}.json`), 'utf8')).models.config;
+
+    // Creates the settings of the reports, if there are none
+    if (!moderation.reports) moderation.reports = {};
+
+    // Fills the templates of the replies to the reporters, if there are none
+    if (!moderation.reports.replyTemplates) moderation.reports.replyTemplates = Object.values(texts.reportReplyTemplates);
+
+    // Creates the settings of the reasons, if there are none
+    if (!moderation.reasons) moderation.reasons = {};
+
+    // Fills the templates of the reasons of the moderation commands, if there are none
+    if (!moderation.reasons.templates) moderation.reasons.templates = Object.values(texts.moderationReasonTemplates);
+
+    // Creates the settings of the filters, if there are none
+    if (!moderation.filters) moderation.filters = {};
+
+    // For each filter that has a default reason
+    for (const [filter, { reason }] of Object.entries(texts.automodFilters)) {
+
+        // Creates its settings, if there are none
+        if (!moderation.filters[filter]) moderation.filters[filter] = {};
+
+        // Fills its reason, if it has none
+        if (!moderation.filters[filter].reason) moderation.filters[filter].reason = reason;
+    };
+};
+
 // Function to import the configuration and the data of version 8 into an empty database, which does not change the files of version 8, and restores the database if it fails
 // It only imports if the database has no configuration and the files of version 8 are found, so it is only done once
 // The local configuration that is already loaded can be provided, so the imported local settings are also changed in it
@@ -433,6 +465,9 @@ export default async (db, loadedLocalConfig = null) => {
 
         // Converts the files of version 8
         const { configs, data, localSettings, notImported, warnings } = convertV8Files(readV8Files(directory));
+
+        // Fills the default texts of the moderation in the language of version 8, if it is available in version 9, as the models were loaded in the current language
+        if (configs.moderation && localSettings.locale && fs.existsSync(path.resolve('locales', `${localSettings.locale}.json`))) fillDefaultTexts(configs.moderation, localSettings.locale);
 
         // Declares the documents to save
         const documents = [];

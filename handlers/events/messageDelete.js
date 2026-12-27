@@ -12,6 +12,9 @@ export default async (message) => {
         // Marks the message as deleted in its reports, if it was reported
         await client.functions.reports.markDeletedMessages([message.id]);
 
+        // Deletes its suggestion, if it was the message of a suggestion
+        await client.functions.suggestions.handleDeletedMessages([message.id]);
+
     } catch (error) {
 
         // Invokes the error handler

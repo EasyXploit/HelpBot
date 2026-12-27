@@ -394,6 +394,18 @@ const schema = new mongoose.Schema({
                 default: true,
                 required: true
             }
+        },
+        suggest: {
+            module: {
+                type: String,
+                default: 'suggestions',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
         }
     },
     messageCommands: {
@@ -419,6 +431,18 @@ const schema = new mongoose.Schema({
             module: {
                 type: String,
                 default: 'moderation',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
+        },
+        manageSuggestion: {
+            module: {
+                type: String,
+                default: 'suggestions',
                 immutable: true
             },
             enabled: {

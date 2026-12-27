@@ -153,6 +153,57 @@
                     "failed": "无法处理该事件",
                     "removed": "账号已移除"
                 }
+            },
+            "suggestion": {
+                "disabled": "建议功能已禁用",
+                "notFound": "该建议已不存在",
+                "votingClosed": "该建议的投票已结束,因为它已被处理",
+                "ownSuggestion": "你不能给自己的建议投票",
+                "voted": {
+                    "up": "你投了赞成票",
+                    "down": "你投了反对票"
+                },
+                "voteRemoved": "你的投票已撤回",
+                "notAuthorized": "你没有管理建议的权限",
+                "rejectModal": {
+                    "title": "拒绝建议",
+                    "fieldTitle": "原因(可选)",
+                    "fieldPlaceholder": "为什么不会实施?"
+                },
+                "removeModal": {
+                    "title": "删除建议",
+                    "fieldTitle": "原因",
+                    "fieldPlaceholder": "为什么不恰当?",
+                    "sanctionLabel": "对作者的处罚",
+                    "noSanction": "不处罚",
+                    "warn": "警告",
+                    "timeout": "禁言 {{duration}}"
+                },
+                "memberNotFound": "作者已不在服务器中,因此无法处罚",
+                "noBots": "无法处罚机器人",
+                "missingPermissions": "你需要以下权限才能处罚作者: {{permissions}}",
+                "invalidDuration": "该时长已不可用",
+                "sanctionFailed": "无法执行处罚。请查看日志了解详情",
+                "removed": "该建议已被删除",
+                "history": {
+                    "title": "建议历史",
+                    "created": "由 {{member}} 提交于 {{time}}",
+                    "empty": "暂无变更",
+                    "entry": "{{action}},操作者 {{member}},{{time}}",
+                    "actions": {
+                        "approved": "✅ 已通过",
+                        "rejected": "❌ 已拒绝",
+                        "implemented": "🚀 已实施",
+                        "removed": "🗑️ 已删除",
+                        "reopened": "🔄 已重新开放"
+                    }
+                },
+                "statusTitles": {
+                    "failed": "无法完成操作",
+                    "unavailable": "操作不可用",
+                    "voted": "投票已记录",
+                    "removed": "建议已删除"
+                }
             }
         },
         "commands": {
@@ -1482,6 +1533,17 @@
                             "failed": "无法删除图片"
                         }
                     }
+                },
+                "suggest": {
+                    "appData": {
+                        "name": "建议",
+                        "description": "提交一条改进社区的建议"
+                    },
+                    "modal": {
+                        "title": "提交建议",
+                        "fieldTitle": "你的建议",
+                        "fieldPlaceholder": "你想改进社区的哪些方面?"
+                    }
                 }
             },
             "messageCommands": {
@@ -1519,6 +1581,17 @@
                     "statusTitles": {
                         "failed": "无法删除消息并警告",
                         "done": "消息已删除，成员已被警告"
+                    }
+                },
+                "manageSuggestion": {
+                    "appData": {
+                        "name": "管理建议"
+                    },
+                    "notAuthorized": "你没有管理建议的权限",
+                    "notSuggestion": "这条消息不是建议",
+                    "statusTitles": {
+                        "failed": "无法管理该建议",
+                        "unavailable": "未找到建议"
                     }
                 }
             },
@@ -1842,6 +1915,7 @@
                     "polls": "投票",
                     "utilities": "实用工具",
                     "scheduledMessages": "定时消息",
+                    "suggestions": "建议",
                     "return": "返回"
                 },
                 "submenus": {
@@ -2757,6 +2831,69 @@
                             }
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"
+                    },
+                    "suggestions": {
+                        "headerMessage": "此模块允许成员为社区提出改进建议并投票,由管理团队进行处理",
+                        "choices": {
+                            "enable": "启用模块",
+                            "disable": "禁用模块",
+                            "channel": "建议频道",
+                            "createFromChannel": "在频道中发言即创建建议",
+                            "allowSelfVote": "作者可以给自己的建议投票",
+                            "managers": "谁可以管理建议",
+                            "limits": "限制",
+                            "notifyAuthor": "通知作者",
+                            "rejectTemplates": "拒绝原因",
+                            "removeOnBan": "作者被封禁时",
+                            "setCommands": "设置命令",
+                            "minLength": "最小长度",
+                            "maxLength": "最大长度",
+                            "cooldown": "同一成员的建议间隔",
+                            "maxPending": "每位成员投票中的建议上限",
+                            "minMemberAge": "在服务器中的最短时间",
+                            "minAccountAge": "账号的最短注册时间"
+                        },
+                        "removeOnBanOptions": {
+                            "none": "保留其建议",
+                            "pending": "删除其投票中的建议",
+                            "all": "删除其所有建议"
+                        },
+                        "notifiedStatuses": {
+                            "approved": "已通过",
+                            "rejected": "已拒绝",
+                            "implemented": "已实施",
+                            "removed": "作为不当内容删除"
+                        },
+                        "prompts": {
+                            "noChannelError": "启用模块前请先设置建议频道",
+                            "channelSuccess": "频道已保存",
+                            "managersByPermission": "管理消息权限",
+                            "managersHeader": "除服务器所有者和机器人管理员外,可以管理建议的成员和角色",
+                            "managersEmpty": "(无,因此拥有管理消息权限的成员可以管理)",
+                            "addMember": "添加成员",
+                            "addRole": "添加角色",
+                            "removeManager": "移除成员或角色",
+                            "selectManagerToRemove": "选择要移除的成员或角色",
+                            "limitsHeader": "提交建议的限制",
+                            "minutesText": "{{count}} 分钟",
+                            "hoursText": "{{count}} 小时",
+                            "daysText": "{{count}} 天",
+                            "enterMinLength": "输入最小长度",
+                            "enterMaxLength": "输入最大长度(最多 2000)",
+                            "enterCooldown": "输入同一成员两条建议之间的分钟数(0 为禁用)",
+                            "enterMaxPending": "输入每位成员投票中的建议上限(0 为禁用)",
+                            "enterMinMemberAge": "输入在服务器中的最短小时数(0 为禁用)",
+                            "enterMinAccountAge": "输入账号的最短天数(0 为禁用)",
+                            "notifyAuthorHeader": "通过私信通知作者的状态变更",
+                            "rejectTemplatesHeader": "拒绝建议的预设原因",
+                            "addReason": "添加原因",
+                            "removeReason": "移除原因",
+                            "enterReason": "输入原因",
+                            "reasonTooLong": "原因最多可以有 100 个字符",
+                            "selectReasonToRemove": "选择要移除的原因",
+                            "selectRemoveOnBan": "选择被封禁成员的建议如何处理",
+                            "commandsHeader": "启用或禁用模块的命令"
+                        }
                     }
                 },
                 "errorMessage": "发生意外错误。请查看日志了解详情"
@@ -3288,6 +3425,78 @@
                     "default": "这是默认图片"
                 }
             }
+        },
+        "suggestions": {
+            "renderSuggestion": {
+                "authorName": "{{member}} 的建议",
+                "status": "状态",
+                "votes": "投票",
+                "votesText": "👍 {{positive}} · 👎 {{negative}}(赞成 {{percentage}}%)",
+                "noVotes": "暂无投票",
+                "reason": "原因",
+                "statuses": {
+                    "pending": "🗳️ 投票中",
+                    "approved": "✅ 已通过",
+                    "rejected": "❌ 已拒绝",
+                    "implemented": "🚀 已实施",
+                    "removed": "🗑️ 已删除"
+                },
+                "buttons": {
+                    "up": "赞成",
+                    "down": "反对"
+                }
+            },
+            "renderPanel": {
+                "title": "管理建议",
+                "description": "选择如何处理 {{member}} 的这条建议",
+                "suggestion": "建议",
+                "status": "状态",
+                "votes": "投票",
+                "buttons": {
+                    "approve": "通过",
+                    "reject": "拒绝",
+                    "implement": "已实施",
+                    "reopen": "重新开放投票",
+                    "remove": "作为不当内容删除",
+                    "history": "历史"
+                }
+            },
+            "createSuggestion": {
+                "tooShort": "建议至少需要 {{minimum}} 个字符",
+                "tooLong": "建议最多可以有 {{maximum}} 个字符",
+                "memberTooNew": "你需要加入服务器至少 {{time}} 才能提交建议",
+                "accountTooNew": "你的账号需要注册至少 {{time}} 才能提交建议",
+                "maxPending": "你已有 {{count}} 条建议正在投票中。请等待它们处理完后再提交新的建议",
+                "cooldown": "你可以在 {{time}} 再次提交建议",
+                "onlyText": "建议必须以文字形式提交",
+                "noChannel": "尚未设置建议频道",
+                "channelNotFound": "未找到建议频道",
+                "filtered": "该建议未发布,因为它违反了服务器规则",
+                "published": "你的建议已发布。[前往建议]({{url}})",
+                "statusTitles": {
+                    "failed": "无法发布建议",
+                    "published": "建议已发布"
+                }
+            },
+            "notifyAuthor": {
+                "titles": {
+                    "approved": "你的建议已通过",
+                    "rejected": "你的建议已被拒绝",
+                    "implemented": "你的建议已实施",
+                    "removed": "你的建议已被删除"
+                },
+                "descriptions": {
+                    "approved": "感谢你的建议!管理团队已通过了它。",
+                    "rejected": "感谢你的建议!管理团队已审阅,但不会实施。",
+                    "implemented": "感谢你的建议!它已经成为社区的一部分。",
+                    "removed": "管理团队删除了你的建议,因为它被认为不恰当。"
+                },
+                "yourSuggestion": "你的建议",
+                "reason": "原因",
+                "sanction": "处罚",
+                "moderator": "管理员",
+                "goToSuggestion": "前往建议"
+            }
         }
     },
     "models": {
@@ -3335,6 +3544,12 @@
                 "harassment": "骚扰其他成员",
                 "advertising": "未经授权的广告",
                 "rules": "违反规则"
+            },
+            "suggestionRejectTemplates": {
+                "duplicate": "已经有人提出过",
+                "notFeasible": "无法实施",
+                "notPlanned": "不符合社区的规划",
+                "againstRules": "违反服务器规则"
             }
         }
     }

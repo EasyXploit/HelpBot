@@ -153,6 +153,57 @@
                     "failed": "Impossibile gestire l'incidente",
                     "removed": "Account rimossi"
                 }
+            },
+            "suggestion": {
+                "disabled": "I suggerimenti sono disattivati",
+                "notFound": "Questo suggerimento non esiste più",
+                "votingClosed": "La votazione di questo suggerimento è chiusa, perché è già stato risolto",
+                "ownSuggestion": "Non puoi votare il tuo suggerimento",
+                "voted": {
+                    "up": "Hai votato a favore del suggerimento",
+                    "down": "Hai votato contro il suggerimento"
+                },
+                "voteRemoved": "Il tuo voto è stato rimosso",
+                "notAuthorized": "Non hai il permesso di gestire i suggerimenti",
+                "rejectModal": {
+                    "title": "Rifiuta il suggerimento",
+                    "fieldTitle": "Motivo (facoltativo)",
+                    "fieldPlaceholder": "Perché non verrà realizzato?"
+                },
+                "removeModal": {
+                    "title": "Elimina il suggerimento",
+                    "fieldTitle": "Motivo",
+                    "fieldPlaceholder": "Perché è inappropriato?",
+                    "sanctionLabel": "Sanzione per l'autore",
+                    "noSanction": "Nessuna sanzione",
+                    "warn": "Avvertimento",
+                    "timeout": "Silenziamento di {{duration}}"
+                },
+                "memberNotFound": "L'autore non è più nel server, quindi non è stato possibile sanzionarlo",
+                "noBots": "Non è possibile sanzionare i bot",
+                "missingPermissions": "Ti servono questi permessi per sanzionare l'autore: {{permissions}}",
+                "invalidDuration": "Quella durata non è più disponibile",
+                "sanctionFailed": "Non è stato possibile applicare la sanzione. Controlla i registri per maggiori dettagli",
+                "removed": "Il suggerimento è stato eliminato",
+                "history": {
+                    "title": "Cronologia del suggerimento",
+                    "created": "Inviato da {{member}} {{time}}",
+                    "empty": "Ancora nessuna modifica",
+                    "entry": "{{action}} da {{member}} {{time}}",
+                    "actions": {
+                        "approved": "✅ Approvato",
+                        "rejected": "❌ Rifiutato",
+                        "implemented": "🚀 Realizzato",
+                        "removed": "🗑️ Eliminato",
+                        "reopened": "🔄 Riaperto"
+                    }
+                },
+                "statusTitles": {
+                    "failed": "Impossibile completare l'azione",
+                    "unavailable": "Azione non disponibile",
+                    "voted": "Voto registrato",
+                    "removed": "Suggerimento eliminato"
+                }
             }
         },
         "commands": {
@@ -1482,6 +1533,17 @@
                             "failed": "Impossibile eliminare l'immagine"
                         }
                     }
+                },
+                "suggest": {
+                    "appData": {
+                        "name": "suggerisci",
+                        "description": "Invia un suggerimento per migliorare la comunità"
+                    },
+                    "modal": {
+                        "title": "Invia un suggerimento",
+                        "fieldTitle": "Il tuo suggerimento",
+                        "fieldPlaceholder": "Cosa miglioreresti della comunità?"
+                    }
                 }
             },
             "messageCommands": {
@@ -1519,6 +1581,17 @@
                     "statusTitles": {
                         "failed": "Impossibile eliminare il messaggio e avvertire",
                         "done": "Messaggio eliminato e membro avvertito"
+                    }
+                },
+                "manageSuggestion": {
+                    "appData": {
+                        "name": "Gestisci suggerimento"
+                    },
+                    "notAuthorized": "Non hai il permesso di gestire i suggerimenti",
+                    "notSuggestion": "Questo messaggio non è un suggerimento",
+                    "statusTitles": {
+                        "failed": "Impossibile gestire il suggerimento",
+                        "unavailable": "Suggerimento non trovato"
                     }
                 }
             },
@@ -1842,6 +1915,7 @@
                     "polls": "Sondaggi",
                     "utilities": "Utilità",
                     "scheduledMessages": "Messaggi programmati",
+                    "suggestions": "Suggerimenti",
                     "return": "Indietro"
                 },
                 "submenus": {
@@ -2757,6 +2831,69 @@
                             }
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
+                    },
+                    "suggestions": {
+                        "headerMessage": "Questo modulo permette ai membri di proporre miglioramenti per la comunità e di votarli, e allo staff di risolverli",
+                        "choices": {
+                            "enable": "Attiva modulo",
+                            "disable": "Disattiva modulo",
+                            "channel": "Canale dei suggerimenti",
+                            "createFromChannel": "Scrivere nel canale crea suggerimenti",
+                            "allowSelfVote": "Gli autori possono votare i propri suggerimenti",
+                            "managers": "Chi può gestire i suggerimenti",
+                            "limits": "Limiti",
+                            "notifyAuthor": "Notifiche agli autori",
+                            "rejectTemplates": "Motivi di rifiuto",
+                            "removeOnBan": "Quando l'autore viene bannato",
+                            "setCommands": "Configura comandi",
+                            "minLength": "Lunghezza minima",
+                            "maxLength": "Lunghezza massima",
+                            "cooldown": "Tempo tra i suggerimenti dello stesso membro",
+                            "maxPending": "Massimo di suggerimenti in votazione per membro",
+                            "minMemberAge": "Tempo minimo nel server",
+                            "minAccountAge": "Età minima dell'account"
+                        },
+                        "removeOnBanOptions": {
+                            "none": "Conservare i suoi suggerimenti",
+                            "pending": "Eliminare i suoi suggerimenti in votazione",
+                            "all": "Eliminare tutti i suoi suggerimenti"
+                        },
+                        "notifiedStatuses": {
+                            "approved": "Approvato",
+                            "rejected": "Rifiutato",
+                            "implemented": "Realizzato",
+                            "removed": "Eliminato come inappropriato"
+                        },
+                        "prompts": {
+                            "noChannelError": "Configura il canale dei suggerimenti prima di attivare il modulo",
+                            "channelSuccess": "Canale salvato",
+                            "managersByPermission": "permesso di gestire i messaggi",
+                            "managersHeader": "Membri e ruoli che possono gestire i suggerimenti, oltre al proprietario del server e agli amministratori del bot",
+                            "managersEmpty": "(nessuno, quindi possono farlo i membri con il permesso di gestire i messaggi)",
+                            "addMember": "Aggiungi un membro",
+                            "addRole": "Aggiungi un ruolo",
+                            "removeManager": "Rimuovi un membro o un ruolo",
+                            "selectManagerToRemove": "Seleziona il membro o il ruolo da rimuovere",
+                            "limitsHeader": "Limiti per inviare suggerimenti",
+                            "minutesText": "{{count}} min",
+                            "hoursText": "{{count}} h",
+                            "daysText": "{{count}} g",
+                            "enterMinLength": "Inserisci la lunghezza minima",
+                            "enterMaxLength": "Inserisci la lunghezza massima (fino a 2000)",
+                            "enterCooldown": "Inserisci i minuti tra i suggerimenti dello stesso membro (0 per disattivarlo)",
+                            "enterMaxPending": "Inserisci il massimo di suggerimenti in votazione per membro (0 per disattivarlo)",
+                            "enterMinMemberAge": "Inserisci le ore minime nel server (0 per disattivarlo)",
+                            "enterMinAccountAge": "Inserisci i giorni minimi dell'account (0 per disattivarlo)",
+                            "notifyAuthorHeader": "Cambi di stato che vengono notificati agli autori con un messaggio privato",
+                            "rejectTemplatesHeader": "Motivi predefiniti per rifiutare i suggerimenti",
+                            "addReason": "Aggiungi un motivo",
+                            "removeReason": "Rimuovi un motivo",
+                            "enterReason": "Inserisci il motivo",
+                            "reasonTooLong": "Il motivo può avere al massimo 100 caratteri",
+                            "selectReasonToRemove": "Seleziona il motivo da rimuovere",
+                            "selectRemoveOnBan": "Seleziona cosa succede ai suggerimenti di un membro bannato",
+                            "commandsHeader": "Attiva o disattiva i comandi del modulo"
+                        }
                     }
                 },
                 "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
@@ -3288,6 +3425,78 @@
                     "default": "È l'immagine predefinita"
                 }
             }
+        },
+        "suggestions": {
+            "renderSuggestion": {
+                "authorName": "Suggerimento di {{member}}",
+                "status": "Stato",
+                "votes": "Voti",
+                "votesText": "👍 {{positive}} · 👎 {{negative}} ({{percentage}}% a favore)",
+                "noVotes": "Ancora nessun voto",
+                "reason": "Motivo",
+                "statuses": {
+                    "pending": "🗳️ In votazione",
+                    "approved": "✅ Approvato",
+                    "rejected": "❌ Rifiutato",
+                    "implemented": "🚀 Realizzato",
+                    "removed": "🗑️ Eliminato"
+                },
+                "buttons": {
+                    "up": "A favore",
+                    "down": "Contro"
+                }
+            },
+            "renderPanel": {
+                "title": "Gestisci il suggerimento",
+                "description": "Scegli cosa fare con questo suggerimento di {{member}}",
+                "suggestion": "Suggerimento",
+                "status": "Stato",
+                "votes": "Voti",
+                "buttons": {
+                    "approve": "Approva",
+                    "reject": "Rifiuta",
+                    "implement": "Realizzato",
+                    "reopen": "Riapri la votazione",
+                    "remove": "Elimina come inappropriato",
+                    "history": "Cronologia"
+                }
+            },
+            "createSuggestion": {
+                "tooShort": "Il suggerimento deve avere almeno {{minimum}} caratteri",
+                "tooLong": "Il suggerimento può avere al massimo {{maximum}} caratteri",
+                "memberTooNew": "Devi essere nel server da almeno {{time}} per inviare suggerimenti",
+                "accountTooNew": "Il tuo account deve avere almeno {{time}} per inviare suggerimenti",
+                "maxPending": "Hai già {{count}} suggerimenti in votazione. Aspetta che vengano risolti per inviarne un altro",
+                "cooldown": "Potrai inviare un altro suggerimento {{time}}",
+                "onlyText": "I suggerimenti devono essere scritti come testo",
+                "noChannel": "Il canale dei suggerimenti non è ancora stato configurato",
+                "channelNotFound": "Il canale dei suggerimenti non è stato trovato",
+                "filtered": "Il suggerimento non è stato pubblicato, perché viola le regole del server",
+                "published": "Il tuo suggerimento è stato pubblicato. [Vai al suggerimento]({{url}})",
+                "statusTitles": {
+                    "failed": "Impossibile pubblicare il suggerimento",
+                    "published": "Suggerimento pubblicato"
+                }
+            },
+            "notifyAuthor": {
+                "titles": {
+                    "approved": "Il tuo suggerimento è stato approvato",
+                    "rejected": "Il tuo suggerimento è stato rifiutato",
+                    "implemented": "Il tuo suggerimento è stato realizzato",
+                    "removed": "Il tuo suggerimento è stato eliminato"
+                },
+                "descriptions": {
+                    "approved": "Grazie per il tuo suggerimento! Lo staff lo ha approvato.",
+                    "rejected": "Grazie per il tuo suggerimento! Lo staff lo ha esaminato, ma non verrà realizzato.",
+                    "implemented": "Grazie per il tuo suggerimento! Ora fa già parte della comunità.",
+                    "removed": "Lo staff ha eliminato il tuo suggerimento, perché è stato considerato inappropriato."
+                },
+                "yourSuggestion": "Il tuo suggerimento",
+                "reason": "Motivo",
+                "sanction": "Sanzione",
+                "moderator": "Moderatore",
+                "goToSuggestion": "Vai al suggerimento"
+            }
         }
     },
     "models": {
@@ -3335,6 +3544,12 @@
                 "harassment": "Molestie ad altri membri",
                 "advertising": "Pubblicità non autorizzata",
                 "rules": "Violazione delle regole"
+            },
+            "suggestionRejectTemplates": {
+                "duplicate": "È già stato suggerito",
+                "notFeasible": "Non è possibile realizzarlo",
+                "notPlanned": "Non rientra nei piani della comunità",
+                "againstRules": "Va contro le regole del server"
             }
         }
     }

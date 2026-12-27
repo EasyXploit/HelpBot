@@ -9,6 +9,9 @@ export default async (banData, locale) => {
         // Aborts if it is not an event from the base guild
         if (banData.guild.id !== client.baseGuild.id) return;
 
+        // Deletes the suggestions of the banned user and removes its votes (without stopping the rest if it fails)
+        await client.functions.suggestions.handleBan(banData.user.id).catch(error => logger.error(error.stack));
+
         // Stores the cache of records of the banned user, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[banData.user.id]) ? client.loggingCache[banData.user.id] : null;
 

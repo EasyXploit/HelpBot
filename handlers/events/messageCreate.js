@@ -100,6 +100,9 @@ export default async (message, locale) => {
     // Checks if the content of the message is allowed, if the moderation module is enabled
     const isPermitted = automodEnabled ? await client.functions.moderation.checkMessage(message) : true;
 
+    // Turns the message into a suggestion and aborts, if it was sent in the suggestions channel
+    if (message.member && await client.functions.suggestions.handleChannelMessage(message, isPermitted)) return;
+
     // If it is a message sent on a guild and was not filtered
     if (message.member && isPermitted) {
 

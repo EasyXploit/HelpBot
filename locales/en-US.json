@@ -153,6 +153,57 @@
                     "failed": "Could not manage the incident",
                     "removed": "Accounts removed"
                 }
+            },
+            "suggestion": {
+                "disabled": "The suggestions are disabled",
+                "notFound": "This suggestion no longer exists",
+                "votingClosed": "The voting of this suggestion is closed, as it has already been resolved",
+                "ownSuggestion": "You can not vote your own suggestion",
+                "voted": {
+                    "up": "You have voted in favor of the suggestion",
+                    "down": "You have voted against the suggestion"
+                },
+                "voteRemoved": "Your vote has been removed",
+                "notAuthorized": "You do not have permission to manage the suggestions",
+                "rejectModal": {
+                    "title": "Reject the suggestion",
+                    "fieldTitle": "Reason (optional)",
+                    "fieldPlaceholder": "Why will it not be done?"
+                },
+                "removeModal": {
+                    "title": "Remove the suggestion",
+                    "fieldTitle": "Reason",
+                    "fieldPlaceholder": "Why is it inappropriate?",
+                    "sanctionLabel": "Sanction for the author",
+                    "noSanction": "No sanction",
+                    "warn": "Warning",
+                    "timeout": "Timeout of {{duration}}"
+                },
+                "memberNotFound": "The author is no longer in the server, so it could not be sanctioned",
+                "noBots": "Bots can not be sanctioned",
+                "missingPermissions": "You need these permissions to sanction the author: {{permissions}}",
+                "invalidDuration": "That duration is no longer available",
+                "sanctionFailed": "The sanction could not be applied. Check the logs for more details",
+                "removed": "The suggestion has been removed",
+                "history": {
+                    "title": "History of the suggestion",
+                    "created": "Made by {{member}} {{time}}",
+                    "empty": "No changes yet",
+                    "entry": "{{action}} by {{member}} {{time}}",
+                    "actions": {
+                        "approved": "✅ Approved",
+                        "rejected": "❌ Rejected",
+                        "implemented": "🚀 Implemented",
+                        "removed": "🗑️ Removed",
+                        "reopened": "🔄 Reopened"
+                    }
+                },
+                "statusTitles": {
+                    "failed": "Could not complete the action",
+                    "unavailable": "Action not available",
+                    "voted": "Vote registered",
+                    "removed": "Suggestion removed"
+                }
             }
         },
         "commands": {
@@ -1482,6 +1533,17 @@
                             "failed": "Could not delete the image"
                         }
                     }
+                },
+                "suggest": {
+                    "appData": {
+                        "name": "suggest",
+                        "description": "Makes a suggestion to improve the community"
+                    },
+                    "modal": {
+                        "title": "Make a suggestion",
+                        "fieldTitle": "Your suggestion",
+                        "fieldPlaceholder": "What would you improve in the community?"
+                    }
                 }
             },
             "messageCommands": {
@@ -1519,6 +1581,17 @@
                     "statusTitles": {
                         "failed": "Could not delete the message and warn",
                         "done": "Message deleted and member warned"
+                    }
+                },
+                "manageSuggestion": {
+                    "appData": {
+                        "name": "Manage suggestion"
+                    },
+                    "notAuthorized": "You do not have permission to manage the suggestions",
+                    "notSuggestion": "This message is not a suggestion",
+                    "statusTitles": {
+                        "failed": "Could not manage the suggestion",
+                        "unavailable": "Suggestion not found"
                     }
                 }
             },
@@ -1842,6 +1915,7 @@
                     "polls": "Polls",
                     "utilities": "Utilities",
                     "scheduledMessages": "Scheduled messages",
+                    "suggestions": "Suggestions",
                     "return": "Return"
                 },
                 "submenus": {
@@ -2757,6 +2831,69 @@
                             }
                         },
                         "errorMessage": "An unexpected error occurred. Check the logs for more details"
+                    },
+                    "suggestions": {
+                        "headerMessage": "This module allows the members to propose improvements for the community and vote them, and the staff to resolve them",
+                        "choices": {
+                            "enable": "Enable module",
+                            "disable": "Disable module",
+                            "channel": "Suggestions channel",
+                            "createFromChannel": "Writing in the channel creates suggestions",
+                            "allowSelfVote": "Authors can vote their own suggestions",
+                            "managers": "Who can manage the suggestions",
+                            "limits": "Limits",
+                            "notifyAuthor": "Notifications to the authors",
+                            "rejectTemplates": "Reasons to reject",
+                            "removeOnBan": "When the author is banned",
+                            "setCommands": "Set commands",
+                            "minLength": "Minimum length",
+                            "maxLength": "Maximum length",
+                            "cooldown": "Time between the suggestions of the same member",
+                            "maxPending": "Maximum of suggestions in voting per member",
+                            "minMemberAge": "Minimum time in the server",
+                            "minAccountAge": "Minimum age of the account"
+                        },
+                        "removeOnBanOptions": {
+                            "none": "Keep their suggestions",
+                            "pending": "Delete their suggestions in voting",
+                            "all": "Delete all their suggestions"
+                        },
+                        "notifiedStatuses": {
+                            "approved": "Approved",
+                            "rejected": "Rejected",
+                            "implemented": "Implemented",
+                            "removed": "Removed as inappropriate"
+                        },
+                        "prompts": {
+                            "noChannelError": "Configure the suggestions channel before enabling the module",
+                            "channelSuccess": "Channel saved",
+                            "managersByPermission": "permission to manage messages",
+                            "managersHeader": "Members and roles that can manage the suggestions, besides the owner of the server and the bot managers",
+                            "managersEmpty": "(none, so the members with the permission to manage messages can)",
+                            "addMember": "Add a member",
+                            "addRole": "Add a role",
+                            "removeManager": "Remove a member or a role",
+                            "selectManagerToRemove": "Select the member or role to remove",
+                            "limitsHeader": "Limits to create suggestions",
+                            "minutesText": "{{count}} min",
+                            "hoursText": "{{count}} h",
+                            "daysText": "{{count}} d",
+                            "enterMinLength": "Enter the minimum length",
+                            "enterMaxLength": "Enter the maximum length (up to 2000)",
+                            "enterCooldown": "Enter the minutes between the suggestions of the same member (0 to disable)",
+                            "enterMaxPending": "Enter the maximum of suggestions in voting per member (0 to disable)",
+                            "enterMinMemberAge": "Enter the minimum hours in the server (0 to disable)",
+                            "enterMinAccountAge": "Enter the minimum days of the account (0 to disable)",
+                            "notifyAuthorHeader": "Changes of status that are notified to the authors by private message",
+                            "rejectTemplatesHeader": "Predefined reasons to reject the suggestions",
+                            "addReason": "Add a reason",
+                            "removeReason": "Remove a reason",
+                            "enterReason": "Enter the reason",
+                            "reasonTooLong": "The reason can have up to 100 characters",
+                            "selectReasonToRemove": "Select the reason to remove",
+                            "selectRemoveOnBan": "Select what happens to the suggestions of a banned member",
+                            "commandsHeader": "Enable or disable the commands of the module"
+                        }
                     }
                 },
                 "errorMessage": "An unexpected error occurred. Check the logs for more details"
@@ -3288,6 +3425,78 @@
                     "default": "It is the default image"
                 }
             }
+        },
+        "suggestions": {
+            "renderSuggestion": {
+                "authorName": "Suggestion of {{member}}",
+                "status": "Status",
+                "votes": "Votes",
+                "votesText": "👍 {{positive}} · 👎 {{negative}} ({{percentage}}% in favor)",
+                "noVotes": "No votes yet",
+                "reason": "Reason",
+                "statuses": {
+                    "pending": "🗳️ In voting",
+                    "approved": "✅ Approved",
+                    "rejected": "❌ Rejected",
+                    "implemented": "🚀 Implemented",
+                    "removed": "🗑️ Removed"
+                },
+                "buttons": {
+                    "up": "In favor",
+                    "down": "Against"
+                }
+            },
+            "renderPanel": {
+                "title": "Manage the suggestion",
+                "description": "Choose what to do with this suggestion of {{member}}",
+                "suggestion": "Suggestion",
+                "status": "Status",
+                "votes": "Votes",
+                "buttons": {
+                    "approve": "Approve",
+                    "reject": "Reject",
+                    "implement": "Implemented",
+                    "reopen": "Reopen voting",
+                    "remove": "Remove as inappropriate",
+                    "history": "History"
+                }
+            },
+            "createSuggestion": {
+                "tooShort": "The suggestion must have at least {{minimum}} characters",
+                "tooLong": "The suggestion can have up to {{maximum}} characters",
+                "memberTooNew": "You have to be in the server for at least {{time}} to make suggestions",
+                "accountTooNew": "Your account has to be at least {{time}} old to make suggestions",
+                "maxPending": "You already have {{count}} suggestions in voting. Wait until they are resolved to make another one",
+                "cooldown": "You can make another suggestion {{time}}",
+                "onlyText": "The suggestions have to be written as text",
+                "noChannel": "The suggestions channel has not been configured yet",
+                "channelNotFound": "The suggestions channel could not be found",
+                "filtered": "The suggestion has not been published, as it breaks the rules of the server",
+                "published": "Your suggestion has been published. [Go to the suggestion]({{url}})",
+                "statusTitles": {
+                    "failed": "Could not publish the suggestion",
+                    "published": "Suggestion published"
+                }
+            },
+            "notifyAuthor": {
+                "titles": {
+                    "approved": "Your suggestion has been approved",
+                    "rejected": "Your suggestion has been rejected",
+                    "implemented": "Your suggestion has been implemented",
+                    "removed": "Your suggestion has been removed"
+                },
+                "descriptions": {
+                    "approved": "Thank you for your suggestion! The staff has approved it.",
+                    "rejected": "Thank you for your suggestion! The staff has reviewed it, but it will not be done.",
+                    "implemented": "Thank you for your suggestion! It is already part of the community.",
+                    "removed": "The staff has removed your suggestion, as it was considered inappropriate."
+                },
+                "yourSuggestion": "Your suggestion",
+                "reason": "Reason",
+                "sanction": "Sanction",
+                "moderator": "Moderator",
+                "goToSuggestion": "Go to the suggestion"
+            }
         }
     },
     "models": {
@@ -3335,6 +3544,12 @@
                 "harassment": "Harassment of other members",
                 "advertising": "Unauthorized advertising",
                 "rules": "Breaking the rules"
+            },
+            "suggestionRejectTemplates": {
+                "duplicate": "It has already been suggested",
+                "notFeasible": "It is not possible to do it",
+                "notPlanned": "It does not fit the plans of the community",
+                "againstRules": "It goes against the rules of the server"
             }
         }
     }

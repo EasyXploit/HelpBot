@@ -96,6 +96,24 @@ These modules only have their status and their commands. When the polls module i
 
 In the texts of the scheduled messages, write `\n` for a line break, and `{{guildName}}` or `{{memberCount}}` for the name of the server or its member count.
 
+### 💡 Suggestions
+The members make suggestions with `/suggest` or, if enabled, by writing in the suggestions channel (the message is deleted and published as a suggestion by the bot). Before being published, the text goes through the automatic filters of the moderation, if they are enabled. Each suggestion shows its status and a bar with the votes, and the members vote it with its buttons (one vote per member, which can be changed or removed).
+
+The staff manages a suggestion with **Apps > Manage suggestion** (by right-clicking its message), which opens a panel that only they see, to approve it, reject it (with an optional reason), mark it as implemented, reopen its voting, remove it as inappropriate (with a reason, and optionally a warning or a timeout for its author) or see its history. A rejected suggestion can have a lot of votes in favor: the staff always has the last word. This command is only shown by default to the members with the **Manage messages** permission, which can be changed in the **Integrations** settings of the server.
+
+| Option | What it does |
+|---|---|
+| #️⃣ **Suggestions channel** | The channel where the suggestions are published. It is needed to enable the module. |
+| ✍️ **Writing in the channel creates suggestions** | Turns the messages written in the channel into suggestions. Otherwise, they can only be made with `/suggest`. |
+| 🗳️ **Authors can vote their own suggestions** | Disabled by default. |
+| 🛡️ **Who can manage the suggestions** | The members and roles that can use **Manage suggestion**, besides the owner of the server and the bot managers. If there are none, the members with the **Manage messages** permission can. |
+| 📏 **Limits** | The minimum and maximum length, the time between the suggestions of the same member, the maximum of suggestions in voting of each member, and the minimum time in the server and age of the account to make suggestions. |
+| 📨 **Notifications to the authors** | The changes of status (approved, rejected, implemented or removed) that are notified to the authors by private message, with the reason. If the moderator privacy is enabled, a generic name is shown instead of the member of the staff. |
+| 📝 **Reasons to reject** | The predefined reasons offered when rejecting a suggestion, next to another reason that can be written. |
+| 🔨 **When the author is banned** | Whether the suggestions of a banned member are kept, or their suggestions in voting (by default) or all of them are deleted, so the spam published as suggestions is removed with the ban. The votes of the banned members are always removed from the suggestions in voting. |
+
+Deleting the message of a suggestion (by hand or with `/purge`) also deletes the suggestion.
+
 ### Options of the commands
 The owner of the server and the bot managers can always do everything. Most options are lists of the roles and members who can also do something:
 

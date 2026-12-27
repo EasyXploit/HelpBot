@@ -12,6 +12,9 @@ export default async (messages, channel) => {
         // Marks the messages as deleted in their reports, if they were reported
         await client.functions.reports.markDeletedMessages(Array.from(messages.keys()));
 
+        // Deletes their suggestions, if they were messages of suggestions
+        await client.functions.suggestions.handleDeletedMessages(Array.from(messages.keys()));
+
     } catch (error) {
 
         // Invokes the error handler

@@ -47,6 +47,11 @@ const schema = new mongoose.Schema({
             type: Boolean,
             default: false,
             required: true
+        },
+        suggestions: {
+            type: Boolean,
+            default: false,
+            required: true
         }
     }
 });

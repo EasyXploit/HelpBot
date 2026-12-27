@@ -153,6 +153,57 @@
                     "failed": "Nu s-a putut gestiona incidentul",
                     "removed": "Conturi eliminate"
                 }
+            },
+            "suggestion": {
+                "disabled": "Sugestiile sunt dezactivate",
+                "notFound": "Această sugestie nu mai există",
+                "votingClosed": "Votul pentru această sugestie este închis, deoarece a fost deja rezolvată",
+                "ownSuggestion": "Nu poți vota propria sugestie",
+                "voted": {
+                    "up": "Ai votat pentru sugestie",
+                    "down": "Ai votat împotriva sugestiei"
+                },
+                "voteRemoved": "Votul tău a fost eliminat",
+                "notAuthorized": "Nu ai permisiunea de a gestiona sugestiile",
+                "rejectModal": {
+                    "title": "Respinge sugestia",
+                    "fieldTitle": "Motiv (opțional)",
+                    "fieldPlaceholder": "De ce nu se va face?"
+                },
+                "removeModal": {
+                    "title": "Șterge sugestia",
+                    "fieldTitle": "Motiv",
+                    "fieldPlaceholder": "De ce este nepotrivită?",
+                    "sanctionLabel": "Sancțiune pentru autor",
+                    "noSanction": "Fără sancțiune",
+                    "warn": "Avertisment",
+                    "timeout": "Izolare de {{duration}}"
+                },
+                "memberNotFound": "Autorul nu mai este pe server, așa că nu a putut fi sancționat",
+                "noBots": "Boții nu pot fi sancționați",
+                "missingPermissions": "Ai nevoie de aceste permisiuni pentru a sancționa autorul: {{permissions}}",
+                "invalidDuration": "Această durată nu mai este disponibilă",
+                "sanctionFailed": "Sancțiunea nu a putut fi aplicată. Verifică jurnalele pentru mai multe detalii",
+                "removed": "Sugestia a fost ștearsă",
+                "history": {
+                    "title": "Istoricul sugestiei",
+                    "created": "Trimisă de {{member}} {{time}}",
+                    "empty": "Încă nu există modificări",
+                    "entry": "{{action}} de {{member}} {{time}}",
+                    "actions": {
+                        "approved": "✅ Aprobată",
+                        "rejected": "❌ Respinsă",
+                        "implemented": "🚀 Implementată",
+                        "removed": "🗑️ Ștearsă",
+                        "reopened": "🔄 Redeschisă"
+                    }
+                },
+                "statusTitles": {
+                    "failed": "Acțiunea nu a putut fi finalizată",
+                    "unavailable": "Acțiune indisponibilă",
+                    "voted": "Vot înregistrat",
+                    "removed": "Sugestie ștearsă"
+                }
             }
         },
         "commands": {
@@ -1482,6 +1533,17 @@
                             "failed": "Nu s-a putut șterge imaginea"
                         }
                     }
+                },
+                "suggest": {
+                    "appData": {
+                        "name": "sugerează",
+                        "description": "Trimite o sugestie pentru a îmbunătăți comunitatea"
+                    },
+                    "modal": {
+                        "title": "Trimite o sugestie",
+                        "fieldTitle": "Sugestia ta",
+                        "fieldPlaceholder": "Ce ai îmbunătăți în comunitate?"
+                    }
                 }
             },
             "messageCommands": {
@@ -1519,6 +1581,17 @@
                     "statusTitles": {
                         "failed": "Nu s-a putut șterge mesajul și avertiza",
                         "done": "Mesaj șters și membru avertizat"
+                    }
+                },
+                "manageSuggestion": {
+                    "appData": {
+                        "name": "Gestionează sugestia"
+                    },
+                    "notAuthorized": "Nu ai permisiunea de a gestiona sugestiile",
+                    "notSuggestion": "Acest mesaj nu este o sugestie",
+                    "statusTitles": {
+                        "failed": "Sugestia nu a putut fi gestionată",
+                        "unavailable": "Sugestie negăsită"
                     }
                 }
             },
@@ -1842,6 +1915,7 @@
                     "polls": "Sondaje",
                     "utilities": "Utilități",
                     "scheduledMessages": "Mesaje programate",
+                    "suggestions": "Sugestii",
                     "return": "Înapoi"
                 },
                 "submenus": {
@@ -2757,6 +2831,69 @@
                             }
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
+                    },
+                    "suggestions": {
+                        "headerMessage": "Acest modul permite membrilor să propună îmbunătățiri pentru comunitate și să le voteze, iar echipei să le rezolve",
+                        "choices": {
+                            "enable": "Activează modulul",
+                            "disable": "Dezactivează modulul",
+                            "channel": "Canalul de sugestii",
+                            "createFromChannel": "Scrierea în canal creează sugestii",
+                            "allowSelfVote": "Autorii își pot vota propriile sugestii",
+                            "managers": "Cine poate gestiona sugestiile",
+                            "limits": "Limite",
+                            "notifyAuthor": "Notificări către autori",
+                            "rejectTemplates": "Motive de respingere",
+                            "removeOnBan": "Când autorul este banat",
+                            "setCommands": "Configurează comenzile",
+                            "minLength": "Lungime minimă",
+                            "maxLength": "Lungime maximă",
+                            "cooldown": "Timp între sugestiile aceluiași membru",
+                            "maxPending": "Maximum de sugestii în vot per membru",
+                            "minMemberAge": "Timp minim pe server",
+                            "minAccountAge": "Vechime minimă a contului"
+                        },
+                        "removeOnBanOptions": {
+                            "none": "Păstrează sugestiile lui",
+                            "pending": "Șterge sugestiile lui în vot",
+                            "all": "Șterge toate sugestiile lui"
+                        },
+                        "notifiedStatuses": {
+                            "approved": "Aprobată",
+                            "rejected": "Respinsă",
+                            "implemented": "Implementată",
+                            "removed": "Ștearsă ca nepotrivită"
+                        },
+                        "prompts": {
+                            "noChannelError": "Configurează canalul de sugestii înainte de a activa modulul",
+                            "channelSuccess": "Canal salvat",
+                            "managersByPermission": "permisiunea de a gestiona mesajele",
+                            "managersHeader": "Membrii și rolurile care pot gestiona sugestiile, pe lângă proprietarul serverului și administratorii botului",
+                            "managersEmpty": "(niciunul, așa că pot membrii cu permisiunea de a gestiona mesajele)",
+                            "addMember": "Adaugă un membru",
+                            "addRole": "Adaugă un rol",
+                            "removeManager": "Elimină un membru sau un rol",
+                            "selectManagerToRemove": "Selectează membrul sau rolul de eliminat",
+                            "limitsHeader": "Limite pentru trimiterea sugestiilor",
+                            "minutesText": "{{count}} min",
+                            "hoursText": "{{count}} h",
+                            "daysText": "{{count}} z",
+                            "enterMinLength": "Introdu lungimea minimă",
+                            "enterMaxLength": "Introdu lungimea maximă (până la 2000)",
+                            "enterCooldown": "Introdu minutele dintre sugestiile aceluiași membru (0 pentru a dezactiva)",
+                            "enterMaxPending": "Introdu maximul de sugestii în vot per membru (0 pentru a dezactiva)",
+                            "enterMinMemberAge": "Introdu orele minime pe server (0 pentru a dezactiva)",
+                            "enterMinAccountAge": "Introdu zilele minime ale contului (0 pentru a dezactiva)",
+                            "notifyAuthorHeader": "Schimbările de stare notificate autorilor prin mesaj privat",
+                            "rejectTemplatesHeader": "Motive predefinite pentru respingerea sugestiilor",
+                            "addReason": "Adaugă un motiv",
+                            "removeReason": "Elimină un motiv",
+                            "enterReason": "Introdu motivul",
+                            "reasonTooLong": "Motivul poate avea cel mult 100 de caractere",
+                            "selectReasonToRemove": "Selectează motivul de eliminat",
+                            "selectRemoveOnBan": "Selectează ce se întâmplă cu sugestiile unui membru banat",
+                            "commandsHeader": "Activează sau dezactivează comenzile modulului"
+                        }
                     }
                 },
                 "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
@@ -3288,6 +3425,78 @@
                     "default": "Este imaginea implicită"
                 }
             }
+        },
+        "suggestions": {
+            "renderSuggestion": {
+                "authorName": "Sugestia lui {{member}}",
+                "status": "Stare",
+                "votes": "Voturi",
+                "votesText": "👍 {{positive}} · 👎 {{negative}} ({{percentage}}% pentru)",
+                "noVotes": "Încă nu există voturi",
+                "reason": "Motiv",
+                "statuses": {
+                    "pending": "🗳️ În vot",
+                    "approved": "✅ Aprobată",
+                    "rejected": "❌ Respinsă",
+                    "implemented": "🚀 Implementată",
+                    "removed": "🗑️ Ștearsă"
+                },
+                "buttons": {
+                    "up": "Pentru",
+                    "down": "Împotrivă"
+                }
+            },
+            "renderPanel": {
+                "title": "Gestionează sugestia",
+                "description": "Alege ce să faci cu această sugestie a lui {{member}}",
+                "suggestion": "Sugestie",
+                "status": "Stare",
+                "votes": "Voturi",
+                "buttons": {
+                    "approve": "Aprobă",
+                    "reject": "Respinge",
+                    "implement": "Implementată",
+                    "reopen": "Redeschide votul",
+                    "remove": "Șterge ca nepotrivită",
+                    "history": "Istoric"
+                }
+            },
+            "createSuggestion": {
+                "tooShort": "Sugestia trebuie să aibă cel puțin {{minimum}} caractere",
+                "tooLong": "Sugestia poate avea cel mult {{maximum}} caractere",
+                "memberTooNew": "Trebuie să fii pe server de cel puțin {{time}} pentru a trimite sugestii",
+                "accountTooNew": "Contul tău trebuie să aibă cel puțin {{time}} pentru a trimite sugestii",
+                "maxPending": "Ai deja {{count}} sugestii în vot. Așteaptă să fie rezolvate pentru a trimite alta",
+                "cooldown": "Vei putea trimite o altă sugestie {{time}}",
+                "onlyText": "Sugestiile trebuie scrise ca text",
+                "noChannel": "Canalul de sugestii nu a fost configurat încă",
+                "channelNotFound": "Canalul de sugestii nu a fost găsit",
+                "filtered": "Sugestia nu a fost publicată, deoarece încalcă regulile serverului",
+                "published": "Sugestia ta a fost publicată. [Mergi la sugestie]({{url}})",
+                "statusTitles": {
+                    "failed": "Sugestia nu a putut fi publicată",
+                    "published": "Sugestie publicată"
+                }
+            },
+            "notifyAuthor": {
+                "titles": {
+                    "approved": "Sugestia ta a fost aprobată",
+                    "rejected": "Sugestia ta a fost respinsă",
+                    "implemented": "Sugestia ta a fost implementată",
+                    "removed": "Sugestia ta a fost ștearsă"
+                },
+                "descriptions": {
+                    "approved": "Mulțumim pentru sugestie! Echipa a aprobat-o.",
+                    "rejected": "Mulțumim pentru sugestie! Echipa a analizat-o, dar nu se va face.",
+                    "implemented": "Mulțumim pentru sugestie! Acum face deja parte din comunitate.",
+                    "removed": "Echipa a șters sugestia ta, deoarece a fost considerată nepotrivită."
+                },
+                "yourSuggestion": "Sugestia ta",
+                "reason": "Motiv",
+                "sanction": "Sancțiune",
+                "moderator": "Moderator",
+                "goToSuggestion": "Mergi la sugestie"
+            }
         }
     },
     "models": {
@@ -3335,6 +3544,12 @@
                 "harassment": "Hărțuirea altor membri",
                 "advertising": "Publicitate neautorizată",
                 "rules": "Încălcarea regulilor"
+            },
+            "suggestionRejectTemplates": {
+                "duplicate": "A fost deja sugerată",
+                "notFeasible": "Nu este posibil să se facă",
+                "notPlanned": "Nu se potrivește cu planurile comunității",
+                "againstRules": "Încalcă regulile serverului"
             }
         }
     }

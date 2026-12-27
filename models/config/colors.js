@@ -52,6 +52,12 @@ const schema = new mongoose.Schema({
         type: String,
         default: '1689FC',
         required: true
+    },
+    // Color of the implemented suggestions
+    implemented: {
+        type: String,
+        default: '3498DB',
+        required: true
     }
 });
 

@@ -20,7 +20,7 @@ global.fs = fs;
 if (!process.env.NODE_ENV) process.env.NODE_ENV = 'development';
 
 // Imports the loaders
-import { loadLogger, loadLocales, splashLogo, loadErrorTracker, loadDatabase, loadFunctions, loadEvents, login } from 'helpbot/loaders';
+import { loadLogger, loadLocales, splashLogo, loadErrorTracker, loadDatabase, loadFunctions, loadEvents, loadTemporaryResponses, login } from 'helpbot/loaders';
 
 // Imports the function to shut down the bot gracefully
 import shutdown from './lib/utils/shutdown.js';
@@ -160,6 +160,9 @@ await loadFunctions();
 
 // Loads the event managers
 await loadEvents();
+
+// Makes temporary the private confirmations of the interactions
+loadTemporaryResponses();
 
 // Loads the login handler
 await login();

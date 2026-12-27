@@ -1,3 +1,6 @@
+// Stores how long the private responses to the votes are shown, in milliseconds
+const VOTE_RESPONSE_DURATION = 5000;
+
 // Function to handle the buttons of the suggestions (their custom ID is "suggestion:<suggestion ID>:<action>"), which are the voting buttons of their messages and the buttons of the panel to manage them
 export default async (interaction) => {
 
@@ -11,6 +14,9 @@ export default async (interaction) => {
 
         // Function to respond privately with an error message
         const respondError = async text => await interaction.reply(await generateMessage('error', text, locale.statusTitles.failed));
+
+        // Function to delete a private response to a vote after a moment (the response or a follow-up message), so they do not pile up
+        const deleteLater = (followUp = null) => setTimeout(() => (followUp ? interaction.deleteReply(followUp) : interaction.deleteReply()).catch(() => null), VOTE_RESPONSE_DURATION);
 
         // Function to wait for a form to be submitted (5 minutes at most), which returns nothing if it was not
         const awaitModal = async customId => await interaction.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === customId, time: 300000 }).catch(error => {
@@ -44,11 +50,21 @@ export default async (interaction) => {
                 await interaction.update(await client.functions.suggestions.renderSuggestion(suggestion));
 
                 // Warns that the voting is closed
-                return await interaction.followUp(await generateMessage('information', locale.votingClosed, locale.statusTitles.unavailable));
+                const followUp = await interaction.followUp(await generateMessage('information', locale.votingClosed, locale.statusTitles.unavailable));
+
+                // Deletes the warning after a moment
+                return deleteLater(followUp);
             };
 
-            // If the member is the author and can not vote its own suggestions, warns about it
-            if (suggestion.authorId === interaction.user.id && !await client.functions.db.getConfig('suggestions.allowSelfVote')) return await respondError(locale.ownSuggestion);
+            // If the member is the author and can not vote its own suggestions
+            if (suggestion.authorId === interaction.user.id && !await client.functions.db.getConfig('suggestions.allowSelfVote')) {
+
+                // Warns about it
+                await respondError(locale.ownSuggestion);
+
+                // Deletes the warning after a moment
+                return deleteLater();
+            };
 
             // Stores whether the member already had this same vote, in which case it is removed
             const removesVote = suggestion.votes[action].includes(interaction.user.id);
@@ -61,6 +77,9 @@ export default async (interaction) => {
 
             // Confirms the vote privately
             await interaction.reply(await generateMessage(removesVote ? 'information' : 'secondaryCorrect', removesVote ? locale.voteRemoved : locale.voted[action], locale.statusTitles.voted));
+
+            // Deletes the confirmation after a moment
+            deleteLater();
 
             // Updates the message of the suggestion after a moment, so the votes made at the same time are shown together
             return await client.functions.suggestions.updateMessage(suggestionId);

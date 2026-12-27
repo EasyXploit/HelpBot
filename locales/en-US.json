@@ -203,7 +203,8 @@
                     "unavailable": "Action not available",
                     "voted": "Vote registered",
                     "removed": "Suggestion removed"
-                }
+                },
+                "back": "Back"
             }
         },
         "commands": {

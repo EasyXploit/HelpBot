@@ -37,8 +37,17 @@ export default async (interaction) => {
         // Looks for the suggestion
         let suggestion = await client.functions.db.getData('suggestion', suggestionId);
 
-        // If it no longer exists or was removed, warns about it
-        if (!suggestion || suggestion.status === 'removed') return await respondError(locale.notFound);
+        // Stores whether the button is one of the panel to manage the suggestion, whose responses edit the panel instead of sending new messages
+        const isPanelButton = action !== 'up' && action !== 'down';
+
+        // Function to generate the button to go back to the panel
+        const backButton = () => new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`suggestion:${suggestionId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary));
+
+        // Function to show a message in the panel instead of its content, with the button to go back to it (unless the suggestion no longer exists), which receives the interaction that has to edit it
+        const showInPanel = async (panelInteraction, color, text, title, { back = true } = {}) => await panelInteraction[panelInteraction.deferred || panelInteraction.replied ? 'editReply' : 'update']({ embeds: [ await client.functions.utils.statusEmbed(color, `${text}.`, title) ], components: back ? [backButton()] : [] });
+
+        // If it no longer exists or was removed, warns about it (in the panel, if it is a button of the panel)
+        if (!suggestion || suggestion.status === 'removed') return isPanelButton ? await showInPanel(interaction, 'error', locale.notFound, locale.statusTitles.failed, { back: false }) : await respondError(locale.notFound);
 
         // If it is a vote
         if (action === 'up' || action === 'down') {
@@ -88,6 +97,9 @@ export default async (interaction) => {
         // If the member can not manage the suggestions, warns about it
         if (!await client.functions.suggestions.checkManager(interaction.member)) return await respondError(locale.notAuthorized);
 
+        // If the member wants to go back to the panel, shows it again
+        if (action === 'panel') return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
+
         // If the history of the suggestion has to be shown
         if (action === 'history') {
 
@@ -100,13 +112,13 @@ export default async (interaction) => {
             // Generates the text of each of the latest 15 entries, from the newest
             for (const entry of [...suggestion.history].reverse().slice(0, 15)) entries.push(`• ${await client.functions.utils.parseLocale(historyLocale.entry, { action: historyLocale.actions[entry.action], member: `<@${entry.memberId}>`, time: `<t:${Math.floor(entry.timestamp / 1000)}:R>` })}${entry.reason ? `\n  ↳ ${client.functions.utils.truncate(entry.reason, 200)}` : ''}${entry.sanction ? `\n  ↳ ${entry.sanction}` : ''}`);
 
-            // Responds privately with the history
-            return await interaction.reply({ embeds: [ new discord.EmbedBuilder()
+            // Shows the history in the panel, with the button to go back to it
+            return await interaction.update({ components: [backButton()], embeds: [ new discord.EmbedBuilder()
                 .setColor(`${await client.functions.db.getConfig('colors.primary')}`)
                 .setTitle(`📜 ${historyLocale.title}`)
                 .setDescription(`${await client.functions.utils.parseLocale(historyLocale.created, { member: `<@${suggestion.authorId}>`, time: `<t:${Math.floor(suggestion.createdTimestamp / 1000)}:R>` })}\n\n${entries.length > 0 ? entries.join('\n') : `\`${historyLocale.empty}\``}`)
                 .setFooter({ text: `ID: ${suggestion.suggestionId}` })
-            ], flags: discord.MessageFlags.Ephemeral });
+            ] });
         };
 
         // Stores the status that each action gives to the suggestion
@@ -119,7 +131,7 @@ export default async (interaction) => {
             const newStatus = newStatuses[action];
 
             // If the suggestion already has it, updates the panel and aborts
-            if (suggestion.status === newStatus) return await interaction.update(await client.functions.suggestions.renderPanel(suggestion));
+            if (suggestion.status === newStatus) return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
 
             // Stores the interaction that has to update the panel, and the reason of the change
             let panelInteraction = interaction, reason = null;
@@ -143,7 +155,7 @@ export default async (interaction) => {
                 suggestion = await client.functions.db.getData('suggestion', suggestionId);
 
                 // If it no longer exists or was removed, warns about it
-                if (!suggestion || suggestion.status === 'removed') return await panelInteraction.reply(await generateMessage('error', locale.notFound, locale.statusTitles.failed));
+                if (!suggestion || suggestion.status === 'removed') return await showInPanel(panelInteraction, 'error', locale.notFound, locale.statusTitles.failed, { back: false });
             };
 
             // Changes the status
@@ -162,7 +174,7 @@ export default async (interaction) => {
             await suggestion.save();
 
             // Updates the panel
-            await panelInteraction.update(await client.functions.suggestions.renderPanel(suggestion));
+            await panelInteraction.update({ ...await client.functions.suggestions.renderPanel(suggestion), flags: undefined });
 
             // Updates the message of the suggestion at once
             await client.functions.suggestions.updateMessage(suggestionId, { immediate: true });
@@ -210,14 +222,14 @@ export default async (interaction) => {
             // Aborts if it was not submitted
             if (!modalInteraction) return;
 
-            // Responds privately while the suggestion is removed
-            await modalInteraction.deferReply({ flags: discord.MessageFlags.Ephemeral });
+            // Acknowledges the form while the suggestion is removed, so the result is shown in the panel
+            await modalInteraction.deferUpdate();
 
             // Stores the chosen or written reason
             const reason = await client.functions.moderation.readModalReason(modalInteraction);
 
             // Responds with an error if none was given
-            if (!reason) return await modalInteraction.editReply({ ...await generateMessage('error', client.locale.lib.moderation.reasons.missingReason, locale.statusTitles.failed), flags: undefined });
+            if (!reason) return await showInPanel(modalInteraction, 'error', client.locale.lib.moderation.reasons.missingReason, locale.statusTitles.failed);
 
             // Stores the chosen sanction
             let sanction = 'none';
@@ -227,7 +239,7 @@ export default async (interaction) => {
             suggestion = await client.functions.db.getData('suggestion', suggestionId);
 
             // If it no longer exists or was removed, warns about it
-            if (!suggestion || suggestion.status === 'removed') return await modalInteraction.editReply({ ...await generateMessage('error', locale.notFound, locale.statusTitles.failed), flags: undefined });
+            if (!suggestion || suggestion.status === 'removed') return await showInPanel(modalInteraction, 'error', locale.notFound, locale.statusTitles.failed, { back: false });
 
             // Stores the text of the applied sanction, if any
             let sanctionText = null;
@@ -268,7 +280,7 @@ export default async (interaction) => {
                         // If it is a timeout, times out the author
                         if (duration) await client.functions.moderation.timeoutMember(author, { moderator: interaction.user, duration: duration, reason: reason });
 
-                        // Warns the author otherwise (which responds with the warning)
+                        // Warns the author otherwise (which shows the warning in the panel, until the result replaces it)
                         else await client.functions.moderation.manageWarn(author, reason, 2, interaction.user, null, modalInteraction, interaction.channel);
 
                         // Stores the text of the sanction
@@ -312,11 +324,8 @@ export default async (interaction) => {
             // Notifies the author
             await client.functions.suggestions.notifyAuthor(suggestion, 'removed', { moderator: interaction.user, reason: reason, sanction: sanctionText });
 
-            // Stores the result, with the error of the sanction if it could not be applied
-            const result = await generateMessage(sanctionError ? 'warning' : 'secondaryCorrect', sanctionError ? `${locale.removed}. ${sanctionError}` : locale.removed, locale.statusTitles.removed);
-
-            // Responds with the result in a new message if the author was warned (as the warning already responded), or in the response otherwise
-            return sanction === 'warn' && sanctionText ? await modalInteraction.followUp(result) : await modalInteraction.editReply({ ...result, flags: undefined });
+            // Shows the result in the panel, with the sanction applied or the error of the sanction if it could not be applied (without the button to go back, as the suggestion no longer exists)
+            return await showInPanel(modalInteraction, sanctionError ? 'warning' : 'secondaryCorrect', sanctionError ? `${locale.removed}. ${sanctionError}` : sanctionText ? `${locale.removed} (${sanctionText})` : locale.removed, locale.statusTitles.removed, { back: false });
         };
 
     } catch (error) {

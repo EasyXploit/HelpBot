@@ -203,7 +203,8 @@
                     "unavailable": "Acțiune indisponibilă",
                     "voted": "Vot înregistrat",
                     "removed": "Sugestie ștearsă"
-                }
+                },
+                "back": "Înapoi"
             }
         },
         "commands": {

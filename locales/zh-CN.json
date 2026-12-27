@@ -203,7 +203,8 @@
                     "unavailable": "操作不可用",
                     "voted": "投票已记录",
                     "removed": "建议已删除"
-                }
+                },
+                "back": "返回"
             }
         },
         "commands": {

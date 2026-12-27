@@ -103,8 +103,8 @@ export default async (interaction) => {
         // If the member can not perform the action (resolving, moderating, or seeing the panel and the history, which need any of both), warns about it
         if (resolveActions.includes(action) ? !canResolve : action === 'remove' ? !canModerate : !canResolve && !canModerate) return await respondError(locale.notAuthorized);
 
-        // If the member wants to go back to the panel, shows it again
-        if (action === 'panel') return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), flags: undefined });
+        // If the member wants to open the panel (or go back to it), shows it, removing the image of the votes if it comes from the detail of the suggestion
+        if (action === 'panel') return await interaction.update({ ...await client.functions.suggestions.renderPanel(suggestion, interaction.member), attachments: [], flags: undefined });
 
         // If the history of the suggestion has to be shown
         if (action === 'history') {

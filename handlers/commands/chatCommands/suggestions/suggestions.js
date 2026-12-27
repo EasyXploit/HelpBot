@@ -33,8 +33,17 @@ export async function run(interaction, commandConfig, locale) {
             // Adds the history of the actions of the staff, if the member is part of the staff and it has any
             if (isStaff && suggestion.history.length > 0) embeds[0].addFields({ name: locale.history, value: client.functions.utils.truncate((await client.functions.suggestions.formatHistory(suggestion, 5)).join('\n'), 1024), inline: false });
 
-            // Generates a button to go to its message, if it still has one
-            const components = suggestion.message && suggestion.message.messageId ? [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setLabel(locale.goToSuggestion).setStyle(discord.ButtonStyle.Link).setURL(`https://discord.com/channels/${client.baseGuild.id}/${suggestion.message.channelId}/${suggestion.message.messageId}`)) ] : [];
+            // Generates the row of the buttons of the suggestion
+            const buttons = new discord.ActionRowBuilder();
+
+            // Adds a button to open the panel to manage it, if the member is part of the staff (so the suggestions without message can also be managed), unless it was removed
+            if (isStaff && suggestion.status !== 'removed') buttons.addComponents(new discord.ButtonBuilder().setCustomId(`suggestion:${suggestion.suggestionId}:panel`).setLabel(locale.manage).setEmoji('🛠️').setStyle(discord.ButtonStyle.Primary));
+
+            // Adds a button to go to its message, if it still has one
+            if (suggestion.message && suggestion.message.messageId) buttons.addComponents(new discord.ButtonBuilder().setLabel(locale.goToSuggestion).setStyle(discord.ButtonStyle.Link).setURL(`https://discord.com/channels/${client.baseGuild.id}/${suggestion.message.channelId}/${suggestion.message.messageId}`));
+
+            // Stores the components, only if there is any button
+            const components = buttons.components.length > 0 ? [buttons] : [];
 
             // Responds privately with the suggestion
             return interaction.reply({ embeds: embeds, files: files, components: components, flags: discord.MessageFlags.Ephemeral });

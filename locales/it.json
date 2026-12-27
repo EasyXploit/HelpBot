@@ -1579,6 +1579,7 @@
                     "ofEverybody": "Suggerimenti della comunità",
                     "history": "Cronologia",
                     "goToSuggestion": "Vai al suggerimento",
+                    "manage": "Gestisci",
                     "embed": {
                         "title": "Suggerimenti",
                         "page": "Pagina {{actualPage}} di {{totalPages}} • {{total}} suggerimenti"

@@ -1579,6 +1579,7 @@
                     "ofEverybody": "社区的建议",
                     "history": "历史",
                     "goToSuggestion": "前往建议",
+                    "manage": "管理",
                     "embed": {
                         "title": "建议",
                         "page": "第 {{actualPage}} 页,共 {{totalPages}} 页 • {{total}} 条建议"

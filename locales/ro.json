@@ -1579,6 +1579,7 @@
                     "ofEverybody": "Sugestiile comunității",
                     "history": "Istoric",
                     "goToSuggestion": "Mergi la sugestie",
+                    "manage": "Gestionează",
                     "embed": {
                         "title": "Sugestii",
                         "page": "Pagina {{actualPage}} din {{totalPages}} • {{total}} sugestii"

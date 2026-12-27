@@ -60,8 +60,14 @@ export async function run(interaction, commandConfig, locale) {
         // Warns about it if not
         if (limitReason) return modalInteraction.editReply({ ...await generateMessage('error', limitReason, createLocale.statusTitles.failed), flags: undefined });
 
+        // Looks for the suggestions channel, as the filters are checked as if the suggestion was written there (with its exceptions of the filters)
+        const suggestionsChannel = await client.functions.utils.fetch('channel', await client.functions.db.getConfig('suggestions.channelId'));
+
+        // Warns if the channel could not be found
+        if (!suggestionsChannel) return modalInteraction.editReply({ ...await generateMessage('error', createLocale.channelNotFound, createLocale.statusTitles.failed), flags: undefined });
+
         // Checks the text with the automatic moderation filters, which act by themselves if it breaks one
-        if (!await client.functions.suggestions.checkFilters(interaction.member, content, interaction.channel)) return modalInteraction.editReply({ ...await generateMessage('error', createLocale.filtered, createLocale.statusTitles.failed), flags: undefined });
+        if (!await client.functions.suggestions.checkFilters(interaction.member, content, suggestionsChannel)) return modalInteraction.editReply({ ...await generateMessage('error', createLocale.filtered, createLocale.statusTitles.failed), flags: undefined });
 
         // Publishes the suggestion
         const message = await client.functions.suggestions.createSuggestion(interaction.member, content);

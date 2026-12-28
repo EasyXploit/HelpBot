@@ -2338,12 +2338,14 @@
                             "tokenRejected": "Discord rejected the token, so it has not been changed",
                             "confirmOtherBot": "This token belongs to another bot ({{bot}}), not to the current one ({{current}}). Do you want to use it anyway?",
                             "tokenSuccess": "Token changed to the one of {{bot}}. It is used the next time the bot starts, so restart it from the main menu to apply it",
-                            "timeZoneHeader": "Configure the time zone in which the dates of the giveaways are written and their repetitions are scheduled",
+                            "timeZoneHeader": "Configure the time zone in which the dates of the giveaways are written (like 05/01/2027 20:00) and their repetitions are scheduled",
                             "currentTimeZone": "Current time zone: {{timeZone}}",
                             "systemTimeZone": "the one of the system",
-                            "enterTimeZone": "Write the time zone, like {{example}} (empty to use the one of the system)",
-                            "invalidTimeZone": "That time zone does not exist. Use a name like Europe/Madrid",
-                            "timeZoneSuccess": "Time zone successfully updated to {{timeZone}}"
+                            "timeZoneSuccess": "Time zone successfully updated to {{timeZone}}",
+                            "timeZoneAction": "What do you want to do?",
+                            "chooseTimeZone": "Choose a time zone from the list",
+                            "useSystemTimeZone": "Use the one of the system, {{timeZone}}",
+                            "searchTimeZone": "Type to search by region or city (like Madrid or New York), and choose with the arrows"
                         },
                         "records": {
                             "warnedMember": "Warned member",

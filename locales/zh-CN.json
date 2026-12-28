@@ -2338,12 +2338,14 @@
                             "tokenRejected": "Discord 拒绝了该令牌，因此未进行更改",
                             "confirmOtherBot": "此令牌属于另一个机器人（{{bot}}），而不是当前的机器人（{{current}}）。仍要使用吗？",
                             "tokenSuccess": "已更换为 {{bot}} 的令牌。它将在机器人下次启动时使用，请从主菜单重启机器人以应用",
-                            "timeZoneHeader": "配置抽奖日期的书写时区以及重复抽奖的排程时区",
+                            "timeZoneHeader": "配置抽奖日期的书写时区（例如 05/01/2027 20:00）以及重复抽奖的排程时区",
                             "currentTimeZone": "当前时区：{{timeZone}}",
                             "systemTimeZone": "系统时区",
-                            "enterTimeZone": "输入时区，例如 {{example}}（留空使用系统时区）",
-                            "invalidTimeZone": "该时区不存在。请使用类似 Asia/Shanghai 的名称",
-                            "timeZoneSuccess": "时区已成功更新为 {{timeZone}}"
+                            "timeZoneSuccess": "时区已成功更新为 {{timeZone}}",
+                            "timeZoneAction": "你想做什么？",
+                            "chooseTimeZone": "从列表中选择时区",
+                            "useSystemTimeZone": "使用系统时区，{{timeZone}}",
+                            "searchTimeZone": "输入地区或城市进行搜索（例如 Shanghai 或 New York），并用方向键选择"
                         },
                         "records": {
                             "warnedMember": "成员被警告",

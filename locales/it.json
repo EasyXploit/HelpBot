@@ -2338,12 +2338,14 @@
                             "tokenRejected": "Discord ha rifiutato il token, quindi non è stato cambiato",
                             "confirmOtherBot": "Questo token appartiene a un altro bot ({{bot}}), non a quello attuale ({{current}}). Vuoi usarlo comunque?",
                             "tokenSuccess": "Token cambiato con quello di {{bot}}. Viene usato al prossimo avvio del bot, quindi riavvialo dal menu principale per applicarlo",
-                            "timeZoneHeader": "Configura il fuso orario in cui si scrivono le date dei giveaway e si programmano le loro ripetizioni",
+                            "timeZoneHeader": "Configura il fuso orario in cui si scrivono le date dei giveaway (come 05/01/2027 20:00) e si programmano le loro ripetizioni",
                             "currentTimeZone": "Fuso orario attuale: {{timeZone}}",
                             "systemTimeZone": "quello del sistema",
-                            "enterTimeZone": "Scrivi il fuso orario, come {{example}} (vuoto per usare quello del sistema)",
-                            "invalidTimeZone": "Quel fuso orario non esiste. Usa un nome come Europe/Rome",
-                            "timeZoneSuccess": "Fuso orario aggiornato correttamente a {{timeZone}}"
+                            "timeZoneSuccess": "Fuso orario aggiornato correttamente a {{timeZone}}",
+                            "timeZoneAction": "Cosa vuoi fare?",
+                            "chooseTimeZone": "Scegli un fuso orario dall'elenco",
+                            "useSystemTimeZone": "Usa quello del sistema, {{timeZone}}",
+                            "searchTimeZone": "Scrivi per cercare per regione o città (come Rome o New York), e scegli con le frecce"
                         },
                         "records": {
                             "warnedMember": "Membro ammonito",

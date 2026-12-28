@@ -2338,12 +2338,14 @@
                             "tokenRejected": "Discord a respins tokenul, așa că nu a fost schimbat",
                             "confirmOtherBot": "Acest token aparține altui bot ({{bot}}), nu celui actual ({{current}}). Doriți să îl folosiți oricum?",
                             "tokenSuccess": "Tokenul a fost schimbat cu cel al lui {{bot}}. Este folosit la următoarea pornire a botului, așa că reporniți-l din meniul principal pentru a-l aplica",
-                            "timeZoneHeader": "Configurează fusul orar în care se scriu datele giveaway-urilor și se programează repetările lor",
+                            "timeZoneHeader": "Configurează fusul orar în care se scriu datele giveaway-urilor (ca 05/01/2027 20:00) și se programează repetările lor",
                             "currentTimeZone": "Fusul orar actual: {{timeZone}}",
                             "systemTimeZone": "cel al sistemului",
-                            "enterTimeZone": "Scrie fusul orar, ca {{example}} (gol pentru a-l folosi pe cel al sistemului)",
-                            "invalidTimeZone": "Acel fus orar nu există. Folosește un nume ca Europe/Bucharest",
-                            "timeZoneSuccess": "Fusul orar a fost actualizat cu succes la {{timeZone}}"
+                            "timeZoneSuccess": "Fusul orar a fost actualizat cu succes la {{timeZone}}",
+                            "timeZoneAction": "Ce vrei să faci?",
+                            "chooseTimeZone": "Alege un fus orar din listă",
+                            "useSystemTimeZone": "Folosește-l pe cel al sistemului, {{timeZone}}",
+                            "searchTimeZone": "Scrie pentru a căuta după regiune sau oraș (ca Bucharest sau New York) și alege cu săgețile"
                         },
                         "records": {
                             "warnedMember": "Membru avertizat",

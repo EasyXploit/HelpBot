@@ -2338,12 +2338,14 @@
                             "tokenRejected": "Discord ha rechazado el token, así que no se ha cambiado",
                             "confirmOtherBot": "Este token es de otro bot ({{bot}}), no del actual ({{current}}). ¿Quieres usarlo igualmente?",
                             "tokenSuccess": "Token cambiado al de {{bot}}. Se usa la próxima vez que se inicie el bot, así que reinícialo desde el menú principal para aplicarlo",
-                            "timeZoneHeader": "Configura la zona horaria en la que se escriben las fechas de los sorteos y se programan sus repeticiones",
+                            "timeZoneHeader": "Configura la zona horaria en la que se escriben las fechas de los sorteos (como 05/01/2027 20:00) y se programan sus repeticiones",
                             "currentTimeZone": "Zona horaria actual: {{timeZone}}",
                             "systemTimeZone": "la del sistema",
-                            "enterTimeZone": "Escribe la zona horaria, como {{example}} (vacío para usar la del sistema)",
-                            "invalidTimeZone": "Esa zona horaria no existe. Usa un nombre como Europe/Madrid",
-                            "timeZoneSuccess": "Zona horaria actualizada correctamente a {{timeZone}}"
+                            "timeZoneSuccess": "Zona horaria actualizada correctamente a {{timeZone}}",
+                            "timeZoneAction": "¿Qué quieres hacer?",
+                            "chooseTimeZone": "Elegir una zona horaria de la lista",
+                            "useSystemTimeZone": "Usar la del sistema, {{timeZone}}",
+                            "searchTimeZone": "Escribe para buscar por región o ciudad (como Madrid o New York), y elige con las flechas"
                         },
                         "records": {
                             "warnedMember": "Miembro advertido",

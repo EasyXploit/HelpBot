@@ -418,6 +418,30 @@ const schema = new mongoose.Schema({
                 default: true,
                 required: true
             }
+        },
+        giveaway: {
+            module: {
+                type: String,
+                default: 'giveaways',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
+        },
+        giveaways: {
+            module: {
+                type: String,
+                default: 'giveaways',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
         }
     },
     messageCommands: {
@@ -455,6 +479,18 @@ const schema = new mongoose.Schema({
             module: {
                 type: String,
                 default: 'suggestions',
+                immutable: true
+            },
+            enabled: {
+                type: Boolean,
+                default: true,
+                required: true
+            }
+        },
+        manageGiveaway: {
+            module: {
+                type: String,
+                default: 'giveaways',
                 immutable: true
             },
             enabled: {

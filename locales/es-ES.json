@@ -205,6 +205,31 @@
                     "removed": "Sugerencia eliminada"
                 },
                 "back": "Volver"
+            },
+            "giveaway": {
+                "disabled": "Los sorteos están desactivados",
+                "notFound": "Este sorteo ya no existe",
+                "notRunning": "Este sorteo ya ha terminado",
+                "left": "Has salido del sorteo",
+                "noBots": "Los bots no pueden participar en los sorteos",
+                "notMet": "No cumples los requisitos para participar",
+                "joined": "Estás participando en el sorteo. ¡Mucha suerte!",
+                "notAuthorized": "No tienes permiso para gestionar los sorteos",
+                "back": "Volver",
+                "outdated": "El sorteo ha cambiado, así que ya no se puede hacer esa acción",
+                "ended": "El sorteo ha terminado y se han anunciado sus ganadores",
+                "cancelled": "Se ha cancelado el sorteo",
+                "rerolled": "Se han sorteado y anunciado nuevos ganadores",
+                "replaced": "Se ha sorteado y anunciado otro ganador",
+                "noCandidates": "No hay más participantes que cumplan los requisitos, así que los ganadores no han cambiado",
+                "statusTitles": {
+                    "unavailable": "Acción no disponible",
+                    "failed": "No se ha podido completar la acción",
+                    "left": "Has salido",
+                    "notMet": "No cumples los requisitos",
+                    "joined": "Estás dentro",
+                    "done": "Hecho"
+                }
             }
         },
         "commands": {
@@ -1588,6 +1613,104 @@
                         "failed": "No se han podido mostrar las sugerencias",
                         "empty": "Sin sugerencias"
                     }
+                },
+                "giveaway": {
+                    "appData": {
+                        "name": "sorteo",
+                        "description": "Crea un sorteo"
+                    },
+                    "notAuthorized": "No tienes permiso para gestionar los sorteos",
+                    "modal": {
+                        "title": "Crear un sorteo",
+                        "prize": "Premio",
+                        "prizePlaceholder": "¿Qué se sortea?",
+                        "description": "Descripción (opcional)",
+                        "descriptionPlaceholder": "Detalles del premio, cómo se entrega, etc.",
+                        "winners": "Número de ganadores",
+                        "duration": "Duración",
+                        "durationPlaceholder": "Por ejemplo, 1d 12h o 30m"
+                    },
+                    "invalidWinners": "El número de ganadores tiene que estar entre 1 y {{maximum}}",
+                    "invalidDuration": "La duración tiene que estar entre 1 minuto y {{maximum}}, escrita como 1d 12h o 30m",
+                    "setup": {
+                        "title": "Prepara el sorteo",
+                        "description": "Elige el canal y los requisitos, y publícalo cuando esté listo",
+                        "winners": "Ganadores",
+                        "duration": "Duración",
+                        "channel": "Canal",
+                        "requirements": "Requisitos",
+                        "announcement": "Anuncio de los ganadores",
+                        "event": "Evento del servidor",
+                        "channelPlaceholder": "Canal donde se publica",
+                        "requiredRolesPlaceholder": "Roles necesarios, basta con uno (opcional)",
+                        "excludedRolesPlaceholder": "Roles que no pueden participar (opcional)",
+                        "minimums": "Mínimos",
+                        "changeAnnouncement": "Anuncio",
+                        "announceModes": {
+                            "reply": "Respondiendo al sorteo",
+                            "edit": "Solo editando el sorteo"
+                        },
+                        "changeEvent": "Evento",
+                        "eventStates": {
+                            "enabled": "Se muestra mientras está en curso",
+                            "disabled": "No se muestra"
+                        },
+                        "publish": "Publicar",
+                        "cancel": "Descartar",
+                        "minimumsModal": {
+                            "title": "Requisitos mínimos",
+                            "hint": "0 para no exigirlo",
+                            "memberAge": "Días en el servidor",
+                            "accountAge": "Días de antigüedad de la cuenta",
+                            "messages": "Mensajes enviados",
+                            "voiceTime": "Horas en canales de voz",
+                            "level": "Nivel"
+                        },
+                        "invalidNumber": "Introduce números enteros iguales o mayores que 0",
+                        "cancelled": "Se ha descartado el sorteo",
+                        "channelPermissions": "El bot no puede enviar mensajes en ese canal",
+                        "published": "Se ha publicado el sorteo. [Ir al sorteo]({{url}})",
+                        "eventFailed": "No se ha podido crear el evento del servidor. Comprueba que el bot puede crear y gestionar eventos",
+                        "expired": "La preparación del sorteo ha caducado"
+                    },
+                    "statusTitles": {
+                        "failed": "No se ha podido crear el sorteo",
+                        "cancelled": "Sorteo descartado",
+                        "published": "Sorteo publicado",
+                        "unavailable": "Preparación caducada"
+                    }
+                },
+                "giveaways": {
+                    "appData": {
+                        "name": "sorteos",
+                        "description": "Lista los sorteos, o gestiona uno por su ID",
+                        "options": {
+                            "status": {
+                                "name": "estado",
+                                "description": "Estado de los sorteos a mostrar",
+                                "choices": {
+                                    "running": "En curso",
+                                    "ended": "Terminados",
+                                    "cancelled": "Cancelados"
+                                }
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID de un sorteo, para gestionarlo"
+                            }
+                        }
+                    },
+                    "notAuthorized": "No tienes permiso para gestionar los sorteos",
+                    "notFound": "No se ha encontrado ningún sorteo con ese ID",
+                    "noGiveaways": "No hay sorteos que mostrar",
+                    "embed": {
+                        "title": "Sorteos",
+                        "page": "Página {{actualPage}} de {{totalPages}} • {{total}} sorteos"
+                    },
+                    "statusTitles": {
+                        "failed": "No se han podido mostrar los sorteos",
+                        "empty": "Sin sorteos"
+                    }
                 }
             },
             "messageCommands": {
@@ -1636,6 +1759,17 @@
                     "statusTitles": {
                         "failed": "No se ha podido gestionar la sugerencia",
                         "unavailable": "Sugerencia no encontrada"
+                    }
+                },
+                "manageGiveaway": {
+                    "appData": {
+                        "name": "Gestionar sorteo"
+                    },
+                    "notAuthorized": "No tienes permiso para gestionar los sorteos",
+                    "notGiveaway": "Este mensaje no es un sorteo",
+                    "statusTitles": {
+                        "failed": "No se ha podido gestionar el sorteo",
+                        "unavailable": "Sorteo no encontrado"
                     }
                 }
             },
@@ -1960,6 +2094,7 @@
                     "utilities": "Utilidades",
                     "scheduledMessages": "Mensajes programados",
                     "suggestions": "Sugerencias",
+                    "giveaways": "Sorteos",
                     "return": "Volver"
                 },
                 "submenus": {
@@ -2122,7 +2257,9 @@
                             "raidDetected": "Oleada de cuentas detectada",
                             "raidEnded": "Oleada de cuentas terminada",
                             "lockdownChanged": "Bloqueo del servidor",
-                            "imageChanged": "Imágenes del servidor y del bot"
+                            "imageChanged": "Imágenes del servidor y del bot",
+                            "giveawayStarted": "Sorteo iniciado",
+                            "giveawayEnded": "Sorteo terminado o cancelado"
                         },
                         "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"
                     },
@@ -2948,6 +3085,52 @@
                             "commandsHeader": "Activa o desactiva los comandos del módulo",
                             "selectResolvedAction": "Selecciona qué pasa con el mensaje de una sugerencia cuando se resuelve"
                         }
+                    },
+                    "giveaways": {
+                        "headerMessage": "Este módulo permite que el equipo sortee premios entre los miembros que participan y cumplen sus requisitos",
+                        "choices": {
+                            "enable": "Activar módulo",
+                            "disable": "Desactivar módulo",
+                            "managers": "Quién puede gestionar los sorteos",
+                            "defaults": "Valores por defecto",
+                            "setCommands": "Configurar comandos"
+                        },
+                        "defaults": {
+                            "duration": "Duración (horas)",
+                            "winnersCount": "Ganadores",
+                            "memberAge": "Días en el servidor",
+                            "accountAge": "Días de antigüedad de la cuenta",
+                            "messages": "Mensajes enviados",
+                            "voiceTime": "Horas en canales de voz",
+                            "level": "Nivel",
+                            "announceMode": "Anuncio de los ganadores",
+                            "createEvent": "Evento del servidor mientras está en curso"
+                        },
+                        "announceModeOptions": {
+                            "reply": "Responder al sorteo",
+                            "edit": "Solo editar el sorteo (para canales dedicados a los sorteos)"
+                        },
+                        "prompts": {
+                            "managersByPermission": "permiso de gestionar eventos",
+                            "managersHeader": "Miembros y roles que pueden crear y gestionar los sorteos, además del dueño del servidor y los administradores del bot",
+                            "managersEmpty": "(ninguno, así que pueden los miembros con permiso de gestionar eventos)",
+                            "addMember": "Añadir un miembro",
+                            "addRole": "Añadir un rol",
+                            "removeManager": "Quitar un miembro o un rol",
+                            "selectManagerToRemove": "Selecciona el miembro o el rol a quitar",
+                            "defaultsHeader": "Valores con los que empiezan los sorteos nuevos, que se pueden cambiar al crear cada uno (los requisitos a 0 no se exigen)",
+                            "enterDefaults": {
+                                "duration": "Introduce la duración, en horas",
+                                "winnersCount": "Introduce el número de ganadores (1-20)",
+                                "memberAge": "Introduce los días mínimos en el servidor (0 para no exigirlo)",
+                                "accountAge": "Introduce los días mínimos de antigüedad de la cuenta (0 para no exigirlo)",
+                                "messages": "Introduce el mínimo de mensajes enviados (0 para no exigirlo)",
+                                "voiceTime": "Introduce las horas mínimas en canales de voz (0 para no exigirlo)",
+                                "level": "Introduce el nivel mínimo (0 para no exigirlo)"
+                            },
+                            "commandsHeader": "Activa o desactiva los comandos del módulo",
+                            "selectAnnounceMode": "Selecciona cómo se anuncian los ganadores"
+                        }
                     }
                 },
                 "errorMessage": "Ha ocurrido un error inesperado. Comprueba los registros para más detalles"
@@ -3550,6 +3733,89 @@
                 "sanction": "Sanción",
                 "moderator": "Moderador",
                 "goToSuggestion": "Ir a la sugerencia"
+            }
+        },
+        "giveaways": {
+            "requirements": {
+                "memberAge": "Al menos {{time}} en el servidor",
+                "accountAge": "Una cuenta con al menos {{time}} de antigüedad",
+                "activity": "Actividad suficiente en el servidor",
+                "level": "Al menos nivel {{level}}",
+                "requiredRoles": "Tener uno de estos roles: {{roles}}",
+                "excludedRoles": "No tener estos roles: {{roles}}",
+                "none": "Participación libre"
+            },
+            "checkRequirements": {
+                "memberAge": "Te falta llevar {{time}} más en el servidor",
+                "accountAge": "A tu cuenta le faltan {{time}} de antigüedad",
+                "activity": "Todavía no tienes actividad suficiente en el servidor",
+                "level": "Te faltan {{count}} niveles",
+                "requiredRoles": "Necesitas uno de estos roles: {{roles}}",
+                "excludedRoles": "Los miembros con el rol {{role}} no pueden participar"
+            },
+            "renderGiveaway": {
+                "ends": "Termina",
+                "winnersCount": "Ganadores",
+                "winners": "Ganadores",
+                "noWinners": "Nadie",
+                "status": "Estado",
+                "cancelled": "Cancelado",
+                "participants": "Participantes",
+                "host": "Organizado por",
+                "requirements": "Requisitos",
+                "join": "Participar"
+            },
+            "renderPanel": {
+                "title": "Gestionar el sorteo",
+                "goToGiveaway": "Ir al sorteo",
+                "status": "Estado",
+                "statuses": {
+                    "running": "🎉 En curso",
+                    "ended": "🏁 Terminado",
+                    "cancelled": "✖️ Cancelado"
+                },
+                "participants": "Participantes",
+                "ends": "Termina",
+                "endedAt": "Terminó",
+                "winners": "Ganadores",
+                "noWinners": "Todavía ninguno",
+                "buttons": {
+                    "end": "Terminar ya",
+                    "cancel": "Cancelar",
+                    "reroll": "Volver a sortear todos"
+                },
+                "replacePlaceholder": "Sustituir a un ganador"
+            },
+            "logEvent": {
+                "titles": {
+                    "started": "Sorteo iniciado: {{prize}}",
+                    "ended": "Sorteo terminado: {{prize}}",
+                    "rerolled": "Nuevo sorteo de: {{prize}}",
+                    "cancelled": "Sorteo cancelado: {{prize}}"
+                },
+                "moderator": "Por",
+                "automatic": "Automáticamente",
+                "channel": "Canal",
+                "participants": "Participantes",
+                "ends": "Termina",
+                "winnersCount": "Ganadores",
+                "winners": "Ganadores",
+                "noWinners": "Nadie",
+                "warning": "Aviso"
+            },
+            "finishGiveaway": {
+                "announcement": "🎉 ¡Enhorabuena, {{winners}}! Habéis ganado **{{prize}}**",
+                "rerollAnnouncement": "🎉 Nuevo sorteo de **{{prize}}**: ¡enhorabuena, {{winners}}!",
+                "noParticipants": "Nadie que cumpla los requisitos ha participado en el sorteo de **{{prize}}**, así que no tiene ganadores",
+                "dm": {
+                    "title": "¡Has ganado un sorteo!",
+                    "description": "Has ganado **{{prize}}** en **{{guild}}**. El equipo se pondrá en contacto contigo para entregártelo",
+                    "goToGiveaway": "Ir al sorteo"
+                },
+                "notEnoughParticipants": "Solo ha habido {{winners}} ganadores para {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos"
+            },
+            "createEvent": {
+                "description": "Sorteo de {{prize}}.\n\nPara participar, ve al mensaje del sorteo y pulsa el botón \"🎉 Participar\": {{url}}"
             }
         }
     },

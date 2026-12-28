@@ -205,6 +205,31 @@
                     "removed": "Sugestie ștearsă"
                 },
                 "back": "Înapoi"
+            },
+            "giveaway": {
+                "disabled": "Giveaway-urile sunt dezactivate",
+                "notFound": "Acest giveaway nu mai există",
+                "notRunning": "Acest giveaway s-a încheiat deja",
+                "left": "Ai ieșit din giveaway",
+                "noBots": "Boții nu pot participa la giveaway-uri",
+                "notMet": "Nu îndeplinești cerințele pentru a participa",
+                "joined": "Participi la giveaway. Mult noroc!",
+                "notAuthorized": "Nu ai permisiunea de a gestiona giveaway-urile",
+                "back": "Înapoi",
+                "outdated": "Giveaway-ul s-a schimbat, așa că acțiunea nu mai poate fi făcută",
+                "ended": "Giveaway-ul s-a încheiat și câștigătorii au fost anunțați",
+                "cancelled": "Giveaway-ul a fost anulat",
+                "rerolled": "Au fost extrași și anunțați noi câștigători",
+                "replaced": "A fost extras și anunțat un alt câștigător",
+                "noCandidates": "Nu mai există participanți care să îndeplinească cerințele, așa că câștigătorii nu s-au schimbat",
+                "statusTitles": {
+                    "unavailable": "Acțiune indisponibilă",
+                    "failed": "Acțiunea nu a putut fi finalizată",
+                    "left": "Ai ieșit",
+                    "notMet": "Cerințe neîndeplinite",
+                    "joined": "Ești înăuntru",
+                    "done": "Gata"
+                }
             }
         },
         "commands": {
@@ -1588,6 +1613,104 @@
                         "failed": "Sugestiile nu au putut fi afișate",
                         "empty": "Nicio sugestie"
                     }
+                },
+                "giveaway": {
+                    "appData": {
+                        "name": "giveaway",
+                        "description": "Creează un giveaway"
+                    },
+                    "notAuthorized": "Nu ai permisiunea de a gestiona giveaway-urile",
+                    "modal": {
+                        "title": "Creează un giveaway",
+                        "prize": "Premiu",
+                        "prizePlaceholder": "Ce se oferă?",
+                        "description": "Descriere (opțional)",
+                        "descriptionPlaceholder": "Detaliile premiului, cum se livrează etc.",
+                        "winners": "Numărul de câștigători",
+                        "duration": "Durată",
+                        "durationPlaceholder": "De exemplu, 1d 12h sau 30m"
+                    },
+                    "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
+                    "invalidDuration": "Durata trebuie să fie între 1 minut și {{maximum}}, scrisă ca 1d 12h sau 30m",
+                    "setup": {
+                        "title": "Pregătește giveaway-ul",
+                        "description": "Alege canalul și cerințele, și publică-l când este gata",
+                        "winners": "Câștigători",
+                        "duration": "Durată",
+                        "channel": "Canal",
+                        "requirements": "Cerințe",
+                        "announcement": "Anunțarea câștigătorilor",
+                        "event": "Eveniment al serverului",
+                        "channelPlaceholder": "Canalul în care se publică",
+                        "requiredRolesPlaceholder": "Roluri necesare, ajunge unul (opțional)",
+                        "excludedRolesPlaceholder": "Roluri care nu pot participa (opțional)",
+                        "minimums": "Minime",
+                        "changeAnnouncement": "Anunț",
+                        "announceModes": {
+                            "reply": "Răspunzând la giveaway",
+                            "edit": "Doar editând giveaway-ul"
+                        },
+                        "changeEvent": "Eveniment",
+                        "eventStates": {
+                            "enabled": "Se afișează cât timp este în desfășurare",
+                            "disabled": "Nu se afișează"
+                        },
+                        "publish": "Publică",
+                        "cancel": "Renunță",
+                        "minimumsModal": {
+                            "title": "Cerințe minime",
+                            "hint": "0 pentru a nu o cere",
+                            "memberAge": "Zile pe server",
+                            "accountAge": "Zile de vechime a contului",
+                            "messages": "Mesaje trimise",
+                            "voiceTime": "Ore în canalele vocale",
+                            "level": "Nivel"
+                        },
+                        "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0",
+                        "cancelled": "S-a renunțat la giveaway",
+                        "channelPermissions": "Botul nu poate trimite mesaje în acel canal",
+                        "published": "Giveaway-ul a fost publicat. [Mergi la giveaway]({{url}})",
+                        "eventFailed": "Evenimentul serverului nu a putut fi creat. Verifică dacă botul poate crea și gestiona evenimente",
+                        "expired": "Pregătirea giveaway-ului a expirat"
+                    },
+                    "statusTitles": {
+                        "failed": "Giveaway-ul nu a putut fi creat",
+                        "cancelled": "Giveaway anulat",
+                        "published": "Giveaway publicat",
+                        "unavailable": "Pregătire expirată"
+                    }
+                },
+                "giveaways": {
+                    "appData": {
+                        "name": "giveaways",
+                        "description": "Listează giveaway-urile, sau gestionează unul după ID-ul său",
+                        "options": {
+                            "status": {
+                                "name": "stare",
+                                "description": "Starea giveaway-urilor de afișat",
+                                "choices": {
+                                    "running": "În desfășurare",
+                                    "ended": "Încheiate",
+                                    "cancelled": "Anulate"
+                                }
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID-ul unui giveaway, pentru a-l gestiona"
+                            }
+                        }
+                    },
+                    "notAuthorized": "Nu ai permisiunea de a gestiona giveaway-urile",
+                    "notFound": "Nu a fost găsit niciun giveaway cu acest ID",
+                    "noGiveaways": "Nu există giveaway-uri de afișat",
+                    "embed": {
+                        "title": "Giveaway-uri",
+                        "page": "Pagina {{actualPage}} din {{totalPages}} • {{total}} giveaway-uri"
+                    },
+                    "statusTitles": {
+                        "failed": "Giveaway-urile nu au putut fi afișate",
+                        "empty": "Niciun giveaway"
+                    }
                 }
             },
             "messageCommands": {
@@ -1636,6 +1759,17 @@
                     "statusTitles": {
                         "failed": "Sugestia nu a putut fi gestionată",
                         "unavailable": "Sugestie negăsită"
+                    }
+                },
+                "manageGiveaway": {
+                    "appData": {
+                        "name": "Gestionează giveaway-ul"
+                    },
+                    "notAuthorized": "Nu ai permisiunea de a gestiona giveaway-urile",
+                    "notGiveaway": "Acest mesaj nu este un giveaway",
+                    "statusTitles": {
+                        "failed": "Giveaway-ul nu a putut fi gestionat",
+                        "unavailable": "Giveaway negăsit"
                     }
                 }
             },
@@ -1960,6 +2094,7 @@
                     "utilities": "Utilități",
                     "scheduledMessages": "Mesaje programate",
                     "suggestions": "Sugestii",
+                    "giveaways": "Giveaway-uri",
                     "return": "Înapoi"
                 },
                 "submenus": {
@@ -2122,7 +2257,9 @@
                             "raidDetected": "Val de conturi detectat",
                             "raidEnded": "Val de conturi încheiat",
                             "lockdownChanged": "Blocarea serverului",
-                            "imageChanged": "Imaginile serverului și ale botului"
+                            "imageChanged": "Imaginile serverului și ale botului",
+                            "giveawayStarted": "Giveaway început",
+                            "giveawayEnded": "Giveaway încheiat sau anulat"
                         },
                         "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
                     },
@@ -2948,6 +3085,52 @@
                             "commandsHeader": "Activează sau dezactivează comenzile modulului",
                             "selectResolvedAction": "Selectează ce se întâmplă cu mesajul unei sugestii când este rezolvată"
                         }
+                    },
+                    "giveaways": {
+                        "headerMessage": "Acest modul permite echipei să ofere premii membrilor care participă și îndeplinesc cerințele",
+                        "choices": {
+                            "enable": "Activează modulul",
+                            "disable": "Dezactivează modulul",
+                            "managers": "Cine poate gestiona giveaway-urile",
+                            "defaults": "Valori implicite",
+                            "setCommands": "Configurează comenzile"
+                        },
+                        "defaults": {
+                            "duration": "Durată (ore)",
+                            "winnersCount": "Câștigători",
+                            "memberAge": "Zile pe server",
+                            "accountAge": "Zile de vechime a contului",
+                            "messages": "Mesaje trimise",
+                            "voiceTime": "Ore în canalele vocale",
+                            "level": "Nivel",
+                            "announceMode": "Anunțarea câștigătorilor",
+                            "createEvent": "Eveniment al serverului cât timp este în desfășurare"
+                        },
+                        "announceModeOptions": {
+                            "reply": "Răspunde la giveaway",
+                            "edit": "Doar editează giveaway-ul (pentru canalele dedicate giveaway-urilor)"
+                        },
+                        "prompts": {
+                            "managersByPermission": "permisiunea de a gestiona evenimentele",
+                            "managersHeader": "Membrii și rolurile care pot crea și gestiona giveaway-urile, pe lângă proprietarul serverului și administratorii botului",
+                            "managersEmpty": "(niciunul, așa că pot membrii cu permisiunea de a gestiona evenimentele)",
+                            "addMember": "Adaugă un membru",
+                            "addRole": "Adaugă un rol",
+                            "removeManager": "Elimină un membru sau un rol",
+                            "selectManagerToRemove": "Selectează membrul sau rolul de eliminat",
+                            "defaultsHeader": "Valorile cu care încep giveaway-urile noi, care pot fi schimbate la crearea fiecăruia (cerințele cu 0 nu se cer)",
+                            "enterDefaults": {
+                                "duration": "Introdu durata, în ore",
+                                "winnersCount": "Introdu numărul de câștigători (1-20)",
+                                "memberAge": "Introdu zilele minime pe server (0 pentru a nu o cere)",
+                                "accountAge": "Introdu zilele minime de vechime a contului (0 pentru a nu o cere)",
+                                "messages": "Introdu minimul de mesaje trimise (0 pentru a nu o cere)",
+                                "voiceTime": "Introdu orele minime în canalele vocale (0 pentru a nu o cere)",
+                                "level": "Introdu nivelul minim (0 pentru a nu o cere)"
+                            },
+                            "commandsHeader": "Activează sau dezactivează comenzile modulului",
+                            "selectAnnounceMode": "Selectează cum sunt anunțați câștigătorii"
+                        }
                     }
                 },
                 "errorMessage": "A apărut o eroare neașteptată. Verifică jurnalele pentru mai multe detalii"
@@ -3550,6 +3733,89 @@
                 "sanction": "Sancțiune",
                 "moderator": "Moderator",
                 "goToSuggestion": "Mergi la sugestie"
+            }
+        },
+        "giveaways": {
+            "requirements": {
+                "memberAge": "Cel puțin {{time}} pe server",
+                "accountAge": "Un cont cu o vechime de cel puțin {{time}}",
+                "activity": "Activitate suficientă pe server",
+                "level": "Cel puțin nivelul {{level}}",
+                "requiredRoles": "Să ai unul dintre aceste roluri: {{roles}}",
+                "excludedRoles": "Să nu ai aceste roluri: {{roles}}",
+                "none": "Participare liberă"
+            },
+            "checkRequirements": {
+                "memberAge": "Trebuie să mai fii pe server încă {{time}}",
+                "accountAge": "Contul tău mai are nevoie de {{time}} de vechime",
+                "activity": "Încă nu ai suficientă activitate pe server",
+                "level": "Îți mai lipsesc {{count}} niveluri",
+                "requiredRoles": "Ai nevoie de unul dintre aceste roluri: {{roles}}",
+                "excludedRoles": "Membrii cu rolul {{role}} nu pot participa"
+            },
+            "renderGiveaway": {
+                "ends": "Se încheie",
+                "winnersCount": "Câștigători",
+                "winners": "Câștigători",
+                "noWinners": "Nimeni",
+                "status": "Stare",
+                "cancelled": "Anulat",
+                "participants": "Participanți",
+                "host": "Organizat de",
+                "requirements": "Cerințe",
+                "join": "Participă"
+            },
+            "renderPanel": {
+                "title": "Gestionează giveaway-ul",
+                "goToGiveaway": "Mergi la giveaway",
+                "status": "Stare",
+                "statuses": {
+                    "running": "🎉 În desfășurare",
+                    "ended": "🏁 Încheiat",
+                    "cancelled": "✖️ Anulat"
+                },
+                "participants": "Participanți",
+                "ends": "Se încheie",
+                "endedAt": "S-a încheiat",
+                "winners": "Câștigători",
+                "noWinners": "Încă niciunul",
+                "buttons": {
+                    "end": "Încheie acum",
+                    "cancel": "Anulează",
+                    "reroll": "Extrage din nou pe toți"
+                },
+                "replacePlaceholder": "Înlocuiește un câștigător"
+            },
+            "logEvent": {
+                "titles": {
+                    "started": "Giveaway început: {{prize}}",
+                    "ended": "Giveaway încheiat: {{prize}}",
+                    "rerolled": "Nouă extragere a giveaway-ului: {{prize}}",
+                    "cancelled": "Giveaway anulat: {{prize}}"
+                },
+                "moderator": "De",
+                "automatic": "Automat",
+                "channel": "Canal",
+                "participants": "Participanți",
+                "ends": "Se încheie",
+                "winnersCount": "Câștigători",
+                "winners": "Câștigători",
+                "noWinners": "Nimeni",
+                "warning": "Avertisment"
+            },
+            "finishGiveaway": {
+                "announcement": "🎉 Felicitări {{winners}}! Ați câștigat **{{prize}}**",
+                "rerollAnnouncement": "🎉 Nouă extragere pentru **{{prize}}**: felicitări {{winners}}!",
+                "noParticipants": "Nimeni care să îndeplinească cerințele nu a participat la giveaway-ul pentru **{{prize}}**, așa că nu are câștigători",
+                "dm": {
+                    "title": "Ai câștigat un giveaway!",
+                    "description": "Ai câștigat **{{prize}}** pe **{{guild}}**. Echipa te va contacta pentru a ți-l livra",
+                    "goToGiveaway": "Mergi la giveaway"
+                },
+                "notEnoughParticipants": "Au fost doar {{winners}} câștigători pentru {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele"
+            },
+            "createEvent": {
+                "description": "Giveaway pentru {{prize}}.\n\nPentru a participa, mergi la mesajul giveaway-ului și apasă butonul \"🎉 Participă\": {{url}}"
             }
         }
     },

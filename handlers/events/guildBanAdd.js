@@ -12,6 +12,9 @@ export default async (banData, locale) => {
         // Deletes the suggestions of the banned user and removes its votes (without stopping the rest if it fails)
         await client.functions.suggestions.handleBan(banData.user.id).catch(error => logger.error(error.stack));
 
+        // Removes the banned user from the running giveaways (without stopping the rest if it fails)
+        await client.functions.giveaways.handleBan(banData.user.id).catch(error => logger.error(error.stack));
+
         // Stores the cache of records of the banned user, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[banData.user.id]) ? client.loggingCache[banData.user.id] : null;
 

@@ -286,6 +286,28 @@ const schema = new mongoose.Schema({
             type: String,
             default: ''
         }
+    },
+    giveawayStarted: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
+    },
+    giveawayEnded: {
+        enabled: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        channelId: {
+            type: String,
+            default: ''
+        }
     }
 });
 

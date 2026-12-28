@@ -120,6 +120,22 @@ Deleting the message of a suggestion (by hand or with `/purge`) also deletes the
 
 `/suggestions` is the archive of the suggestions: it lists them with their status, votes and a link to their message (if they still have one), filtered by status or by member, and shows one in full by its ID. Any member can see the suggestions of everybody, except the ones removed as inappropriate and the history of the actions of the staff, which only the ones who can resolve or moderate the suggestions can see.
 
+### 🎉 Giveaways
+The staff creates a giveaway with `/giveaway`, which opens a form with the prize, its description, the number of winners and the duration (written like `1d 12h` or `30m`). Then, a panel that only they see allows choosing the channel and the requirements before publishing it:
+- **Minimums**: days in the server, days of age of the account, messages sent, hours in voice channels and level. The messages, the voice time and the level are the ones counted by the engagement module since the member joined. The minimums of messages and of voice time are shown as "enough activity", without their amounts, so the members do not send messages or stay in voice channels only to reach them.
+- **Roles**: roles of which the members need at least one, and roles that can not take part.
+- **Announcement**: whether the winners are announced replying to the giveaway (mentioning them), or only editing it, for the channels dedicated to the giveaways.
+- **Event**: whether the giveaway is shown as an event in progress of the server while it is running, with how to take part and a link to its message (the event is only a notice: the members take part with the button of the giveaway). The bot needs the **Create Events** and **Manage Events** permissions.
+
+The members take part, or leave, with the button of the giveaway, which tells them privately which requirements they do not meet and how far they are from them. When the giveaway ends, the winners are drawn at random among the participants who still meet the requirements and are still in the server, shown in the giveaway (and announced replying to it, if it is chosen), and notified by private message. If there are fewer participants than winners, all of them win, and it is warned in the record of the giveaway.
+
+The staff manages a giveaway with **Apps > Manage giveaway** (by right-clicking its message), or with `/giveaways` and its ID, to end it now, cancel it, draw all its winners again or replace one of them. `/giveaways` also lists all the giveaways, filtered by status. The banned members are removed from the running giveaways, and deleting the message of a running giveaway cancels it. The giveaways keep running after a restart, and the ones that ended while the bot was offline are drawn when it starts. Their start and their end are recorded in the records channel, if those records are enabled in **General configuration > Records**.
+
+| Option | What it does |
+|---|---|
+| 🛡️ **Who can manage the giveaways** | The members and roles that can create and manage the giveaways, besides the owner of the server and the bot managers. If there are none, the members with the **Manage events** permission can. The commands are only shown by default to the members with that permission, which can be changed in the **Integrations** settings of the server. |
+| 📏 **Default values** | The duration, the number of winners, the minimum requirements, the announcement and the event with which the new giveaways start, which can be changed when creating each one. |
+
 ### Options of the commands
 The owner of the server and the bot managers can always do everything. Most options are lists of the roles and members who can also do something:
 

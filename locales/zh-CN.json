@@ -205,6 +205,31 @@
                     "removed": "建议已删除"
                 },
                 "back": "返回"
+            },
+            "giveaway": {
+                "disabled": "抽奖功能已禁用",
+                "notFound": "该抽奖已不存在",
+                "notRunning": "该抽奖已结束",
+                "left": "你已退出抽奖",
+                "noBots": "机器人不能参与抽奖",
+                "notMet": "你不满足参与条件",
+                "joined": "你已参与抽奖。祝你好运!",
+                "notAuthorized": "你没有管理抽奖的权限",
+                "back": "返回",
+                "outdated": "抽奖已发生变化,无法再执行该操作",
+                "ended": "抽奖已结束,已公布中奖者",
+                "cancelled": "抽奖已取消",
+                "rerolled": "已重新抽取并公布新的中奖者",
+                "replaced": "已抽取并公布另一位中奖者",
+                "noCandidates": "没有其他满足条件的参与者,因此中奖者未改变",
+                "statusTitles": {
+                    "unavailable": "操作不可用",
+                    "failed": "无法完成操作",
+                    "left": "已退出",
+                    "notMet": "不满足条件",
+                    "joined": "已参与",
+                    "done": "完成"
+                }
             }
         },
         "commands": {
@@ -1588,6 +1613,104 @@
                         "failed": "无法显示建议",
                         "empty": "没有建议"
                     }
+                },
+                "giveaway": {
+                    "appData": {
+                        "name": "抽奖",
+                        "description": "创建一个抽奖"
+                    },
+                    "notAuthorized": "你没有管理抽奖的权限",
+                    "modal": {
+                        "title": "创建抽奖",
+                        "prize": "奖品",
+                        "prizePlaceholder": "抽什么奖?",
+                        "description": "描述(可选)",
+                        "descriptionPlaceholder": "奖品详情、发放方式等",
+                        "winners": "中奖人数",
+                        "duration": "时长",
+                        "durationPlaceholder": "例如 1d 12h 或 30m"
+                    },
+                    "invalidWinners": "中奖人数必须在 1 到 {{maximum}} 之间",
+                    "invalidDuration": "时长必须在 1 分钟到 {{maximum}} 之间,格式如 1d 12h 或 30m",
+                    "setup": {
+                        "title": "准备抽奖",
+                        "description": "选择频道和参与条件,准备好后发布",
+                        "winners": "中奖人数",
+                        "duration": "时长",
+                        "channel": "频道",
+                        "requirements": "参与条件",
+                        "announcement": "中奖公布方式",
+                        "event": "服务器活动",
+                        "channelPlaceholder": "发布抽奖的频道",
+                        "requiredRolesPlaceholder": "需要的角色,有其中一个即可(可选)",
+                        "excludedRolesPlaceholder": "不能参与的角色(可选)",
+                        "minimums": "最低要求",
+                        "changeAnnouncement": "公布方式",
+                        "announceModes": {
+                            "reply": "回复抽奖消息",
+                            "edit": "仅编辑抽奖消息"
+                        },
+                        "changeEvent": "活动",
+                        "eventStates": {
+                            "enabled": "进行中时显示",
+                            "disabled": "不显示"
+                        },
+                        "publish": "发布",
+                        "cancel": "放弃",
+                        "minimumsModal": {
+                            "title": "最低要求",
+                            "hint": "0 为不要求",
+                            "memberAge": "在服务器中的天数",
+                            "accountAge": "账号注册天数",
+                            "messages": "发送的消息数",
+                            "voiceTime": "在语音频道中的小时数",
+                            "level": "等级"
+                        },
+                        "invalidNumber": "请输入大于或等于 0 的整数",
+                        "cancelled": "已放弃该抽奖",
+                        "channelPermissions": "机器人无法在该频道发送消息",
+                        "published": "抽奖已发布。[前往抽奖]({{url}})",
+                        "eventFailed": "无法创建服务器活动。请检查机器人是否可以创建和管理活动",
+                        "expired": "抽奖的准备已过期"
+                    },
+                    "statusTitles": {
+                        "failed": "无法创建抽奖",
+                        "cancelled": "已放弃抽奖",
+                        "published": "抽奖已发布",
+                        "unavailable": "准备已过期"
+                    }
+                },
+                "giveaways": {
+                    "appData": {
+                        "name": "抽奖列表",
+                        "description": "列出抽奖,或通过 ID 管理某个抽奖",
+                        "options": {
+                            "status": {
+                                "name": "状态",
+                                "description": "要显示的抽奖的状态",
+                                "choices": {
+                                    "running": "进行中",
+                                    "ended": "已结束",
+                                    "cancelled": "已取消"
+                                }
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "抽奖的 ID,用于管理"
+                            }
+                        }
+                    },
+                    "notAuthorized": "你没有管理抽奖的权限",
+                    "notFound": "未找到该 ID 的抽奖",
+                    "noGiveaways": "没有可显示的抽奖",
+                    "embed": {
+                        "title": "抽奖",
+                        "page": "第 {{actualPage}} 页,共 {{totalPages}} 页 • {{total}} 个抽奖"
+                    },
+                    "statusTitles": {
+                        "failed": "无法显示抽奖",
+                        "empty": "没有抽奖"
+                    }
                 }
             },
             "messageCommands": {
@@ -1636,6 +1759,17 @@
                     "statusTitles": {
                         "failed": "无法管理该建议",
                         "unavailable": "未找到建议"
+                    }
+                },
+                "manageGiveaway": {
+                    "appData": {
+                        "name": "管理抽奖"
+                    },
+                    "notAuthorized": "你没有管理抽奖的权限",
+                    "notGiveaway": "这条消息不是抽奖",
+                    "statusTitles": {
+                        "failed": "无法管理该抽奖",
+                        "unavailable": "未找到抽奖"
                     }
                 }
             },
@@ -1960,6 +2094,7 @@
                     "utilities": "实用工具",
                     "scheduledMessages": "定时消息",
                     "suggestions": "建议",
+                    "giveaways": "抽奖",
                     "return": "返回"
                 },
                 "submenus": {
@@ -2122,7 +2257,9 @@
                             "raidDetected": "检测到账号潮",
                             "raidEnded": "账号潮已结束",
                             "lockdownChanged": "服务器锁定",
-                            "imageChanged": "服务器和机器人的图片"
+                            "imageChanged": "服务器和机器人的图片",
+                            "giveawayStarted": "抽奖开始",
+                            "giveawayEnded": "抽奖结束或取消"
                         },
                         "errorMessage": "发生意外错误。请查看日志了解详情"
                     },
@@ -2948,6 +3085,52 @@
                             "commandsHeader": "启用或禁用模块的命令",
                             "selectResolvedAction": "选择建议处理后其消息如何处理"
                         }
+                    },
+                    "giveaways": {
+                        "headerMessage": "此模块允许管理团队在参与并满足条件的成员中抽取奖品",
+                        "choices": {
+                            "enable": "启用模块",
+                            "disable": "禁用模块",
+                            "managers": "谁可以管理抽奖",
+                            "defaults": "默认值",
+                            "setCommands": "设置命令"
+                        },
+                        "defaults": {
+                            "duration": "时长(小时)",
+                            "winnersCount": "中奖人数",
+                            "memberAge": "在服务器中的天数",
+                            "accountAge": "账号注册天数",
+                            "messages": "发送的消息数",
+                            "voiceTime": "在语音频道中的小时数",
+                            "level": "等级",
+                            "announceMode": "中奖公布方式",
+                            "createEvent": "进行中时显示服务器活动"
+                        },
+                        "announceModeOptions": {
+                            "reply": "回复抽奖消息",
+                            "edit": "仅编辑抽奖消息(适用于抽奖专用频道)"
+                        },
+                        "prompts": {
+                            "managersByPermission": "管理活动权限",
+                            "managersHeader": "除服务器所有者和机器人管理员外,可以创建和管理抽奖的成员和角色",
+                            "managersEmpty": "(无,因此拥有管理活动权限的成员可以管理)",
+                            "addMember": "添加成员",
+                            "addRole": "添加角色",
+                            "removeManager": "移除成员或角色",
+                            "selectManagerToRemove": "选择要移除的成员或角色",
+                            "defaultsHeader": "新抽奖开始时的默认值,创建时可以修改(为 0 的条件不作要求)",
+                            "enterDefaults": {
+                                "duration": "输入时长(小时)",
+                                "winnersCount": "输入中奖人数(1-20)",
+                                "memberAge": "输入在服务器中的最少天数(0 为不要求)",
+                                "accountAge": "输入账号的最少注册天数(0 为不要求)",
+                                "messages": "输入最少发送消息数(0 为不要求)",
+                                "voiceTime": "输入在语音频道中的最少小时数(0 为不要求)",
+                                "level": "输入最低等级(0 为不要求)"
+                            },
+                            "commandsHeader": "启用或禁用模块的命令",
+                            "selectAnnounceMode": "选择公布中奖者的方式"
+                        }
                     }
                 },
                 "errorMessage": "发生意外错误。请查看日志了解详情"
@@ -3550,6 +3733,89 @@
                 "sanction": "处罚",
                 "moderator": "管理员",
                 "goToSuggestion": "前往建议"
+            }
+        },
+        "giveaways": {
+            "requirements": {
+                "memberAge": "在服务器中至少 {{time}}",
+                "accountAge": "账号至少注册 {{time}}",
+                "activity": "在服务器中有足够的活跃度",
+                "level": "至少 {{level}} 级",
+                "requiredRoles": "拥有以下角色之一: {{roles}}",
+                "excludedRoles": "没有以下角色: {{roles}}",
+                "none": "自由参与"
+            },
+            "checkRequirements": {
+                "memberAge": "你还需要在服务器中再待 {{time}}",
+                "accountAge": "你的账号还需要注册 {{time}}",
+                "activity": "你在服务器中的活跃度还不够",
+                "level": "你还需要升 {{count}} 级",
+                "requiredRoles": "你需要以下角色之一: {{roles}}",
+                "excludedRoles": "拥有 {{role}} 角色的成员不能参与"
+            },
+            "renderGiveaway": {
+                "ends": "结束",
+                "winnersCount": "中奖人数",
+                "winners": "中奖者",
+                "noWinners": "无人",
+                "status": "状态",
+                "cancelled": "已取消",
+                "participants": "参与者",
+                "host": "主办者",
+                "requirements": "参与条件",
+                "join": "参与"
+            },
+            "renderPanel": {
+                "title": "管理抽奖",
+                "goToGiveaway": "前往抽奖",
+                "status": "状态",
+                "statuses": {
+                    "running": "🎉 进行中",
+                    "ended": "🏁 已结束",
+                    "cancelled": "✖️ 已取消"
+                },
+                "participants": "参与者",
+                "ends": "结束",
+                "endedAt": "已结束",
+                "winners": "中奖者",
+                "noWinners": "暂无",
+                "buttons": {
+                    "end": "立即结束",
+                    "cancel": "取消",
+                    "reroll": "全部重新抽取"
+                },
+                "replacePlaceholder": "替换一位中奖者"
+            },
+            "logEvent": {
+                "titles": {
+                    "started": "抽奖开始: {{prize}}",
+                    "ended": "抽奖结束: {{prize}}",
+                    "rerolled": "抽奖重新抽取: {{prize}}",
+                    "cancelled": "抽奖取消: {{prize}}"
+                },
+                "moderator": "操作者",
+                "automatic": "自动",
+                "channel": "频道",
+                "participants": "参与者",
+                "ends": "结束",
+                "winnersCount": "中奖人数",
+                "winners": "中奖者",
+                "noWinners": "无人",
+                "warning": "警告"
+            },
+            "finishGiveaway": {
+                "announcement": "🎉 恭喜 {{winners}}!你们赢得了 **{{prize}}**",
+                "rerollAnnouncement": "🎉 **{{prize}}** 重新抽取:恭喜 {{winners}}!",
+                "noParticipants": "没有满足条件的成员参与 **{{prize}}** 的抽奖,因此没有中奖者",
+                "dm": {
+                    "title": "你赢得了一个抽奖!",
+                    "description": "你在 **{{guild}}** 赢得了 **{{prize}}**。管理团队会联系你发放奖品",
+                    "goToGiveaway": "前往抽奖"
+                },
+                "notEnoughParticipants": "由于满足条件的参与者不足,{{expected}} 个奖品只有 {{winners}} 位中奖者"
+            },
+            "createEvent": {
+                "description": "{{prize}} 抽奖。\n\n要参与,请前往抽奖消息并点击\"🎉 参与\"按钮:{{url}}"
             }
         }
     },

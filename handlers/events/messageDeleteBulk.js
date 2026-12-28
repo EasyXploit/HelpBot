@@ -15,6 +15,9 @@ export default async (messages, channel) => {
         // Deletes their suggestions, if they were messages of suggestions
         await client.functions.suggestions.handleDeletedMessages(Array.from(messages.keys()));
 
+        // Cancels their giveaways, if they were messages of running giveaways
+        await client.functions.giveaways.handleDeletedMessages(Array.from(messages.keys()));
+
     } catch (error) {
 
         // Invokes the error handler

@@ -15,6 +15,9 @@ export default async (message) => {
         // Deletes its suggestion, if it was the message of a suggestion
         await client.functions.suggestions.handleDeletedMessages([message.id]);
 
+        // Cancels its giveaway, if it was the message of a running giveaway
+        await client.functions.giveaways.handleDeletedMessages([message.id]);
+
     } catch (error) {
 
         // Invokes the error handler

@@ -1,0 +1,82 @@
+// Library to interact with the database
+const mongoose = require('mongoose');
+
+// Creates a new scheme for the giveaways
+const schema = new mongoose.Schema({
+    docType: {
+        type: String,
+        default: 'giveaways',
+        immutable: true
+    },
+    // Members and roles that can create and manage the giveaways (if empty, the ones with the permission to manage events)
+    managers: [String],
+    // Values used by default when creating a giveaway
+    defaults: {
+        // Whether a scheduled event of the server is shown while the giveaway is running
+        createEvent: {
+            type: Boolean,
+            default: false,
+            required: true
+        },
+        // How the winners are announced (replying to the message of the giveaway, or only editing it, for the channels dedicated to the giveaways)
+        announceMode: {
+            type: String,
+            enum: ['reply', 'edit'],
+            default: 'reply',
+            required: true
+        },
+        // Duration, in milliseconds
+        duration: {
+            type: Number,
+            default: 86400000,
+            min: 60000,
+            required: true
+        },
+        // Amount of winners
+        winnersCount: {
+            type: Number,
+            default: 1,
+            min: 1,
+            max: 20,
+            required: true
+        },
+        // Minimum time in the server, in milliseconds
+        memberAge: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        },
+        // Minimum age of the account, in milliseconds
+        accountAge: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        },
+        // Minimum amount of messages sent
+        messages: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        },
+        // Minimum time in voice channels, in milliseconds
+        voiceTime: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        },
+        // Minimum level
+        level: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        }
+    }
+});
+
+// Generates a model from the scheme and exports it as a module
+export default mongoose.model('giveaways', schema, 'configs');

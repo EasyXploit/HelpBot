@@ -52,6 +52,11 @@ const schema = new mongoose.Schema({
             type: Boolean,
             default: false,
             required: true
+        },
+        giveaways: {
+            type: Boolean,
+            default: false,
+            required: true
         }
     }
 });

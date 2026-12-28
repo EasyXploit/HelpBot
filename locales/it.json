@@ -205,6 +205,31 @@
                     "removed": "Suggerimento eliminato"
                 },
                 "back": "Indietro"
+            },
+            "giveaway": {
+                "disabled": "I giveaway sono disattivati",
+                "notFound": "Questo giveaway non esiste più",
+                "notRunning": "Questo giveaway è già terminato",
+                "left": "Sei uscito dal giveaway",
+                "noBots": "I bot non possono partecipare ai giveaway",
+                "notMet": "Non soddisfi i requisiti per partecipare",
+                "joined": "Stai partecipando al giveaway. Buona fortuna!",
+                "notAuthorized": "Non hai il permesso di gestire i giveaway",
+                "back": "Indietro",
+                "outdated": "Il giveaway è cambiato, quindi l'azione non si può più eseguire",
+                "ended": "Il giveaway è terminato e i vincitori sono stati annunciati",
+                "cancelled": "Il giveaway è stato annullato",
+                "rerolled": "Sono stati estratti e annunciati nuovi vincitori",
+                "replaced": "È stato estratto e annunciato un altro vincitore",
+                "noCandidates": "Non ci sono altri partecipanti che soddisfano i requisiti, quindi i vincitori non sono cambiati",
+                "statusTitles": {
+                    "unavailable": "Azione non disponibile",
+                    "failed": "Impossibile completare l'azione",
+                    "left": "Sei uscito",
+                    "notMet": "Requisiti non soddisfatti",
+                    "joined": "Sei dentro",
+                    "done": "Fatto"
+                }
             }
         },
         "commands": {
@@ -1588,6 +1613,104 @@
                         "failed": "Impossibile mostrare i suggerimenti",
                         "empty": "Nessun suggerimento"
                     }
+                },
+                "giveaway": {
+                    "appData": {
+                        "name": "giveaway",
+                        "description": "Crea un giveaway"
+                    },
+                    "notAuthorized": "Non hai il permesso di gestire i giveaway",
+                    "modal": {
+                        "title": "Crea un giveaway",
+                        "prize": "Premio",
+                        "prizePlaceholder": "Cosa si mette in palio?",
+                        "description": "Descrizione (facoltativa)",
+                        "descriptionPlaceholder": "Dettagli del premio, come viene consegnato, ecc.",
+                        "winners": "Numero di vincitori",
+                        "duration": "Durata",
+                        "durationPlaceholder": "Per esempio, 1d 12h o 30m"
+                    },
+                    "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
+                    "invalidDuration": "La durata deve essere tra 1 minuto e {{maximum}}, scritta come 1d 12h o 30m",
+                    "setup": {
+                        "title": "Prepara il giveaway",
+                        "description": "Scegli il canale e i requisiti, e pubblicalo quando è pronto",
+                        "winners": "Vincitori",
+                        "duration": "Durata",
+                        "channel": "Canale",
+                        "requirements": "Requisiti",
+                        "announcement": "Annuncio dei vincitori",
+                        "event": "Evento del server",
+                        "channelPlaceholder": "Canale dove viene pubblicato",
+                        "requiredRolesPlaceholder": "Ruoli richiesti, ne basta uno (facoltativo)",
+                        "excludedRolesPlaceholder": "Ruoli che non possono partecipare (facoltativo)",
+                        "minimums": "Minimi",
+                        "changeAnnouncement": "Annuncio",
+                        "announceModes": {
+                            "reply": "Rispondendo al giveaway",
+                            "edit": "Solo modificando il giveaway"
+                        },
+                        "changeEvent": "Evento",
+                        "eventStates": {
+                            "enabled": "Viene mostrato mentre è in corso",
+                            "disabled": "Non viene mostrato"
+                        },
+                        "publish": "Pubblica",
+                        "cancel": "Scarta",
+                        "minimumsModal": {
+                            "title": "Requisiti minimi",
+                            "hint": "0 per non richiederlo",
+                            "memberAge": "Giorni nel server",
+                            "accountAge": "Giorni di età dell'account",
+                            "messages": "Messaggi inviati",
+                            "voiceTime": "Ore nei canali vocali",
+                            "level": "Livello"
+                        },
+                        "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0",
+                        "cancelled": "Il giveaway è stato scartato",
+                        "channelPermissions": "Il bot non può inviare messaggi in quel canale",
+                        "published": "Il giveaway è stato pubblicato. [Vai al giveaway]({{url}})",
+                        "eventFailed": "Non è stato possibile creare l'evento del server. Controlla che il bot possa creare e gestire gli eventi",
+                        "expired": "La preparazione del giveaway è scaduta"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile creare il giveaway",
+                        "cancelled": "Giveaway scartato",
+                        "published": "Giveaway pubblicato",
+                        "unavailable": "Preparazione scaduta"
+                    }
+                },
+                "giveaways": {
+                    "appData": {
+                        "name": "giveaways",
+                        "description": "Elenca i giveaway, o ne gestisce uno tramite il suo ID",
+                        "options": {
+                            "status": {
+                                "name": "stato",
+                                "description": "Stato dei giveaway da mostrare",
+                                "choices": {
+                                    "running": "In corso",
+                                    "ended": "Terminati",
+                                    "cancelled": "Annullati"
+                                }
+                            },
+                            "id": {
+                                "name": "id",
+                                "description": "ID di un giveaway, per gestirlo"
+                            }
+                        }
+                    },
+                    "notAuthorized": "Non hai il permesso di gestire i giveaway",
+                    "notFound": "Non è stato trovato nessun giveaway con quell'ID",
+                    "noGiveaways": "Non ci sono giveaway da mostrare",
+                    "embed": {
+                        "title": "Giveaway",
+                        "page": "Pagina {{actualPage}} di {{totalPages}} • {{total}} giveaway"
+                    },
+                    "statusTitles": {
+                        "failed": "Impossibile mostrare i giveaway",
+                        "empty": "Nessun giveaway"
+                    }
                 }
             },
             "messageCommands": {
@@ -1636,6 +1759,17 @@
                     "statusTitles": {
                         "failed": "Impossibile gestire il suggerimento",
                         "unavailable": "Suggerimento non trovato"
+                    }
+                },
+                "manageGiveaway": {
+                    "appData": {
+                        "name": "Gestisci giveaway"
+                    },
+                    "notAuthorized": "Non hai il permesso di gestire i giveaway",
+                    "notGiveaway": "Questo messaggio non è un giveaway",
+                    "statusTitles": {
+                        "failed": "Impossibile gestire il giveaway",
+                        "unavailable": "Giveaway non trovato"
                     }
                 }
             },
@@ -1960,6 +2094,7 @@
                     "utilities": "Utilità",
                     "scheduledMessages": "Messaggi programmati",
                     "suggestions": "Suggerimenti",
+                    "giveaways": "Giveaway",
                     "return": "Indietro"
                 },
                 "submenus": {
@@ -2122,7 +2257,9 @@
                             "raidDetected": "Ondata di account rilevata",
                             "raidEnded": "Ondata di account terminata",
                             "lockdownChanged": "Blocco del server",
-                            "imageChanged": "Immagini del server e del bot"
+                            "imageChanged": "Immagini del server e del bot",
+                            "giveawayStarted": "Giveaway iniziato",
+                            "giveawayEnded": "Giveaway terminato o annullato"
                         },
                         "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
                     },
@@ -2948,6 +3085,52 @@
                             "commandsHeader": "Attiva o disattiva i comandi del modulo",
                             "selectResolvedAction": "Seleziona cosa succede al messaggio di un suggerimento quando viene risolto"
                         }
+                    },
+                    "giveaways": {
+                        "headerMessage": "Questo modulo permette allo staff di mettere in palio premi tra i membri che partecipano e soddisfano i requisiti",
+                        "choices": {
+                            "enable": "Attiva modulo",
+                            "disable": "Disattiva modulo",
+                            "managers": "Chi può gestire i giveaway",
+                            "defaults": "Valori predefiniti",
+                            "setCommands": "Configura comandi"
+                        },
+                        "defaults": {
+                            "duration": "Durata (ore)",
+                            "winnersCount": "Vincitori",
+                            "memberAge": "Giorni nel server",
+                            "accountAge": "Giorni di età dell'account",
+                            "messages": "Messaggi inviati",
+                            "voiceTime": "Ore nei canali vocali",
+                            "level": "Livello",
+                            "announceMode": "Annuncio dei vincitori",
+                            "createEvent": "Evento del server mentre è in corso"
+                        },
+                        "announceModeOptions": {
+                            "reply": "Rispondi al giveaway",
+                            "edit": "Modifica solo il giveaway (per i canali dedicati ai giveaway)"
+                        },
+                        "prompts": {
+                            "managersByPermission": "permesso di gestire gli eventi",
+                            "managersHeader": "Membri e ruoli che possono creare e gestire i giveaway, oltre al proprietario del server e agli amministratori del bot",
+                            "managersEmpty": "(nessuno, quindi possono farlo i membri con il permesso di gestire gli eventi)",
+                            "addMember": "Aggiungi un membro",
+                            "addRole": "Aggiungi un ruolo",
+                            "removeManager": "Rimuovi un membro o un ruolo",
+                            "selectManagerToRemove": "Seleziona il membro o il ruolo da rimuovere",
+                            "defaultsHeader": "Valori con cui iniziano i nuovi giveaway, che si possono cambiare creando ognuno (i requisiti a 0 non sono richiesti)",
+                            "enterDefaults": {
+                                "duration": "Inserisci la durata, in ore",
+                                "winnersCount": "Inserisci il numero di vincitori (1-20)",
+                                "memberAge": "Inserisci i giorni minimi nel server (0 per non richiederlo)",
+                                "accountAge": "Inserisci i giorni minimi di età dell'account (0 per non richiederlo)",
+                                "messages": "Inserisci il minimo di messaggi inviati (0 per non richiederlo)",
+                                "voiceTime": "Inserisci le ore minime nei canali vocali (0 per non richiederlo)",
+                                "level": "Inserisci il livello minimo (0 per non richiederlo)"
+                            },
+                            "commandsHeader": "Attiva o disattiva i comandi del modulo",
+                            "selectAnnounceMode": "Seleziona come vengono annunciati i vincitori"
+                        }
                     }
                 },
                 "errorMessage": "Si è verificato un errore imprevisto. Controlla i log per maggiori dettagli"
@@ -3550,6 +3733,89 @@
                 "sanction": "Sanzione",
                 "moderator": "Moderatore",
                 "goToSuggestion": "Vai al suggerimento"
+            }
+        },
+        "giveaways": {
+            "requirements": {
+                "memberAge": "Almeno {{time}} nel server",
+                "accountAge": "Un account di almeno {{time}}",
+                "activity": "Attività sufficiente nel server",
+                "level": "Almeno il livello {{level}}",
+                "requiredRoles": "Avere uno di questi ruoli: {{roles}}",
+                "excludedRoles": "Non avere questi ruoli: {{roles}}",
+                "none": "Partecipazione libera"
+            },
+            "checkRequirements": {
+                "memberAge": "Devi essere nel server ancora per {{time}}",
+                "accountAge": "Il tuo account deve avere ancora {{time}} di età",
+                "activity": "Non hai ancora abbastanza attività nel server",
+                "level": "Ti mancano {{count}} livelli",
+                "requiredRoles": "Ti serve uno di questi ruoli: {{roles}}",
+                "excludedRoles": "I membri con il ruolo {{role}} non possono partecipare"
+            },
+            "renderGiveaway": {
+                "ends": "Termina",
+                "winnersCount": "Vincitori",
+                "winners": "Vincitori",
+                "noWinners": "Nessuno",
+                "status": "Stato",
+                "cancelled": "Annullato",
+                "participants": "Partecipanti",
+                "host": "Organizzato da",
+                "requirements": "Requisiti",
+                "join": "Partecipa"
+            },
+            "renderPanel": {
+                "title": "Gestisci il giveaway",
+                "goToGiveaway": "Vai al giveaway",
+                "status": "Stato",
+                "statuses": {
+                    "running": "🎉 In corso",
+                    "ended": "🏁 Terminato",
+                    "cancelled": "✖️ Annullato"
+                },
+                "participants": "Partecipanti",
+                "ends": "Termina",
+                "endedAt": "Terminato",
+                "winners": "Vincitori",
+                "noWinners": "Ancora nessuno",
+                "buttons": {
+                    "end": "Termina ora",
+                    "cancel": "Annulla",
+                    "reroll": "Estrai di nuovo tutti"
+                },
+                "replacePlaceholder": "Sostituisci un vincitore"
+            },
+            "logEvent": {
+                "titles": {
+                    "started": "Giveaway iniziato: {{prize}}",
+                    "ended": "Giveaway terminato: {{prize}}",
+                    "rerolled": "Nuova estrazione del giveaway: {{prize}}",
+                    "cancelled": "Giveaway annullato: {{prize}}"
+                },
+                "moderator": "Da",
+                "automatic": "Automaticamente",
+                "channel": "Canale",
+                "participants": "Partecipanti",
+                "ends": "Termina",
+                "winnersCount": "Vincitori",
+                "winners": "Vincitori",
+                "noWinners": "Nessuno",
+                "warning": "Avviso"
+            },
+            "finishGiveaway": {
+                "announcement": "🎉 Congratulazioni {{winners}}! Avete vinto **{{prize}}**",
+                "rerollAnnouncement": "🎉 Nuova estrazione di **{{prize}}**: congratulazioni {{winners}}!",
+                "noParticipants": "Nessuno che soddisfi i requisiti ha partecipato al giveaway di **{{prize}}**, quindi non ha vincitori",
+                "dm": {
+                    "title": "Hai vinto un giveaway!",
+                    "description": "Hai vinto **{{prize}}** in **{{guild}}**. Lo staff ti contatterà per consegnartelo",
+                    "goToGiveaway": "Vai al giveaway"
+                },
+                "notEnoughParticipants": "Ci sono stati solo {{winners}} vincitori per {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti"
+            },
+            "createEvent": {
+                "description": "Giveaway di {{prize}}.\n\nPer partecipare, vai al messaggio del giveaway e premi il pulsante \"🎉 Partecipa\": {{url}}"
             }
         }
     },

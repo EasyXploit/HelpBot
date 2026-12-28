@@ -40,8 +40,14 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the translations of the recurring giveaways
         const recurringLocale = client.locale.lib.giveaways.renderRecurringPanel;
 
-        // Looks for the giveaways (or the recurring giveaways, if they were chosen), from the newest
-        const giveaways = (await client.functions.db.getData(status === 'recurring' ? 'recurringGiveaway' : 'giveaway', null, status && status !== 'recurring' ? { status: status } : {}) || []).sort((first, second) => second.createdTimestamp - first.createdTimestamp);
+        // Looks for the giveaways with the chosen status (none, if only the recurring giveaways were chosen)
+        const singleGiveaways = status === 'recurring' ? [] : await client.functions.db.getData('giveaway', null, status ? { status: status } : {}) || [];
+
+        // Looks for the recurring giveaways to show (all of them without a status or with the recurring one, and the active ones with the scheduled status, as their next repetition is scheduled)
+        const recurringGiveaways = !status || status === 'recurring' ? await client.functions.db.getData('recurringGiveaway', null, {}) || [] : status === 'scheduled' ? await client.functions.db.getData('recurringGiveaway', null, { status: 'active' }) || [] : [];
+
+        // Joins them, from the newest
+        const giveaways = [...singleGiveaways, ...recurringGiveaways].sort((first, second) => second.createdTimestamp - first.createdTimestamp);
 
         // If there are none, warns about it
         if (giveaways.length === 0) return interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('information', `${locale.noGiveaways}.`, locale.statusTitles.empty) ], flags: discord.MessageFlags.Ephemeral });
@@ -61,8 +67,8 @@ export async function run(interaction, commandConfig, locale) {
             // For each giveaway of the page
             for (const giveaway of giveaways.slice((actualPage - 1) * PAGE_SIZE, actualPage * PAGE_SIZE)) {
 
-                // If it is a recurring giveaway
-                if (status === 'recurring') {
+                // If it is a recurring giveaway (the only ones with settings for their repetitions)
+                if (giveaway.template) {
 
                     // Stores how often it is repeated
                     const frequency = await client.functions.utils.parseLocale(recurringLocale.frequencies[giveaway.frequency.unit][giveaway.frequency.every === 1 ? 'one' : 'other'], { count: giveaway.frequency.every });

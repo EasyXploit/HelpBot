@@ -272,7 +272,8 @@
                 "edited": "Se han guardado los cambios del sorteo",
                 "eventEnabled": "El sorteo se mostrará como evento del servidor mientras esté en curso",
                 "eventDisabled": "El sorteo ya no se muestra como evento del servidor",
-                "editedRemoved": "Se han guardado los cambios del sorteo, y se han quitado {{count}} participantes que ya no cumplen los requisitos"
+                "editedRemoved": "Se han guardado los cambios del sorteo, y se han quitado {{count}} participantes que ya no cumplen los requisitos",
+                "claimLost": "Ya no puedes reclamar este premio, porque no lo reclamaste a tiempo o saliste del servidor, así que se ha sorteado de nuevo"
             },
             "giveawayRecurring": {
                 "disabled": "Los sorteos están desactivados",

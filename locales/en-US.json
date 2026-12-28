@@ -272,7 +272,8 @@
                 "edited": "The changes of the giveaway have been saved",
                 "eventEnabled": "The giveaway will be shown as a server event while it is running",
                 "eventDisabled": "The giveaway is no longer shown as a server event",
-                "editedRemoved": "The changes of the giveaway have been saved, and {{count}} participants who no longer meet the requirements have been removed"
+                "editedRemoved": "The changes of the giveaway have been saved, and {{count}} participants who no longer meet the requirements have been removed",
+                "claimLost": "You can no longer claim this prize, as you did not claim it in time or you left the server, so it has been drawn again"
             },
             "giveawayRecurring": {
                 "disabled": "The giveaways are disabled",

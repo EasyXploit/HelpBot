@@ -272,7 +272,8 @@
                 "edited": "Modificările giveaway-ului au fost salvate",
                 "eventEnabled": "Giveaway-ul va fi afișat ca eveniment al serverului cât timp este în desfășurare",
                 "eventDisabled": "Giveaway-ul nu mai este afișat ca eveniment al serverului",
-                "editedRemoved": "Modificările giveaway-ului au fost salvate, iar {{count}} participanți care nu mai îndeplinesc cerințele au fost eliminați"
+                "editedRemoved": "Modificările giveaway-ului au fost salvate, iar {{count}} participanți care nu mai îndeplinesc cerințele au fost eliminați",
+                "claimLost": "Nu mai poți revendica acest premiu, deoarece nu l-ai revendicat la timp sau ai părăsit serverul, așa că a fost tras la sorți din nou"
             },
             "giveawayRecurring": {
                 "disabled": "Giveaway-urile sunt dezactivate",

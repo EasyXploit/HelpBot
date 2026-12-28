@@ -78,8 +78,8 @@ export default async (interaction) => {
             // Stores the claim of the member
             const claim = giveaway.claims.find(entry => entry.userId === interaction.user.id);
 
-            // If the member is not a winner, warns about it (or that it did not claim the prize in time)
-            if (!claim) return await interaction.reply(await generateMessage('information', giveaway.forfeited.includes(interaction.user.id) ? locale.claimExpired : locale.notWinner, locale.statusTitles.unavailable));
+            // If the member is not a winner, warns about it (or that it lost the prize, by not claiming it in time or by leaving the server)
+            if (!claim) return await interaction.reply(await generateMessage('information', giveaway.forfeited.includes(interaction.user.id) ? locale.claimLost : locale.notWinner, locale.statusTitles.unavailable));
 
             // If it has already claimed the prize, warns about it
             if (claim.claimedTimestamp) return await interaction.reply(await generateMessage('information', locale.alreadyClaimed, locale.statusTitles.unavailable));

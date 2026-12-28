@@ -272,7 +272,8 @@
                 "edited": "抽奖的更改已保存",
                 "eventEnabled": "抽奖进行期间将显示为服务器活动",
                 "eventDisabled": "抽奖不再显示为服务器活动",
-                "editedRemoved": "抽奖的更改已保存，并已移除 {{count}} 名不再满足条件的参与者"
+                "editedRemoved": "抽奖的更改已保存，并已移除 {{count}} 名不再满足条件的参与者",
+                "claimLost": "你已无法领取此奖品，因为你没有按时领取或离开了服务器，奖品已重新抽取"
             },
             "giveawayRecurring": {
                 "disabled": "抽奖已停用",

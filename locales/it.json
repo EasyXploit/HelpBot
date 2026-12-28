@@ -3056,10 +3056,9 @@
                         "prompts": {
                             "noChannelError": "Configura il canale dei suggerimenti prima di attivare il modulo",
                             "channelSuccess": "Canale salvato",
-                            "managersByPermission": "permesso di gestire i messaggi",
                             "managersHeader": "Membri e ruoli che possono approvare, rifiutare, segnare come realizzati e riaprire i suggerimenti, oltre al proprietario del server e agli amministratori del bot",
                             "moderatorsHeader": "Membri e ruoli che possono eliminare i suggerimenti come inappropriati, oltre al proprietario del server e agli amministratori del bot",
-                            "managersEmpty": "(nessuno, quindi possono farlo i membri con il permesso di gestire i messaggi)",
+                            "managersEmpty": "(nessuno, quindi possono farlo solo il proprietario del server e gli amministratori del bot)",
                             "addMember": "Aggiungi un membro",
                             "addRole": "Aggiungi un ruolo",
                             "removeManager": "Rimuovi un membro o un ruolo",
@@ -3111,9 +3110,8 @@
                             "edit": "Modifica solo il giveaway (per i canali dedicati ai giveaway)"
                         },
                         "prompts": {
-                            "managersByPermission": "permesso di gestire gli eventi",
                             "managersHeader": "Membri e ruoli che possono creare e gestire i giveaway, oltre al proprietario del server e agli amministratori del bot",
-                            "managersEmpty": "(nessuno, quindi possono farlo i membri con il permesso di gestire gli eventi)",
+                            "managersEmpty": "(nessuno, quindi possono farlo solo il proprietario del server e gli amministratori del bot)",
                             "addMember": "Aggiungi un membro",
                             "addRole": "Aggiungi un ruolo",
                             "removeManager": "Rimuovi un membro o un ruolo",

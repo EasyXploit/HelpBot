@@ -34,9 +34,9 @@ const schema = new mongoose.Schema({
         default: false,
         required: true
     },
-    // Members and roles that can resolve the suggestions, approving, rejecting, marking as implemented and reopening them (if empty, the ones with the permission to manage messages)
+    // Members and roles that can resolve the suggestions, approving, rejecting, marking as implemented and reopening them, besides the owner of the guild and the bot managers
     managers: [String],
-    // Members and roles that can moderate the suggestions, removing them as inappropriate (if empty, the ones with the permission to manage messages)
+    // Members and roles that can moderate the suggestions, removing them as inappropriate, besides the owner of the guild and the bot managers
     moderators: [String],
     // Limits to create suggestions
     limits: {

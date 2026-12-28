@@ -8,7 +8,7 @@ const schema = new mongoose.Schema({
         default: 'giveaways',
         immutable: true
     },
-    // Members and roles that can create and manage the giveaways (if empty, the ones with the permission to manage events)
+    // Members and roles that can create and manage the giveaways, besides the owner of the guild and the bot managers
     managers: [String],
     // Values used by default when creating a giveaway
     defaults: {

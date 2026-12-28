@@ -3056,10 +3056,9 @@
                         "prompts": {
                             "noChannelError": "Configure the suggestions channel before enabling the module",
                             "channelSuccess": "Channel saved",
-                            "managersByPermission": "permission to manage messages",
                             "managersHeader": "Members and roles that can approve, reject, mark as implemented and reopen the suggestions, besides the owner of the server and the bot managers",
                             "moderatorsHeader": "Members and roles that can remove the suggestions as inappropriate, besides the owner of the server and the bot managers",
-                            "managersEmpty": "(none, so the members with the permission to manage messages can)",
+                            "managersEmpty": "(none, so only the owner of the server and the bot managers can)",
                             "addMember": "Add a member",
                             "addRole": "Add a role",
                             "removeManager": "Remove a member or a role",
@@ -3111,9 +3110,8 @@
                             "edit": "Only edit the giveaway (for channels dedicated to the giveaways)"
                         },
                         "prompts": {
-                            "managersByPermission": "permission to manage events",
                             "managersHeader": "Members and roles that can create and manage the giveaways, besides the owner of the server and the bot managers",
-                            "managersEmpty": "(none, so the members with the permission to manage events can)",
+                            "managersEmpty": "(none, so only the owner of the server and the bot managers can)",
                             "addMember": "Add a member",
                             "addRole": "Add a role",
                             "removeManager": "Remove a member or a role",

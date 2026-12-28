@@ -3056,10 +3056,9 @@
                         "prompts": {
                             "noChannelError": "Configurează canalul de sugestii înainte de a activa modulul",
                             "channelSuccess": "Canal salvat",
-                            "managersByPermission": "permisiunea de a gestiona mesajele",
                             "managersHeader": "Membrii și rolurile care pot aproba, respinge, marca drept implementate și redeschide sugestiile, pe lângă proprietarul serverului și administratorii botului",
                             "moderatorsHeader": "Membrii și rolurile care pot șterge sugestiile ca nepotrivite, pe lângă proprietarul serverului și administratorii botului",
-                            "managersEmpty": "(niciunul, așa că pot membrii cu permisiunea de a gestiona mesajele)",
+                            "managersEmpty": "(niciunul, așa că pot doar proprietarul serverului și administratorii botului)",
                             "addMember": "Adaugă un membru",
                             "addRole": "Adaugă un rol",
                             "removeManager": "Elimină un membru sau un rol",
@@ -3111,9 +3110,8 @@
                             "edit": "Doar editează giveaway-ul (pentru canalele dedicate giveaway-urilor)"
                         },
                         "prompts": {
-                            "managersByPermission": "permisiunea de a gestiona evenimentele",
                             "managersHeader": "Membrii și rolurile care pot crea și gestiona giveaway-urile, pe lângă proprietarul serverului și administratorii botului",
-                            "managersEmpty": "(niciunul, așa că pot membrii cu permisiunea de a gestiona evenimentele)",
+                            "managersEmpty": "(niciunul, așa că pot doar proprietarul serverului și administratorii botului)",
                             "addMember": "Adaugă un membru",
                             "addRole": "Adaugă un rol",
                             "removeManager": "Elimină un membru sau un rol",

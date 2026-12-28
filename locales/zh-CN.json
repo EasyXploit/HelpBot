@@ -3056,10 +3056,9 @@
                         "prompts": {
                             "noChannelError": "启用模块前请先设置建议频道",
                             "channelSuccess": "频道已保存",
-                            "managersByPermission": "管理消息权限",
                             "managersHeader": "除服务器所有者和机器人管理员外,可以通过、拒绝、标记为已实施和重新开放建议的成员和角色",
                             "moderatorsHeader": "除服务器所有者和机器人管理员外,可以将建议作为不当内容删除的成员和角色",
-                            "managersEmpty": "(无,因此拥有管理消息权限的成员可以管理)",
+                            "managersEmpty": "(无,因此只有服务器所有者和机器人管理员可以)",
                             "addMember": "添加成员",
                             "addRole": "添加角色",
                             "removeManager": "移除成员或角色",
@@ -3111,9 +3110,8 @@
                             "edit": "仅编辑抽奖消息(适用于抽奖专用频道)"
                         },
                         "prompts": {
-                            "managersByPermission": "管理活动权限",
                             "managersHeader": "除服务器所有者和机器人管理员外,可以创建和管理抽奖的成员和角色",
-                            "managersEmpty": "(无,因此拥有管理活动权限的成员可以管理)",
+                            "managersEmpty": "(无,因此只有服务器所有者和机器人管理员可以)",
                             "addMember": "添加成员",
                             "addRole": "添加角色",
                             "removeManager": "移除成员或角色",

@@ -3056,10 +3056,9 @@
                         "prompts": {
                             "noChannelError": "Configura el canal de sugerencias antes de activar el módulo",
                             "channelSuccess": "Canal guardado",
-                            "managersByPermission": "permiso de gestionar mensajes",
                             "managersHeader": "Miembros y roles que pueden aprobar, rechazar, marcar como implementadas y reabrir las sugerencias, además del dueño del servidor y los administradores del bot",
                             "moderatorsHeader": "Miembros y roles que pueden eliminar las sugerencias por inapropiadas, además del dueño del servidor y los administradores del bot",
-                            "managersEmpty": "(ninguno, así que pueden los miembros con permiso de gestionar mensajes)",
+                            "managersEmpty": "(ninguno, así que solo pueden el dueño del servidor y los administradores del bot)",
                             "addMember": "Añadir un miembro",
                             "addRole": "Añadir un rol",
                             "removeManager": "Quitar un miembro o un rol",
@@ -3111,9 +3110,8 @@
                             "edit": "Solo editar el sorteo (para canales dedicados a los sorteos)"
                         },
                         "prompts": {
-                            "managersByPermission": "permiso de gestionar eventos",
                             "managersHeader": "Miembros y roles que pueden crear y gestionar los sorteos, además del dueño del servidor y los administradores del bot",
-                            "managersEmpty": "(ninguno, así que pueden los miembros con permiso de gestionar eventos)",
+                            "managersEmpty": "(ninguno, así que solo pueden el dueño del servidor y los administradores del bot)",
                             "addMember": "Añadir un miembro",
                             "addRole": "Añadir un rol",
                             "removeManager": "Quitar un miembro o un rol",

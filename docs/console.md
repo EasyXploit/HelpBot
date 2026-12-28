@@ -99,7 +99,7 @@ In the texts of the scheduled messages, write `\n` for a line break, and `{{guil
 ### 💡 Suggestions
 The members make suggestions with `/suggest` or, if enabled, by writing in the suggestions channel (the message is deleted and published as a suggestion by the bot). Before being published, the text goes through the automatic filters of the moderation, if they are enabled. Each suggestion shows its status and a bar with the votes, and the members vote it with its buttons (one vote per member, which can be changed or removed).
 
-The staff manages a suggestion with **Apps > Manage suggestion** (by right-clicking its message), which opens a panel that only they see, with the actions that each member can perform: resolving it (approving it, rejecting it with an optional reason, marking it as implemented or reopening its voting), moderating it (removing it as inappropriate, with a reason, and optionally a warning or a timeout for its author), and seeing its history. A rejected suggestion can have a lot of votes in favor: the staff always has the last word. This command is only shown by default to the members with the **Manage messages** permission, which can be changed in the **Integrations** settings of the server.
+The staff manages a suggestion with **Apps > Manage suggestion** (by right-clicking its message), which opens a panel that only they see, with the actions that each member can perform: resolving it (approving it, rejecting it with an optional reason, marking it as implemented or reopening its voting), moderating it (removing it as inappropriate, with a reason, and optionally a warning or a timeout for its author), and seeing its history. A rejected suggestion can have a lot of votes in favor: the staff always has the last word. Only the members and roles configured below can use it, but Discord only shows it by default to the members with the **Manage messages** permission, so for the roles without it, it has to be allowed in the **Integrations** settings of the server.
 
 | Option | What it does |
 |---|---|
@@ -107,8 +107,8 @@ The staff manages a suggestion with **Apps > Manage suggestion** (by right-click
 | ✍️ **Writing in the channel creates suggestions** | Turns the messages written in the channel into suggestions. Otherwise, they can only be made with `/suggest`. |
 | 🗳️ **Authors can vote their own suggestions** | Disabled by default. |
 | 🧵 **Thread to discuss each suggestion** | Opens a thread on each new suggestion, which is closed when the suggestion is resolved. The bot needs the **Create Public Threads** permission. |
-| ✅ **Who can resolve the suggestions** | The members and roles that can approve, reject, mark as implemented and reopen the suggestions, besides the owner of the server and the bot managers. If there are none, the members with the **Manage messages** permission can. |
-| 🛡️ **Who can moderate the suggestions** | The members and roles that can remove the suggestions as inappropriate, besides the owner of the server and the bot managers. If there are none, the members with the **Manage messages** permission can. Both can see the history. |
+| ✅ **Who can resolve the suggestions** | The members and roles that can approve, reject, mark as implemented and reopen the suggestions, besides the owner of the server and the bot managers. |
+| 🛡️ **Who can moderate the suggestions** | The members and roles that can remove the suggestions as inappropriate, besides the owner of the server and the bot managers. Both can see the history. |
 | 📏 **Limits** | The minimum and maximum length, the time between the suggestions of the same member, the maximum of suggestions in voting of each member, and the minimum time in the server and age of the account to make suggestions. Only the length applies to the owner of the server, the bot managers and the ones who can resolve or moderate the suggestions. |
 | 📨 **Notifications to the authors** | The changes of status (approved, rejected, implemented or removed) that are notified to the authors by private message, with the reason. If the moderator privacy is enabled, a generic name is shown instead of the member of the staff. |
 | 📝 **Reasons to reject** | The predefined reasons offered when rejecting a suggestion, next to another reason that can be written. |
@@ -133,7 +133,7 @@ The staff manages a giveaway with **Apps > Manage giveaway** (by right-clicking 
 
 | Option | What it does |
 |---|---|
-| 🛡️ **Who can manage the giveaways** | The members and roles that can create and manage the giveaways, besides the owner of the server and the bot managers. If there are none, the members with the **Manage events** permission can. The commands are only shown by default to the members with that permission, which can be changed in the **Integrations** settings of the server. |
+| 🛡️ **Who can manage the giveaways** | The members and roles that can create and manage the giveaways, besides the owner of the server and the bot managers. Discord only shows the commands of the giveaways by default to the members with the **Manage events** permission, so for the roles without it, they have to be allowed in the **Integrations** settings of the server. |
 | 📏 **Default values** | The duration, the number of winners, the minimum requirements, the announcement and the event with which the new giveaways start, which can be changed when creating each one. |
 
 ### Options of the commands

@@ -1787,22 +1787,34 @@
                 "giveaways": {
                     "appData": {
                         "name": "giveaways",
-                        "description": "Lists the giveaways, or manages one by its ID",
+                        "description": "Lists or manages the giveaways",
                         "options": {
-                            "status": {
-                                "name": "status",
-                                "description": "Status of the giveaways to show",
-                                "choices": {
-                                    "running": "Running",
-                                    "ended": "Ended",
-                                    "cancelled": "Cancelled",
-                                    "scheduled": "Scheduled",
-                                    "recurring": "Recurring"
+                            "list": {
+                                "name": "list",
+                                "description": "Lists the giveaways",
+                                "options": {
+                                    "status": {
+                                        "name": "status",
+                                        "description": "Status of the giveaways to show",
+                                        "choices": {
+                                            "running": "Running",
+                                            "ended": "Ended",
+                                            "cancelled": "Cancelled",
+                                            "scheduled": "Scheduled",
+                                            "recurring": "Recurring"
+                                        }
+                                    }
                                 }
                             },
-                            "id": {
-                                "name": "id",
-                                "description": "ID of a giveaway, to manage it"
+                            "manage": {
+                                "name": "manage",
+                                "description": "Opens the panel to manage a giveaway",
+                                "options": {
+                                    "giveaway": {
+                                        "name": "giveaway",
+                                        "description": "Search the giveaway by its prize or its ID"
+                                    }
+                                }
                             }
                         }
                     },

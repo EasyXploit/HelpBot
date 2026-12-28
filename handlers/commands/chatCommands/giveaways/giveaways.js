@@ -1,6 +1,9 @@
 // Stores how many giveaways are shown on each page
 const PAGE_SIZE = 5;
 
+// Stores how long the ended giveaways are suggested without searching for them, in milliseconds
+const RECENT_TIME = 30 * 86400000;
+
 // Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
@@ -12,11 +15,14 @@ export async function run(interaction, commandConfig, locale) {
         // Stores the translations of the statuses
         const statuses = client.locale.lib.giveaways.renderPanel.statuses;
 
-        // Stores the chosen ID, if any
-        const giveawayId = interaction.options.get(locale.appData.options.id.name) ? interaction.options.get(locale.appData.options.id.name).value.trim() : null;
+        // Stores the chosen subcommand
+        const subcommand = interaction.options.getSubcommand();
 
         // If a giveaway has to be managed
-        if (giveawayId) {
+        if (subcommand === locale.appData.options.manage.name) {
+
+            // Stores the ID of the chosen giveaway
+            const giveawayId = interaction.options.getString(locale.appData.options.manage.options.giveaway.name).trim();
 
             // Looks for it
             const giveaway = await client.functions.db.getData('giveaway', giveawayId);
@@ -35,7 +41,7 @@ export async function run(interaction, commandConfig, locale) {
         };
 
         // Stores the chosen status, if any
-        const status = interaction.options.get(locale.appData.options.status.name) ? interaction.options.get(locale.appData.options.status.name).value : null;
+        const status = interaction.options.getString(locale.appData.options.list.options.status.name);
 
         // Stores the translations of the recurring giveaways
         const recurringLocale = client.locale.lib.giveaways.renderRecurringPanel;
@@ -116,6 +122,42 @@ export async function run(interaction, commandConfig, locale) {
     };
 };
 
+// Exports the function that suggests the giveaways to manage, by their prize or their ID
+export async function autocomplete(interaction, command, locale) {
+
+    try {
+
+        // Suggests nothing if the member can not manage the giveaways
+        if (!await client.functions.giveaways.checkPermissions(interaction.member)) return await interaction.respond([]);
+
+        // Stores the written text, in lower case
+        const focusedValue = `${interaction.options.getFocused() || ''}`.trim().toLowerCase();
+
+        // Stores the translations of the statuses of the giveaways and of the recurring giveaways
+        const statuses = client.locale.lib.giveaways.renderPanel.statuses, recurringStatuses = client.locale.lib.giveaways.renderRecurringPanel.statuses;
+
+        // Looks for the giveaways (all of them if something was written, or only the scheduled, the running and the recently ended ones otherwise)
+        const giveaways = await client.functions.db.getData('giveaway', null, focusedValue ? {} : { $or: [{ status: { $in: ['scheduled', 'running'] } }, { status: 'ended', endedTimestamp: { $gte: Date.now() - RECENT_TIME } }] }) || [];
+
+        // Looks for the recurring giveaways (all of them if something was written, or only the ones that have not ended otherwise)
+        const recurringGiveaways = await client.functions.db.getData('recurringGiveaway', null, focusedValue ? {} : { status: { $in: ['active', 'paused'] } }) || [];
+
+        // Generates the suggestions, from the newest, with their prize, their status and their ID
+        const suggestions = [
+            ...giveaways.map(giveaway => ({ createdTimestamp: giveaway.createdTimestamp, id: giveaway.giveawayId, prize: giveaway.prize, text: `${client.functions.utils.truncate(giveaway.prize, 60)} · ${statuses[giveaway.status]} · ${giveaway.giveawayId}` })),
+            ...recurringGiveaways.map(recurring => ({ createdTimestamp: recurring.createdTimestamp, id: recurring.recurringId, prize: recurring.template.prize, text: `🔁 ${client.functions.utils.truncate(recurring.template.prize, 60)} · ${recurringStatuses[recurring.status]} · ${recurring.recurringId}` }))
+        ].sort((first, second) => second.createdTimestamp - first.createdTimestamp);
+
+        // Responds with the ones whose prize or ID contain the written text (25 at most)
+        await interaction.respond(suggestions.filter(suggestion => !focusedValue || suggestion.prize.toLowerCase().includes(focusedValue) || suggestion.id.toLowerCase().includes(focusedValue)).slice(0, 25).map(suggestion => ({ name: client.functions.utils.truncate(suggestion.text, 100), value: suggestion.id })));
+
+    } catch (error) {
+
+        // Executes the error handler
+        await client.functions.managers.interactionError(error, interaction);
+    };
+};
+
 // Exports the configuration of the command
 export let config = {
     type: 'global',
@@ -129,21 +171,34 @@ export let config = {
         type: discord.ApplicationCommandType.ChatInput,
         options: [
             {
-                optionName: 'status',
-                type: discord.ApplicationCommandOptionType.String,
-                required: false,
-                choices: [
-                    { choiceName: 'scheduled', value: 'scheduled' },
-                    { choiceName: 'running', value: 'running' },
-                    { choiceName: 'ended', value: 'ended' },
-                    { choiceName: 'cancelled', value: 'cancelled' },
-                    { choiceName: 'recurring', value: 'recurring' }
+                optionName: 'list',
+                type: discord.ApplicationCommandOptionType.Subcommand,
+                options: [
+                    {
+                        optionName: 'status',
+                        type: discord.ApplicationCommandOptionType.String,
+                        required: false,
+                        choices: [
+                            { choiceName: 'scheduled', value: 'scheduled' },
+                            { choiceName: 'running', value: 'running' },
+                            { choiceName: 'ended', value: 'ended' },
+                            { choiceName: 'cancelled', value: 'cancelled' },
+                            { choiceName: 'recurring', value: 'recurring' }
+                        ]
+                    }
                 ]
             },
             {
-                optionName: 'id',
-                type: discord.ApplicationCommandOptionType.String,
-                required: false
+                optionName: 'manage',
+                type: discord.ApplicationCommandOptionType.Subcommand,
+                options: [
+                    {
+                        optionName: 'giveaway',
+                        type: discord.ApplicationCommandOptionType.String,
+                        required: true,
+                        autocomplete: true
+                    }
+                ]
             }
         ]
     }

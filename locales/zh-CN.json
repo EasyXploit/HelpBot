@@ -1787,22 +1787,34 @@
                 "giveaways": {
                     "appData": {
                         "name": "抽奖列表",
-                        "description": "列出抽奖,或通过 ID 管理某个抽奖",
+                        "description": "列出或管理抽奖",
                         "options": {
-                            "status": {
-                                "name": "状态",
-                                "description": "要显示的抽奖的状态",
-                                "choices": {
-                                    "running": "进行中",
-                                    "ended": "已结束",
-                                    "cancelled": "已取消",
-                                    "scheduled": "已排程",
-                                    "recurring": "定期"
+                            "list": {
+                                "name": "列表",
+                                "description": "列出抽奖",
+                                "options": {
+                                    "status": {
+                                        "name": "状态",
+                                        "description": "要显示的抽奖的状态",
+                                        "choices": {
+                                            "running": "进行中",
+                                            "ended": "已结束",
+                                            "cancelled": "已取消",
+                                            "scheduled": "已排程",
+                                            "recurring": "定期"
+                                        }
+                                    }
                                 }
                             },
-                            "id": {
-                                "name": "id",
-                                "description": "抽奖的 ID,用于管理"
+                            "manage": {
+                                "name": "管理",
+                                "description": "打开管理抽奖的面板",
+                                "options": {
+                                    "giveaway": {
+                                        "name": "抽奖",
+                                        "description": "按奖品或 ID 搜索抽奖"
+                                    }
+                                }
                             }
                         }
                     },

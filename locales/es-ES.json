@@ -1787,22 +1787,34 @@
                 "giveaways": {
                     "appData": {
                         "name": "sorteos",
-                        "description": "Lista los sorteos, o gestiona uno por su ID",
+                        "description": "Lista o gestiona los sorteos",
                         "options": {
-                            "status": {
-                                "name": "estado",
-                                "description": "Estado de los sorteos a mostrar",
-                                "choices": {
-                                    "running": "En curso",
-                                    "ended": "Terminados",
-                                    "cancelled": "Cancelados",
-                                    "scheduled": "Programados",
-                                    "recurring": "Recurrentes"
+                            "list": {
+                                "name": "lista",
+                                "description": "Lista los sorteos",
+                                "options": {
+                                    "status": {
+                                        "name": "estado",
+                                        "description": "Estado de los sorteos a mostrar",
+                                        "choices": {
+                                            "running": "En curso",
+                                            "ended": "Terminados",
+                                            "cancelled": "Cancelados",
+                                            "scheduled": "Programados",
+                                            "recurring": "Recurrentes"
+                                        }
+                                    }
                                 }
                             },
-                            "id": {
-                                "name": "id",
-                                "description": "ID de un sorteo, para gestionarlo"
+                            "manage": {
+                                "name": "gestionar",
+                                "description": "Abre el panel para gestionar un sorteo",
+                                "options": {
+                                    "giveaway": {
+                                        "name": "sorteo",
+                                        "description": "Busca el sorteo por su premio o su ID"
+                                    }
+                                }
                             }
                         }
                     },

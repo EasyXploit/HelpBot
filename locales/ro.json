@@ -1787,22 +1787,34 @@
                 "giveaways": {
                     "appData": {
                         "name": "giveaways",
-                        "description": "Listează giveaway-urile, sau gestionează unul după ID-ul său",
+                        "description": "Listează sau gestionează giveaway-urile",
                         "options": {
-                            "status": {
-                                "name": "stare",
-                                "description": "Starea giveaway-urilor de afișat",
-                                "choices": {
-                                    "running": "În desfășurare",
-                                    "ended": "Încheiate",
-                                    "cancelled": "Anulate",
-                                    "scheduled": "Programate",
-                                    "recurring": "Recurente"
+                            "list": {
+                                "name": "lista",
+                                "description": "Listează giveaway-urile",
+                                "options": {
+                                    "status": {
+                                        "name": "stare",
+                                        "description": "Starea giveaway-urilor de afișat",
+                                        "choices": {
+                                            "running": "În desfășurare",
+                                            "ended": "Încheiate",
+                                            "cancelled": "Anulate",
+                                            "scheduled": "Programate",
+                                            "recurring": "Recurente"
+                                        }
+                                    }
                                 }
                             },
-                            "id": {
-                                "name": "id",
-                                "description": "ID-ul unui giveaway, pentru a-l gestiona"
+                            "manage": {
+                                "name": "gestionare",
+                                "description": "Deschide panoul pentru a gestiona un giveaway",
+                                "options": {
+                                    "giveaway": {
+                                        "name": "giveaway",
+                                        "description": "Caută giveaway-ul după premiu sau ID"
+                                    }
+                                }
                             }
                         }
                     },

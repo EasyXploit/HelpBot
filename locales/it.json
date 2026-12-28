@@ -1787,22 +1787,34 @@
                 "giveaways": {
                     "appData": {
                         "name": "giveaways",
-                        "description": "Elenca i giveaway, o ne gestisce uno tramite il suo ID",
+                        "description": "Elenca o gestisce i giveaway",
                         "options": {
-                            "status": {
-                                "name": "stato",
-                                "description": "Stato dei giveaway da mostrare",
-                                "choices": {
-                                    "running": "In corso",
-                                    "ended": "Terminati",
-                                    "cancelled": "Annullati",
-                                    "scheduled": "Programmati",
-                                    "recurring": "Ricorrenti"
+                            "list": {
+                                "name": "elenco",
+                                "description": "Elenca i giveaway",
+                                "options": {
+                                    "status": {
+                                        "name": "stato",
+                                        "description": "Stato dei giveaway da mostrare",
+                                        "choices": {
+                                            "running": "In corso",
+                                            "ended": "Terminati",
+                                            "cancelled": "Annullati",
+                                            "scheduled": "Programmati",
+                                            "recurring": "Ricorrenti"
+                                        }
+                                    }
                                 }
                             },
-                            "id": {
-                                "name": "id",
-                                "description": "ID di un giveaway, per gestirlo"
+                            "manage": {
+                                "name": "gestisci",
+                                "description": "Apre il pannello per gestire un giveaway",
+                                "options": {
+                                    "giveaway": {
+                                        "name": "giveaway",
+                                        "description": "Cerca il giveaway per premio o ID"
+                                    }
+                                }
                             }
                         }
                     },

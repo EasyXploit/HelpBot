@@ -3968,7 +3968,7 @@
                     "claim": "Reclamar premio",
                     "claimBefore": "Tienes que reclamarlo con el botón \"🎁 Reclamar premio\". El plazo acaba {{time}} y, si no lo reclamas, se sorteará de nuevo"
                 },
-                "notEnoughParticipants": "Solo ha habido {{winners}} ganadores para {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos",
+                "notEnoughParticipants": "Solo se han sorteado {{winners}} de los {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos",
                 "claimBefore": "🎁 Reclamad el premio con el botón \"🎁 Reclamar premio\". El plazo acaba {{time}}",
                 "unclaimed": "{{user}} no reclamó el premio a tiempo, así que se ha sorteado de nuevo",
                 "leftServer": "{{user}} se fue del servidor sin reclamar el premio, así que se ha sorteado de nuevo"

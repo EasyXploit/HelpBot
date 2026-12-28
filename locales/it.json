@@ -3968,7 +3968,7 @@
                     "claim": "Riscatta il premio",
                     "claimBefore": "Devi riscattarlo con il pulsante \"🎁 Riscatta il premio\". Il tempo per riscattarlo finisce {{time}} e, se non lo riscatti, verrà estratto di nuovo"
                 },
-                "notEnoughParticipants": "Ci sono stati solo {{winners}} vincitori per {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti",
+                "notEnoughParticipants": "Sono stati estratti solo {{winners}} dei {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti",
                 "claimBefore": "🎁 Riscattate il premio con il pulsante \"🎁 Riscatta il premio\". Il tempo per riscattarlo finisce {{time}}",
                 "unclaimed": "{{user}} non ha riscattato il premio in tempo, quindi è stato estratto di nuovo",
                 "leftServer": "{{user}} ha lasciato il server senza riscattare il premio, quindi è stato estratto di nuovo"

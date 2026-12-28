@@ -3968,7 +3968,7 @@
                     "claim": "Claim prize",
                     "claimBefore": "You have to claim it with the \"🎁 Claim prize\" button. The time to claim it ends {{time}} and, if you do not claim it, it will be drawn again"
                 },
-                "notEnoughParticipants": "There were only {{winners}} winners for {{expected}} prizes, as there were not enough participants who met the requirements",
+                "notEnoughParticipants": "Only {{winners}} of the {{expected}} prizes have been drawn, as there were not enough participants who met the requirements",
                 "claimBefore": "🎁 Claim the prize with the \"🎁 Claim prize\" button. The time to claim it ends {{time}}",
                 "unclaimed": "{{user}} did not claim the prize in time, so it has been drawn again",
                 "leftServer": "{{user}} left the server without claiming the prize, so it has been drawn again"

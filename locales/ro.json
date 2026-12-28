@@ -3968,7 +3968,7 @@
                     "claim": "Revendică premiul",
                     "claimBefore": "Trebuie să-l revendici cu butonul \"🎁 Revendică premiul\". Timpul pentru revendicare se încheie {{time}} și, dacă nu îl revendici, va fi tras la sorți din nou"
                 },
-                "notEnoughParticipants": "Au fost doar {{winners}} câștigători pentru {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele",
+                "notEnoughParticipants": "Au fost trase la sorți doar {{winners}} din cele {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele",
                 "claimBefore": "🎁 Revendicați premiul cu butonul \"🎁 Revendică premiul\". Timpul pentru revendicare se încheie {{time}}",
                 "unclaimed": "{{user}} nu a revendicat premiul la timp, așa că a fost tras la sorți din nou",
                 "leftServer": "{{user}} a părăsit serverul fără să revendice premiul, așa că a fost tras la sorți din nou"

@@ -3968,7 +3968,7 @@
                     "claim": "领取奖品",
                     "claimBefore": "你需要点击\"🎁 领取奖品\"按钮来领取。领取期限 {{time}} 结束，如果你没有领取，奖品将重新抽取"
                 },
-                "notEnoughParticipants": "由于满足条件的参与者不足,{{expected}} 个奖品只有 {{winners}} 位中奖者",
+                "notEnoughParticipants": "由于满足条件的参与者不足，{{expected}} 个奖品中只抽出了 {{winners}} 个",
                 "claimBefore": "🎁 请点击\"🎁 领取奖品\"按钮领取奖品。领取期限 {{time}} 结束",
                 "unclaimed": "{{user}} 没有按时领取奖品，所以已重新抽取",
                 "leftServer": "{{user}} 在领取奖品前离开了服务器，所以已重新抽取"

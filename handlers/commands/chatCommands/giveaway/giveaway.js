@@ -82,6 +82,9 @@ export async function run(interaction, commandConfig, locale) {
         // Warns if it is not valid
         if (duration < MIN_DURATION || duration > MAX_DURATION) return modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidDuration, { maximum: client.functions.utils.formatDuration(MAX_DURATION) }), locale.statusTitles.failed));
 
+        // Stores which requirements can be used, as the activity and the level depend on the engagement module
+        const available = await client.functions.giveaways.getAvailableRequirements();
+
         // Generates the draft of the giveaway, with the requirements by default
         const draft = {
             prize: modalInteraction.fields.getTextInputValue('prize').trim(),
@@ -94,7 +97,7 @@ export async function run(interaction, commandConfig, locale) {
             claimTime: defaults.claimTime,
             startTimestamp: null,
             recurrence: null,
-            requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: defaults.messages, voiceTime: defaults.voiceTime, level: defaults.level, requiredRoles: [], excludedRoles: [] }
+            requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: available.messages ? defaults.messages : 0, voiceTime: available.voiceTime ? defaults.voiceTime : 0, activityDays: defaults.activityDays || 30, level: available.level ? defaults.level : 0, requiredRoles: [], excludedRoles: [] }
         };
 
         // Stores the prefix of the custom IDs of the preparation
@@ -146,12 +149,13 @@ export async function run(interaction, commandConfig, locale) {
                 new discord.ActionRowBuilder().addComponents(new discord.RoleSelectMenuBuilder().setCustomId(`${prefix}:excludedRoles`).setPlaceholder(locale.setup.excludedRolesPlaceholder).setMinValues(0).setMaxValues(10).setDefaultRoles(draft.requirements.excludedRoles)),
                 new discord.ActionRowBuilder().addComponents(
                     new discord.ButtonBuilder().setCustomId(`${prefix}:minimums`).setLabel(locale.setup.minimums).setEmoji('📏').setStyle(discord.ButtonStyle.Secondary),
+                    ...(available.messages || available.voiceTime ? [new discord.ButtonBuilder().setCustomId(`${prefix}:activity`).setLabel(locale.setup.activity).setEmoji('📊').setStyle(discord.ButtonStyle.Secondary)] : []),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:announceMode`).setLabel(locale.setup.changeAnnouncement).setEmoji('📣').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:createEvent`).setLabel(locale.setup.changeEvent).setEmoji('📅').setStyle(discord.ButtonStyle.Secondary),
-                    new discord.ButtonBuilder().setCustomId(`${prefix}:start`).setLabel(locale.setup.changeStart).setEmoji('⏰').setStyle(discord.ButtonStyle.Secondary),
-                    new discord.ButtonBuilder().setCustomId(`${prefix}:claim`).setLabel(locale.setup.changeClaim).setEmoji('🎁').setStyle(discord.ButtonStyle.Secondary)
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:start`).setLabel(locale.setup.changeStart).setEmoji('⏰').setStyle(discord.ButtonStyle.Secondary)
                 ),
                 new discord.ActionRowBuilder().addComponents(
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:claim`).setLabel(locale.setup.changeClaim).setEmoji('🎁').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:repeat`).setLabel(locale.setup.changeRepeat).setEmoji('🔁').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:publish`).setLabel(locale.setup.publish).setEmoji('🎉').setStyle(discord.ButtonStyle.Success),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:cancel`).setLabel(locale.setup.cancel).setEmoji('✖️').setStyle(discord.ButtonStyle.Danger)
@@ -224,6 +228,34 @@ export async function run(interaction, commandConfig, locale) {
 
                         // Updates the panel
                         await minimumsInteraction.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+                    };
+
+                    // If the minimum activity has to be changed
+                    case 'activity': {
+
+                        // Shows the form of the activity, with the current values
+                        await component.showModal(await client.functions.giveaways.buildActivityModal(`${prefix}:activityModal:${component.id}`, draft.requirements));
+
+                        // Waits for the form to be submitted (5 minutes at most)
+                        const activityInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:activityModal:${component.id}`, time: 300000 }).catch(() => null);
+
+                        // Aborts if it was not submitted
+                        if (!activityInteraction) return;
+
+                        // Reads the activity
+                        const activityResult = await client.functions.giveaways.readActivityModal(activityInteraction);
+
+                        // Warns if it is not valid
+                        if (activityResult.error) return activityInteraction.reply(await generateMessage('error', activityResult.error, locale.statusTitles.failed));
+
+                        // Stores it
+                        Object.assign(draft.requirements, activityResult.activity);
+
+                        // Updates the panel
+                        await activityInteraction.update(await renderSetup());
 
                         // Exits the switch
                         break;

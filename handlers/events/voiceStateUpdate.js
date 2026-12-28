@@ -129,6 +129,9 @@ export default async (oldState, newState, locale) => {
 
                         // Saves the new statistics of the member in the database
                         await client.functions.db.setData('profile', member.id, memberProfile);
+
+                        // Adds the time to the activity of the member of the current day, if the channel was one where it can earn experience
+                        if (channel && await client.functions.leveling.countsActivity(member, channel)) await client.functions.leveling.recordActivity(member.id, { voiceTime: XPGainInterval });
                     };
                 };
 

@@ -129,7 +129,7 @@ export default async (interaction) => {
         if (action === 'panel') return await interaction.update({ ...await client.functions.giveaways.renderPanel(giveaway), flags: undefined });
 
         // Stores the statuses in which each action can be performed
-        const allowedStatuses = { start: ['scheduled'], changeEnd: ['running'], end: ['running'], cancel: ['scheduled', 'running'], reroll: ['ended'], replace: ['ended'], editDetails: ['scheduled', 'running'], editMinimums: ['scheduled', 'running'], editRoles: ['scheduled', 'running'], editSchedule: ['scheduled'], toggleEvent: ['scheduled', 'running'] };
+        const allowedStatuses = { start: ['scheduled'], changeEnd: ['running'], end: ['running'], cancel: ['scheduled', 'running'], reroll: ['ended'], replace: ['ended'], editDetails: ['scheduled', 'running'], editMinimums: ['scheduled', 'running'], editActivity: ['scheduled', 'running'], editRoles: ['scheduled', 'running'], editSchedule: ['scheduled'], toggleEvent: ['scheduled', 'running'] };
 
         // Aborts if the action does not exist
         if (!allowedStatuses[action]) return;
@@ -188,7 +188,7 @@ export default async (interaction) => {
         };
 
         // Stores the forms of the actions that change the giveaway
-        const forms = { editDetails: true, editMinimums: true, editRoles: true, editSchedule: true };
+        const forms = { editDetails: true, editMinimums: true, editActivity: true, editRoles: true, editSchedule: true };
 
         // If the giveaway has to be changed with a form
         if (forms[action]) {
@@ -242,6 +242,15 @@ export default async (interaction) => {
 
                     // Generates the form
                     modal = await client.functions.giveaways.buildMinimumsModal(formId, giveaway.requirements);
+
+                    // Exits the switch
+                    break;
+
+                // If its minimum activity has to be changed
+                case 'editActivity':
+
+                    // Generates the form
+                    modal = await client.functions.giveaways.buildActivityModal(formId, giveaway.requirements);
 
                     // Exits the switch
                     break;
@@ -327,6 +336,22 @@ export default async (interaction) => {
                     break;
                 };
 
+                // If its activity has to be changed
+                case 'editActivity': {
+
+                    // Reads the activity
+                    const result = await client.functions.giveaways.readActivityModal(modalInteraction);
+
+                    // Warns if it is not valid
+                    if (result.error) return await modalInteraction.reply(await generateMessage('error', result.error, locale.statusTitles.failed));
+
+                    // Stores it
+                    giveaway.requirements = { ...giveaway.requirements.toObject(), ...result.activity };
+
+                    // Exits the switch
+                    break;
+                };
+
                 // If its roles have to be changed
                 case 'editRoles':
 
@@ -366,7 +391,7 @@ export default async (interaction) => {
             await giveaway.save();
 
             // Removes the participants who no longer meet the requirements, if they have changed and it is running
-            const removedCount = ['editMinimums', 'editRoles'].includes(action) && giveaway.status === 'running' ? await client.functions.giveaways.removeUnqualified(giveaway) : 0;
+            const removedCount = ['editMinimums', 'editActivity', 'editRoles'].includes(action) && giveaway.status === 'running' ? await client.functions.giveaways.removeUnqualified(giveaway) : 0;
 
             // Updates its message and its event of the server, and records the change
             await client.functions.giveaways.syncEdit(giveaway, { moderator: interaction.user });

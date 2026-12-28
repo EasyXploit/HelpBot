@@ -23,6 +23,11 @@ const requirementsSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    // Days in which the messages and the time in voice channels are counted (0 if they were not set, which counts all the kept ones)
+    activityDays: {
+        type: Number,
+        default: 0
+    },
     // Minimum level
     level: {
         type: Number,

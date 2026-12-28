@@ -75,6 +75,14 @@ const schema = new mongoose.Schema({
             min: 0,
             required: true
         },
+        // Days in which the messages and the time in voice channels are counted
+        activityDays: {
+            type: Number,
+            default: 30,
+            min: 1,
+            max: 90,
+            required: true
+        },
         // Minimum level
         level: {
             type: Number,

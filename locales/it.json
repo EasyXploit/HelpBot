@@ -1776,7 +1776,8 @@
                         "startPassed": "L'inizio programmato è già passato. Cambialo prima di pubblicare il giveaway",
                         "scheduled": "Il giveaway è stato programmato per il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
                         "recurringScheduled": "Il giveaway ricorrente è stato programmato. La prima ripetizione verrà pubblicata il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
-                        "recurringPublished": "La prima ripetizione del giveaway ricorrente è stata pubblicata. [Vai al giveaway]({{url}}). Puoi gestirlo con il suo ID, `{{id}}`"
+                        "recurringPublished": "La prima ripetizione del giveaway ricorrente è stata pubblicata. [Vai al giveaway]({{url}}). Puoi gestirlo con il suo ID, `{{id}}`",
+                        "activity": "Attività"
                     },
                     "statusTitles": {
                         "failed": "Impossibile creare il giveaway",
@@ -3238,7 +3239,8 @@
                             "level": "Livello",
                             "announceMode": "Annuncio dei vincitori",
                             "createEvent": "Evento del server mentre è in corso",
-                            "claimTime": "Tempo per riscattare il premio (ore)"
+                            "claimTime": "Tempo per riscattare il premio (ore)",
+                            "activityDays": "Giorni in cui si conta l'attività"
                         },
                         "announceModeOptions": {
                             "reply": "Rispondi al giveaway",
@@ -3259,7 +3261,9 @@
                                 "accountAge": "Inserisci i giorni minimi di età dell'account (0 per non richiederlo)",
                                 "messages": "Inserisci il minimo di messaggi inviati (0 per non richiederlo)",
                                 "voiceTime": "Inserisci le ore minime nei canali vocali (0 per non richiederlo)",
-                                "level": "Inserisci il livello minimo (0 per non richiederlo)"
+                                "level": "Inserisci il livello minimo (0 per non richiederlo)",
+                                "activityDays": "Inserisci i giorni in cui si contano i messaggi e il tempo in vocale (1-90)",
+                                "claimTime": "Inserisci le ore per riscattare il premio (0 perché non si debba riscattare, massimo 720)"
                             },
                             "commandsHeader": "Attiva o disattiva i comandi del modulo",
                             "selectAnnounceMode": "Seleziona come vengono annunciati i vincitori"
@@ -3872,20 +3876,20 @@
             "requirements": {
                 "memberAge": "Almeno {{time}} nel server",
                 "accountAge": "Un account di almeno {{time}}",
-                "activity": "Attività sufficiente nel server",
                 "level": "Almeno il livello {{level}}",
                 "requiredRoles": "Avere uno di questi ruoli: {{roles}}",
                 "excludedRoles": "Non avere questi ruoli: {{roles}}",
-                "none": "Partecipazione libera"
+                "none": "Partecipazione libera",
+                "recentActivity": "Attività recente sufficiente nel server (ultimi {{days}} giorni)"
             },
             "checkRequirements": {
                 "memberAge": "Devi essere nel server ancora per {{time}}",
                 "accountAge": "Il tuo account deve avere ancora {{time}} di età",
-                "activity": "Non hai ancora abbastanza attività nel server",
                 "level": "Ti mancano {{count}} livelli",
                 "requiredRoles": "Ti serve uno di questi ruoli: {{roles}}",
                 "excludedRoles": "I membri con il ruolo {{role}} non possono partecipare",
-                "levelOne": "Ti manca 1 livello"
+                "levelOne": "Ti manca 1 livello",
+                "recentActivity": "Non hai ancora un'attività recente sufficiente nel server (ultimi {{days}} giorni)"
             },
             "renderGiveaway": {
                 "ends": "Termina",
@@ -3928,7 +3932,8 @@
                     "editRoles": "Ruoli",
                     "enableEvent": "Mostra evento",
                     "disableEvent": "Rimuovi evento",
-                    "editSchedule": "Programmazione"
+                    "editSchedule": "Programmazione",
+                    "editActivity": "Attività"
                 },
                 "replacePlaceholder": "Sostituisci un vincitore",
                 "starts": "Inizia",
@@ -4053,8 +4058,6 @@
                 "hint": "0 per non richiederlo",
                 "memberAge": "Giorni nel server",
                 "accountAge": "Giorni di età dell'account",
-                "messages": "Messaggi inviati",
-                "voiceTime": "Ore nei canali vocali",
                 "level": "Livello",
                 "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0"
             },
@@ -4069,6 +4072,15 @@
                 "durationDescription": "Usa d, h e m per giorni, ore e minuti. Per esempio, 1d 12h o 30m",
                 "channel": "Canale",
                 "invalidDuration": "La durata deve essere tra 1 minuto e {{maximum}}, scritta come 1d 12h o 30m"
+            },
+            "activityModal": {
+                "title": "Attività minima",
+                "hint": "0 per non richiederlo",
+                "messages": "Messaggi inviati",
+                "voiceTime": "Ore nei canali vocali",
+                "days": "Negli ultimi giorni",
+                "daysDescription": "Tra 1 e {{maximum}}. Conta solo l'attività dove si guadagna esperienza",
+                "invalidDays": "I giorni devono essere tra 1 e {{maximum}}"
             }
         }
     },

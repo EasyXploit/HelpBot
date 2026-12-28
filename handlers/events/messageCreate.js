@@ -123,6 +123,9 @@ export default async (message, locale) => {
 
                 // Saves the new statistics of the member in the database
                 await client.functions.db.setData('profile', message.member.id, memberProfile);
+
+                // Adds the message to the activity of the member of the current day, if it was sent where the member can earn experience
+                if (await client.functions.leveling.countsActivity(message.member, message.channel)) await client.functions.leveling.recordActivity(message.member.id, { messages: 1 });
             };
 
             // Checks if the experience system is enabled

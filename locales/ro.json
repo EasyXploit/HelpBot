@@ -1776,7 +1776,8 @@
                         "startPassed": "Începutul programat a trecut deja. Schimbă-l înainte de a publica giveaway-ul",
                         "scheduled": "Giveaway-ul a fost programat pentru {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
                         "recurringScheduled": "Giveaway-ul recurent a fost programat. Prima repetare va fi publicată pe {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
-                        "recurringPublished": "Prima repetare a giveaway-ului recurent a fost publicată. [Mergi la giveaway]({{url}}). Îl poți gestiona cu ID-ul său, `{{id}}`"
+                        "recurringPublished": "Prima repetare a giveaway-ului recurent a fost publicată. [Mergi la giveaway]({{url}}). Îl poți gestiona cu ID-ul său, `{{id}}`",
+                        "activity": "Activitate"
                     },
                     "statusTitles": {
                         "failed": "Giveaway-ul nu a putut fi creat",
@@ -3238,7 +3239,8 @@
                             "level": "Nivel",
                             "announceMode": "Anunțarea câștigătorilor",
                             "createEvent": "Eveniment al serverului cât timp este în desfășurare",
-                            "claimTime": "Timp pentru revendicarea premiului (ore)"
+                            "claimTime": "Timp pentru revendicarea premiului (ore)",
+                            "activityDays": "Zile în care se numără activitatea"
                         },
                         "announceModeOptions": {
                             "reply": "Răspunde la giveaway",
@@ -3259,7 +3261,9 @@
                                 "accountAge": "Introdu zilele minime de vechime a contului (0 pentru a nu o cere)",
                                 "messages": "Introdu minimul de mesaje trimise (0 pentru a nu o cere)",
                                 "voiceTime": "Introdu orele minime în canalele vocale (0 pentru a nu o cere)",
-                                "level": "Introdu nivelul minim (0 pentru a nu o cere)"
+                                "level": "Introdu nivelul minim (0 pentru a nu o cere)",
+                                "activityDays": "Introdu zilele în care se numără mesajele și timpul pe voce (1-90)",
+                                "claimTime": "Introdu orele pentru revendicarea premiului (0 ca să nu trebuiască revendicat, maximum 720)"
                             },
                             "commandsHeader": "Activează sau dezactivează comenzile modulului",
                             "selectAnnounceMode": "Selectează cum sunt anunțați câștigătorii"
@@ -3872,20 +3876,20 @@
             "requirements": {
                 "memberAge": "Cel puțin {{time}} pe server",
                 "accountAge": "Un cont cu o vechime de cel puțin {{time}}",
-                "activity": "Activitate suficientă pe server",
                 "level": "Cel puțin nivelul {{level}}",
                 "requiredRoles": "Să ai unul dintre aceste roluri: {{roles}}",
                 "excludedRoles": "Să nu ai aceste roluri: {{roles}}",
-                "none": "Participare liberă"
+                "none": "Participare liberă",
+                "recentActivity": "Activitate recentă suficientă pe server (ultimele {{days}} zile)"
             },
             "checkRequirements": {
                 "memberAge": "Trebuie să mai fii pe server încă {{time}}",
                 "accountAge": "Contul tău mai are nevoie de {{time}} de vechime",
-                "activity": "Încă nu ai suficientă activitate pe server",
                 "level": "Îți mai lipsesc {{count}} niveluri",
                 "requiredRoles": "Ai nevoie de unul dintre aceste roluri: {{roles}}",
                 "excludedRoles": "Membrii cu rolul {{role}} nu pot participa",
-                "levelOne": "Îți mai lipsește 1 nivel"
+                "levelOne": "Îți mai lipsește 1 nivel",
+                "recentActivity": "Încă nu ai suficientă activitate recentă pe server (ultimele {{days}} zile)"
             },
             "renderGiveaway": {
                 "ends": "Se încheie",
@@ -3928,7 +3932,8 @@
                     "editRoles": "Roluri",
                     "enableEvent": "Arată evenimentul",
                     "disableEvent": "Elimină evenimentul",
-                    "editSchedule": "Programare"
+                    "editSchedule": "Programare",
+                    "editActivity": "Activitate"
                 },
                 "replacePlaceholder": "Înlocuiește un câștigător",
                 "starts": "Începe",
@@ -4053,8 +4058,6 @@
                 "hint": "0 pentru a nu o cere",
                 "memberAge": "Zile pe server",
                 "accountAge": "Zile de vechime a contului",
-                "messages": "Mesaje trimise",
-                "voiceTime": "Ore în canalele vocale",
                 "level": "Nivel",
                 "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0"
             },
@@ -4069,6 +4072,15 @@
                 "durationDescription": "Folosește d, h și m pentru zile, ore și minute. De exemplu, 1d 12h sau 30m",
                 "channel": "Canal",
                 "invalidDuration": "Durata trebuie să fie între 1 minut și {{maximum}}, scrisă ca 1d 12h sau 30m"
+            },
+            "activityModal": {
+                "title": "Activitate minimă",
+                "hint": "0 pentru a nu o cere",
+                "messages": "Mesaje trimise",
+                "voiceTime": "Ore în canalele vocale",
+                "days": "În ultimele zile",
+                "daysDescription": "Între 1 și {{maximum}}. Se numără doar activitatea unde se câștigă experiență",
+                "invalidDays": "Zilele trebuie să fie între 1 și {{maximum}}"
             }
         }
     },

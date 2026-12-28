@@ -1776,7 +1776,8 @@
                         "startPassed": "排程的开始时间已过。请在发布抽奖前修改",
                         "scheduled": "抽奖已排程在 {{time}}。你可以用它的 ID `{{id}}` 管理它",
                         "recurringScheduled": "定期抽奖已排程。第一次将在 {{time}} 发布。你可以用它的 ID `{{id}}` 管理它",
-                        "recurringPublished": "定期抽奖的第一次已发布。[前往抽奖]({{url}})。你可以用它的 ID `{{id}}` 管理它"
+                        "recurringPublished": "定期抽奖的第一次已发布。[前往抽奖]({{url}})。你可以用它的 ID `{{id}}` 管理它",
+                        "activity": "活跃度"
                     },
                     "statusTitles": {
                         "failed": "无法创建抽奖",
@@ -3238,7 +3239,8 @@
                             "level": "等级",
                             "announceMode": "中奖公布方式",
                             "createEvent": "进行中时显示服务器活动",
-                            "claimTime": "领取奖品的期限（小时）"
+                            "claimTime": "领取奖品的期限（小时）",
+                            "activityDays": "计算活跃度的天数"
                         },
                         "announceModeOptions": {
                             "reply": "回复抽奖消息",
@@ -3259,7 +3261,9 @@
                                 "accountAge": "输入账号的最少注册天数(0 为不要求)",
                                 "messages": "输入最少发送消息数(0 为不要求)",
                                 "voiceTime": "输入在语音频道中的最少小时数(0 为不要求)",
-                                "level": "输入最低等级(0 为不要求)"
+                                "level": "输入最低等级(0 为不要求)",
+                                "activityDays": "输入计算消息和语音时间的天数（1-90）",
+                                "claimTime": "输入领取奖品的小时数（0 表示无需领取，最多 720）"
                             },
                             "commandsHeader": "启用或禁用模块的命令",
                             "selectAnnounceMode": "选择公布中奖者的方式"
@@ -3872,20 +3876,20 @@
             "requirements": {
                 "memberAge": "在服务器中至少 {{time}}",
                 "accountAge": "账号至少注册 {{time}}",
-                "activity": "在服务器中有足够的活跃度",
                 "level": "至少 {{level}} 级",
                 "requiredRoles": "拥有以下角色之一: {{roles}}",
                 "excludedRoles": "没有以下角色: {{roles}}",
-                "none": "自由参与"
+                "none": "自由参与",
+                "recentActivity": "在服务器中有足够的近期活跃度（最近 {{days}} 天）"
             },
             "checkRequirements": {
                 "memberAge": "你还需要在服务器中再待 {{time}}",
                 "accountAge": "你的账号还需要注册 {{time}}",
-                "activity": "你在服务器中的活跃度还不够",
                 "level": "你还需要升 {{count}} 级",
                 "requiredRoles": "你需要以下角色之一: {{roles}}",
                 "excludedRoles": "拥有 {{role}} 角色的成员不能参与",
-                "levelOne": "你还需要升 1 级"
+                "levelOne": "你还需要升 1 级",
+                "recentActivity": "你在服务器中的近期活跃度还不够（最近 {{days}} 天）"
             },
             "renderGiveaway": {
                 "ends": "结束",
@@ -3928,7 +3932,8 @@
                     "editRoles": "身份组",
                     "enableEvent": "显示活动",
                     "disableEvent": "移除活动",
-                    "editSchedule": "排程"
+                    "editSchedule": "排程",
+                    "editActivity": "活跃度"
                 },
                 "replacePlaceholder": "替换一位中奖者",
                 "starts": "开始",
@@ -4053,8 +4058,6 @@
                 "hint": "0 为不要求",
                 "memberAge": "在服务器中的天数",
                 "accountAge": "账号注册天数",
-                "messages": "发送的消息数",
-                "voiceTime": "在语音频道中的小时数",
                 "level": "等级",
                 "invalidNumber": "请输入大于或等于 0 的整数"
             },
@@ -4069,6 +4072,15 @@
                 "durationDescription": "用 d、h、m 表示天、小时和分钟。例如 1d 12h 或 30m",
                 "channel": "频道",
                 "invalidDuration": "时长必须在 1 分钟到 {{maximum}} 之间，格式如 1d 12h 或 30m"
+            },
+            "activityModal": {
+                "title": "最低活跃度",
+                "hint": "0 表示不要求",
+                "messages": "发送的消息数",
+                "voiceTime": "在语音频道中的小时数",
+                "days": "最近的天数",
+                "daysDescription": "1 到 {{maximum}} 之间。只计算能获得经验的地方的活跃度",
+                "invalidDays": "天数必须在 1 到 {{maximum}} 之间"
             }
         }
     },

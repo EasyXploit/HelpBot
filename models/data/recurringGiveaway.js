@@ -7,6 +7,7 @@ const requirementsSchema = new mongoose.Schema({
     accountAge: { type: Number, default: 0 },
     messages: { type: Number, default: 0 },
     voiceTime: { type: Number, default: 0 },
+    activityDays: { type: Number, default: 0 },
     level: { type: Number, default: 0 },
     requiredRoles: [String],
     excludedRoles: [String]

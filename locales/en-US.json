@@ -222,6 +222,14 @@
                 "rerolled": "New winners have been drawn and announced",
                 "replaced": "Another winner has been drawn and announced",
                 "noCandidates": "There are no other participants who meet the requirements, so the winners have not changed",
+                "changeEndModal": {
+                    "title": "Change the end of the giveaway",
+                    "duration": "New duration, from now",
+                    "durationDescription": "Use d, h and m for days, hours and minutes. For example, 1d 12h or 30m",
+                    "durationPlaceholder": "For example, 2m"
+                },
+                "invalidDuration": "The duration must be between 1 minute and {{maximum}}, written like 1d 12h or 30m",
+                "endChanged": "The end of the giveaway has been changed. Now it ends {{time}}",
                 "statusTitles": {
                     "unavailable": "Action not available",
                     "failed": "Could not complete the action",
@@ -1628,7 +1636,8 @@
                         "descriptionPlaceholder": "Details of the prize, how it is delivered, etc.",
                         "winners": "Number of winners",
                         "duration": "Duration",
-                        "durationPlaceholder": "For example, 1d 12h or 30m"
+                        "durationPlaceholder": "For example, 1d 12h or 30m",
+                        "durationDescription": "Use d, h and m for days, hours and minutes. For example, 1d 12h or 30m"
                     },
                     "invalidWinners": "The number of winners must be between 1 and {{maximum}}",
                     "invalidDuration": "The duration must be between 1 minute and {{maximum}}, written like 1d 12h or 30m",
@@ -3778,6 +3787,7 @@
                 "winners": "Winners",
                 "noWinners": "None yet",
                 "buttons": {
+                    "changeEnd": "Change the end",
                     "end": "End now",
                     "cancel": "Cancel",
                     "reroll": "Draw all again"
@@ -3813,7 +3823,7 @@
                 "notEnoughParticipants": "There were only {{winners}} winners for {{expected}} prizes, as there were not enough participants who met the requirements"
             },
             "createEvent": {
-                "description": "Giveaway of {{prize}}.\n\nTo take part, go to the message of the giveaway and press the \"🎉 Take part\" button: {{url}}"
+                "howToTakePart": "To take part, go to the message of the giveaway and press the \"🎉 Take part\" button: {{url}}"
             }
         }
     },

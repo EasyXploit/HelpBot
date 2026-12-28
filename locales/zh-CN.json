@@ -222,6 +222,14 @@
                 "rerolled": "已重新抽取并公布新的中奖者",
                 "replaced": "已抽取并公布另一位中奖者",
                 "noCandidates": "没有其他满足条件的参与者,因此中奖者未改变",
+                "changeEndModal": {
+                    "title": "更改抽奖的结束时间",
+                    "duration": "新的时长(从现在起)",
+                    "durationDescription": "用 d、h、m 表示天、小时和分钟。例如 1d 12h 或 30m",
+                    "durationPlaceholder": "例如 2m"
+                },
+                "invalidDuration": "时长必须在 1 分钟到 {{maximum}} 之间,格式如 1d 12h 或 30m",
+                "endChanged": "已更改抽奖的结束时间。现在 {{time}} 结束",
                 "statusTitles": {
                     "unavailable": "操作不可用",
                     "failed": "无法完成操作",
@@ -1628,7 +1636,8 @@
                         "descriptionPlaceholder": "奖品详情、发放方式等",
                         "winners": "中奖人数",
                         "duration": "时长",
-                        "durationPlaceholder": "例如 1d 12h 或 30m"
+                        "durationPlaceholder": "例如 1d 12h 或 30m",
+                        "durationDescription": "用 d、h、m 表示天、小时和分钟。例如 1d 12h 或 30m"
                     },
                     "invalidWinners": "中奖人数必须在 1 到 {{maximum}} 之间",
                     "invalidDuration": "时长必须在 1 分钟到 {{maximum}} 之间,格式如 1d 12h 或 30m",
@@ -3778,6 +3787,7 @@
                 "winners": "中奖者",
                 "noWinners": "暂无",
                 "buttons": {
+                    "changeEnd": "更改结束时间",
                     "end": "立即结束",
                     "cancel": "取消",
                     "reroll": "全部重新抽取"
@@ -3813,7 +3823,7 @@
                 "notEnoughParticipants": "由于满足条件的参与者不足,{{expected}} 个奖品只有 {{winners}} 位中奖者"
             },
             "createEvent": {
-                "description": "{{prize}} 抽奖。\n\n要参与,请前往抽奖消息并点击\"🎉 参与\"按钮:{{url}}"
+                "howToTakePart": "要参与,请前往抽奖消息并点击\"🎉 参与\"按钮:{{url}}"
             }
         }
     },

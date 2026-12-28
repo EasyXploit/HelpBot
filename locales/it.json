@@ -222,6 +222,14 @@
                 "rerolled": "Sono stati estratti e annunciati nuovi vincitori",
                 "replaced": "È stato estratto e annunciato un altro vincitore",
                 "noCandidates": "Non ci sono altri partecipanti che soddisfano i requisiti, quindi i vincitori non sono cambiati",
+                "changeEndModal": {
+                    "title": "Cambia la fine del giveaway",
+                    "duration": "Nuova durata, da adesso",
+                    "durationDescription": "Usa d, h e m per giorni, ore e minuti. Per esempio, 1d 12h o 30m",
+                    "durationPlaceholder": "Per esempio, 2m"
+                },
+                "invalidDuration": "La durata deve essere tra 1 minuto e {{maximum}}, scritta come 1d 12h o 30m",
+                "endChanged": "La fine del giveaway è stata cambiata. Ora termina {{time}}",
                 "statusTitles": {
                     "unavailable": "Azione non disponibile",
                     "failed": "Impossibile completare l'azione",
@@ -1628,7 +1636,8 @@
                         "descriptionPlaceholder": "Dettagli del premio, come viene consegnato, ecc.",
                         "winners": "Numero di vincitori",
                         "duration": "Durata",
-                        "durationPlaceholder": "Per esempio, 1d 12h o 30m"
+                        "durationPlaceholder": "Per esempio, 1d 12h o 30m",
+                        "durationDescription": "Usa d, h e m per giorni, ore e minuti. Per esempio, 1d 12h o 30m"
                     },
                     "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
                     "invalidDuration": "La durata deve essere tra 1 minuto e {{maximum}}, scritta come 1d 12h o 30m",
@@ -3778,6 +3787,7 @@
                 "winners": "Vincitori",
                 "noWinners": "Ancora nessuno",
                 "buttons": {
+                    "changeEnd": "Cambia la fine",
                     "end": "Termina ora",
                     "cancel": "Annulla",
                     "reroll": "Estrai di nuovo tutti"
@@ -3813,7 +3823,7 @@
                 "notEnoughParticipants": "Ci sono stati solo {{winners}} vincitori per {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti"
             },
             "createEvent": {
-                "description": "Giveaway di {{prize}}.\n\nPer partecipare, vai al messaggio del giveaway e premi il pulsante \"🎉 Partecipa\": {{url}}"
+                "howToTakePart": "Per partecipare, vai al messaggio del giveaway e premi il pulsante \"🎉 Partecipa\": {{url}}"
             }
         }
     },

@@ -222,6 +222,14 @@
                 "rerolled": "Se han sorteado y anunciado nuevos ganadores",
                 "replaced": "Se ha sorteado y anunciado otro ganador",
                 "noCandidates": "No hay más participantes que cumplan los requisitos, así que los ganadores no han cambiado",
+                "changeEndModal": {
+                    "title": "Cambiar el fin del sorteo",
+                    "duration": "Nueva duración, desde ahora",
+                    "durationDescription": "Usa d, h y m para días, horas y minutos. Por ejemplo, 1d 12h o 30m",
+                    "durationPlaceholder": "Por ejemplo, 2m"
+                },
+                "invalidDuration": "La duración tiene que estar entre 1 minuto y {{maximum}}, escrita como 1d 12h o 30m",
+                "endChanged": "Se ha cambiado el fin del sorteo. Ahora termina {{time}}",
                 "statusTitles": {
                     "unavailable": "Acción no disponible",
                     "failed": "No se ha podido completar la acción",
@@ -1628,7 +1636,8 @@
                         "descriptionPlaceholder": "Detalles del premio, cómo se entrega, etc.",
                         "winners": "Número de ganadores",
                         "duration": "Duración",
-                        "durationPlaceholder": "Por ejemplo, 1d 12h o 30m"
+                        "durationPlaceholder": "Por ejemplo, 1d 12h o 30m",
+                        "durationDescription": "Usa d, h y m para días, horas y minutos. Por ejemplo, 1d 12h o 30m"
                     },
                     "invalidWinners": "El número de ganadores tiene que estar entre 1 y {{maximum}}",
                     "invalidDuration": "La duración tiene que estar entre 1 minuto y {{maximum}}, escrita como 1d 12h o 30m",
@@ -3778,6 +3787,7 @@
                 "winners": "Ganadores",
                 "noWinners": "Todavía ninguno",
                 "buttons": {
+                    "changeEnd": "Cambiar el fin",
                     "end": "Terminar ya",
                     "cancel": "Cancelar",
                     "reroll": "Volver a sortear todos"
@@ -3813,7 +3823,7 @@
                 "notEnoughParticipants": "Solo ha habido {{winners}} ganadores para {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos"
             },
             "createEvent": {
-                "description": "Sorteo de {{prize}}.\n\nPara participar, ve al mensaje del sorteo y pulsa el botón \"🎉 Participar\": {{url}}"
+                "howToTakePart": "Para participar, ve al mensaje del sorteo y pulsa el botón \"🎉 Participar\": {{url}}"
             }
         }
     },

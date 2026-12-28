@@ -22,7 +22,7 @@ export async function run(interaction, commandConfig, locale) {
         const defaults = await client.functions.db.getConfig('giveaways.defaults');
 
         // Function to generate a text field of a form
-        const textField = (customId, label, { style = discord.TextInputStyle.Short, placeholder = null, value = null, required = true, maxLength = 100 } = {}) => {
+        const textField = (customId, label, { style = discord.TextInputStyle.Short, placeholder = null, value = null, required = true, maxLength = 100, description = null } = {}) => {
 
             // Generates the field
             const field = new discord.TextInputBuilder().setCustomId(customId).setStyle(style).setRequired(required).setMaxLength(maxLength);
@@ -33,8 +33,14 @@ export async function run(interaction, commandConfig, locale) {
             // Adds its value by default, if it has one
             if (value !== null) field.setValue(`${value}`);
 
+            // Generates the label of the field
+            const labelComponent = new discord.LabelBuilder().setLabel(label).setTextInputComponent(field);
+
+            // Adds its explanation, if it has one
+            if (description) labelComponent.setDescription(description);
+
             // Returns the field with its label
-            return new discord.LabelBuilder().setLabel(label).setTextInputComponent(field);
+            return labelComponent;
         };
 
         // Shows the form of the giveaway
@@ -45,7 +51,7 @@ export async function run(interaction, commandConfig, locale) {
                 textField('prize', locale.modal.prize, { placeholder: locale.modal.prizePlaceholder, maxLength: 200 }),
                 textField('description', locale.modal.description, { style: discord.TextInputStyle.Paragraph, placeholder: locale.modal.descriptionPlaceholder, required: false, maxLength: 1000 }),
                 textField('winners', locale.modal.winners, { value: defaults.winnersCount, maxLength: 2 }),
-                textField('duration', locale.modal.duration, { placeholder: locale.modal.durationPlaceholder, value: client.functions.utils.formatDuration(defaults.duration), maxLength: 20 })
+                textField('duration', locale.modal.duration, { placeholder: locale.modal.durationPlaceholder, value: client.functions.utils.formatDuration(defaults.duration), maxLength: 20, description: locale.modal.durationDescription })
             ));
 
         // Waits for the form to be submitted (10 minutes at most)

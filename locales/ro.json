@@ -222,6 +222,14 @@
                 "rerolled": "Au fost extrași și anunțați noi câștigători",
                 "replaced": "A fost extras și anunțat un alt câștigător",
                 "noCandidates": "Nu mai există participanți care să îndeplinească cerințele, așa că câștigătorii nu s-au schimbat",
+                "changeEndModal": {
+                    "title": "Schimbă sfârșitul giveaway-ului",
+                    "duration": "Noua durată, de acum",
+                    "durationDescription": "Folosește d, h și m pentru zile, ore și minute. De exemplu, 1d 12h sau 30m",
+                    "durationPlaceholder": "De exemplu, 2m"
+                },
+                "invalidDuration": "Durata trebuie să fie între 1 minut și {{maximum}}, scrisă ca 1d 12h sau 30m",
+                "endChanged": "Sfârșitul giveaway-ului a fost schimbat. Acum se încheie {{time}}",
                 "statusTitles": {
                     "unavailable": "Acțiune indisponibilă",
                     "failed": "Acțiunea nu a putut fi finalizată",
@@ -1628,7 +1636,8 @@
                         "descriptionPlaceholder": "Detaliile premiului, cum se livrează etc.",
                         "winners": "Numărul de câștigători",
                         "duration": "Durată",
-                        "durationPlaceholder": "De exemplu, 1d 12h sau 30m"
+                        "durationPlaceholder": "De exemplu, 1d 12h sau 30m",
+                        "durationDescription": "Folosește d, h și m pentru zile, ore și minute. De exemplu, 1d 12h sau 30m"
                     },
                     "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
                     "invalidDuration": "Durata trebuie să fie între 1 minut și {{maximum}}, scrisă ca 1d 12h sau 30m",
@@ -3778,6 +3787,7 @@
                 "winners": "Câștigători",
                 "noWinners": "Încă niciunul",
                 "buttons": {
+                    "changeEnd": "Schimbă sfârșitul",
                     "end": "Încheie acum",
                     "cancel": "Anulează",
                     "reroll": "Extrage din nou pe toți"
@@ -3813,7 +3823,7 @@
                 "notEnoughParticipants": "Au fost doar {{winners}} câștigători pentru {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele"
             },
             "createEvent": {
-                "description": "Giveaway pentru {{prize}}.\n\nPentru a participa, mergi la mesajul giveaway-ului și apasă butonul \"🎉 Participă\": {{url}}"
+                "howToTakePart": "Pentru a participa, mergi la mesajul giveaway-ului și apasă butonul \"🎉 Participă\": {{url}}"
             }
         }
     },

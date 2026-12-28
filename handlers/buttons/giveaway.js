@@ -76,7 +76,7 @@ export default async (interaction) => {
         if (action === 'panel') return await interaction.update({ ...await client.functions.giveaways.renderPanel(giveaway), flags: undefined });
 
         // Stores the statuses in which each action can be performed
-        const allowedStatuses = { end: ['running'], cancel: ['running'], reroll: ['ended'], replace: ['ended'] };
+        const allowedStatuses = { changeEnd: ['running'], end: ['running'], cancel: ['running'], reroll: ['ended'], replace: ['ended'] };
 
         // Aborts if the action does not exist
         if (!allowedStatuses[action]) return;
@@ -89,6 +89,55 @@ export default async (interaction) => {
 
             // Warns that the action can no longer be performed
             return await interaction.followUp(await generateMessage('information', locale.outdated, locale.statusTitles.unavailable));
+        };
+
+        // If its end has to be changed
+        if (action === 'changeEnd') {
+
+            // Shows the form of the new duration, counted from now
+            await interaction.showModal(new discord.ModalBuilder()
+                .setTitle(locale.changeEndModal.title)
+                .setCustomId(`giveawayChangeEnd:${interaction.id}`)
+                .addLabelComponents(new discord.LabelBuilder()
+                    .setLabel(locale.changeEndModal.duration)
+                    .setDescription(locale.changeEndModal.durationDescription)
+                    .setTextInputComponent(new discord.TextInputBuilder().setCustomId('duration').setStyle(discord.TextInputStyle.Short).setPlaceholder(locale.changeEndModal.durationPlaceholder).setMaxLength(20).setRequired(true))));
+
+            // Waits for the form to be submitted (5 minutes at most)
+            const modalInteraction = await interaction.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `giveawayChangeEnd:${interaction.id}`, time: 300000 }).catch(() => null);
+
+            // Aborts if it was not submitted
+            if (!modalInteraction) return;
+
+            // Stores the written duration
+            const durationText = modalInteraction.fields.getTextInputValue('duration').trim();
+
+            // Stores the duration in milliseconds, if it is written correctly (like "1d 12h" or "30m")
+            const duration = /^(\d+\s*[smhd]\s*)+$/i.test(durationText) ? await client.functions.utils.magnitudesToMs(durationText.replace(/(\d+)\s*([smhd])/gi, '$1$2 ').trim().split(/\s+/)) : 0;
+
+            // Warns if it is not valid (between a minute and 60 days)
+            if (duration < 60000 || duration > 60 * 86400000) return await modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidDuration, { maximum: client.functions.utils.formatDuration(60 * 86400000) }), locale.statusTitles.failed));
+
+            // Looks for the giveaway again, in case it ended while the duration was being written
+            giveaway = await client.functions.db.getData('giveaway', giveawayId);
+
+            // Warns if it is no longer running
+            if (!giveaway || giveaway.status !== 'running') return await modalInteraction.reply(await generateMessage('information', locale.outdated, locale.statusTitles.unavailable));
+
+            // Stores the new end
+            giveaway.endTimestamp = Date.now() + duration;
+
+            // Saves the giveaway
+            await giveaway.save();
+
+            // Updates its message at once
+            await client.functions.giveaways.updateMessage(giveawayId, { immediate: true });
+
+            // Changes the end of its event of the server, if it has one (ignoring the errors, as it can be already deleted)
+            if (giveaway.eventId) await client.baseGuild.scheduledEvents.edit(giveaway.eventId, { scheduledEndTime: new Date(giveaway.endTimestamp) }).catch(error => logger.warn(`The end of the event of the giveaway ${giveawayId} could not be changed: ${error.message}`));
+
+            // Shows the result in the panel, with the new end
+            return await modalInteraction.update({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${await client.functions.utils.parseLocale(locale.endChanged, { time: `<t:${Math.floor(giveaway.endTimestamp / 1000)}:R>` })}.`, locale.statusTitles.done) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
         };
 
         // Acknowledges the interaction while the action is performed, as drawing the winners can take longer than Discord allows to respond

@@ -3883,7 +3883,8 @@
                 "activity": "你在服务器中的活跃度还不够",
                 "level": "你还需要升 {{count}} 级",
                 "requiredRoles": "你需要以下角色之一: {{roles}}",
-                "excludedRoles": "拥有 {{role}} 角色的成员不能参与"
+                "excludedRoles": "拥有 {{role}} 角色的成员不能参与",
+                "levelOne": "你还需要升 1 级"
             },
             "renderGiveaway": {
                 "ends": "结束",

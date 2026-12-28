@@ -3883,7 +3883,8 @@
                 "activity": "Încă nu ai suficientă activitate pe server",
                 "level": "Îți mai lipsesc {{count}} niveluri",
                 "requiredRoles": "Ai nevoie de unul dintre aceste roluri: {{roles}}",
-                "excludedRoles": "Membrii cu rolul {{role}} nu pot participa"
+                "excludedRoles": "Membrii cu rolul {{role}} nu pot participa",
+                "levelOne": "Îți mai lipsește 1 nivel"
             },
             "renderGiveaway": {
                 "ends": "Se încheie",

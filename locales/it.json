@@ -3883,7 +3883,8 @@
                 "activity": "Non hai ancora abbastanza attività nel server",
                 "level": "Ti mancano {{count}} livelli",
                 "requiredRoles": "Ti serve uno di questi ruoli: {{roles}}",
-                "excludedRoles": "I membri con il ruolo {{role}} non possono partecipare"
+                "excludedRoles": "I membri con il ruolo {{role}} non possono partecipare",
+                "levelOne": "Ti manca 1 livello"
             },
             "renderGiveaway": {
                 "ends": "Termina",

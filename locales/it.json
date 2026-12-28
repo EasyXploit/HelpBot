@@ -271,7 +271,8 @@
                 "channelPermissions": "Il bot non può inviare messaggi in quel canale",
                 "edited": "Le modifiche del giveaway sono state salvate",
                 "eventEnabled": "Il giveaway verrà mostrato come evento del server mentre è in corso",
-                "eventDisabled": "Il giveaway non viene più mostrato come evento del server"
+                "eventDisabled": "Il giveaway non viene più mostrato come evento del server",
+                "editedRemoved": "Le modifiche del giveaway sono state salvate, e sono stati rimossi {{count}} partecipanti che non soddisfano più i requisiti"
             },
             "giveawayRecurring": {
                 "disabled": "I giveaway sono disattivati",

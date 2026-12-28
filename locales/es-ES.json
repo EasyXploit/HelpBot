@@ -271,7 +271,8 @@
                 "channelPermissions": "El bot no puede enviar mensajes en ese canal",
                 "edited": "Se han guardado los cambios del sorteo",
                 "eventEnabled": "El sorteo se mostrará como evento del servidor mientras esté en curso",
-                "eventDisabled": "El sorteo ya no se muestra como evento del servidor"
+                "eventDisabled": "El sorteo ya no se muestra como evento del servidor",
+                "editedRemoved": "Se han guardado los cambios del sorteo, y se han quitado {{count}} participantes que ya no cumplen los requisitos"
             },
             "giveawayRecurring": {
                 "disabled": "Los sorteos están desactivados",

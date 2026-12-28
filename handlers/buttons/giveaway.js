@@ -359,14 +359,20 @@ export default async (interaction) => {
                 };
             };
 
+            // Acknowledges the form while the changes are applied, as checking the participants can take longer than Discord allows to respond
+            await modalInteraction.deferUpdate();
+
             // Saves the giveaway
             await giveaway.save();
+
+            // Removes the participants who no longer meet the requirements, if they have changed and it is running
+            const removedCount = ['editMinimums', 'editRoles'].includes(action) && giveaway.status === 'running' ? await client.functions.giveaways.removeUnqualified(giveaway) : 0;
 
             // Updates its message and its event of the server, and records the change
             await client.functions.giveaways.syncEdit(giveaway, { moderator: interaction.user });
 
-            // Shows the result in the panel, with a button to go back to it
-            return await modalInteraction.update({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${locale.edited}.`, locale.statusTitles.done) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
+            // Shows the result in the panel (with the participants removed, if any), with a button to go back to it
+            return await modalInteraction.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${removedCount > 0 ? await client.functions.utils.parseLocale(locale.editedRemoved, { count: removedCount }) : locale.edited}.`, locale.statusTitles.done) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
         };
 
         // Acknowledges the interaction while the action is performed, as drawing the winners can take longer than Discord allows to respond

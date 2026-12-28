@@ -271,7 +271,8 @@
                 "channelPermissions": "机器人无法在该频道发送消息",
                 "edited": "抽奖的更改已保存",
                 "eventEnabled": "抽奖进行期间将显示为服务器活动",
-                "eventDisabled": "抽奖不再显示为服务器活动"
+                "eventDisabled": "抽奖不再显示为服务器活动",
+                "editedRemoved": "抽奖的更改已保存，并已移除 {{count}} 名不再满足条件的参与者"
             },
             "giveawayRecurring": {
                 "disabled": "抽奖已停用",

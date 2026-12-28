@@ -271,7 +271,8 @@
                 "channelPermissions": "Botul nu poate trimite mesaje în acel canal",
                 "edited": "Modificările giveaway-ului au fost salvate",
                 "eventEnabled": "Giveaway-ul va fi afișat ca eveniment al serverului cât timp este în desfășurare",
-                "eventDisabled": "Giveaway-ul nu mai este afișat ca eveniment al serverului"
+                "eventDisabled": "Giveaway-ul nu mai este afișat ca eveniment al serverului",
+                "editedRemoved": "Modificările giveaway-ului au fost salvate, iar {{count}} participanți care nu mai îndeplinesc cerințele au fost eliminați"
             },
             "giveawayRecurring": {
                 "disabled": "Giveaway-urile sunt dezactivate",

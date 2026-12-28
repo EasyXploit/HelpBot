@@ -1,4 +1,10 @@
-// Function to handle the buttons and selectors of the giveaways (their custom ID is "giveaway:<giveaway ID>:<action>"), which are the button to take part of their messages and the ones of the panel to manage them
+// Stores the maximum amount of winners of a giveaway
+const MAX_WINNERS = 20;
+
+// Stores the maximum time to claim a prize, in hours
+const MAX_CLAIM_HOURS = 720;
+
+// Function to handle the buttons and selectors of the giveaways (their custom ID is "giveaway:<giveaway ID>:<action>"), which are the buttons to take part and to claim the prize (also in the private messages of the winners) and the ones of the panel to manage them
 export default async (interaction) => {
 
     try {
@@ -66,8 +72,55 @@ export default async (interaction) => {
             return await client.functions.giveaways.updateMessage(giveawayId);
         };
 
+        // If a winner wants to claim the prize
+        if (action === 'claim') {
+
+            // Stores the claim of the member
+            const claim = giveaway.claims.find(entry => entry.userId === interaction.user.id);
+
+            // If the member is not a winner, warns about it (or that it did not claim the prize in time)
+            if (!claim) return await interaction.reply(await generateMessage('information', giveaway.forfeited.includes(interaction.user.id) ? locale.claimExpired : locale.notWinner, locale.statusTitles.unavailable));
+
+            // If it has already claimed the prize, warns about it
+            if (claim.claimedTimestamp) return await interaction.reply(await generateMessage('information', locale.alreadyClaimed, locale.statusTitles.unavailable));
+
+            // If the time to claim it is over, warns about it
+            if (claim.deadline <= Date.now()) return await interaction.reply(await generateMessage('information', locale.claimExpired, locale.statusTitles.unavailable));
+
+            // If the member is no longer in the server
+            if (!await client.functions.utils.fetch('member', interaction.user.id)) {
+
+                // Warns that it has lost the prize
+                await interaction.reply(await generateMessage('error', locale.notInServer, locale.statusTitles.unavailable));
+
+                // Takes the prize from it, drawing another winner in its place
+                return await client.functions.giveaways.forfeitPrize(giveaway, interaction.user.id, 'left');
+            };
+
+            // Stores when it was claimed
+            claim.claimedTimestamp = Date.now();
+
+            // Saves the giveaway
+            await giveaway.save();
+
+            // Confirms it privately
+            await interaction.reply(await generateMessage('secondaryCorrect', await client.functions.utils.parseLocale(locale.claimed, { prize: giveaway.prize }), locale.statusTitles.claimed));
+
+            // Updates the message of the giveaway at once
+            await client.functions.giveaways.updateMessage(giveawayId, { immediate: true });
+
+            // Records it
+            await client.functions.giveaways.logEvent(giveaway, 'claimed', { moderator: interaction.user });
+
+            // Deletes the messages of the giveaway, if they were waiting for the prizes to be claimed and they can already be deleted
+            if (giveaway.deleteWhenClaimed) await client.functions.giveaways.deleteMessages(giveaway);
+
+            // Exits the function
+            return;
+        };
+
         // If the member can not manage the giveaways, warns about it
-        if (!await client.functions.giveaways.checkPermissions(interaction.member)) return await interaction.reply(await generateMessage('error', locale.notAuthorized, locale.statusTitles.failed));
+        if (!interaction.member || !await client.functions.giveaways.checkPermissions(interaction.member)) return await interaction.reply(await generateMessage('error', locale.notAuthorized, locale.statusTitles.failed));
 
         // Function to show the panel again with a message, which replaces its embed until the member goes back to it
         const showResult = async (color, text, title) => await interaction.editReply({ embeds: [ await client.functions.utils.statusEmbed(color, `${text}.`, title) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
@@ -76,7 +129,7 @@ export default async (interaction) => {
         if (action === 'panel') return await interaction.update({ ...await client.functions.giveaways.renderPanel(giveaway), flags: undefined });
 
         // Stores the statuses in which each action can be performed
-        const allowedStatuses = { changeEnd: ['running'], end: ['running'], cancel: ['running'], reroll: ['ended'], replace: ['ended'] };
+        const allowedStatuses = { start: ['scheduled'], changeEnd: ['running'], end: ['running'], cancel: ['scheduled', 'running'], reroll: ['ended'], replace: ['ended'], editDetails: ['scheduled', 'running'], editMinimums: ['scheduled', 'running'], editRoles: ['scheduled', 'running'], editSchedule: ['scheduled'], toggleEvent: ['scheduled', 'running'] };
 
         // Aborts if the action does not exist
         if (!allowedStatuses[action]) return;
@@ -109,11 +162,8 @@ export default async (interaction) => {
             // Aborts if it was not submitted
             if (!modalInteraction) return;
 
-            // Stores the written duration
-            const durationText = modalInteraction.fields.getTextInputValue('duration').trim();
-
             // Stores the duration in milliseconds, if it is written correctly (like "1d 12h" or "30m")
-            const duration = /^(\d+\s*[smhd]\s*)+$/i.test(durationText) ? await client.functions.utils.magnitudesToMs(durationText.replace(/(\d+)\s*([smhd])/gi, '$1$2 ').trim().split(/\s+/)) : 0;
+            const duration = await client.functions.giveaways.parseDuration(modalInteraction.fields.getTextInputValue('duration'));
 
             // Warns if it is not valid (between a minute and 60 days)
             if (duration < 60000 || duration > 60 * 86400000) return await modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidDuration, { maximum: client.functions.utils.formatDuration(60 * 86400000) }), locale.statusTitles.failed));
@@ -130,14 +180,193 @@ export default async (interaction) => {
             // Saves the giveaway
             await giveaway.save();
 
-            // Updates its message at once
-            await client.functions.giveaways.updateMessage(giveawayId, { immediate: true });
-
-            // Changes the end of its event of the server, if it has one (ignoring the errors, as it can be already deleted)
-            if (giveaway.eventId) await client.baseGuild.scheduledEvents.edit(giveaway.eventId, { scheduledEndTime: new Date(giveaway.endTimestamp) }).catch(error => logger.warn(`The end of the event of the giveaway ${giveawayId} could not be changed: ${error.message}`));
+            // Updates its message and its event of the server, and records the change
+            await client.functions.giveaways.syncEdit(giveaway, { moderator: interaction.user });
 
             // Shows the result in the panel, with the new end
             return await modalInteraction.update({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${await client.functions.utils.parseLocale(locale.endChanged, { time: `<t:${Math.floor(giveaway.endTimestamp / 1000)}:R>` })}.`, locale.statusTitles.done) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
+        };
+
+        // Stores the forms of the actions that change the giveaway
+        const forms = { editDetails: true, editMinimums: true, editRoles: true, editSchedule: true };
+
+        // If the giveaway has to be changed with a form
+        if (forms[action]) {
+
+            // Stores the custom ID of the form
+            const formId = `giveawayEdit:${interaction.id}`;
+
+            // Declares the form
+            let modal;
+
+            // Depending on the action, generates the form with the current values
+            switch (action) {
+
+                // If its prize, its description, its amount of winners, its time to claim the prize or the way to announce the winners have to be changed
+                case 'editDetails': {
+
+                    // Function to generate a text field with its label and its current value
+                    const textField = (fieldId, label, value, { style = discord.TextInputStyle.Short, required = true, maxLength = 100, description = null } = {}) => {
+
+                        // Generates the field
+                        const field = new discord.TextInputBuilder().setCustomId(fieldId).setStyle(style).setRequired(required).setMaxLength(maxLength);
+
+                        // Adds its current value, if it has one
+                        if (value) field.setValue(`${value}`);
+
+                        // Generates the label of the field
+                        const labelComponent = new discord.LabelBuilder().setLabel(label).setTextInputComponent(field);
+
+                        // Adds its explanation, if it has one
+                        if (description) labelComponent.setDescription(description);
+
+                        // Returns the field with its label
+                        return labelComponent;
+                    };
+
+                    // Generates the form
+                    modal = new discord.ModalBuilder().setTitle(locale.detailsModal.title).setCustomId(formId).addLabelComponents(
+                        textField('prize', locale.detailsModal.prize, giveaway.prize, { maxLength: 200 }),
+                        textField('description', locale.detailsModal.description, giveaway.description, { style: discord.TextInputStyle.Paragraph, required: false, maxLength: 1000 }),
+                        textField('winners', locale.detailsModal.winners, giveaway.winnersCount, { maxLength: 2 }),
+                        textField('claimHours', locale.detailsModal.claimHours, `${Math.round(giveaway.claimTime / 3600000)}`, { maxLength: 3, description: locale.detailsModal.claimHoursDescription }),
+                        new discord.LabelBuilder().setLabel(locale.detailsModal.announceMode).setStringSelectMenuComponent(new discord.StringSelectMenuBuilder().setCustomId('announceMode').addOptions(['reply', 'edit'].map(mode => ({ label: locale.detailsModal.announceModes[mode], value: mode, default: mode === giveaway.announceMode }))))
+                    );
+
+                    // Exits the switch
+                    break;
+                };
+
+                // If its minimum requirements have to be changed
+                case 'editMinimums':
+
+                    // Generates the form
+                    modal = await client.functions.giveaways.buildMinimumsModal(formId, giveaway.requirements);
+
+                    // Exits the switch
+                    break;
+
+                // If its required or excluded roles have to be changed
+                case 'editRoles':
+
+                    // Generates the form, with a selector for each list of roles
+                    modal = new discord.ModalBuilder().setTitle(locale.rolesModal.title).setCustomId(formId).addLabelComponents(
+                        new discord.LabelBuilder().setLabel(locale.rolesModal.requiredRoles).setDescription(locale.rolesModal.requiredRolesDescription).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('requiredRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.requiredRoles)),
+                        new discord.LabelBuilder().setLabel(locale.rolesModal.excludedRoles).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('excludedRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.excludedRoles))
+                    );
+
+                    // Exits the switch
+                    break;
+
+                // If its start, its duration or its channel have to be changed
+                case 'editSchedule':
+
+                    // Generates the form
+                    modal = await client.functions.giveaways.buildStartModal(formId, { startTimestamp: giveaway.startTimestamp, duration: giveaway.duration, channelId: giveaway.channelId });
+
+                    // Exits the switch
+                    break;
+            };
+
+            // Shows the form
+            await interaction.showModal(modal);
+
+            // Waits for the form to be submitted (5 minutes at most)
+            const modalInteraction = await interaction.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === formId, time: 300000 }).catch(() => null);
+
+            // Aborts if it was not submitted
+            if (!modalInteraction) return;
+
+            // Looks for the giveaway again, in case it changed while the form was being filled
+            giveaway = await client.functions.db.getData('giveaway', giveawayId);
+
+            // Warns if the action can no longer be performed
+            if (!giveaway || !allowedStatuses[action].includes(giveaway.status)) return await modalInteraction.reply(await generateMessage('information', locale.outdated, locale.statusTitles.unavailable));
+
+            // Depending on the action, reads the form and stores the changes
+            switch (action) {
+
+                // If its details have to be changed
+                case 'editDetails': {
+
+                    // Stores the written amount of winners and time to claim the prize
+                    const [winnersText, claimText] = ['winners', 'claimHours'].map(field => modalInteraction.fields.getTextInputValue(field).trim() || '0');
+
+                    // Warns if the amount of winners is not valid
+                    if (!/^\d+$/.test(winnersText) || parseInt(winnersText) < 1 || parseInt(winnersText) > MAX_WINNERS) return await modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidWinners, { maximum: MAX_WINNERS }), locale.statusTitles.failed));
+
+                    // Warns if the time to claim the prize is not valid
+                    if (!/^\d+$/.test(claimText) || parseInt(claimText) > MAX_CLAIM_HOURS) return await modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidClaimHours, { maximum: MAX_CLAIM_HOURS }), locale.statusTitles.failed));
+
+                    // Stores the new details
+                    Object.assign(giveaway, {
+                        prize: modalInteraction.fields.getTextInputValue('prize').trim(),
+                        description: modalInteraction.fields.getTextInputValue('description').trim() || undefined,
+                        winnersCount: parseInt(winnersText),
+                        claimTime: parseInt(claimText) * 3600000,
+                        announceMode: modalInteraction.fields.getStringSelectValues('announceMode')[0] || giveaway.announceMode
+                    });
+
+                    // Exits the switch
+                    break;
+                };
+
+                // If its minimums have to be changed
+                case 'editMinimums': {
+
+                    // Reads the minimums
+                    const result = await client.functions.giveaways.readMinimumsModal(modalInteraction);
+
+                    // Warns if they are not valid
+                    if (result.error) return await modalInteraction.reply(await generateMessage('error', result.error, locale.statusTitles.failed));
+
+                    // Stores them
+                    giveaway.requirements = { ...giveaway.requirements.toObject(), ...result.minimums };
+
+                    // Exits the switch
+                    break;
+                };
+
+                // If its roles have to be changed
+                case 'editRoles':
+
+                    // Stores the chosen roles
+                    giveaway.requirements = { ...giveaway.requirements.toObject(), requiredRoles: [...(modalInteraction.fields.getSelectedRoles('requiredRoles') || new Map()).keys()], excludedRoles: [...(modalInteraction.fields.getSelectedRoles('excludedRoles') || new Map()).keys()] };
+
+                    // Exits the switch
+                    break;
+
+                // If its start, its duration or its channel have to be changed
+                case 'editSchedule': {
+
+                    // Reads the start, the duration and the channel
+                    const result = await client.functions.giveaways.readStartModal(modalInteraction, { editing: true });
+
+                    // Warns if they are not valid
+                    if (result.error) return await modalInteraction.reply(await generateMessage('error', result.error, locale.statusTitles.failed));
+
+                    // Looks for the chosen channel
+                    const channel = result.channelId ? await client.functions.utils.fetch('channel', result.channelId) : null;
+
+                    // Warns if a channel was chosen and the bot can not send messages in it
+                    if (result.channelId && (!channel || await client.functions.utils.missingPermissions(channel, client.baseGuild.members.me, ['ViewChannel', 'SendMessages', 'EmbedLinks']))) return await modalInteraction.reply(await generateMessage('error', locale.channelPermissions, locale.statusTitles.failed));
+
+                    // Stores the new start, duration, end and channel
+                    Object.assign(giveaway, { startTimestamp: result.startTimestamp, duration: result.duration, endTimestamp: result.startTimestamp + result.duration, channelId: result.channelId || giveaway.channelId });
+
+                    // Exits the switch
+                    break;
+                };
+            };
+
+            // Saves the giveaway
+            await giveaway.save();
+
+            // Updates its message and its event of the server, and records the change
+            await client.functions.giveaways.syncEdit(giveaway, { moderator: interaction.user });
+
+            // Shows the result in the panel, with a button to go back to it
+            return await modalInteraction.update({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${locale.edited}.`, locale.statusTitles.done) ], components: [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`giveaway:${giveawayId}:panel`).setLabel(locale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] });
         };
 
         // Acknowledges the interaction while the action is performed, as drawing the winners can take longer than Discord allows to respond
@@ -148,6 +377,55 @@ export default async (interaction) => {
 
         // Depending on the action
         switch (action) {
+
+            // If it has to be switched whether it is shown as an event of the server
+            case 'toggleEvent': {
+
+                // Switches it
+                giveaway.createEvent = !giveaway.createEvent;
+
+                // Stores whether the event could be created, if it has to be created now, and whether it has been ended
+                let eventCreated = true, eventEnded = false;
+
+                // If it is running, creates its event now if it has to be shown, or ends it otherwise
+                if (giveaway.status === 'running') {
+
+                    // Creates the event, if it has to be shown and it does not have one
+                    if (giveaway.createEvent && !giveaway.eventId) eventCreated = await client.functions.giveaways.createEvent(giveaway, `https://discord.com/channels/${client.baseGuild.id}/${giveaway.channelId}/${giveaway.messageId}`);
+
+                    // Ends the event, if it does not have to be shown and it has one
+                    if (!giveaway.createEvent && giveaway.eventId) {
+
+                        // Ends it
+                        await client.functions.giveaways.closeEvent(giveaway);
+
+                        // Marks that it has been ended, so it is forgotten
+                        eventEnded = true;
+                    };
+                };
+
+                // Keeps it without event, if it could not be created
+                if (!eventCreated) giveaway.createEvent = false;
+
+                // Saves whether it is shown as an event (without overwriting the event that has just been created, which is stored by its function), and forgets the event if it has been ended
+                await client.functions.db.setData('giveaway', giveawayId, eventEnded ? { $set: { createEvent: giveaway.createEvent }, $unset: { eventId: '' } } : { $set: { createEvent: giveaway.createEvent } });
+
+                // Records the change
+                await client.functions.giveaways.logEvent(giveaway, 'edited', { moderator: interaction.user });
+
+                // Shows the result, or that the event could not be created
+                return eventCreated ? await showResult('secondaryCorrect', giveaway.createEvent ? locale.eventEnabled : locale.eventDisabled, locale.statusTitles.done) : await showResult('warning', locale.eventFailed, locale.statusTitles.failed);
+            };
+
+            // If it has to be published now
+            case 'start': {
+
+                // Publishes it
+                const result = await client.functions.giveaways.publishGiveaway(giveaway, { moderator: interaction.user });
+
+                // Shows the result, or that it could not be published (as its channel is no longer available)
+                return result ? await showResult(result.eventCreated ? 'secondaryCorrect' : 'warning', `${await client.functions.utils.parseLocale(locale.started, { url: result.message.url })}${result.eventCreated ? '' : `.\n${locale.eventFailed}`}`, locale.statusTitles.done) : await showResult('error', locale.channelUnavailable, locale.statusTitles.failed);
+            };
 
             // If it has to be ended now
             case 'end':

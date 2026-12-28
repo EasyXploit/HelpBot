@@ -7,6 +7,9 @@ const MIN_DURATION = 60000, MAX_DURATION = 60 * 86400000;
 // Stores how long the preparation of a giveaway can last, in milliseconds
 const SETUP_TIME = 900000;
 
+// Stores the maximum time to claim a prize, in hours
+const MAX_CLAIM_HOURS = 720;
+
 // Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
@@ -73,11 +76,8 @@ export async function run(interaction, commandConfig, locale) {
         // Warns if it is not valid
         if (!/^\d+$/.test(modalInteraction.fields.getTextInputValue('winners').trim()) || winnersCount < 1 || winnersCount > MAX_WINNERS) return modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidWinners, { maximum: MAX_WINNERS }), locale.statusTitles.failed));
 
-        // Stores the written duration
-        const durationText = modalInteraction.fields.getTextInputValue('duration').trim();
-
         // Stores the duration in milliseconds, if it is written correctly (like "1d 12h" or "30m")
-        const duration = /^(\d+\s*[smhd]\s*)+$/i.test(durationText) ? await client.functions.utils.magnitudesToMs(durationText.replace(/(\d+)\s*([smhd])/gi, '$1$2 ').trim().split(/\s+/)) : 0;
+        const duration = await client.functions.giveaways.parseDuration(modalInteraction.fields.getTextInputValue('duration'));
 
         // Warns if it is not valid
         if (duration < MIN_DURATION || duration > MAX_DURATION) return modalInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.invalidDuration, { maximum: client.functions.utils.formatDuration(MAX_DURATION) }), locale.statusTitles.failed));
@@ -91,11 +91,33 @@ export async function run(interaction, commandConfig, locale) {
             channelId: interaction.channelId,
             announceMode: defaults.announceMode,
             createEvent: defaults.createEvent,
+            claimTime: defaults.claimTime,
+            startTimestamp: null,
+            recurrence: null,
             requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: defaults.messages, voiceTime: defaults.voiceTime, level: defaults.level, requiredRoles: [], excludedRoles: [] }
         };
 
         // Stores the prefix of the custom IDs of the preparation
         const prefix = `giveawaySetup:${interaction.id}`;
+
+        // Function to get the text of the repetition of the giveaway
+        const recurrenceText = async () => {
+
+            // Returns that it is not repeated, if so
+            if (!draft.recurrence) return locale.setup.noRepeat;
+
+            // Stores how often it is repeated
+            const frequency = await client.functions.utils.parseLocale(locale.setup.frequencies[draft.recurrence.unit][draft.recurrence.every === 1 ? 'one' : 'other'], { count: draft.recurrence.every });
+
+            // Stores when it stops being repeated
+            const end = draft.recurrence.repetitionsLimit > 0 ? await client.functions.utils.parseLocale(locale.setup.repetitionsLimit, { count: draft.recurrence.repetitionsLimit }) : draft.recurrence.untilTimestamp > 0 ? await client.functions.utils.parseLocale(locale.setup.until, { time: `<t:${Math.floor(draft.recurrence.untilTimestamp / 1000)}:f>` }) : locale.setup.forever;
+
+            // Stores the extra settings of the repetitions
+            const extras = [draft.recurrence.winnerCooldown > 0 ? await client.functions.utils.parseLocale(locale.setup.cooldown, { time: client.functions.utils.formatDuration(draft.recurrence.winnerCooldown) }) : null, draft.recurrence.deletePrevious ? locale.setup.deletesPrevious : null].filter(Boolean);
+
+            // Returns the text
+            return `${frequency}, ${end}${extras.length > 0 ? `\n${extras.join('\n')}` : ''}`;
+        };
 
         // Function to generate the panel of the preparation of the giveaway
         const renderSetup = async () => {
@@ -111,6 +133,9 @@ export async function run(interaction, commandConfig, locale) {
                     { name: locale.setup.channel, value: `<#${draft.channelId}>`, inline: true },
                     { name: locale.setup.announcement, value: locale.setup.announceModes[draft.announceMode], inline: true },
                     { name: locale.setup.event, value: draft.createEvent ? locale.setup.eventStates.enabled : locale.setup.eventStates.disabled, inline: true },
+                    { name: locale.setup.start, value: draft.startTimestamp ? `<t:${Math.floor(draft.startTimestamp / 1000)}:f>` : locale.setup.startNow, inline: true },
+                    { name: locale.setup.claim, value: draft.claimTime > 0 ? client.functions.utils.formatDuration(draft.claimTime) : locale.setup.noClaim, inline: true },
+                    { name: locale.setup.repeat, value: await recurrenceText(), inline: true },
                     { name: locale.setup.requirements, value: client.functions.utils.truncate((await client.functions.giveaways.describeRequirements(draft.requirements)).map(text => `• ${text}`).join('\n'), 1024), inline: false }
                 );
 
@@ -123,6 +148,11 @@ export async function run(interaction, commandConfig, locale) {
                     new discord.ButtonBuilder().setCustomId(`${prefix}:minimums`).setLabel(locale.setup.minimums).setEmoji('📏').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:announceMode`).setLabel(locale.setup.changeAnnouncement).setEmoji('📣').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:createEvent`).setLabel(locale.setup.changeEvent).setEmoji('📅').setStyle(discord.ButtonStyle.Secondary),
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:start`).setLabel(locale.setup.changeStart).setEmoji('⏰').setStyle(discord.ButtonStyle.Secondary),
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:claim`).setLabel(locale.setup.changeClaim).setEmoji('🎁').setStyle(discord.ButtonStyle.Secondary)
+                ),
+                new discord.ActionRowBuilder().addComponents(
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:repeat`).setLabel(locale.setup.changeRepeat).setEmoji('🔁').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:publish`).setLabel(locale.setup.publish).setEmoji('🎉').setStyle(discord.ButtonStyle.Success),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:cancel`).setLabel(locale.setup.cancel).setEmoji('✖️').setStyle(discord.ButtonStyle.Danger)
                 )
@@ -174,17 +204,8 @@ export async function run(interaction, commandConfig, locale) {
                     // If the minimums have to be changed
                     case 'minimums': {
 
-                        // Shows the form of the minimums, with the current values (in days and hours)
-                        await component.showModal(new discord.ModalBuilder()
-                            .setTitle(locale.setup.minimumsModal.title)
-                            .setCustomId(`${prefix}:minimumsModal:${component.id}`)
-                            .addLabelComponents(
-                                textField('memberAge', locale.setup.minimumsModal.memberAge, { placeholder: locale.setup.minimumsModal.hint, value: Math.round(draft.requirements.memberAge / 86400000), maxLength: 5 }),
-                                textField('accountAge', locale.setup.minimumsModal.accountAge, { placeholder: locale.setup.minimumsModal.hint, value: Math.round(draft.requirements.accountAge / 86400000), maxLength: 5 }),
-                                textField('messages', locale.setup.minimumsModal.messages, { placeholder: locale.setup.minimumsModal.hint, value: draft.requirements.messages, maxLength: 7 }),
-                                textField('voiceTime', locale.setup.minimumsModal.voiceTime, { placeholder: locale.setup.minimumsModal.hint, value: Math.round(draft.requirements.voiceTime / 3600000), maxLength: 6 }),
-                                textField('level', locale.setup.minimumsModal.level, { placeholder: locale.setup.minimumsModal.hint, value: draft.requirements.level, maxLength: 4 })
-                            ));
+                        // Shows the form of the minimums, with the current values
+                        await component.showModal(await client.functions.giveaways.buildMinimumsModal(`${prefix}:minimumsModal:${component.id}`, draft.requirements));
 
                         // Waits for the form to be submitted (5 minutes at most)
                         const minimumsInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:minimumsModal:${component.id}`, time: 300000 }).catch(() => null);
@@ -192,14 +213,14 @@ export async function run(interaction, commandConfig, locale) {
                         // Aborts if it was not submitted
                         if (!minimumsInteraction) return;
 
-                        // Stores the written values
-                        const values = ['memberAge', 'accountAge', 'messages', 'voiceTime', 'level'].map(field => minimumsInteraction.fields.getTextInputValue(field).trim() || '0');
+                        // Reads the minimums
+                        const minimumsResult = await client.functions.giveaways.readMinimumsModal(minimumsInteraction);
 
-                        // Warns if any of them is not a whole number
-                        if (values.some(value => !/^\d+$/.test(value))) return minimumsInteraction.reply(await generateMessage('error', locale.setup.invalidNumber, locale.statusTitles.failed));
+                        // Warns if they are not valid
+                        if (minimumsResult.error) return minimumsInteraction.reply(await generateMessage('error', minimumsResult.error, locale.statusTitles.failed));
 
-                        // Stores the values (the days and the hours in milliseconds)
-                        Object.assign(draft.requirements, { memberAge: parseInt(values[0]) * 86400000, accountAge: parseInt(values[1]) * 86400000, messages: parseInt(values[2]), voiceTime: parseInt(values[3]) * 3600000, level: parseInt(values[4]) });
+                        // Stores them
+                        Object.assign(draft.requirements, minimumsResult.minimums);
 
                         // Updates the panel
                         await minimumsInteraction.update(await renderSetup());
@@ -232,6 +253,93 @@ export async function run(interaction, commandConfig, locale) {
                         // Exits the switch
                         break;
 
+                    // If the start has to be changed
+                    case 'start': {
+
+                        // Shows the form of the start, with the current one
+                        await component.showModal(await client.functions.giveaways.buildStartModal(`${prefix}:startModal:${component.id}`, { startTimestamp: draft.startTimestamp }));
+
+                        // Waits for the form to be submitted (5 minutes at most)
+                        const startInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:startModal:${component.id}`, time: 300000 }).catch(() => null);
+
+                        // Aborts if it was not submitted
+                        if (!startInteraction) return;
+
+                        // Reads the start
+                        const startResult = await client.functions.giveaways.readStartModal(startInteraction);
+
+                        // Warns if it is not valid
+                        if (startResult.error) return startInteraction.reply(await generateMessage('error', startResult.error, locale.statusTitles.failed));
+
+                        // Stores the start (or none, if it is published at once)
+                        draft.startTimestamp = startResult.startTimestamp;
+
+                        // Updates the panel
+                        await startInteraction.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+                    };
+
+                    // If the time to claim the prize has to be changed
+                    case 'claim': {
+
+                        // Shows the form of the time to claim the prize, with the current one (in hours)
+                        await component.showModal(new discord.ModalBuilder()
+                            .setTitle(locale.setup.claimModal.title)
+                            .setCustomId(`${prefix}:claimModal:${component.id}`)
+                            .addLabelComponents(textField('hours', locale.setup.claimModal.hours, { value: Math.round(draft.claimTime / 3600000), maxLength: 3, description: locale.setup.claimModal.description })));
+
+                        // Waits for the form to be submitted (5 minutes at most)
+                        const claimInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:claimModal:${component.id}`, time: 300000 }).catch(() => null);
+
+                        // Aborts if it was not submitted
+                        if (!claimInteraction) return;
+
+                        // Stores the written hours
+                        const hoursText = claimInteraction.fields.getTextInputValue('hours').trim() || '0';
+
+                        // Warns if they are not valid
+                        if (!/^\d+$/.test(hoursText) || parseInt(hoursText) > MAX_CLAIM_HOURS) return claimInteraction.reply(await generateMessage('error', await client.functions.utils.parseLocale(locale.setup.invalidClaimHours, { maximum: MAX_CLAIM_HOURS }), locale.statusTitles.failed));
+
+                        // Stores the time to claim the prize, in milliseconds
+                        draft.claimTime = parseInt(hoursText) * 3600000;
+
+                        // Updates the panel
+                        await claimInteraction.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+                    };
+
+                    // If the repetition has to be changed
+                    case 'repeat': {
+
+                        // Shows the form of the repetition, with the current values (or the ones by default)
+                        await component.showModal(await client.functions.giveaways.buildRepeatModal(`${prefix}:repeatModal:${component.id}`, draft.recurrence || { unit: 'none', every: 1, repetitionsLimit: 0, untilTimestamp: 0, winnerCooldown: 0, deletePrevious: false }));
+
+                        // Waits for the form to be submitted (5 minutes at most)
+                        const repeatInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:repeatModal:${component.id}`, time: 300000 }).catch(() => null);
+
+                        // Aborts if it was not submitted
+                        if (!repeatInteraction) return;
+
+                        // Reads the repetition
+                        const result = await client.functions.giveaways.readRepeatModal(repeatInteraction, { duration: draft.duration });
+
+                        // Warns if it is not valid
+                        if (result.error) return repeatInteraction.reply(await generateMessage('error', result.error, locale.statusTitles.failed));
+
+                        // Stores the repetition (or none, if it is not repeated)
+                        draft.recurrence = result.recurrence;
+
+                        // Updates the panel
+                        await repeatInteraction.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+                    };
+
                     // If the preparation has to be discarded
                     case 'cancel':
 
@@ -253,53 +361,96 @@ export async function run(interaction, commandConfig, locale) {
                         // Warns if it no longer exists, or the bot can not send messages in it
                         if (!channel || await client.functions.utils.missingPermissions(channel, client.baseGuild.members.me, ['ViewChannel', 'SendMessages', 'EmbedLinks'])) return component.reply(await generateMessage('error', locale.setup.channelPermissions, locale.statusTitles.failed));
 
+                        // Warns if the scheduled start has passed while it was being prepared
+                        if (draft.startTimestamp && draft.startTimestamp <= Date.now()) return component.reply(await generateMessage('error', locale.setup.startPassed, locale.statusTitles.failed));
+
                         // Stops waiting for changes
                         collector.stop('published');
 
                         // Acknowledges the button while the giveaway is published
                         await component.deferUpdate();
 
-                        // Generates the giveaway
-                        const giveaway = await client.functions.db.genData('giveaway', {
-                            giveawayId: await client.functions.utils.generateSid(),
+                        // Stores the settings shared by the giveaway and by its repetitions
+                        const settings = {
                             prize: draft.prize,
                             description: draft.description || undefined,
                             winnersCount: draft.winnersCount,
-                            hostId: interaction.user.id,
+                            duration: draft.duration,
                             channelId: channel.id,
                             requirements: draft.requirements,
                             announceMode: draft.announceMode,
                             createEvent: draft.createEvent,
+                            claimTime: draft.claimTime
+                        };
+
+                        // If it is repeated
+                        if (draft.recurrence) {
+
+                            // Generates the recurring giveaway, whose first repetition is published at the start
+                            const recurring = await client.functions.db.genData('recurringGiveaway', {
+                                recurringId: await client.functions.utils.generateSid(),
+                                hostId: interaction.user.id,
+                                template: settings,
+                                frequency: { unit: draft.recurrence.unit, every: draft.recurrence.every },
+                                nextTimestamp: draft.startTimestamp || Date.now(),
+                                repetitionsLimit: draft.recurrence.repetitionsLimit,
+                                untilTimestamp: draft.recurrence.untilTimestamp,
+                                winnerCooldown: draft.recurrence.winnerCooldown,
+                                deletePrevious: draft.recurrence.deletePrevious,
+                                createdTimestamp: Date.now()
+                            });
+
+                            // If it starts later, shows when, and exits the switch
+                            if (draft.startTimestamp) {
+
+                                // Shows that it was scheduled
+                                await component.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${await client.functions.utils.parseLocale(locale.setup.recurringScheduled, { time: `<t:${Math.floor(draft.startTimestamp / 1000)}:f>`, id: recurring.recurringId })}.`, locale.statusTitles.scheduled) ], components: [] });
+
+                                // Exits the switch
+                                break;
+                            };
+
+                            // Publishes the first repetition
+                            const result = await client.functions.giveaways.createFromRecurring(recurring, { moderator: interaction.user });
+
+                            // Shows that it was published, warning if the event could not be created (or that it could not be published)
+                            await component.editReply({ embeds: [ result ? await client.functions.utils.statusEmbed(result.eventCreated ? 'secondaryCorrect' : 'warning', `${await client.functions.utils.parseLocale(locale.setup.recurringPublished, { url: result.message.url, id: recurring.recurringId })}.${result.eventCreated ? '' : `\n${locale.setup.eventFailed}.`}`, locale.statusTitles.published) : await client.functions.utils.statusEmbed('error', `${locale.setup.channelPermissions}.`, locale.statusTitles.failed) ], components: [] });
+
+                            // Exits the switch
+                            break;
+                        };
+
+                        // Generates the giveaway, as scheduled until it is published
+                        const giveaway = await client.functions.db.genData('giveaway', {
+                            ...settings,
+                            giveawayId: await client.functions.utils.generateSid(),
+                            status: 'scheduled',
+                            hostId: interaction.user.id,
                             participants: [],
                             winners: [],
                             createdTimestamp: Date.now(),
-                            endTimestamp: Date.now() + draft.duration
+                            startTimestamp: draft.startTimestamp || Date.now(),
+                            endTimestamp: (draft.startTimestamp || Date.now()) + draft.duration
                         });
 
-                        // Publishes it in the channel, and deletes it if it can not be published
-                        const message = await channel.send(await client.functions.giveaways.renderGiveaway(giveaway)).catch(async error => {
+                        // If it starts later, shows when, and exits the switch
+                        if (draft.startTimestamp) {
 
-                            // Deletes the giveaway
-                            await client.functions.db.delData('giveaway', giveaway.giveawayId);
+                            // Records it
+                            await client.functions.giveaways.logEvent(giveaway, 'scheduled', { moderator: interaction.user });
 
-                            // Throws the error, so it is handled
-                            throw error;
-                        });
+                            // Shows that it was scheduled
+                            await component.editReply({ embeds: [ await client.functions.utils.statusEmbed('secondaryCorrect', `${await client.functions.utils.parseLocale(locale.setup.scheduled, { time: `<t:${Math.floor(draft.startTimestamp / 1000)}:f>`, id: giveaway.giveawayId })}.`, locale.statusTitles.scheduled) ], components: [] });
 
-                        // Stores its message
-                        giveaway.messageId = message.id;
+                            // Exits the switch
+                            break;
+                        };
 
-                        // Saves the giveaway
-                        await giveaway.save();
+                        // Publishes it
+                        const result = await client.functions.giveaways.publishGiveaway(giveaway, { moderator: interaction.user });
 
-                        // Records it
-                        await client.functions.giveaways.logEvent(giveaway, 'started', { moderator: interaction.user });
-
-                        // Creates its event of the server, if it has to be shown, storing whether it could be created
-                        const eventCreated = draft.createEvent ? await client.functions.giveaways.createEvent(giveaway, message.url) : true;
-
-                        // Shows that it was published, warning if the event could not be created
-                        await component.editReply({ embeds: [ await client.functions.utils.statusEmbed(eventCreated ? 'secondaryCorrect' : 'warning', `${await client.functions.utils.parseLocale(locale.setup.published, { url: message.url })}.${eventCreated ? '' : `\n${locale.setup.eventFailed}.`}`, locale.statusTitles.published) ], components: [] });
+                        // Shows that it was published, warning if the event could not be created (or that it could not be published)
+                        await component.editReply({ embeds: [ result ? await client.functions.utils.statusEmbed(result.eventCreated ? 'secondaryCorrect' : 'warning', `${await client.functions.utils.parseLocale(locale.setup.published, { url: result.message.url })}.${result.eventCreated ? '' : `\n${locale.setup.eventFailed}.`}`, locale.statusTitles.published) : await client.functions.utils.statusEmbed('error', `${locale.setup.channelPermissions}.`, locale.statusTitles.failed) ], components: [] });
 
                         // Exits the switch
                         break;

@@ -45,6 +45,15 @@ const drawSchema = new mongoose.Schema({
     timestamp: Number
 }, { _id: false });
 
+// Creates a new schema for the claims of the prize of the winners
+const claimSchema = new mongoose.Schema({
+    userId: String,
+    // Moment until which it can be claimed
+    deadline: Number,
+    // Moment in which it was claimed, if it was
+    claimedTimestamp: Number
+}, { _id: false });
+
 // Creates a new schema for the giveaways
 const giveawaySchema = new mongoose.Schema({
     giveawayId: {
@@ -55,7 +64,7 @@ const giveawaySchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['running', 'ended', 'cancelled'],
+        enum: ['scheduled', 'running', 'ended', 'cancelled'],
         default: 'running',
         required: true
     },
@@ -99,12 +108,31 @@ const giveawaySchema = new mongoose.Schema({
     participants: [String],
     // Current winners
     winners: [String],
+    // Time that the winners have to claim the prize, in milliseconds (0 if it does not have to be claimed)
+    claimTime: {
+        type: Number,
+        default: 0
+    },
+    // Claims of the prize of the winners
+    claims: [claimSchema],
+    // Winners who did not claim the prize in time, who can not be drawn again
+    forfeited: [String],
+    // Recurring giveaway from which it was published, if any
+    recurringId: String,
+    // Messages with the announcements of the winners, if they were announced replying to the giveaway
+    announcementMessageIds: [String],
+    // Whether its messages have to be deleted when all its winners have claimed the prize (as a new repetition was published)
+    deleteWhenClaimed: Boolean,
     // Draws made
     draws: [drawSchema],
     createdTimestamp: {
         type: Number,
         required: true
     },
+    // Duration, in milliseconds, from which the end is calculated when it is published
+    duration: Number,
+    // When it is published (later than its creation, if it is scheduled)
+    startTimestamp: Number,
     endTimestamp: {
         type: Number,
         required: true

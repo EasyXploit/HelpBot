@@ -15,6 +15,9 @@ export default async (member, locale) => {
         // Deletes the suggestions in voting of the member, if it is configured (without stopping the rest if it fails)
         await client.functions.suggestions.handleLeave(member.id).catch(error => logger.error(error.stack));
 
+        // Removes the member from the giveaways, taking from it the prizes that it has not claimed yet (without stopping the rest if it fails)
+        await client.functions.giveaways.handleLeave(member.id).catch(error => logger.error(error.stack));
+
         // Stores the records cache of the member, if it exists
         const loggingCache = (client.loggingCache && client.loggingCache[member.id]) ? client.loggingCache[member.id] : null;
 

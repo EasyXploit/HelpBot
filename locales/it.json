@@ -236,8 +236,74 @@
                     "left": "Sei uscito",
                     "notMet": "Requisiti non soddisfatti",
                     "joined": "Sei dentro",
+                    "done": "Fatto",
+                    "claimed": "Premio riscattato"
+                },
+                "claimExpired": "Il tempo per riscattare questo premio è finito",
+                "notWinner": "Non hai vinto questo giveaway",
+                "alreadyClaimed": "Hai già riscattato questo premio",
+                "claimed": "Hai riscattato **{{prize}}**. Lo staff ti contatterà per consegnartelo",
+                "started": "Il giveaway è stato pubblicato. [Vai al giveaway]({{url}})",
+                "eventFailed": "Non è stato possibile creare l'evento del server. Controlla che il bot possa creare e gestire eventi",
+                "channelUnavailable": "Non è stato possibile pubblicare il giveaway perché il suo canale non esiste più o il bot non può inviare messaggi in esso, quindi è stato annullato",
+                "notInServer": "Non sei più nel server, quindi hai perso il premio ed è stato estratto di nuovo",
+                "detailsModal": {
+                    "title": "Modifica il giveaway",
+                    "prize": "Premio",
+                    "description": "Descrizione (facoltativa)",
+                    "winners": "Numero di vincitori",
+                    "claimHours": "Ore per riscattare il premio",
+                    "claimHoursDescription": "0 perché non si debba riscattare",
+                    "announceMode": "Annuncio dei vincitori",
+                    "announceModes": {
+                        "reply": "Rispondendo al giveaway",
+                        "edit": "Solo modificando il giveaway"
+                    }
+                },
+                "rolesModal": {
+                    "title": "Ruoli del giveaway",
+                    "requiredRoles": "Ruoli necessari (facoltativo)",
+                    "requiredRolesDescription": "Basta averne uno",
+                    "excludedRoles": "Ruoli esclusi (facoltativo)"
+                },
+                "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
+                "invalidClaimHours": "Il tempo per riscattare deve essere tra 0 e {{maximum}} ore",
+                "channelPermissions": "Il bot non può inviare messaggi in quel canale",
+                "edited": "Le modifiche del giveaway sono state salvate",
+                "eventEnabled": "Il giveaway verrà mostrato come evento del server mentre è in corso",
+                "eventDisabled": "Il giveaway non viene più mostrato come evento del server"
+            },
+            "giveawayRecurring": {
+                "disabled": "I giveaway sono disattivati",
+                "notAuthorized": "Non hai il permesso di gestire i giveaway",
+                "notFound": "Questo giveaway ricorrente non esiste più",
+                "outdated": "Il giveaway ricorrente è cambiato, quindi quell'azione non si può più eseguire",
+                "back": "Indietro",
+                "paused": "Il giveaway ricorrente è stato messo in pausa. Non verranno pubblicate altre ripetizioni finché non lo riprendi",
+                "resumed": "Il giveaway ricorrente è stato ripreso. La prossima ripetizione verrà pubblicata il {{time}}",
+                "endedOnResume": "Il giveaway ricorrente è terminato, perché la sua data di fine è già passata",
+                "stopped": "Il giveaway ricorrente è stato fermato. Il giveaway in corso, se c'è, continua fino alla sua fine",
+                "edited": "Le modifiche sono state salvate. Si applicheranno dalla prossima ripetizione",
+                "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
+                "invalidDuration": "La durata deve essere tra 1 minuto e il tempo tra le ripetizioni, scritta come 1d 12h o 30m",
+                "invalidClaimHours": "Il tempo per riscattare deve essere tra 0 e {{maximum}} ore",
+                "editModal": {
+                    "title": "Modifica il giveaway ricorrente",
+                    "prize": "Premio",
+                    "description": "Descrizione (facoltativa)",
+                    "winners": "Numero di vincitori",
+                    "duration": "Durata di ogni ripetizione",
+                    "durationDescription": "Usa d, h e m per giorni, ore e minuti. Per esempio, 1d 12h o 30m",
+                    "claimHours": "Ore per riscattare il premio",
+                    "claimHoursDescription": "0 perché non si debba riscattare"
+                },
+                "statusTitles": {
+                    "unavailable": "Azione non disponibile",
+                    "failed": "Impossibile completare l'azione",
                     "done": "Fatto"
-                }
+                },
+                "untilBeforeNext": "La data di fine è precedente alla prossima ripetizione, che sarebbe il {{time}}",
+                "repeatEdited": "La ripetizione è stata cambiata. La prossima verrà pubblicata il {{time}}"
             }
         },
         "commands": {
@@ -1666,27 +1732,56 @@
                         },
                         "publish": "Pubblica",
                         "cancel": "Scarta",
-                        "minimumsModal": {
-                            "title": "Requisiti minimi",
-                            "hint": "0 per non richiederlo",
-                            "memberAge": "Giorni nel server",
-                            "accountAge": "Giorni di età dell'account",
-                            "messages": "Messaggi inviati",
-                            "voiceTime": "Ore nei canali vocali",
-                            "level": "Livello"
-                        },
-                        "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0",
                         "cancelled": "Il giveaway è stato scartato",
                         "channelPermissions": "Il bot non può inviare messaggi in quel canale",
                         "published": "Il giveaway è stato pubblicato. [Vai al giveaway]({{url}})",
                         "eventFailed": "Non è stato possibile creare l'evento del server. Controlla che il bot possa creare e gestire gli eventi",
-                        "expired": "La preparazione del giveaway è scaduta"
+                        "expired": "La preparazione del giveaway è scaduta",
+                        "start": "Inizio",
+                        "startNow": "Quando viene pubblicato",
+                        "claim": "Tempo per riscattare",
+                        "noClaim": "Non si deve riscattare",
+                        "repeat": "Ripetizione",
+                        "noRepeat": "Non si ripete",
+                        "frequencies": {
+                            "day": {
+                                "one": "Ogni giorno",
+                                "other": "Ogni {{count}} giorni"
+                            },
+                            "week": {
+                                "one": "Ogni settimana",
+                                "other": "Ogni {{count}} settimane"
+                            },
+                            "month": {
+                                "one": "Ogni mese",
+                                "other": "Ogni {{count}} mesi"
+                            }
+                        },
+                        "repetitionsLimit": "{{count}} volte",
+                        "until": "fino al {{time}}",
+                        "forever": "senza fine",
+                        "cooldown": "I vincitori non possono vincere di nuovo per {{time}}",
+                        "deletesPrevious": "Il giveaway precedente viene eliminato quando si pubblica il successivo",
+                        "changeStart": "Inizio",
+                        "changeClaim": "Riscatto",
+                        "changeRepeat": "Ripeti",
+                        "claimModal": {
+                            "title": "Tempo per riscattare",
+                            "hours": "Ore per riscattare il premio",
+                            "description": "Se non lo riscattano in tempo, viene estratto di nuovo. 0 perché non si debba riscattare"
+                        },
+                        "invalidClaimHours": "Il tempo per riscattare deve essere tra 0 e {{maximum}} ore",
+                        "startPassed": "L'inizio programmato è già passato. Cambialo prima di pubblicare il giveaway",
+                        "scheduled": "Il giveaway è stato programmato per il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
+                        "recurringScheduled": "Il giveaway ricorrente è stato programmato. La prima ripetizione verrà pubblicata il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
+                        "recurringPublished": "La prima ripetizione del giveaway ricorrente è stata pubblicata. [Vai al giveaway]({{url}}). Puoi gestirlo con il suo ID, `{{id}}`"
                     },
                     "statusTitles": {
                         "failed": "Impossibile creare il giveaway",
                         "cancelled": "Giveaway scartato",
                         "published": "Giveaway pubblicato",
-                        "unavailable": "Preparazione scaduta"
+                        "unavailable": "Preparazione scaduta",
+                        "scheduled": "Giveaway programmato"
                     }
                 },
                 "giveaways": {
@@ -1700,7 +1795,9 @@
                                 "choices": {
                                     "running": "In corso",
                                     "ended": "Terminati",
-                                    "cancelled": "Annullati"
+                                    "cancelled": "Annullati",
+                                    "scheduled": "Programmati",
+                                    "recurring": "Ricorrenti"
                                 }
                             },
                             "id": {
@@ -2120,7 +2217,8 @@
                             "presence": "Presenza",
                             "ignoredCommands": "Comandi ignorati",
                             "colorPalette": "Tavolozza dei colori",
-                            "return": "Indietro"
+                            "return": "Indietro",
+                            "timeZone": "Fuso orario"
                         },
                         "prompts": {
                             "selectLanguageHeader": "Configura la lingua dell'interfaccia del bot",
@@ -2239,7 +2337,13 @@
                             "checkingToken": "Verifica del token con Discord",
                             "tokenRejected": "Discord ha rifiutato il token, quindi non è stato cambiato",
                             "confirmOtherBot": "Questo token appartiene a un altro bot ({{bot}}), non a quello attuale ({{current}}). Vuoi usarlo comunque?",
-                            "tokenSuccess": "Token cambiato con quello di {{bot}}. Viene usato al prossimo avvio del bot, quindi riavvialo dal menu principale per applicarlo"
+                            "tokenSuccess": "Token cambiato con quello di {{bot}}. Viene usato al prossimo avvio del bot, quindi riavvialo dal menu principale per applicarlo",
+                            "timeZoneHeader": "Configura il fuso orario in cui si scrivono le date dei giveaway e si programmano le loro ripetizioni",
+                            "currentTimeZone": "Fuso orario attuale: {{timeZone}}",
+                            "systemTimeZone": "quello del sistema",
+                            "enterTimeZone": "Scrivi il fuso orario, come {{example}} (vuoto per usare quello del sistema)",
+                            "invalidTimeZone": "Quel fuso orario non esiste. Usa un nome come Europe/Rome",
+                            "timeZoneSuccess": "Fuso orario aggiornato correttamente a {{timeZone}}"
                         },
                         "records": {
                             "warnedMember": "Membro ammonito",
@@ -3112,7 +3216,8 @@
                             "voiceTime": "Ore nei canali vocali",
                             "level": "Livello",
                             "announceMode": "Annuncio dei vincitori",
-                            "createEvent": "Evento del server mentre è in corso"
+                            "createEvent": "Evento del server mentre è in corso",
+                            "claimTime": "Tempo per riscattare il premio (ore)"
                         },
                         "announceModeOptions": {
                             "reply": "Rispondi al giveaway",
@@ -3770,7 +3875,9 @@
                 "participants": "Partecipanti",
                 "host": "Organizzato da",
                 "requirements": "Requisiti",
-                "join": "Partecipa"
+                "join": "Partecipa",
+                "claimBefore": "Tempo per riscattare",
+                "claim": "Riscatta il premio"
             },
             "renderPanel": {
                 "title": "Gestisci il giveaway",
@@ -3779,7 +3886,8 @@
                 "statuses": {
                     "running": "🎉 In corso",
                     "ended": "🏁 Terminato",
-                    "cancelled": "✖️ Annullato"
+                    "cancelled": "✖️ Annullato",
+                    "scheduled": "⏰ Programmato"
                 },
                 "participants": "Partecipanti",
                 "ends": "Termina",
@@ -3790,16 +3898,32 @@
                     "changeEnd": "Cambia la fine",
                     "end": "Termina ora",
                     "cancel": "Annulla",
-                    "reroll": "Estrai di nuovo tutti"
+                    "reroll": "Estrai di nuovo tutti",
+                    "start": "Pubblica ora",
+                    "recurring": "Ripetizione",
+                    "editDetails": "Dettagli",
+                    "editMinimums": "Minimi",
+                    "editRoles": "Ruoli",
+                    "enableEvent": "Mostra evento",
+                    "disableEvent": "Rimuovi evento",
+                    "editSchedule": "Programmazione"
                 },
-                "replacePlaceholder": "Sostituisci un vincitore"
+                "replacePlaceholder": "Sostituisci un vincitore",
+                "starts": "Inizia",
+                "claimTime": "Tempo per riscattare",
+                "recurring": "Ricorrente",
+                "claimed": "riscattato",
+                "pendingClaim": "non riscattato, scade"
             },
             "logEvent": {
                 "titles": {
                     "started": "Giveaway iniziato: {{prize}}",
                     "ended": "Giveaway terminato: {{prize}}",
                     "rerolled": "Nuova estrazione del giveaway: {{prize}}",
-                    "cancelled": "Giveaway annullato: {{prize}}"
+                    "cancelled": "Giveaway annullato: {{prize}}",
+                    "scheduled": "Giveaway programmato: {{prize}}",
+                    "claimed": "Premio riscattato: {{prize}}",
+                    "edited": "Giveaway modificato: {{prize}}"
                 },
                 "moderator": "Da",
                 "automatic": "Automaticamente",
@@ -3809,7 +3933,8 @@
                 "winnersCount": "Vincitori",
                 "winners": "Vincitori",
                 "noWinners": "Nessuno",
-                "warning": "Avviso"
+                "warning": "Avviso",
+                "starts": "Inizia"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Congratulazioni {{winners}}! Avete vinto **{{prize}}**",
@@ -3818,12 +3943,110 @@
                 "dm": {
                     "title": "Hai vinto un giveaway!",
                     "description": "Hai vinto **{{prize}}** in **{{guild}}**. Lo staff ti contatterà per consegnartelo",
-                    "goToGiveaway": "Vai al giveaway"
+                    "goToGiveaway": "Vai al giveaway",
+                    "claim": "Riscatta il premio",
+                    "claimBefore": "Devi riscattarlo con il pulsante \"🎁 Riscatta il premio\". Il tempo per riscattarlo finisce {{time}} e, se non lo riscatti, verrà estratto di nuovo"
                 },
-                "notEnoughParticipants": "Ci sono stati solo {{winners}} vincitori per {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti"
+                "notEnoughParticipants": "Ci sono stati solo {{winners}} vincitori per {{expected}} premi, perché non c'erano abbastanza partecipanti che soddisfacessero i requisiti",
+                "claimBefore": "🎁 Riscattate il premio con il pulsante \"🎁 Riscatta il premio\". Il tempo per riscattarlo finisce {{time}}",
+                "unclaimed": "{{user}} non ha riscattato il premio in tempo, quindi è stato estratto di nuovo",
+                "leftServer": "{{user}} ha lasciato il server senza riscattare il premio, quindi è stato estratto di nuovo"
             },
             "createEvent": {
                 "howToTakePart": "Per partecipare, vai al messaggio del giveaway e premi il pulsante \"🎉 Partecipa\": {{url}}"
+            },
+            "publishGiveaway": {
+                "channelUnavailable": "Non è stato possibile pubblicarlo perché il suo canale non esiste più o il bot non può inviare messaggi in esso"
+            },
+            "renderRecurringPanel": {
+                "title": "Giveaway ricorrente",
+                "status": "Stato",
+                "statuses": {
+                    "active": "🟢 Attivo",
+                    "paused": "⏸️ In pausa",
+                    "ended": "⏹️ Terminato"
+                },
+                "frequency": "Frequenza",
+                "frequencies": {
+                    "day": {
+                        "one": "Ogni giorno",
+                        "other": "Ogni {{count}} giorni"
+                    },
+                    "week": {
+                        "one": "Ogni settimana",
+                        "other": "Ogni {{count}} settimane"
+                    },
+                    "month": {
+                        "one": "Ogni mese",
+                        "other": "Ogni {{count}} mesi"
+                    }
+                },
+                "next": "Prossima ripetizione",
+                "repetitions": "Ripetizioni",
+                "repetitionsLimit": "{{done}} di {{limit}}",
+                "until": "Fino al {{time}}",
+                "unlimited": "{{done}}, senza limite",
+                "duration": "Durata",
+                "winnersCount": "Vincitori",
+                "channel": "Canale",
+                "claimTime": "Tempo per riscattare",
+                "winnerCooldown": "Attesa per vincere di nuovo",
+                "deletePrevious": "Elimina il giveaway precedente",
+                "yes": "Sì",
+                "no": "No",
+                "buttons": {
+                    "pause": "Metti in pausa",
+                    "resume": "Riprendi",
+                    "edit": "Modifica giveaway",
+                    "stop": "Ferma",
+                    "back": "Indietro",
+                    "lastGiveaway": "Ultimo giveaway",
+                    "editRepeat": "Modifica ripetizione"
+                }
+            },
+            "repeatModal": {
+                "title": "Ripeti il giveaway",
+                "unit": "Si ripete",
+                "units": {
+                    "none": "Non si ripete",
+                    "day": "Ogni X giorni",
+                    "week": "Ogni X settimane",
+                    "month": "Ogni X mesi"
+                },
+                "every": "Ogni quanti (X)",
+                "everyDescription": "Per esempio, 2 con settimane perché si ripeta ogni 2 settimane",
+                "end": "Fine delle ripetizioni (facoltativa)",
+                "endDescription": "Vuoto per sempre, un numero di volte o una data GG/MM/AAAA HH:MM ({{timeZone}})",
+                "cooldown": "Giorni senza poter vincere di nuovo",
+                "cooldownDescription": "I vincitori non partecipano ai successivi per quei giorni. 0 per nessun limite",
+                "deletePrevious": "Elimina il giveaway precedente",
+                "deletePreviousDescription": "Quando se ne pubblica uno nuovo (o quando finisce il tempo per riscattare, se non è finito)",
+                "invalidEvery": "Il numero deve essere tra 1 e {{maximum}}",
+                "invalidCooldown": "I giorni devono essere tra 0 e {{maximum}}",
+                "durationTooLong": "Il giveaway dura più del tempo tra le sue ripetizioni. Accorcia la sua durata o ripetilo meno spesso",
+                "invalidEnd": "La fine deve essere un numero di volte (almeno {{minimum}}) o una data non passata, scritta come GG/MM/AAAA HH:MM"
+            },
+            "minimumsModal": {
+                "title": "Requisiti minimi",
+                "hint": "0 per non richiederlo",
+                "memberAge": "Giorni nel server",
+                "accountAge": "Giorni di età dell'account",
+                "messages": "Messaggi inviati",
+                "voiceTime": "Ore nei canali vocali",
+                "level": "Livello",
+                "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0"
+            },
+            "startModal": {
+                "title": "Inizio del giveaway",
+                "start": "Quando inizia",
+                "placeholder": "Per esempio, 2h o 05/01/2027 20:00",
+                "description": "Vuoto per pubblicarlo ora, un tempo (2h) o una data GG/MM/AAAA HH:MM ({{timeZone}})",
+                "invalidStart": "L'inizio deve essere un tempo come 2h o 1d, o una data GG/MM/AAAA HH:MM nel fuso orario {{timeZone}}, entro i prossimi {{maximum}}",
+                "requiredDescription": "Un tempo come 2h o una data GG/MM/AAAA HH:MM ({{timeZone}})",
+                "duration": "Durata",
+                "durationDescription": "Usa d, h e m per giorni, ore e minuti. Per esempio, 1d 12h o 30m",
+                "channel": "Canale",
+                "invalidDuration": "La durata deve essere tra 1 minuto e {{maximum}}, scritta come 1d 12h o 30m"
             }
         }
     },

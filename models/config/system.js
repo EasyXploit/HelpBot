@@ -17,6 +17,11 @@ const schema = new mongoose.Schema({
         default: 1000,
         required: true
     },
+    // Time zone in which the dates are written and the repetitions are scheduled (if empty, the one of the system where the bot runs)
+    timeZone: {
+        type: String,
+        default: ''
+    },
     modules: {
         moderation: {
             type: Boolean,

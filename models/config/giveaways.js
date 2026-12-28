@@ -12,6 +12,13 @@ const schema = new mongoose.Schema({
     managers: [String],
     // Values used by default when creating a giveaway
     defaults: {
+        // Time that the winners have to claim the prize, in milliseconds (0 if it does not have to be claimed)
+        claimTime: {
+            type: Number,
+            default: 0,
+            min: 0,
+            required: true
+        },
         // Whether a scheduled event of the server is shown while the giveaway is running
         createEvent: {
             type: Boolean,

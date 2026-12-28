@@ -236,8 +236,74 @@
                     "left": "Ai ieșit",
                     "notMet": "Cerințe neîndeplinite",
                     "joined": "Ești înăuntru",
+                    "done": "Gata",
+                    "claimed": "Premiu revendicat"
+                },
+                "claimExpired": "Timpul pentru revendicarea acestui premiu s-a încheiat",
+                "notWinner": "Nu ai câștigat acest giveaway",
+                "alreadyClaimed": "Ai revendicat deja acest premiu",
+                "claimed": "Ai revendicat **{{prize}}**. Echipa te va contacta pentru a ți-l livra",
+                "started": "Giveaway-ul a fost publicat. [Mergi la giveaway]({{url}})",
+                "eventFailed": "Evenimentul serverului nu a putut fi creat. Verifică dacă botul poate crea și gestiona evenimente",
+                "channelUnavailable": "Giveaway-ul nu a putut fi publicat deoarece canalul său nu mai există sau botul nu poate trimite mesaje în el, așa că a fost anulat",
+                "notInServer": "Nu mai ești pe server, așa că ai pierdut premiul și a fost tras la sorți din nou",
+                "detailsModal": {
+                    "title": "Editează giveaway-ul",
+                    "prize": "Premiu",
+                    "description": "Descriere (opțional)",
+                    "winners": "Numărul de câștigători",
+                    "claimHours": "Ore pentru revendicarea premiului",
+                    "claimHoursDescription": "0 ca să nu trebuiască revendicat",
+                    "announceMode": "Anunțul câștigătorilor",
+                    "announceModes": {
+                        "reply": "Răspunzând la giveaway",
+                        "edit": "Doar editând giveaway-ul"
+                    }
+                },
+                "rolesModal": {
+                    "title": "Rolurile giveaway-ului",
+                    "requiredRoles": "Roluri necesare (opțional)",
+                    "requiredRolesDescription": "Este suficient să ai unul dintre ele",
+                    "excludedRoles": "Roluri care nu pot participa (opțional)"
+                },
+                "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
+                "invalidClaimHours": "Timpul pentru revendicare trebuie să fie între 0 și {{maximum}} ore",
+                "channelPermissions": "Botul nu poate trimite mesaje în acel canal",
+                "edited": "Modificările giveaway-ului au fost salvate",
+                "eventEnabled": "Giveaway-ul va fi afișat ca eveniment al serverului cât timp este în desfășurare",
+                "eventDisabled": "Giveaway-ul nu mai este afișat ca eveniment al serverului"
+            },
+            "giveawayRecurring": {
+                "disabled": "Giveaway-urile sunt dezactivate",
+                "notAuthorized": "Nu ai permisiunea de a gestiona giveaway-urile",
+                "notFound": "Acest giveaway recurent nu mai există",
+                "outdated": "Giveaway-ul recurent s-a schimbat, așa că acțiunea nu mai poate fi efectuată",
+                "back": "Înapoi",
+                "paused": "Giveaway-ul recurent a fost pus pe pauză. Nu se vor mai publica repetări până când îl reiei",
+                "resumed": "Giveaway-ul recurent a fost reluat. Următoarea repetare va fi publicată pe {{time}}",
+                "endedOnResume": "Giveaway-ul recurent s-a încheiat, deoarece data sa de sfârșit a trecut deja",
+                "stopped": "Giveaway-ul recurent a fost oprit. Giveaway-ul în desfășurare, dacă există, continuă până la sfârșit",
+                "edited": "Modificările au fost salvate. Se vor aplica de la următoarea repetare",
+                "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
+                "invalidDuration": "Durata trebuie să fie între 1 minut și timpul dintre repetări, scrisă ca 1d 12h sau 30m",
+                "invalidClaimHours": "Timpul pentru revendicare trebuie să fie între 0 și {{maximum}} ore",
+                "editModal": {
+                    "title": "Editează giveaway-ul recurent",
+                    "prize": "Premiu",
+                    "description": "Descriere (opțional)",
+                    "winners": "Numărul de câștigători",
+                    "duration": "Durata fiecărei repetări",
+                    "durationDescription": "Folosește d, h și m pentru zile, ore și minute. De exemplu, 1d 12h sau 30m",
+                    "claimHours": "Ore pentru revendicarea premiului",
+                    "claimHoursDescription": "0 ca să nu trebuiască revendicat"
+                },
+                "statusTitles": {
+                    "unavailable": "Acțiune indisponibilă",
+                    "failed": "Acțiunea nu a putut fi finalizată",
                     "done": "Gata"
-                }
+                },
+                "untilBeforeNext": "Data de sfârșit este înainte de următoarea repetare, care ar fi pe {{time}}",
+                "repeatEdited": "Repetarea a fost schimbată. Următoarea va fi publicată pe {{time}}"
             }
         },
         "commands": {
@@ -1666,27 +1732,56 @@
                         },
                         "publish": "Publică",
                         "cancel": "Renunță",
-                        "minimumsModal": {
-                            "title": "Cerințe minime",
-                            "hint": "0 pentru a nu o cere",
-                            "memberAge": "Zile pe server",
-                            "accountAge": "Zile de vechime a contului",
-                            "messages": "Mesaje trimise",
-                            "voiceTime": "Ore în canalele vocale",
-                            "level": "Nivel"
-                        },
-                        "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0",
                         "cancelled": "S-a renunțat la giveaway",
                         "channelPermissions": "Botul nu poate trimite mesaje în acel canal",
                         "published": "Giveaway-ul a fost publicat. [Mergi la giveaway]({{url}})",
                         "eventFailed": "Evenimentul serverului nu a putut fi creat. Verifică dacă botul poate crea și gestiona evenimente",
-                        "expired": "Pregătirea giveaway-ului a expirat"
+                        "expired": "Pregătirea giveaway-ului a expirat",
+                        "start": "Început",
+                        "startNow": "La publicare",
+                        "claim": "Timp pentru revendicare",
+                        "noClaim": "Nu trebuie revendicat",
+                        "repeat": "Repetare",
+                        "noRepeat": "Nu se repetă",
+                        "frequencies": {
+                            "day": {
+                                "one": "În fiecare zi",
+                                "other": "La fiecare {{count}} zile"
+                            },
+                            "week": {
+                                "one": "În fiecare săptămână",
+                                "other": "La fiecare {{count}} săptămâni"
+                            },
+                            "month": {
+                                "one": "În fiecare lună",
+                                "other": "La fiecare {{count}} luni"
+                            }
+                        },
+                        "repetitionsLimit": "de {{count}} ori",
+                        "until": "până la {{time}}",
+                        "forever": "fără sfârșit",
+                        "cooldown": "Câștigătorii nu pot câștiga din nou timp de {{time}}",
+                        "deletesPrevious": "Giveaway-ul anterior se șterge când se publică următorul",
+                        "changeStart": "Început",
+                        "changeClaim": "Revendicare",
+                        "changeRepeat": "Repetă",
+                        "claimModal": {
+                            "title": "Timp pentru revendicare",
+                            "hours": "Ore pentru revendicarea premiului",
+                            "description": "Dacă nu îl revendică la timp, se trage din nou. 0 ca să nu trebuiască revendicat"
+                        },
+                        "invalidClaimHours": "Timpul pentru revendicare trebuie să fie între 0 și {{maximum}} ore",
+                        "startPassed": "Începutul programat a trecut deja. Schimbă-l înainte de a publica giveaway-ul",
+                        "scheduled": "Giveaway-ul a fost programat pentru {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
+                        "recurringScheduled": "Giveaway-ul recurent a fost programat. Prima repetare va fi publicată pe {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
+                        "recurringPublished": "Prima repetare a giveaway-ului recurent a fost publicată. [Mergi la giveaway]({{url}}). Îl poți gestiona cu ID-ul său, `{{id}}`"
                     },
                     "statusTitles": {
                         "failed": "Giveaway-ul nu a putut fi creat",
                         "cancelled": "Giveaway anulat",
                         "published": "Giveaway publicat",
-                        "unavailable": "Pregătire expirată"
+                        "unavailable": "Pregătire expirată",
+                        "scheduled": "Giveaway programat"
                     }
                 },
                 "giveaways": {
@@ -1700,7 +1795,9 @@
                                 "choices": {
                                     "running": "În desfășurare",
                                     "ended": "Încheiate",
-                                    "cancelled": "Anulate"
+                                    "cancelled": "Anulate",
+                                    "scheduled": "Programate",
+                                    "recurring": "Recurente"
                                 }
                             },
                             "id": {
@@ -2120,7 +2217,8 @@
                             "presence": "Prezență",
                             "ignoredCommands": "Comenzi ignorate",
                             "colorPalette": "Paleta de culori",
-                            "return": "Înapoi"
+                            "return": "Înapoi",
+                            "timeZone": "Fus orar"
                         },
                         "prompts": {
                             "selectLanguageHeader": "Configurează limba interfeței botului",
@@ -2239,7 +2337,13 @@
                             "checkingToken": "Se verifică tokenul cu Discord",
                             "tokenRejected": "Discord a respins tokenul, așa că nu a fost schimbat",
                             "confirmOtherBot": "Acest token aparține altui bot ({{bot}}), nu celui actual ({{current}}). Doriți să îl folosiți oricum?",
-                            "tokenSuccess": "Tokenul a fost schimbat cu cel al lui {{bot}}. Este folosit la următoarea pornire a botului, așa că reporniți-l din meniul principal pentru a-l aplica"
+                            "tokenSuccess": "Tokenul a fost schimbat cu cel al lui {{bot}}. Este folosit la următoarea pornire a botului, așa că reporniți-l din meniul principal pentru a-l aplica",
+                            "timeZoneHeader": "Configurează fusul orar în care se scriu datele giveaway-urilor și se programează repetările lor",
+                            "currentTimeZone": "Fusul orar actual: {{timeZone}}",
+                            "systemTimeZone": "cel al sistemului",
+                            "enterTimeZone": "Scrie fusul orar, ca {{example}} (gol pentru a-l folosi pe cel al sistemului)",
+                            "invalidTimeZone": "Acel fus orar nu există. Folosește un nume ca Europe/Bucharest",
+                            "timeZoneSuccess": "Fusul orar a fost actualizat cu succes la {{timeZone}}"
                         },
                         "records": {
                             "warnedMember": "Membru avertizat",
@@ -3112,7 +3216,8 @@
                             "voiceTime": "Ore în canalele vocale",
                             "level": "Nivel",
                             "announceMode": "Anunțarea câștigătorilor",
-                            "createEvent": "Eveniment al serverului cât timp este în desfășurare"
+                            "createEvent": "Eveniment al serverului cât timp este în desfășurare",
+                            "claimTime": "Timp pentru revendicarea premiului (ore)"
                         },
                         "announceModeOptions": {
                             "reply": "Răspunde la giveaway",
@@ -3770,7 +3875,9 @@
                 "participants": "Participanți",
                 "host": "Organizat de",
                 "requirements": "Cerințe",
-                "join": "Participă"
+                "join": "Participă",
+                "claimBefore": "Timp pentru revendicare",
+                "claim": "Revendică premiul"
             },
             "renderPanel": {
                 "title": "Gestionează giveaway-ul",
@@ -3779,7 +3886,8 @@
                 "statuses": {
                     "running": "🎉 În desfășurare",
                     "ended": "🏁 Încheiat",
-                    "cancelled": "✖️ Anulat"
+                    "cancelled": "✖️ Anulat",
+                    "scheduled": "⏰ Programat"
                 },
                 "participants": "Participanți",
                 "ends": "Se încheie",
@@ -3790,16 +3898,32 @@
                     "changeEnd": "Schimbă sfârșitul",
                     "end": "Încheie acum",
                     "cancel": "Anulează",
-                    "reroll": "Extrage din nou pe toți"
+                    "reroll": "Extrage din nou pe toți",
+                    "start": "Publică acum",
+                    "recurring": "Repetare",
+                    "editDetails": "Detalii",
+                    "editMinimums": "Minime",
+                    "editRoles": "Roluri",
+                    "enableEvent": "Arată evenimentul",
+                    "disableEvent": "Elimină evenimentul",
+                    "editSchedule": "Programare"
                 },
-                "replacePlaceholder": "Înlocuiește un câștigător"
+                "replacePlaceholder": "Înlocuiește un câștigător",
+                "starts": "Începe",
+                "claimTime": "Timp pentru revendicare",
+                "recurring": "Recurent",
+                "claimed": "revendicat",
+                "pendingClaim": "nerevendicat, expiră"
             },
             "logEvent": {
                 "titles": {
                     "started": "Giveaway început: {{prize}}",
                     "ended": "Giveaway încheiat: {{prize}}",
                     "rerolled": "Nouă extragere a giveaway-ului: {{prize}}",
-                    "cancelled": "Giveaway anulat: {{prize}}"
+                    "cancelled": "Giveaway anulat: {{prize}}",
+                    "scheduled": "Giveaway programat: {{prize}}",
+                    "claimed": "Premiu revendicat: {{prize}}",
+                    "edited": "Giveaway editat: {{prize}}"
                 },
                 "moderator": "De",
                 "automatic": "Automat",
@@ -3809,7 +3933,8 @@
                 "winnersCount": "Câștigători",
                 "winners": "Câștigători",
                 "noWinners": "Nimeni",
-                "warning": "Avertisment"
+                "warning": "Avertisment",
+                "starts": "Începe"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Felicitări {{winners}}! Ați câștigat **{{prize}}**",
@@ -3818,12 +3943,110 @@
                 "dm": {
                     "title": "Ai câștigat un giveaway!",
                     "description": "Ai câștigat **{{prize}}** pe **{{guild}}**. Echipa te va contacta pentru a ți-l livra",
-                    "goToGiveaway": "Mergi la giveaway"
+                    "goToGiveaway": "Mergi la giveaway",
+                    "claim": "Revendică premiul",
+                    "claimBefore": "Trebuie să-l revendici cu butonul \"🎁 Revendică premiul\". Timpul pentru revendicare se încheie {{time}} și, dacă nu îl revendici, va fi tras la sorți din nou"
                 },
-                "notEnoughParticipants": "Au fost doar {{winners}} câștigători pentru {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele"
+                "notEnoughParticipants": "Au fost doar {{winners}} câștigători pentru {{expected}} premii, deoarece nu au fost suficienți participanți care să îndeplinească cerințele",
+                "claimBefore": "🎁 Revendicați premiul cu butonul \"🎁 Revendică premiul\". Timpul pentru revendicare se încheie {{time}}",
+                "unclaimed": "{{user}} nu a revendicat premiul la timp, așa că a fost tras la sorți din nou",
+                "leftServer": "{{user}} a părăsit serverul fără să revendice premiul, așa că a fost tras la sorți din nou"
             },
             "createEvent": {
                 "howToTakePart": "Pentru a participa, mergi la mesajul giveaway-ului și apasă butonul \"🎉 Participă\": {{url}}"
+            },
+            "publishGiveaway": {
+                "channelUnavailable": "Nu a putut fi publicat deoarece canalul său nu mai există sau botul nu poate trimite mesaje în el"
+            },
+            "renderRecurringPanel": {
+                "title": "Giveaway recurent",
+                "status": "Stare",
+                "statuses": {
+                    "active": "🟢 Activ",
+                    "paused": "⏸️ În pauză",
+                    "ended": "⏹️ Încheiat"
+                },
+                "frequency": "Frecvență",
+                "frequencies": {
+                    "day": {
+                        "one": "În fiecare zi",
+                        "other": "La fiecare {{count}} zile"
+                    },
+                    "week": {
+                        "one": "În fiecare săptămână",
+                        "other": "La fiecare {{count}} săptămâni"
+                    },
+                    "month": {
+                        "one": "În fiecare lună",
+                        "other": "La fiecare {{count}} luni"
+                    }
+                },
+                "next": "Următoarea repetare",
+                "repetitions": "Repetări",
+                "repetitionsLimit": "{{done}} din {{limit}}",
+                "until": "Până la {{time}}",
+                "unlimited": "{{done}}, fără limită",
+                "duration": "Durată",
+                "winnersCount": "Câștigători",
+                "channel": "Canal",
+                "claimTime": "Timp pentru revendicare",
+                "winnerCooldown": "Așteptare pentru a câștiga din nou",
+                "deletePrevious": "Șterge giveaway-ul anterior",
+                "yes": "Da",
+                "no": "Nu",
+                "buttons": {
+                    "pause": "Pune pe pauză",
+                    "resume": "Reia",
+                    "edit": "Editează giveaway-ul",
+                    "stop": "Oprește",
+                    "back": "Înapoi",
+                    "lastGiveaway": "Ultimul giveaway",
+                    "editRepeat": "Editează repetarea"
+                }
+            },
+            "repeatModal": {
+                "title": "Repetă giveaway-ul",
+                "unit": "Se repetă",
+                "units": {
+                    "none": "Nu se repetă",
+                    "day": "La fiecare X zile",
+                    "week": "La fiecare X săptămâni",
+                    "month": "La fiecare X luni"
+                },
+                "every": "La câte (X)",
+                "everyDescription": "De exemplu, 2 cu săptămâni ca să se repete la fiecare 2 săptămâni",
+                "end": "Sfârșitul repetărilor (opțional)",
+                "endDescription": "Gol pentru totdeauna, un număr de ori sau o dată ZZ/LL/AAAA HH:MM ({{timeZone}})",
+                "cooldown": "Zile fără a putea câștiga din nou",
+                "cooldownDescription": "Câștigătorii nu participă la următoarele în acele zile. 0 pentru nicio limită",
+                "deletePrevious": "Șterge giveaway-ul anterior",
+                "deletePreviousDescription": "Când se publică unul nou (sau când se încheie timpul de revendicare, dacă nu s-a încheiat)",
+                "invalidEvery": "Numărul trebuie să fie între 1 și {{maximum}}",
+                "invalidCooldown": "Zilele trebuie să fie între 0 și {{maximum}}",
+                "durationTooLong": "Giveaway-ul durează mai mult decât timpul dintre repetări. Scurtează-i durata sau repetă-l mai rar",
+                "invalidEnd": "Sfârșitul trebuie să fie un număr de ori (cel puțin {{minimum}}) sau o dată care nu a trecut, scrisă ca ZZ/LL/AAAA HH:MM"
+            },
+            "minimumsModal": {
+                "title": "Cerințe minime",
+                "hint": "0 pentru a nu o cere",
+                "memberAge": "Zile pe server",
+                "accountAge": "Zile de vechime a contului",
+                "messages": "Mesaje trimise",
+                "voiceTime": "Ore în canalele vocale",
+                "level": "Nivel",
+                "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0"
+            },
+            "startModal": {
+                "title": "Începutul giveaway-ului",
+                "start": "Când începe",
+                "placeholder": "De exemplu, 2h sau 05/01/2027 20:00",
+                "description": "Gol pentru a-l publica acum, un timp (2h) sau o dată ZZ/LL/AAAA HH:MM ({{timeZone}})",
+                "invalidStart": "Începutul trebuie să fie un timp ca 2h sau 1d, sau o dată ZZ/LL/AAAA HH:MM în fusul orar {{timeZone}}, în următoarele {{maximum}}",
+                "requiredDescription": "Un timp ca 2h sau o dată ZZ/LL/AAAA HH:MM ({{timeZone}})",
+                "duration": "Durată",
+                "durationDescription": "Folosește d, h și m pentru zile, ore și minute. De exemplu, 1d 12h sau 30m",
+                "channel": "Canal",
+                "invalidDuration": "Durata trebuie să fie între 1 minut și {{maximum}}, scrisă ca 1d 12h sau 30m"
             }
         }
     },

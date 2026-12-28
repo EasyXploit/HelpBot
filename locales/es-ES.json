@@ -236,8 +236,74 @@
                     "left": "Has salido",
                     "notMet": "No cumples los requisitos",
                     "joined": "Estás dentro",
+                    "done": "Hecho",
+                    "claimed": "Premio reclamado"
+                },
+                "claimExpired": "Se ha acabado el plazo para reclamar este premio",
+                "notWinner": "No has ganado este sorteo",
+                "alreadyClaimed": "Ya has reclamado este premio",
+                "claimed": "Has reclamado **{{prize}}**. El equipo se pondrá en contacto contigo para entregártelo",
+                "started": "Se ha publicado el sorteo. [Ir al sorteo]({{url}})",
+                "eventFailed": "No se ha podido crear el evento del servidor. Comprueba que el bot puede crear y gestionar eventos",
+                "channelUnavailable": "No se ha podido publicar el sorteo porque su canal ya no existe o el bot no puede enviar mensajes en él, así que se ha cancelado",
+                "notInServer": "Ya no estás en el servidor, así que has perdido el premio y se ha sorteado de nuevo",
+                "detailsModal": {
+                    "title": "Editar el sorteo",
+                    "prize": "Premio",
+                    "description": "Descripción (opcional)",
+                    "winners": "Número de ganadores",
+                    "claimHours": "Horas para reclamar el premio",
+                    "claimHoursDescription": "0 para que no haya que reclamarlo",
+                    "announceMode": "Anuncio de los ganadores",
+                    "announceModes": {
+                        "reply": "Respondiendo al sorteo",
+                        "edit": "Solo editando el sorteo"
+                    }
+                },
+                "rolesModal": {
+                    "title": "Roles del sorteo",
+                    "requiredRoles": "Roles necesarios (opcional)",
+                    "requiredRolesDescription": "Basta con tener uno de ellos",
+                    "excludedRoles": "Roles que no pueden participar (opcional)"
+                },
+                "invalidWinners": "El número de ganadores tiene que estar entre 1 y {{maximum}}",
+                "invalidClaimHours": "El plazo para reclamar tiene que estar entre 0 y {{maximum}} horas",
+                "channelPermissions": "El bot no puede enviar mensajes en ese canal",
+                "edited": "Se han guardado los cambios del sorteo",
+                "eventEnabled": "El sorteo se mostrará como evento del servidor mientras esté en curso",
+                "eventDisabled": "El sorteo ya no se muestra como evento del servidor"
+            },
+            "giveawayRecurring": {
+                "disabled": "Los sorteos están desactivados",
+                "notAuthorized": "No tienes permiso para gestionar los sorteos",
+                "notFound": "Este sorteo recurrente ya no existe",
+                "outdated": "El sorteo recurrente ha cambiado, así que ya no se puede hacer esa acción",
+                "back": "Volver",
+                "paused": "Se ha pausado el sorteo recurrente. No se publicarán más repeticiones hasta que lo reanudes",
+                "resumed": "Se ha reanudado el sorteo recurrente. La próxima repetición se publicará el {{time}}",
+                "endedOnResume": "El sorteo recurrente ha terminado, porque su fecha de fin ya ha pasado",
+                "stopped": "Se ha detenido el sorteo recurrente. El sorteo en curso, si lo hay, sigue hasta su fin",
+                "edited": "Se han guardado los cambios. Se aplicarán desde la próxima repetición",
+                "invalidWinners": "El número de ganadores tiene que estar entre 1 y {{maximum}}",
+                "invalidDuration": "La duración tiene que estar entre 1 minuto y el tiempo entre repeticiones, escrita como 1d 12h o 30m",
+                "invalidClaimHours": "El plazo para reclamar tiene que estar entre 0 y {{maximum}} horas",
+                "editModal": {
+                    "title": "Editar el sorteo recurrente",
+                    "prize": "Premio",
+                    "description": "Descripción (opcional)",
+                    "winners": "Número de ganadores",
+                    "duration": "Duración de cada repetición",
+                    "durationDescription": "Usa d, h y m para días, horas y minutos. Por ejemplo, 1d 12h o 30m",
+                    "claimHours": "Horas para reclamar el premio",
+                    "claimHoursDescription": "0 para que no haya que reclamarlo"
+                },
+                "statusTitles": {
+                    "unavailable": "Acción no disponible",
+                    "failed": "No se ha podido completar la acción",
                     "done": "Hecho"
-                }
+                },
+                "untilBeforeNext": "La fecha de fin es anterior a la próxima repetición, que sería el {{time}}",
+                "repeatEdited": "Se ha cambiado la repetición. La próxima se publicará el {{time}}"
             }
         },
         "commands": {
@@ -1666,27 +1732,56 @@
                         },
                         "publish": "Publicar",
                         "cancel": "Descartar",
-                        "minimumsModal": {
-                            "title": "Requisitos mínimos",
-                            "hint": "0 para no exigirlo",
-                            "memberAge": "Días en el servidor",
-                            "accountAge": "Días de antigüedad de la cuenta",
-                            "messages": "Mensajes enviados",
-                            "voiceTime": "Horas en canales de voz",
-                            "level": "Nivel"
-                        },
-                        "invalidNumber": "Introduce números enteros iguales o mayores que 0",
                         "cancelled": "Se ha descartado el sorteo",
                         "channelPermissions": "El bot no puede enviar mensajes en ese canal",
                         "published": "Se ha publicado el sorteo. [Ir al sorteo]({{url}})",
                         "eventFailed": "No se ha podido crear el evento del servidor. Comprueba que el bot puede crear y gestionar eventos",
-                        "expired": "La preparación del sorteo ha caducado"
+                        "expired": "La preparación del sorteo ha caducado",
+                        "start": "Inicio",
+                        "startNow": "Al publicarlo",
+                        "claim": "Plazo para reclamar",
+                        "noClaim": "No hay que reclamarlo",
+                        "repeat": "Repetición",
+                        "noRepeat": "No se repite",
+                        "frequencies": {
+                            "day": {
+                                "one": "Cada día",
+                                "other": "Cada {{count}} días"
+                            },
+                            "week": {
+                                "one": "Cada semana",
+                                "other": "Cada {{count}} semanas"
+                            },
+                            "month": {
+                                "one": "Cada mes",
+                                "other": "Cada {{count}} meses"
+                            }
+                        },
+                        "repetitionsLimit": "{{count}} veces",
+                        "until": "hasta el {{time}}",
+                        "forever": "sin fin",
+                        "cooldown": "Los ganadores no pueden volver a ganar durante {{time}}",
+                        "deletesPrevious": "Se borra el sorteo anterior al publicar el siguiente",
+                        "changeStart": "Inicio",
+                        "changeClaim": "Reclamar",
+                        "changeRepeat": "Repetir",
+                        "claimModal": {
+                            "title": "Plazo para reclamar",
+                            "hours": "Horas para reclamar el premio",
+                            "description": "Si no lo reclaman a tiempo, se sortea de nuevo. 0 para que no haya que reclamarlo"
+                        },
+                        "invalidClaimHours": "El plazo para reclamar tiene que estar entre 0 y {{maximum}} horas",
+                        "startPassed": "El inicio programado ya ha pasado. Cámbialo antes de publicar el sorteo",
+                        "scheduled": "Se ha programado el sorteo para el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
+                        "recurringScheduled": "Se ha programado el sorteo recurrente. La primera repetición se publicará el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
+                        "recurringPublished": "Se ha publicado la primera repetición del sorteo recurrente. [Ir al sorteo]({{url}}). Puedes gestionarlo con su ID, `{{id}}`"
                     },
                     "statusTitles": {
                         "failed": "No se ha podido crear el sorteo",
                         "cancelled": "Sorteo descartado",
                         "published": "Sorteo publicado",
-                        "unavailable": "Preparación caducada"
+                        "unavailable": "Preparación caducada",
+                        "scheduled": "Sorteo programado"
                     }
                 },
                 "giveaways": {
@@ -1700,7 +1795,9 @@
                                 "choices": {
                                     "running": "En curso",
                                     "ended": "Terminados",
-                                    "cancelled": "Cancelados"
+                                    "cancelled": "Cancelados",
+                                    "scheduled": "Programados",
+                                    "recurring": "Recurrentes"
                                 }
                             },
                             "id": {
@@ -2120,7 +2217,8 @@
                             "presence": "Presencia",
                             "ignoredCommands": "Comandos ignorados",
                             "colorPalette": "Paleta de colores",
-                            "return": "Volver"
+                            "return": "Volver",
+                            "timeZone": "Zona horaria"
                         },
                         "prompts": {
                             "selectLanguageHeader": "Configura el idioma de la interfaz del bot",
@@ -2239,7 +2337,13 @@
                             "checkingToken": "Comprobando el token con Discord",
                             "tokenRejected": "Discord ha rechazado el token, así que no se ha cambiado",
                             "confirmOtherBot": "Este token es de otro bot ({{bot}}), no del actual ({{current}}). ¿Quieres usarlo igualmente?",
-                            "tokenSuccess": "Token cambiado al de {{bot}}. Se usa la próxima vez que se inicie el bot, así que reinícialo desde el menú principal para aplicarlo"
+                            "tokenSuccess": "Token cambiado al de {{bot}}. Se usa la próxima vez que se inicie el bot, así que reinícialo desde el menú principal para aplicarlo",
+                            "timeZoneHeader": "Configura la zona horaria en la que se escriben las fechas de los sorteos y se programan sus repeticiones",
+                            "currentTimeZone": "Zona horaria actual: {{timeZone}}",
+                            "systemTimeZone": "la del sistema",
+                            "enterTimeZone": "Escribe la zona horaria, como {{example}} (vacío para usar la del sistema)",
+                            "invalidTimeZone": "Esa zona horaria no existe. Usa un nombre como Europe/Madrid",
+                            "timeZoneSuccess": "Zona horaria actualizada correctamente a {{timeZone}}"
                         },
                         "records": {
                             "warnedMember": "Miembro advertido",
@@ -3112,7 +3216,8 @@
                             "voiceTime": "Horas en canales de voz",
                             "level": "Nivel",
                             "announceMode": "Anuncio de los ganadores",
-                            "createEvent": "Evento del servidor mientras está en curso"
+                            "createEvent": "Evento del servidor mientras está en curso",
+                            "claimTime": "Plazo para reclamar el premio (horas)"
                         },
                         "announceModeOptions": {
                             "reply": "Responder al sorteo",
@@ -3770,7 +3875,9 @@
                 "participants": "Participantes",
                 "host": "Organizado por",
                 "requirements": "Requisitos",
-                "join": "Participar"
+                "join": "Participar",
+                "claimBefore": "Plazo para reclamar",
+                "claim": "Reclamar premio"
             },
             "renderPanel": {
                 "title": "Gestionar el sorteo",
@@ -3779,7 +3886,8 @@
                 "statuses": {
                     "running": "🎉 En curso",
                     "ended": "🏁 Terminado",
-                    "cancelled": "✖️ Cancelado"
+                    "cancelled": "✖️ Cancelado",
+                    "scheduled": "⏰ Programado"
                 },
                 "participants": "Participantes",
                 "ends": "Termina",
@@ -3790,16 +3898,32 @@
                     "changeEnd": "Cambiar el fin",
                     "end": "Terminar ya",
                     "cancel": "Cancelar",
-                    "reroll": "Volver a sortear todos"
+                    "reroll": "Volver a sortear todos",
+                    "start": "Publicar ya",
+                    "recurring": "Repetición",
+                    "editDetails": "Detalles",
+                    "editMinimums": "Mínimos",
+                    "editRoles": "Roles",
+                    "enableEvent": "Mostrar evento",
+                    "disableEvent": "Quitar evento",
+                    "editSchedule": "Programación"
                 },
-                "replacePlaceholder": "Sustituir a un ganador"
+                "replacePlaceholder": "Sustituir a un ganador",
+                "starts": "Empieza",
+                "claimTime": "Plazo para reclamar",
+                "recurring": "Recurrente",
+                "claimed": "reclamado",
+                "pendingClaim": "sin reclamar, caduca"
             },
             "logEvent": {
                 "titles": {
                     "started": "Sorteo iniciado: {{prize}}",
                     "ended": "Sorteo terminado: {{prize}}",
                     "rerolled": "Nuevo sorteo de: {{prize}}",
-                    "cancelled": "Sorteo cancelado: {{prize}}"
+                    "cancelled": "Sorteo cancelado: {{prize}}",
+                    "scheduled": "Sorteo programado: {{prize}}",
+                    "claimed": "Premio reclamado: {{prize}}",
+                    "edited": "Sorteo editado: {{prize}}"
                 },
                 "moderator": "Por",
                 "automatic": "Automáticamente",
@@ -3809,7 +3933,8 @@
                 "winnersCount": "Ganadores",
                 "winners": "Ganadores",
                 "noWinners": "Nadie",
-                "warning": "Aviso"
+                "warning": "Aviso",
+                "starts": "Empieza"
             },
             "finishGiveaway": {
                 "announcement": "🎉 ¡Enhorabuena, {{winners}}! Habéis ganado **{{prize}}**",
@@ -3818,12 +3943,110 @@
                 "dm": {
                     "title": "¡Has ganado un sorteo!",
                     "description": "Has ganado **{{prize}}** en **{{guild}}**. El equipo se pondrá en contacto contigo para entregártelo",
-                    "goToGiveaway": "Ir al sorteo"
+                    "goToGiveaway": "Ir al sorteo",
+                    "claim": "Reclamar premio",
+                    "claimBefore": "Tienes que reclamarlo con el botón \"🎁 Reclamar premio\". El plazo acaba {{time}} y, si no lo reclamas, se sorteará de nuevo"
                 },
-                "notEnoughParticipants": "Solo ha habido {{winners}} ganadores para {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos"
+                "notEnoughParticipants": "Solo ha habido {{winners}} ganadores para {{expected}} premios, porque no había suficientes participantes que cumplieran los requisitos",
+                "claimBefore": "🎁 Reclamad el premio con el botón \"🎁 Reclamar premio\". El plazo acaba {{time}}",
+                "unclaimed": "{{user}} no reclamó el premio a tiempo, así que se ha sorteado de nuevo",
+                "leftServer": "{{user}} se fue del servidor sin reclamar el premio, así que se ha sorteado de nuevo"
             },
             "createEvent": {
                 "howToTakePart": "Para participar, ve al mensaje del sorteo y pulsa el botón \"🎉 Participar\": {{url}}"
+            },
+            "publishGiveaway": {
+                "channelUnavailable": "No se ha podido publicar porque su canal ya no existe o el bot no puede enviar mensajes en él"
+            },
+            "renderRecurringPanel": {
+                "title": "Sorteo recurrente",
+                "status": "Estado",
+                "statuses": {
+                    "active": "🟢 Activo",
+                    "paused": "⏸️ En pausa",
+                    "ended": "⏹️ Terminado"
+                },
+                "frequency": "Frecuencia",
+                "frequencies": {
+                    "day": {
+                        "one": "Cada día",
+                        "other": "Cada {{count}} días"
+                    },
+                    "week": {
+                        "one": "Cada semana",
+                        "other": "Cada {{count}} semanas"
+                    },
+                    "month": {
+                        "one": "Cada mes",
+                        "other": "Cada {{count}} meses"
+                    }
+                },
+                "next": "Próxima repetición",
+                "repetitions": "Repeticiones",
+                "repetitionsLimit": "{{done}} de {{limit}}",
+                "until": "Hasta el {{time}}",
+                "unlimited": "{{done}}, sin límite",
+                "duration": "Duración",
+                "winnersCount": "Ganadores",
+                "channel": "Canal",
+                "claimTime": "Plazo para reclamar",
+                "winnerCooldown": "Espera para volver a ganar",
+                "deletePrevious": "Borra el sorteo anterior",
+                "yes": "Sí",
+                "no": "No",
+                "buttons": {
+                    "pause": "Pausar",
+                    "resume": "Reanudar",
+                    "edit": "Editar sorteo",
+                    "stop": "Detener",
+                    "back": "Volver",
+                    "lastGiveaway": "Último sorteo",
+                    "editRepeat": "Editar repetición"
+                }
+            },
+            "repeatModal": {
+                "title": "Repetir el sorteo",
+                "unit": "Se repite",
+                "units": {
+                    "none": "No se repite",
+                    "day": "Cada X días",
+                    "week": "Cada X semanas",
+                    "month": "Cada X meses"
+                },
+                "every": "Cada cuántos (X)",
+                "everyDescription": "Por ejemplo, 2 con semanas para que se repita cada 2 semanas",
+                "end": "Fin de las repeticiones (opcional)",
+                "endDescription": "Vacío para siempre, un número de veces o una fecha DD/MM/AAAA HH:MM ({{timeZone}})",
+                "cooldown": "Días sin poder volver a ganar",
+                "cooldownDescription": "Los ganadores no participan en los siguientes durante esos días. 0 para no limitarlo",
+                "deletePrevious": "Borrar el sorteo anterior",
+                "deletePreviousDescription": "Al publicar uno nuevo (o cuando acabe su plazo para reclamar, si aún no ha acabado)",
+                "invalidEvery": "El número tiene que estar entre 1 y {{maximum}}",
+                "invalidCooldown": "Los días tienen que estar entre 0 y {{maximum}}",
+                "durationTooLong": "El sorteo dura más que el tiempo entre sus repeticiones. Acorta su duración o repítelo con menos frecuencia",
+                "invalidEnd": "El fin tiene que ser un número de veces (al menos {{minimum}}) o una fecha que no haya pasado, escrita como DD/MM/AAAA HH:MM"
+            },
+            "minimumsModal": {
+                "title": "Requisitos mínimos",
+                "hint": "0 para no exigirlo",
+                "memberAge": "Días en el servidor",
+                "accountAge": "Días de antigüedad de la cuenta",
+                "messages": "Mensajes enviados",
+                "voiceTime": "Horas en canales de voz",
+                "level": "Nivel",
+                "invalidNumber": "Introduce números enteros iguales o mayores que 0"
+            },
+            "startModal": {
+                "title": "Inicio del sorteo",
+                "start": "Cuándo empieza",
+                "placeholder": "Por ejemplo, 2h o 05/01/2027 20:00",
+                "description": "Vacío para publicarlo ya, un tiempo (2h) o una fecha DD/MM/AAAA HH:MM ({{timeZone}})",
+                "invalidStart": "El inicio tiene que ser un tiempo como 2h o 1d, o una fecha DD/MM/AAAA HH:MM en la zona horaria {{timeZone}}, y estar dentro de los próximos {{maximum}}",
+                "requiredDescription": "Un tiempo como 2h o una fecha DD/MM/AAAA HH:MM ({{timeZone}})",
+                "duration": "Duración",
+                "durationDescription": "Usa d, h y m para días, horas y minutos. Por ejemplo, 1d 12h o 30m",
+                "channel": "Canal",
+                "invalidDuration": "La duración tiene que estar entre 1 minuto y {{maximum}}, escrita como 1d 12h o 30m"
             }
         }
     },

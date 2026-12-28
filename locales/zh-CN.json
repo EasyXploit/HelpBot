@@ -236,8 +236,74 @@
                     "left": "已退出",
                     "notMet": "不满足条件",
                     "joined": "已参与",
+                    "done": "完成",
+                    "claimed": "奖品已领取"
+                },
+                "claimExpired": "领取这个奖品的期限已过",
+                "notWinner": "你没有赢得这个抽奖",
+                "alreadyClaimed": "你已经领取过这个奖品",
+                "claimed": "你已领取 **{{prize}}**。管理团队会联系你发放奖品",
+                "started": "抽奖已发布。[前往抽奖]({{url}})",
+                "eventFailed": "无法创建服务器活动。请检查机器人是否可以创建和管理活动",
+                "channelUnavailable": "无法发布抽奖，因为它的频道已不存在，或机器人无法在其中发送消息，所以已取消",
+                "notInServer": "你已不在服务器中，因此失去了奖品，奖品已重新抽取",
+                "detailsModal": {
+                    "title": "编辑抽奖",
+                    "prize": "奖品",
+                    "description": "描述（可选）",
+                    "winners": "获奖者数量",
+                    "claimHours": "领取奖品的小时数",
+                    "claimHoursDescription": "0 表示无需领取",
+                    "announceMode": "获奖者公布方式",
+                    "announceModes": {
+                        "reply": "回复抽奖消息",
+                        "edit": "仅编辑抽奖消息"
+                    }
+                },
+                "rolesModal": {
+                    "title": "抽奖的身份组",
+                    "requiredRoles": "必需身份组（可选）",
+                    "requiredRolesDescription": "拥有其中一个即可",
+                    "excludedRoles": "不能参与的身份组（可选）"
+                },
+                "invalidWinners": "获奖者数量必须在 1 到 {{maximum}} 之间",
+                "invalidClaimHours": "领取期限必须在 0 到 {{maximum}} 小时之间",
+                "channelPermissions": "机器人无法在该频道发送消息",
+                "edited": "抽奖的更改已保存",
+                "eventEnabled": "抽奖进行期间将显示为服务器活动",
+                "eventDisabled": "抽奖不再显示为服务器活动"
+            },
+            "giveawayRecurring": {
+                "disabled": "抽奖已停用",
+                "notAuthorized": "你没有管理抽奖的权限",
+                "notFound": "这个定期抽奖已不存在",
+                "outdated": "定期抽奖已发生变化，因此无法再执行该操作",
+                "back": "返回",
+                "paused": "定期抽奖已暂停。在你恢复之前不会再发布新的抽奖",
+                "resumed": "定期抽奖已恢复。下一次将在 {{time}} 发布",
+                "endedOnResume": "定期抽奖已结束，因为它的结束日期已过",
+                "stopped": "定期抽奖已停止。正在进行的抽奖（如果有）会持续到结束",
+                "edited": "更改已保存，将从下一次开始生效",
+                "invalidWinners": "获奖者数量必须在 1 到 {{maximum}} 之间",
+                "invalidDuration": "时长必须在 1 分钟到两次抽奖的间隔之间，格式如 1d 12h 或 30m",
+                "invalidClaimHours": "领取期限必须在 0 到 {{maximum}} 小时之间",
+                "editModal": {
+                    "title": "编辑定期抽奖",
+                    "prize": "奖品",
+                    "description": "描述（可选）",
+                    "winners": "获奖者数量",
+                    "duration": "每次抽奖的时长",
+                    "durationDescription": "用 d、h、m 表示天、小时和分钟。例如 1d 12h 或 30m",
+                    "claimHours": "领取奖品的小时数",
+                    "claimHoursDescription": "0 表示无需领取"
+                },
+                "statusTitles": {
+                    "unavailable": "操作不可用",
+                    "failed": "无法完成操作",
                     "done": "完成"
-                }
+                },
+                "untilBeforeNext": "结束日期早于下一次重复的时间（{{time}}）",
+                "repeatEdited": "重复设置已更改。下一次将在 {{time}} 发布"
             }
         },
         "commands": {
@@ -1666,27 +1732,56 @@
                         },
                         "publish": "发布",
                         "cancel": "放弃",
-                        "minimumsModal": {
-                            "title": "最低要求",
-                            "hint": "0 为不要求",
-                            "memberAge": "在服务器中的天数",
-                            "accountAge": "账号注册天数",
-                            "messages": "发送的消息数",
-                            "voiceTime": "在语音频道中的小时数",
-                            "level": "等级"
-                        },
-                        "invalidNumber": "请输入大于或等于 0 的整数",
                         "cancelled": "已放弃该抽奖",
                         "channelPermissions": "机器人无法在该频道发送消息",
                         "published": "抽奖已发布。[前往抽奖]({{url}})",
                         "eventFailed": "无法创建服务器活动。请检查机器人是否可以创建和管理活动",
-                        "expired": "抽奖的准备已过期"
+                        "expired": "抽奖的准备已过期",
+                        "start": "开始",
+                        "startNow": "发布时",
+                        "claim": "领取期限",
+                        "noClaim": "无需领取",
+                        "repeat": "重复",
+                        "noRepeat": "不重复",
+                        "frequencies": {
+                            "day": {
+                                "one": "每天",
+                                "other": "每 {{count}} 天"
+                            },
+                            "week": {
+                                "one": "每周",
+                                "other": "每 {{count}} 周"
+                            },
+                            "month": {
+                                "one": "每月",
+                                "other": "每 {{count}} 个月"
+                            }
+                        },
+                        "repetitionsLimit": "{{count}} 次",
+                        "until": "直到 {{time}}",
+                        "forever": "无结束",
+                        "cooldown": "获奖者在 {{time}} 内不能再次获奖",
+                        "deletesPrevious": "发布下一次时删除上一次抽奖",
+                        "changeStart": "开始",
+                        "changeClaim": "领取",
+                        "changeRepeat": "重复",
+                        "claimModal": {
+                            "title": "领取期限",
+                            "hours": "领取奖品的小时数",
+                            "description": "如果没有按时领取，会重新抽取。0 表示无需领取"
+                        },
+                        "invalidClaimHours": "领取期限必须在 0 到 {{maximum}} 小时之间",
+                        "startPassed": "排程的开始时间已过。请在发布抽奖前修改",
+                        "scheduled": "抽奖已排程在 {{time}}。你可以用它的 ID `{{id}}` 管理它",
+                        "recurringScheduled": "定期抽奖已排程。第一次将在 {{time}} 发布。你可以用它的 ID `{{id}}` 管理它",
+                        "recurringPublished": "定期抽奖的第一次已发布。[前往抽奖]({{url}})。你可以用它的 ID `{{id}}` 管理它"
                     },
                     "statusTitles": {
                         "failed": "无法创建抽奖",
                         "cancelled": "已放弃抽奖",
                         "published": "抽奖已发布",
-                        "unavailable": "准备已过期"
+                        "unavailable": "准备已过期",
+                        "scheduled": "抽奖已排程"
                     }
                 },
                 "giveaways": {
@@ -1700,7 +1795,9 @@
                                 "choices": {
                                     "running": "进行中",
                                     "ended": "已结束",
-                                    "cancelled": "已取消"
+                                    "cancelled": "已取消",
+                                    "scheduled": "已排程",
+                                    "recurring": "定期"
                                 }
                             },
                             "id": {
@@ -2120,7 +2217,8 @@
                             "presence": "在线状态",
                             "ignoredCommands": "忽略的命令",
                             "colorPalette": "调色板",
-                            "return": "返回"
+                            "return": "返回",
+                            "timeZone": "时区"
                         },
                         "prompts": {
                             "selectLanguageHeader": "配置机器人界面的语言",
@@ -2239,7 +2337,13 @@
                             "checkingToken": "正在通过 Discord 验证令牌",
                             "tokenRejected": "Discord 拒绝了该令牌，因此未进行更改",
                             "confirmOtherBot": "此令牌属于另一个机器人（{{bot}}），而不是当前的机器人（{{current}}）。仍要使用吗？",
-                            "tokenSuccess": "已更换为 {{bot}} 的令牌。它将在机器人下次启动时使用，请从主菜单重启机器人以应用"
+                            "tokenSuccess": "已更换为 {{bot}} 的令牌。它将在机器人下次启动时使用，请从主菜单重启机器人以应用",
+                            "timeZoneHeader": "配置抽奖日期的书写时区以及重复抽奖的排程时区",
+                            "currentTimeZone": "当前时区：{{timeZone}}",
+                            "systemTimeZone": "系统时区",
+                            "enterTimeZone": "输入时区，例如 {{example}}（留空使用系统时区）",
+                            "invalidTimeZone": "该时区不存在。请使用类似 Asia/Shanghai 的名称",
+                            "timeZoneSuccess": "时区已成功更新为 {{timeZone}}"
                         },
                         "records": {
                             "warnedMember": "成员被警告",
@@ -3112,7 +3216,8 @@
                             "voiceTime": "在语音频道中的小时数",
                             "level": "等级",
                             "announceMode": "中奖公布方式",
-                            "createEvent": "进行中时显示服务器活动"
+                            "createEvent": "进行中时显示服务器活动",
+                            "claimTime": "领取奖品的期限（小时）"
                         },
                         "announceModeOptions": {
                             "reply": "回复抽奖消息",
@@ -3770,7 +3875,9 @@
                 "participants": "参与者",
                 "host": "主办者",
                 "requirements": "参与条件",
-                "join": "参与"
+                "join": "参与",
+                "claimBefore": "领取期限",
+                "claim": "领取奖品"
             },
             "renderPanel": {
                 "title": "管理抽奖",
@@ -3779,7 +3886,8 @@
                 "statuses": {
                     "running": "🎉 进行中",
                     "ended": "🏁 已结束",
-                    "cancelled": "✖️ 已取消"
+                    "cancelled": "✖️ 已取消",
+                    "scheduled": "⏰ 已排程"
                 },
                 "participants": "参与者",
                 "ends": "结束",
@@ -3790,16 +3898,32 @@
                     "changeEnd": "更改结束时间",
                     "end": "立即结束",
                     "cancel": "取消",
-                    "reroll": "全部重新抽取"
+                    "reroll": "全部重新抽取",
+                    "start": "立即发布",
+                    "recurring": "重复",
+                    "editDetails": "详情",
+                    "editMinimums": "最低要求",
+                    "editRoles": "身份组",
+                    "enableEvent": "显示活动",
+                    "disableEvent": "移除活动",
+                    "editSchedule": "排程"
                 },
-                "replacePlaceholder": "替换一位中奖者"
+                "replacePlaceholder": "替换一位中奖者",
+                "starts": "开始",
+                "claimTime": "领取期限",
+                "recurring": "定期",
+                "claimed": "已领取",
+                "pendingClaim": "未领取，过期于"
             },
             "logEvent": {
                 "titles": {
                     "started": "抽奖开始: {{prize}}",
                     "ended": "抽奖结束: {{prize}}",
                     "rerolled": "抽奖重新抽取: {{prize}}",
-                    "cancelled": "抽奖取消: {{prize}}"
+                    "cancelled": "抽奖取消: {{prize}}",
+                    "scheduled": "已排程抽奖：{{prize}}",
+                    "claimed": "奖品已领取：{{prize}}",
+                    "edited": "已编辑抽奖：{{prize}}"
                 },
                 "moderator": "操作者",
                 "automatic": "自动",
@@ -3809,7 +3933,8 @@
                 "winnersCount": "中奖人数",
                 "winners": "中奖者",
                 "noWinners": "无人",
-                "warning": "警告"
+                "warning": "警告",
+                "starts": "开始"
             },
             "finishGiveaway": {
                 "announcement": "🎉 恭喜 {{winners}}!你们赢得了 **{{prize}}**",
@@ -3818,12 +3943,110 @@
                 "dm": {
                     "title": "你赢得了一个抽奖!",
                     "description": "你在 **{{guild}}** 赢得了 **{{prize}}**。管理团队会联系你发放奖品",
-                    "goToGiveaway": "前往抽奖"
+                    "goToGiveaway": "前往抽奖",
+                    "claim": "领取奖品",
+                    "claimBefore": "你需要点击\"🎁 领取奖品\"按钮来领取。领取期限 {{time}} 结束，如果你没有领取，奖品将重新抽取"
                 },
-                "notEnoughParticipants": "由于满足条件的参与者不足,{{expected}} 个奖品只有 {{winners}} 位中奖者"
+                "notEnoughParticipants": "由于满足条件的参与者不足,{{expected}} 个奖品只有 {{winners}} 位中奖者",
+                "claimBefore": "🎁 请点击\"🎁 领取奖品\"按钮领取奖品。领取期限 {{time}} 结束",
+                "unclaimed": "{{user}} 没有按时领取奖品，所以已重新抽取",
+                "leftServer": "{{user}} 在领取奖品前离开了服务器，所以已重新抽取"
             },
             "createEvent": {
                 "howToTakePart": "要参与,请前往抽奖消息并点击\"🎉 参与\"按钮:{{url}}"
+            },
+            "publishGiveaway": {
+                "channelUnavailable": "无法发布，因为它的频道已不存在，或机器人无法在其中发送消息"
+            },
+            "renderRecurringPanel": {
+                "title": "定期抽奖",
+                "status": "状态",
+                "statuses": {
+                    "active": "🟢 启用中",
+                    "paused": "⏸️ 已暂停",
+                    "ended": "⏹️ 已结束"
+                },
+                "frequency": "频率",
+                "frequencies": {
+                    "day": {
+                        "one": "每天",
+                        "other": "每 {{count}} 天"
+                    },
+                    "week": {
+                        "one": "每周",
+                        "other": "每 {{count}} 周"
+                    },
+                    "month": {
+                        "one": "每月",
+                        "other": "每 {{count}} 个月"
+                    }
+                },
+                "next": "下一次",
+                "repetitions": "次数",
+                "repetitionsLimit": "{{done}} / {{limit}}",
+                "until": "直到 {{time}}",
+                "unlimited": "{{done}}，无限制",
+                "duration": "时长",
+                "winnersCount": "获奖者",
+                "channel": "频道",
+                "claimTime": "领取期限",
+                "winnerCooldown": "再次获奖的等待时间",
+                "deletePrevious": "删除上一次抽奖",
+                "yes": "是",
+                "no": "否",
+                "buttons": {
+                    "pause": "暂停",
+                    "resume": "恢复",
+                    "edit": "编辑抽奖",
+                    "stop": "停止",
+                    "back": "返回",
+                    "lastGiveaway": "最近的抽奖",
+                    "editRepeat": "编辑重复"
+                }
+            },
+            "repeatModal": {
+                "title": "重复抽奖",
+                "unit": "重复方式",
+                "units": {
+                    "none": "不重复",
+                    "day": "每 X 天",
+                    "week": "每 X 周",
+                    "month": "每 X 个月"
+                },
+                "every": "间隔数 (X)",
+                "everyDescription": "例如，选择周并填 2，即每 2 周重复一次",
+                "end": "重复结束（可选）",
+                "endDescription": "留空表示一直重复，或填写次数，或日期 DD/MM/YYYY HH:MM（{{timeZone}}）",
+                "cooldown": "不能再次获奖的天数",
+                "cooldownDescription": "获奖者在这些天内不参与之后的抽奖。0 表示不限制",
+                "deletePrevious": "删除上一次抽奖",
+                "deletePreviousDescription": "发布新的抽奖时删除（如果仍可领取，则在领取期限结束后删除）",
+                "invalidEvery": "数字必须在 1 到 {{maximum}} 之间",
+                "invalidCooldown": "天数必须在 0 到 {{maximum}} 之间",
+                "durationTooLong": "抽奖时长超过了两次重复之间的间隔。请缩短时长或降低重复频率",
+                "invalidEnd": "结束必须是次数（至少 {{minimum}} 次）或尚未过去的日期，格式为 DD/MM/YYYY HH:MM"
+            },
+            "minimumsModal": {
+                "title": "最低要求",
+                "hint": "0 为不要求",
+                "memberAge": "在服务器中的天数",
+                "accountAge": "账号注册天数",
+                "messages": "发送的消息数",
+                "voiceTime": "在语音频道中的小时数",
+                "level": "等级",
+                "invalidNumber": "请输入大于或等于 0 的整数"
+            },
+            "startModal": {
+                "title": "抽奖开始时间",
+                "start": "何时开始",
+                "placeholder": "例如 2h 或 05/01/2027 20:00",
+                "description": "留空立即发布，或填写时间如 2h，或日期 DD/MM/YYYY HH:MM（{{timeZone}}）",
+                "invalidStart": "开始时间必须是如 2h 或 1d 的时间，或 {{timeZone}} 时区的日期 DD/MM/YYYY HH:MM，并且在接下来的 {{maximum}} 内",
+                "requiredDescription": "填写时间如 2h，或日期 DD/MM/YYYY HH:MM（{{timeZone}}）",
+                "duration": "时长",
+                "durationDescription": "用 d、h、m 表示天、小时和分钟。例如 1d 12h 或 30m",
+                "channel": "频道",
+                "invalidDuration": "时长必须在 1 分钟到 {{maximum}} 之间，格式如 1d 12h 或 30m"
             }
         }
     },

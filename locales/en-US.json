@@ -236,8 +236,74 @@
                     "left": "You have left",
                     "notMet": "Requirements not met",
                     "joined": "You are in",
+                    "done": "Done",
+                    "claimed": "Prize claimed"
+                },
+                "claimExpired": "The time to claim this prize is over",
+                "notWinner": "You have not won this giveaway",
+                "alreadyClaimed": "You have already claimed this prize",
+                "claimed": "You have claimed **{{prize}}**. The team will contact you to deliver it",
+                "started": "The giveaway has been published. [Go to the giveaway]({{url}})",
+                "eventFailed": "The server event could not be created. Check that the bot can create and manage events",
+                "channelUnavailable": "The giveaway could not be published because its channel no longer exists or the bot can not send messages in it, so it has been cancelled",
+                "notInServer": "You are no longer in the server, so you have lost the prize and it has been drawn again",
+                "detailsModal": {
+                    "title": "Edit the giveaway",
+                    "prize": "Prize",
+                    "description": "Description (optional)",
+                    "winners": "Number of winners",
+                    "claimHours": "Hours to claim the prize",
+                    "claimHoursDescription": "0 so it does not have to be claimed",
+                    "announceMode": "Announcement of the winners",
+                    "announceModes": {
+                        "reply": "Replying to the giveaway",
+                        "edit": "Only editing the giveaway"
+                    }
+                },
+                "rolesModal": {
+                    "title": "Roles of the giveaway",
+                    "requiredRoles": "Required roles (optional)",
+                    "requiredRolesDescription": "Having one of them is enough",
+                    "excludedRoles": "Roles that can not take part (optional)"
+                },
+                "invalidWinners": "The number of winners has to be between 1 and {{maximum}}",
+                "invalidClaimHours": "The time to claim has to be between 0 and {{maximum}} hours",
+                "channelPermissions": "The bot can not send messages in that channel",
+                "edited": "The changes of the giveaway have been saved",
+                "eventEnabled": "The giveaway will be shown as a server event while it is running",
+                "eventDisabled": "The giveaway is no longer shown as a server event"
+            },
+            "giveawayRecurring": {
+                "disabled": "The giveaways are disabled",
+                "notAuthorized": "You are not allowed to manage the giveaways",
+                "notFound": "This recurring giveaway no longer exists",
+                "outdated": "The recurring giveaway has changed, so that action can no longer be performed",
+                "back": "Back",
+                "paused": "The recurring giveaway has been paused. No more repetitions will be published until you resume it",
+                "resumed": "The recurring giveaway has been resumed. The next repetition will be published on {{time}}",
+                "endedOnResume": "The recurring giveaway has ended, as its end date has already passed",
+                "stopped": "The recurring giveaway has been stopped. The running giveaway, if any, goes on until its end",
+                "edited": "The changes have been saved. They will apply from the next repetition",
+                "invalidWinners": "The number of winners has to be between 1 and {{maximum}}",
+                "invalidDuration": "The duration has to be between 1 minute and the time between repetitions, written like 1d 12h or 30m",
+                "invalidClaimHours": "The time to claim has to be between 0 and {{maximum}} hours",
+                "editModal": {
+                    "title": "Edit the recurring giveaway",
+                    "prize": "Prize",
+                    "description": "Description (optional)",
+                    "winners": "Number of winners",
+                    "duration": "Duration of each repetition",
+                    "durationDescription": "Use d, h and m for days, hours and minutes. For example, 1d 12h or 30m",
+                    "claimHours": "Hours to claim the prize",
+                    "claimHoursDescription": "0 so it does not have to be claimed"
+                },
+                "statusTitles": {
+                    "unavailable": "Action not available",
+                    "failed": "The action could not be completed",
                     "done": "Done"
-                }
+                },
+                "untilBeforeNext": "The end date is before the next repetition, which would be on {{time}}",
+                "repeatEdited": "The repetition has been changed. The next one will be published on {{time}}"
             }
         },
         "commands": {
@@ -1666,27 +1732,56 @@
                         },
                         "publish": "Publish",
                         "cancel": "Discard",
-                        "minimumsModal": {
-                            "title": "Minimum requirements",
-                            "hint": "0 to not require it",
-                            "memberAge": "Days in the server",
-                            "accountAge": "Days of age of the account",
-                            "messages": "Messages sent",
-                            "voiceTime": "Hours in voice channels",
-                            "level": "Level"
-                        },
-                        "invalidNumber": "Enter whole numbers equal to or greater than 0",
                         "cancelled": "The giveaway has been discarded",
                         "channelPermissions": "The bot can not send messages in that channel",
                         "published": "The giveaway has been published. [Go to the giveaway]({{url}})",
                         "eventFailed": "The event of the server could not be created. Check that the bot can create and manage events",
-                        "expired": "The preparation of the giveaway has expired"
+                        "expired": "The preparation of the giveaway has expired",
+                        "start": "Start",
+                        "startNow": "When it is published",
+                        "claim": "Time to claim",
+                        "noClaim": "It does not have to be claimed",
+                        "repeat": "Repetition",
+                        "noRepeat": "It is not repeated",
+                        "frequencies": {
+                            "day": {
+                                "one": "Every day",
+                                "other": "Every {{count}} days"
+                            },
+                            "week": {
+                                "one": "Every week",
+                                "other": "Every {{count}} weeks"
+                            },
+                            "month": {
+                                "one": "Every month",
+                                "other": "Every {{count}} months"
+                            }
+                        },
+                        "repetitionsLimit": "{{count}} times",
+                        "until": "until {{time}}",
+                        "forever": "with no end",
+                        "cooldown": "The winners can not win again for {{time}}",
+                        "deletesPrevious": "The previous giveaway is deleted when the next one is published",
+                        "changeStart": "Start",
+                        "changeClaim": "Claim",
+                        "changeRepeat": "Repeat",
+                        "claimModal": {
+                            "title": "Time to claim",
+                            "hours": "Hours to claim the prize",
+                            "description": "If they do not claim it in time, it is drawn again. 0 so it does not have to be claimed"
+                        },
+                        "invalidClaimHours": "The time to claim has to be between 0 and {{maximum}} hours",
+                        "startPassed": "The scheduled start has already passed. Change it before publishing the giveaway",
+                        "scheduled": "The giveaway has been scheduled for {{time}}. You can manage it with its ID, `{{id}}`",
+                        "recurringScheduled": "The recurring giveaway has been scheduled. The first repetition will be published on {{time}}. You can manage it with its ID, `{{id}}`",
+                        "recurringPublished": "The first repetition of the recurring giveaway has been published. [Go to the giveaway]({{url}}). You can manage it with its ID, `{{id}}`"
                     },
                     "statusTitles": {
                         "failed": "Could not create the giveaway",
                         "cancelled": "Giveaway discarded",
                         "published": "Giveaway published",
-                        "unavailable": "Preparation expired"
+                        "unavailable": "Preparation expired",
+                        "scheduled": "Giveaway scheduled"
                     }
                 },
                 "giveaways": {
@@ -1700,7 +1795,9 @@
                                 "choices": {
                                     "running": "Running",
                                     "ended": "Ended",
-                                    "cancelled": "Cancelled"
+                                    "cancelled": "Cancelled",
+                                    "scheduled": "Scheduled",
+                                    "recurring": "Recurring"
                                 }
                             },
                             "id": {
@@ -2120,7 +2217,8 @@
                             "presence": "Presence",
                             "ignoredCommands": "Ignored commands",
                             "colorPalette": "Color palette",
-                            "return": "Return"
+                            "return": "Return",
+                            "timeZone": "Time zone"
                         },
                         "prompts": {
                             "selectLanguageHeader": "Configure the language of the bot's interface",
@@ -2239,7 +2337,13 @@
                             "checkingToken": "Checking the token with Discord",
                             "tokenRejected": "Discord rejected the token, so it has not been changed",
                             "confirmOtherBot": "This token belongs to another bot ({{bot}}), not to the current one ({{current}}). Do you want to use it anyway?",
-                            "tokenSuccess": "Token changed to the one of {{bot}}. It is used the next time the bot starts, so restart it from the main menu to apply it"
+                            "tokenSuccess": "Token changed to the one of {{bot}}. It is used the next time the bot starts, so restart it from the main menu to apply it",
+                            "timeZoneHeader": "Configure the time zone in which the dates of the giveaways are written and their repetitions are scheduled",
+                            "currentTimeZone": "Current time zone: {{timeZone}}",
+                            "systemTimeZone": "the one of the system",
+                            "enterTimeZone": "Write the time zone, like {{example}} (empty to use the one of the system)",
+                            "invalidTimeZone": "That time zone does not exist. Use a name like Europe/Madrid",
+                            "timeZoneSuccess": "Time zone successfully updated to {{timeZone}}"
                         },
                         "records": {
                             "warnedMember": "Warned member",
@@ -3112,7 +3216,8 @@
                             "voiceTime": "Hours in voice channels",
                             "level": "Level",
                             "announceMode": "Announcement of the winners",
-                            "createEvent": "Server event while it is running"
+                            "createEvent": "Server event while it is running",
+                            "claimTime": "Time to claim the prize (hours)"
                         },
                         "announceModeOptions": {
                             "reply": "Reply to the giveaway",
@@ -3770,7 +3875,9 @@
                 "participants": "Participants",
                 "host": "Hosted by",
                 "requirements": "Requirements",
-                "join": "Take part"
+                "join": "Take part",
+                "claimBefore": "Time to claim",
+                "claim": "Claim prize"
             },
             "renderPanel": {
                 "title": "Manage the giveaway",
@@ -3779,7 +3886,8 @@
                 "statuses": {
                     "running": "🎉 Running",
                     "ended": "🏁 Ended",
-                    "cancelled": "✖️ Cancelled"
+                    "cancelled": "✖️ Cancelled",
+                    "scheduled": "⏰ Scheduled"
                 },
                 "participants": "Participants",
                 "ends": "Ends",
@@ -3790,16 +3898,32 @@
                     "changeEnd": "Change the end",
                     "end": "End now",
                     "cancel": "Cancel",
-                    "reroll": "Draw all again"
+                    "reroll": "Draw all again",
+                    "start": "Publish now",
+                    "recurring": "Repetition",
+                    "editDetails": "Details",
+                    "editMinimums": "Minimums",
+                    "editRoles": "Roles",
+                    "enableEvent": "Show event",
+                    "disableEvent": "Remove event",
+                    "editSchedule": "Schedule"
                 },
-                "replacePlaceholder": "Replace a winner"
+                "replacePlaceholder": "Replace a winner",
+                "starts": "Starts",
+                "claimTime": "Time to claim",
+                "recurring": "Recurring",
+                "claimed": "claimed",
+                "pendingClaim": "not claimed, expires"
             },
             "logEvent": {
                 "titles": {
                     "started": "Giveaway started: {{prize}}",
                     "ended": "Giveaway ended: {{prize}}",
                     "rerolled": "New draw of the giveaway: {{prize}}",
-                    "cancelled": "Giveaway cancelled: {{prize}}"
+                    "cancelled": "Giveaway cancelled: {{prize}}",
+                    "scheduled": "Giveaway scheduled: {{prize}}",
+                    "claimed": "Prize claimed: {{prize}}",
+                    "edited": "Giveaway edited: {{prize}}"
                 },
                 "moderator": "By",
                 "automatic": "Automatically",
@@ -3809,7 +3933,8 @@
                 "winnersCount": "Winners",
                 "winners": "Winners",
                 "noWinners": "Nobody",
-                "warning": "Warning"
+                "warning": "Warning",
+                "starts": "Starts"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Congratulations {{winners}}! You have won **{{prize}}**",
@@ -3818,12 +3943,110 @@
                 "dm": {
                     "title": "You have won a giveaway!",
                     "description": "You have won **{{prize}}** in **{{guild}}**. The staff will contact you to deliver it",
-                    "goToGiveaway": "Go to the giveaway"
+                    "goToGiveaway": "Go to the giveaway",
+                    "claim": "Claim prize",
+                    "claimBefore": "You have to claim it with the \"🎁 Claim prize\" button. The time to claim it ends {{time}} and, if you do not claim it, it will be drawn again"
                 },
-                "notEnoughParticipants": "There were only {{winners}} winners for {{expected}} prizes, as there were not enough participants who met the requirements"
+                "notEnoughParticipants": "There were only {{winners}} winners for {{expected}} prizes, as there were not enough participants who met the requirements",
+                "claimBefore": "🎁 Claim the prize with the \"🎁 Claim prize\" button. The time to claim it ends {{time}}",
+                "unclaimed": "{{user}} did not claim the prize in time, so it has been drawn again",
+                "leftServer": "{{user}} left the server without claiming the prize, so it has been drawn again"
             },
             "createEvent": {
                 "howToTakePart": "To take part, go to the message of the giveaway and press the \"🎉 Take part\" button: {{url}}"
+            },
+            "publishGiveaway": {
+                "channelUnavailable": "It could not be published because its channel no longer exists or the bot can not send messages in it"
+            },
+            "renderRecurringPanel": {
+                "title": "Recurring giveaway",
+                "status": "Status",
+                "statuses": {
+                    "active": "🟢 Active",
+                    "paused": "⏸️ Paused",
+                    "ended": "⏹️ Ended"
+                },
+                "frequency": "Frequency",
+                "frequencies": {
+                    "day": {
+                        "one": "Every day",
+                        "other": "Every {{count}} days"
+                    },
+                    "week": {
+                        "one": "Every week",
+                        "other": "Every {{count}} weeks"
+                    },
+                    "month": {
+                        "one": "Every month",
+                        "other": "Every {{count}} months"
+                    }
+                },
+                "next": "Next repetition",
+                "repetitions": "Repetitions",
+                "repetitionsLimit": "{{done}} of {{limit}}",
+                "until": "Until {{time}}",
+                "unlimited": "{{done}}, no limit",
+                "duration": "Duration",
+                "winnersCount": "Winners",
+                "channel": "Channel",
+                "claimTime": "Time to claim",
+                "winnerCooldown": "Wait to win again",
+                "deletePrevious": "Deletes the previous giveaway",
+                "yes": "Yes",
+                "no": "No",
+                "buttons": {
+                    "pause": "Pause",
+                    "resume": "Resume",
+                    "edit": "Edit giveaway",
+                    "stop": "Stop",
+                    "back": "Back",
+                    "lastGiveaway": "Last giveaway",
+                    "editRepeat": "Edit repetition"
+                }
+            },
+            "repeatModal": {
+                "title": "Repeat the giveaway",
+                "unit": "It is repeated",
+                "units": {
+                    "none": "It is not repeated",
+                    "day": "Every X days",
+                    "week": "Every X weeks",
+                    "month": "Every X months"
+                },
+                "every": "How many (X)",
+                "everyDescription": "For example, 2 with weeks so it is repeated every 2 weeks",
+                "end": "End of the repetitions (optional)",
+                "endDescription": "Empty for ever, a number of times or a date DD/MM/YYYY HH:MM ({{timeZone}})",
+                "cooldown": "Days without being able to win again",
+                "cooldownDescription": "The winners do not take part in the next ones during those days. 0 for no limit",
+                "deletePrevious": "Delete the previous giveaway",
+                "deletePreviousDescription": "When a new one is published (or when its time to claim ends, if it has not ended yet)",
+                "invalidEvery": "The number has to be between 1 and {{maximum}}",
+                "invalidCooldown": "The days have to be between 0 and {{maximum}}",
+                "durationTooLong": "The giveaway lasts longer than the time between its repetitions. Shorten its duration or repeat it less often",
+                "invalidEnd": "The end has to be a number of times (at least {{minimum}}) or a date that has not passed, written like DD/MM/YYYY HH:MM"
+            },
+            "minimumsModal": {
+                "title": "Minimum requirements",
+                "hint": "0 to not require it",
+                "memberAge": "Days in the server",
+                "accountAge": "Days of age of the account",
+                "messages": "Messages sent",
+                "voiceTime": "Hours in voice channels",
+                "level": "Level",
+                "invalidNumber": "Enter whole numbers equal to or greater than 0"
+            },
+            "startModal": {
+                "title": "Start of the giveaway",
+                "start": "When it starts",
+                "placeholder": "For example, 2h or 05/01/2027 20:00",
+                "description": "Empty to publish it now, a time (2h) or a date DD/MM/YYYY HH:MM ({{timeZone}})",
+                "invalidStart": "The start has to be a time like 2h or 1d, or a date DD/MM/YYYY HH:MM in the {{timeZone}} time zone, within the next {{maximum}}",
+                "requiredDescription": "A time like 2h or a date DD/MM/YYYY HH:MM ({{timeZone}})",
+                "duration": "Duration",
+                "durationDescription": "Use d, h and m for days, hours and minutes. For example, 1d 12h or 30m",
+                "channel": "Channel",
+                "invalidDuration": "The duration has to be between 1 minute and {{maximum}}, written like 1d 12h or 30m"
             }
         }
     },

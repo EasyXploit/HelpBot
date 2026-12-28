@@ -1828,6 +1828,11 @@
                     "statusTitles": {
                         "failed": "Giveaway-urile nu au putut fi afișate",
                         "empty": "Niciun giveaway"
+                    },
+                    "recurringStatuses": {
+                        "active": "🔁 Recurent",
+                        "paused": "⏸️ Recurent, în pauză",
+                        "ended": "⏹️ Recurent, încheiat"
                     }
                 }
             },

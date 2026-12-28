@@ -1828,6 +1828,11 @@
                     "statusTitles": {
                         "failed": "No se han podido mostrar los sorteos",
                         "empty": "Sin sorteos"
+                    },
+                    "recurringStatuses": {
+                        "active": "🔁 Recurrente",
+                        "paused": "⏸️ Recurrente en pausa",
+                        "ended": "⏹️ Recurrente terminado"
                     }
                 }
             },

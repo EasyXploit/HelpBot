@@ -1828,6 +1828,11 @@
                     "statusTitles": {
                         "failed": "Could not show the giveaways",
                         "empty": "No giveaways"
+                    },
+                    "recurringStatuses": {
+                        "active": "🔁 Recurring",
+                        "paused": "⏸️ Recurring, paused",
+                        "ended": "⏹️ Recurring, ended"
                     }
                 }
             },

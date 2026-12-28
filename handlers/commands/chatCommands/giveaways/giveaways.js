@@ -133,8 +133,8 @@ export async function autocomplete(interaction, command, locale) {
         // Stores the written text, in lower case
         const focusedValue = `${interaction.options.getFocused() || ''}`.trim().toLowerCase();
 
-        // Stores the translations of the statuses of the giveaways and of the recurring giveaways
-        const statuses = client.locale.lib.giveaways.renderPanel.statuses, recurringStatuses = client.locale.lib.giveaways.renderRecurringPanel.statuses;
+        // Stores the translations of the statuses of the giveaways
+        const statuses = client.locale.lib.giveaways.renderPanel.statuses;
 
         // Looks for the giveaways (all of them if something was written, or only the scheduled, the running and the recently ended ones otherwise)
         const giveaways = await client.functions.db.getData('giveaway', null, focusedValue ? {} : { $or: [{ status: { $in: ['scheduled', 'running'] } }, { status: 'ended', endedTimestamp: { $gte: Date.now() - RECENT_TIME } }] }) || [];
@@ -142,10 +142,10 @@ export async function autocomplete(interaction, command, locale) {
         // Looks for the recurring giveaways (all of them if something was written, or only the ones that have not ended otherwise)
         const recurringGiveaways = await client.functions.db.getData('recurringGiveaway', null, focusedValue ? {} : { status: { $in: ['active', 'paused'] } }) || [];
 
-        // Generates the suggestions, from the newest, with their prize, their status and their ID
+        // Generates the suggestions, from the newest, starting all of them with their status (and its emoji), followed by their prize and their ID
         const suggestions = [
-            ...giveaways.map(giveaway => ({ createdTimestamp: giveaway.createdTimestamp, id: giveaway.giveawayId, prize: giveaway.prize, text: `${client.functions.utils.truncate(giveaway.prize, 60)} · ${statuses[giveaway.status]} · ${giveaway.giveawayId}` })),
-            ...recurringGiveaways.map(recurring => ({ createdTimestamp: recurring.createdTimestamp, id: recurring.recurringId, prize: recurring.template.prize, text: `🔁 ${client.functions.utils.truncate(recurring.template.prize, 60)} · ${recurringStatuses[recurring.status]} · ${recurring.recurringId}` }))
+            ...giveaways.map(giveaway => ({ createdTimestamp: giveaway.createdTimestamp, id: giveaway.giveawayId, prize: giveaway.prize, text: `${statuses[giveaway.status]} · ${client.functions.utils.truncate(giveaway.prize, 60)} · ${giveaway.giveawayId}` })),
+            ...recurringGiveaways.map(recurring => ({ createdTimestamp: recurring.createdTimestamp, id: recurring.recurringId, prize: recurring.template.prize, text: `${locale.recurringStatuses[recurring.status]} · ${client.functions.utils.truncate(recurring.template.prize, 60)} · ${recurring.recurringId}` }))
         ].sort((first, second) => second.createdTimestamp - first.createdTimestamp);
 
         // Responds with the ones whose prize or ID contain the written text (25 at most)

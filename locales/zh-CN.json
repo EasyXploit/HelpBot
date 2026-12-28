@@ -1828,6 +1828,11 @@
                     "statusTitles": {
                         "failed": "无法显示抽奖",
                         "empty": "没有抽奖"
+                    },
+                    "recurringStatuses": {
+                        "active": "🔁 定期",
+                        "paused": "⏸️ 定期，已暂停",
+                        "ended": "⏹️ 定期，已结束"
                     }
                 }
             },

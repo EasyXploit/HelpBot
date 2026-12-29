@@ -1723,13 +1723,13 @@
                         "channelPlaceholder": "Canale dove viene pubblicato",
                         "requiredRolesPlaceholder": "Ruoli richiesti, ne basta uno (facoltativo)",
                         "excludedRolesPlaceholder": "Ruoli che non possono partecipare (facoltativo)",
-                        "minimums": "Minimi",
-                        "changeAnnouncement": "Annuncio",
+                        "minimums": "Requisiti minimi",
+                        "changeAnnouncement": "Come annunciare",
                         "announceModes": {
                             "reply": "Rispondendo al giveaway",
                             "edit": "Solo modificando il giveaway"
                         },
-                        "changeEvent": "Evento",
+                        "changeEvent": "Evento del server",
                         "eventStates": {
                             "enabled": "Viene mostrato mentre è in corso",
                             "disabled": "Non viene mostrato"
@@ -1766,9 +1766,9 @@
                         "forever": "senza fine",
                         "cooldown": "I vincitori non possono vincere di nuovo per {{time}}",
                         "deletesPrevious": "Il giveaway precedente viene eliminato quando si pubblica il successivo",
-                        "changeStart": "Inizio",
-                        "changeClaim": "Riscatto",
-                        "changeRepeat": "Ripeti",
+                        "changeStart": "Quando inizia",
+                        "changeClaim": "Tempo per riscattare",
+                        "changeRepeat": "Ripetizione",
                         "claimModal": {
                             "title": "Tempo per riscattare",
                             "hours": "Ore per riscattare il premio",
@@ -1779,9 +1779,9 @@
                         "scheduled": "Il giveaway è stato programmato per il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
                         "recurringScheduled": "Il giveaway ricorrente è stato programmato. La prima ripetizione verrà pubblicata il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
                         "recurringPublished": "La prima ripetizione del giveaway ricorrente è stata pubblicata. [Vai al giveaway]({{url}}). Puoi gestirlo con il suo ID, `{{id}}`",
-                        "activity": "Attività",
+                        "activity": "Attività minima",
                         "delivery": "Consegna dei premi",
-                        "changeDelivery": "Consegna"
+                        "changeDelivery": "Chi consegna"
                     },
                     "statusTitles": {
                         "failed": "Impossibile creare il giveaway",
@@ -3943,15 +3943,15 @@
                     "cancel": "Annulla",
                     "reroll": "Estrai di nuovo tutti",
                     "start": "Pubblica ora",
-                    "recurring": "Ripetizione",
-                    "editDetails": "Dettagli",
-                    "editMinimums": "Minimi",
-                    "editRoles": "Ruoli",
-                    "enableEvent": "Mostra evento",
-                    "disableEvent": "Rimuovi evento",
-                    "editSchedule": "Programmazione",
-                    "editActivity": "Attività",
-                    "editDelivery": "Consegna"
+                    "recurring": "Impostazioni ripetizione",
+                    "editDetails": "Premio e vincitori",
+                    "editMinimums": "Requisiti minimi",
+                    "editRoles": "Requisiti di ruolo",
+                    "enableEvent": "Mostra come evento",
+                    "disableEvent": "Togli l'evento",
+                    "editSchedule": "Inizio, durata e canale",
+                    "editActivity": "Attività minima",
+                    "editDelivery": "Chi consegna"
                 },
                 "replacePlaceholder": "Sostituisci un vincitore",
                 "starts": "Inizia",
@@ -4047,12 +4047,12 @@
                 "buttons": {
                     "pause": "Metti in pausa",
                     "resume": "Riprendi",
-                    "edit": "Modifica giveaway",
+                    "edit": "Premio e vincitori",
                     "stop": "Ferma",
                     "back": "Indietro",
-                    "lastGiveaway": "Ultimo giveaway",
-                    "editRepeat": "Modifica ripetizione",
-                    "editDelivery": "Modifica consegna"
+                    "lastGiveaway": "Ultima ripetizione",
+                    "editRepeat": "Frequenza e fine",
+                    "editDelivery": "Chi consegna"
                 },
                 "delivery": "Consegna dei premi"
             },

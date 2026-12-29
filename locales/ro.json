@@ -1723,13 +1723,13 @@
                         "channelPlaceholder": "Canalul în care se publică",
                         "requiredRolesPlaceholder": "Roluri necesare, ajunge unul (opțional)",
                         "excludedRolesPlaceholder": "Roluri care nu pot participa (opțional)",
-                        "minimums": "Minime",
-                        "changeAnnouncement": "Anunț",
+                        "minimums": "Cerințe minime",
+                        "changeAnnouncement": "Cum se anunță",
                         "announceModes": {
                             "reply": "Răspunzând la giveaway",
                             "edit": "Doar editând giveaway-ul"
                         },
-                        "changeEvent": "Eveniment",
+                        "changeEvent": "Eveniment pe server",
                         "eventStates": {
                             "enabled": "Se afișează cât timp este în desfășurare",
                             "disabled": "Nu se afișează"
@@ -1766,9 +1766,9 @@
                         "forever": "fără sfârșit",
                         "cooldown": "Câștigătorii nu pot câștiga din nou timp de {{time}}",
                         "deletesPrevious": "Giveaway-ul anterior se șterge când se publică următorul",
-                        "changeStart": "Început",
-                        "changeClaim": "Revendicare",
-                        "changeRepeat": "Repetă",
+                        "changeStart": "Când începe",
+                        "changeClaim": "Timp pentru revendicare",
+                        "changeRepeat": "Repetare",
                         "claimModal": {
                             "title": "Timp pentru revendicare",
                             "hours": "Ore pentru revendicarea premiului",
@@ -1779,9 +1779,9 @@
                         "scheduled": "Giveaway-ul a fost programat pentru {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
                         "recurringScheduled": "Giveaway-ul recurent a fost programat. Prima repetare va fi publicată pe {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
                         "recurringPublished": "Prima repetare a giveaway-ului recurent a fost publicată. [Mergi la giveaway]({{url}}). Îl poți gestiona cu ID-ul său, `{{id}}`",
-                        "activity": "Activitate",
+                        "activity": "Activitate minimă",
                         "delivery": "Livrarea premiilor",
-                        "changeDelivery": "Livrare"
+                        "changeDelivery": "Cine livrează"
                     },
                     "statusTitles": {
                         "failed": "Giveaway-ul nu a putut fi creat",
@@ -3943,15 +3943,15 @@
                     "cancel": "Anulează",
                     "reroll": "Extrage din nou pe toți",
                     "start": "Publică acum",
-                    "recurring": "Repetare",
-                    "editDetails": "Detalii",
-                    "editMinimums": "Minime",
-                    "editRoles": "Roluri",
-                    "enableEvent": "Arată evenimentul",
+                    "recurring": "Setările repetării",
+                    "editDetails": "Premiu și câștigători",
+                    "editMinimums": "Cerințe minime",
+                    "editRoles": "Cerințe de rol",
+                    "enableEvent": "Arată ca eveniment",
                     "disableEvent": "Elimină evenimentul",
-                    "editSchedule": "Programare",
-                    "editActivity": "Activitate",
-                    "editDelivery": "Livrare"
+                    "editSchedule": "Început, durată și canal",
+                    "editActivity": "Activitate minimă",
+                    "editDelivery": "Cine livrează"
                 },
                 "replacePlaceholder": "Înlocuiește un câștigător",
                 "starts": "Începe",
@@ -4047,12 +4047,12 @@
                 "buttons": {
                     "pause": "Pune pe pauză",
                     "resume": "Reia",
-                    "edit": "Editează giveaway-ul",
+                    "edit": "Premiu și câștigători",
                     "stop": "Oprește",
                     "back": "Înapoi",
-                    "lastGiveaway": "Ultimul giveaway",
-                    "editRepeat": "Editează repetarea",
-                    "editDelivery": "Editează livrarea"
+                    "lastGiveaway": "Ultima repetare",
+                    "editRepeat": "Frecvență și sfârșit",
+                    "editDelivery": "Cine livrează"
                 },
                 "delivery": "Livrarea premiilor"
             },

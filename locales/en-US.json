@@ -1723,13 +1723,13 @@
                         "channelPlaceholder": "Channel where it is published",
                         "requiredRolesPlaceholder": "Required roles, one of them is enough (optional)",
                         "excludedRolesPlaceholder": "Roles that can not take part (optional)",
-                        "minimums": "Minimums",
-                        "changeAnnouncement": "Announcement",
+                        "minimums": "Minimum requirements",
+                        "changeAnnouncement": "How to announce",
                         "announceModes": {
                             "reply": "Replying to the giveaway",
                             "edit": "Only editing the giveaway"
                         },
-                        "changeEvent": "Event",
+                        "changeEvent": "Server event",
                         "eventStates": {
                             "enabled": "Shown while it is running",
                             "disabled": "Not shown"
@@ -1766,9 +1766,9 @@
                         "forever": "with no end",
                         "cooldown": "The winners can not win again for {{time}}",
                         "deletesPrevious": "The previous giveaway is deleted when the next one is published",
-                        "changeStart": "Start",
-                        "changeClaim": "Claim",
-                        "changeRepeat": "Repeat",
+                        "changeStart": "When to start",
+                        "changeClaim": "Time to claim",
+                        "changeRepeat": "Repetition",
                         "claimModal": {
                             "title": "Time to claim",
                             "hours": "Hours to claim the prize",
@@ -1779,9 +1779,9 @@
                         "scheduled": "The giveaway has been scheduled for {{time}}. You can manage it with its ID, `{{id}}`",
                         "recurringScheduled": "The recurring giveaway has been scheduled. The first repetition will be published on {{time}}. You can manage it with its ID, `{{id}}`",
                         "recurringPublished": "The first repetition of the recurring giveaway has been published. [Go to the giveaway]({{url}}). You can manage it with its ID, `{{id}}`",
-                        "activity": "Activity",
+                        "activity": "Activity required",
                         "delivery": "Delivery of the prizes",
-                        "changeDelivery": "Delivery"
+                        "changeDelivery": "Who delivers"
                     },
                     "statusTitles": {
                         "failed": "Could not create the giveaway",
@@ -3943,15 +3943,15 @@
                     "cancel": "Cancel",
                     "reroll": "Draw all again",
                     "start": "Publish now",
-                    "recurring": "Repetition",
-                    "editDetails": "Details",
-                    "editMinimums": "Minimums",
-                    "editRoles": "Roles",
-                    "enableEvent": "Show event",
-                    "disableEvent": "Remove event",
-                    "editSchedule": "Schedule",
-                    "editActivity": "Activity",
-                    "editDelivery": "Delivery"
+                    "recurring": "Recurring settings",
+                    "editDetails": "Prize and winners",
+                    "editMinimums": "Minimum requirements",
+                    "editRoles": "Role requirements",
+                    "enableEvent": "Show as server event",
+                    "disableEvent": "Remove the event",
+                    "editSchedule": "Start, duration and channel",
+                    "editActivity": "Activity required",
+                    "editDelivery": "Who delivers"
                 },
                 "replacePlaceholder": "Replace a winner",
                 "starts": "Starts",
@@ -4047,12 +4047,12 @@
                 "buttons": {
                     "pause": "Pause",
                     "resume": "Resume",
-                    "edit": "Edit giveaway",
+                    "edit": "Prize and winners",
                     "stop": "Stop",
                     "back": "Back",
-                    "lastGiveaway": "Last giveaway",
-                    "editRepeat": "Edit repetition",
-                    "editDelivery": "Edit delivery"
+                    "lastGiveaway": "Last repetition",
+                    "editRepeat": "Frequency and end",
+                    "editDelivery": "Who delivers"
                 },
                 "delivery": "Delivery of the prizes"
             },

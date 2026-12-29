@@ -1729,7 +1729,7 @@
                             "reply": "回复抽奖消息",
                             "edit": "仅编辑抽奖消息"
                         },
-                        "changeEvent": "活动",
+                        "changeEvent": "服务器活动",
                         "eventStates": {
                             "enabled": "进行中时显示",
                             "disabled": "不显示"
@@ -1766,8 +1766,8 @@
                         "forever": "无结束",
                         "cooldown": "获奖者在 {{time}} 内不能再次获奖",
                         "deletesPrevious": "发布下一次时删除上一次抽奖",
-                        "changeStart": "开始",
-                        "changeClaim": "领取",
+                        "changeStart": "开始时间",
+                        "changeClaim": "领取期限",
                         "changeRepeat": "重复",
                         "claimModal": {
                             "title": "领取期限",
@@ -1779,9 +1779,9 @@
                         "scheduled": "抽奖已排程在 {{time}}。你可以用它的 ID `{{id}}` 管理它",
                         "recurringScheduled": "定期抽奖已排程。第一次将在 {{time}} 发布。你可以用它的 ID `{{id}}` 管理它",
                         "recurringPublished": "定期抽奖的第一次已发布。[前往抽奖]({{url}})。你可以用它的 ID `{{id}}` 管理它",
-                        "activity": "活跃度",
+                        "activity": "最低活跃度",
                         "delivery": "奖品发放",
-                        "changeDelivery": "发放"
+                        "changeDelivery": "谁来发放"
                     },
                     "statusTitles": {
                         "failed": "无法创建抽奖",
@@ -3943,15 +3943,15 @@
                     "cancel": "取消",
                     "reroll": "全部重新抽取",
                     "start": "立即发布",
-                    "recurring": "重复",
-                    "editDetails": "详情",
+                    "recurring": "重复设置",
+                    "editDetails": "奖品和获奖者",
                     "editMinimums": "最低要求",
-                    "editRoles": "身份组",
-                    "enableEvent": "显示活动",
+                    "editRoles": "身份组要求",
+                    "enableEvent": "显示为活动",
                     "disableEvent": "移除活动",
-                    "editSchedule": "排程",
-                    "editActivity": "活跃度",
-                    "editDelivery": "发放"
+                    "editSchedule": "开始、时长和频道",
+                    "editActivity": "最低活跃度",
+                    "editDelivery": "谁来发放"
                 },
                 "replacePlaceholder": "替换一位中奖者",
                 "starts": "开始",
@@ -4047,12 +4047,12 @@
                 "buttons": {
                     "pause": "暂停",
                     "resume": "恢复",
-                    "edit": "编辑抽奖",
+                    "edit": "奖品和获奖者",
                     "stop": "停止",
                     "back": "返回",
-                    "lastGiveaway": "最近的抽奖",
-                    "editRepeat": "编辑重复",
-                    "editDelivery": "编辑发放"
+                    "lastGiveaway": "最近一次重复",
+                    "editRepeat": "频率和结束",
+                    "editDelivery": "谁来发放"
                 },
                 "delivery": "奖品发放"
             },

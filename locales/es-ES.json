@@ -1723,13 +1723,13 @@
                         "channelPlaceholder": "Canal donde se publica",
                         "requiredRolesPlaceholder": "Roles necesarios, basta con uno (opcional)",
                         "excludedRolesPlaceholder": "Roles que no pueden participar (opcional)",
-                        "minimums": "Mínimos",
-                        "changeAnnouncement": "Anuncio",
+                        "minimums": "Requisitos mínimos",
+                        "changeAnnouncement": "Cómo anunciar",
                         "announceModes": {
                             "reply": "Respondiendo al sorteo",
                             "edit": "Solo editando el sorteo"
                         },
-                        "changeEvent": "Evento",
+                        "changeEvent": "Evento del servidor",
                         "eventStates": {
                             "enabled": "Se muestra mientras está en curso",
                             "disabled": "No se muestra"
@@ -1766,9 +1766,9 @@
                         "forever": "sin fin",
                         "cooldown": "Los ganadores no pueden volver a ganar durante {{time}}",
                         "deletesPrevious": "Se borra el sorteo anterior al publicar el siguiente",
-                        "changeStart": "Inicio",
-                        "changeClaim": "Reclamar",
-                        "changeRepeat": "Repetir",
+                        "changeStart": "Cuándo empieza",
+                        "changeClaim": "Plazo para reclamar",
+                        "changeRepeat": "Repetición",
                         "claimModal": {
                             "title": "Plazo para reclamar",
                             "hours": "Horas para reclamar el premio",
@@ -1779,9 +1779,9 @@
                         "scheduled": "Se ha programado el sorteo para el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
                         "recurringScheduled": "Se ha programado el sorteo recurrente. La primera repetición se publicará el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
                         "recurringPublished": "Se ha publicado la primera repetición del sorteo recurrente. [Ir al sorteo]({{url}}). Puedes gestionarlo con su ID, `{{id}}`",
-                        "activity": "Actividad",
+                        "activity": "Actividad mínima",
                         "delivery": "Entrega de los premios",
-                        "changeDelivery": "Entrega"
+                        "changeDelivery": "Quién entrega"
                     },
                     "statusTitles": {
                         "failed": "No se ha podido crear el sorteo",
@@ -3943,15 +3943,15 @@
                     "cancel": "Cancelar",
                     "reroll": "Volver a sortear todos",
                     "start": "Publicar ya",
-                    "recurring": "Repetición",
-                    "editDetails": "Detalles",
-                    "editMinimums": "Mínimos",
-                    "editRoles": "Roles",
-                    "enableEvent": "Mostrar evento",
-                    "disableEvent": "Quitar evento",
-                    "editSchedule": "Programación",
-                    "editActivity": "Actividad",
-                    "editDelivery": "Entrega"
+                    "recurring": "Ajustes de la repetición",
+                    "editDetails": "Premio y ganadores",
+                    "editMinimums": "Requisitos mínimos",
+                    "editRoles": "Requisitos de roles",
+                    "enableEvent": "Mostrar como evento",
+                    "disableEvent": "Quitar el evento",
+                    "editSchedule": "Inicio, duración y canal",
+                    "editActivity": "Actividad mínima",
+                    "editDelivery": "Quién entrega"
                 },
                 "replacePlaceholder": "Sustituir a un ganador",
                 "starts": "Empieza",
@@ -4047,12 +4047,12 @@
                 "buttons": {
                     "pause": "Pausar",
                     "resume": "Reanudar",
-                    "edit": "Editar sorteo",
+                    "edit": "Premio y ganadores",
                     "stop": "Detener",
                     "back": "Volver",
-                    "lastGiveaway": "Último sorteo",
-                    "editRepeat": "Editar repetición",
-                    "editDelivery": "Editar entrega"
+                    "lastGiveaway": "Última repetición",
+                    "editRepeat": "Frecuencia y fin",
+                    "editDelivery": "Quién entrega"
                 },
                 "delivery": "Entrega de los premios"
             },

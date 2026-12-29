@@ -109,6 +109,9 @@ export default async (interaction) => {
             // Updates the message of the giveaway at once
             await client.functions.giveaways.updateMessage(giveawayId, { immediate: true });
 
+            // Removes the button to claim it from the private message that notified the winner, keeping the one to go to the giveaway
+            for (const notice of giveaway.winnerNotices.filter(entry => entry.userId === interaction.user.id)) await client.channels.fetch(notice.channelId).then(channel => channel.messages.fetch(notice.messageId)).then(message => message.edit({ components: message.components.map(row => discord.ActionRowBuilder.from(row).setComponents(row.components.filter(component => component.customId !== `giveaway:${giveawayId}:claim`).map(component => discord.ButtonBuilder.from(component)))).filter(row => row.components.length > 0) })).catch(() => null);
+
             // Notifies who has to deliver the prize, storing the notices that could not be sent
             const warnings = await client.functions.giveaways.notifyDelivery(giveaway, interaction.user.id);
 

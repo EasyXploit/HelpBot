@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^10.0.1",
-    "@sentry/node": "^11.28.0",
+    "@sentry/node": "^11.29.0",
     "asciiart-logo": "^0.2.7",
     "bufferutil": "^4.3.0",
     "cli-table3": "^0.6.5",

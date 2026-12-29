@@ -34,6 +34,7 @@ The bot code is <ins>excessively full of comments</ins>, because it is a learnin
 | Links filtering              | Automatic penalty dispenser | Available in multiple languages                     | Flood filtering               |
 | Excessive emojis filtering   | Manual moderation commands  | Role, user and server info. showing          | Polls maker                   |
 | Server events logging        | Configuration from the console | Recovery of the joins while offline       | Docker image with auto-updates |
+| Giveaways with requirements  | Suggestions system          | Detection of waves of accounts & lockdowns   | Forbidden names filtering     |
 <br />
 
 ## Usage

@@ -273,7 +273,9 @@
                 "eventEnabled": "The giveaway will be shown as a server event while it is running",
                 "eventDisabled": "The giveaway is no longer shown as a server event",
                 "editedRemoved": "The changes of the giveaway have been saved, and {{count}} participants who no longer meet the requirements have been removed",
-                "claimLost": "You can no longer claim this prize, as you did not claim it in time or you left the server, so it has been drawn again"
+                "claimLost": "You can no longer claim this prize, as you did not claim it in time or you left the server, so it has been drawn again",
+                "notAuthorizedDelivery": "Only who received the notice, or can manage the giveaways, can mark the prize as delivered",
+                "alreadyDelivered": "This prize had already been marked as delivered, or it no longer has to be delivered"
             },
             "giveawayRecurring": {
                 "disabled": "The giveaways are disabled",
@@ -1777,7 +1779,9 @@
                         "scheduled": "The giveaway has been scheduled for {{time}}. You can manage it with its ID, `{{id}}`",
                         "recurringScheduled": "The recurring giveaway has been scheduled. The first repetition will be published on {{time}}. You can manage it with its ID, `{{id}}`",
                         "recurringPublished": "The first repetition of the recurring giveaway has been published. [Go to the giveaway]({{url}}). You can manage it with its ID, `{{id}}`",
-                        "activity": "Activity"
+                        "activity": "Activity",
+                        "delivery": "Delivery of the prizes",
+                        "changeDelivery": "Delivery"
                     },
                     "statusTitles": {
                         "failed": "Could not create the giveaway",
@@ -3227,7 +3231,8 @@
                             "disable": "Disable module",
                             "managers": "Who can manage the giveaways",
                             "defaults": "Default values",
-                            "setCommands": "Set commands"
+                            "setCommands": "Set commands",
+                            "delivery": "Delivery of the prizes"
                         },
                         "defaults": {
                             "duration": "Duration (hours)",
@@ -3266,7 +3271,19 @@
                                 "claimTime": "Enter the hours to claim the prize (0 so it does not have to be claimed, 720 at most)"
                             },
                             "commandsHeader": "Enable or disable the commands of the module",
-                            "selectAnnounceMode": "Select how the winners are announced"
+                            "selectAnnounceMode": "Select how the winners are announced",
+                            "deliveryHeader": "Configure who is notified by default to deliver the prizes, when a winner claims it (or wins it, if it does not have to be claimed). Each giveaway can change it",
+                            "deliveryChannel": "Channel of the notice",
+                            "deliveryMentions": "Mentioned",
+                            "deliveryDms": "Notified privately",
+                            "setDeliveryChannel": "Change the channel of the notice",
+                            "removeDeliveryChannel": "Remove the channel of the notice",
+                            "addMentionMember": "Mention a member",
+                            "addMentionRole": "Mention a role",
+                            "removeMention": "Stop mentioning someone",
+                            "addDm": "Notify a member privately",
+                            "removeDm": "Stop notifying someone privately",
+                            "selectToRemove": "Choose who to remove"
                         }
                     }
                 },
@@ -3933,14 +3950,18 @@
                     "enableEvent": "Show event",
                     "disableEvent": "Remove event",
                     "editSchedule": "Schedule",
-                    "editActivity": "Activity"
+                    "editActivity": "Activity",
+                    "editDelivery": "Delivery"
                 },
                 "replacePlaceholder": "Replace a winner",
                 "starts": "Starts",
                 "claimTime": "Time to claim",
                 "recurring": "Recurring",
                 "claimed": "claimed",
-                "pendingClaim": "not claimed, expires"
+                "pendingClaim": "not claimed, expires",
+                "delivered": "delivered",
+                "pendingDelivery": "not delivered",
+                "delivery": "Delivery of the prizes"
             },
             "logEvent": {
                 "titles": {
@@ -3950,7 +3971,8 @@
                     "cancelled": "Giveaway cancelled: {{prize}}",
                     "scheduled": "Giveaway scheduled: {{prize}}",
                     "claimed": "Prize claimed: {{prize}}",
-                    "edited": "Giveaway edited: {{prize}}"
+                    "edited": "Giveaway edited: {{prize}}",
+                    "delivered": "Prize delivered: {{prize}}"
                 },
                 "moderator": "By",
                 "automatic": "Automatically",
@@ -3961,7 +3983,8 @@
                 "winners": "Winners",
                 "noWinners": "Nobody",
                 "warning": "Warning",
-                "starts": "Starts"
+                "starts": "Starts",
+                "winner": "Winner"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Congratulations {{winners}}! You have won **{{prize}}**",
@@ -4028,8 +4051,10 @@
                     "stop": "Stop",
                     "back": "Back",
                     "lastGiveaway": "Last giveaway",
-                    "editRepeat": "Edit repetition"
-                }
+                    "editRepeat": "Edit repetition",
+                    "editDelivery": "Edit delivery"
+                },
+                "delivery": "Delivery of the prizes"
             },
             "repeatModal": {
                 "title": "Repeat the giveaway",
@@ -4081,6 +4106,43 @@
                 "days": "In the last days",
                 "daysDescription": "Between 1 and {{maximum}}. Only the activity where experience is earned counts",
                 "invalidDays": "The days have to be between 1 and {{maximum}}"
+            },
+            "formatDelivery": {
+                "nobody": "Nobody (nobody is notified)"
+            },
+            "renderDeliveryNotice": {
+                "titles": {
+                    "pending": "Prize to deliver",
+                    "delivered": "Prize delivered",
+                    "cancelled": "Delivery cancelled"
+                },
+                "descriptions": {
+                    "pending": "{{winner}} has won **{{prize}}** and it has to be delivered. When you do it, mark it as delivered",
+                    "delivered": "**{{prize}}** has been delivered to {{winner}}",
+                    "cancelled": "**{{prize}}** no longer has to be delivered to {{winner}}, as another winner has been drawn in their place"
+                },
+                "winner": "Winner",
+                "prize": "Prize",
+                "deliveredBy": "Delivered by",
+                "markDelivered": "Mark as delivered",
+                "goToGiveaway": "Go to the giveaway"
+            },
+            "notifyDelivery": {
+                "channelFailed": "The delivery notice could not be sent to the channel {{channel}}",
+                "dmFailed": "The delivery notice could not be sent by private message to {{user}}"
+            },
+            "markDelivered": {
+                "title": "Your prize has been delivered",
+                "description": "The staff has marked your prize **{{prize}}** of **{{guild}}** as delivered. Enjoy it!"
+            },
+            "deliveryModal": {
+                "title": "Delivery of the prizes",
+                "channel": "Channel of the notice (optional)",
+                "channelDescription": "Channel where it is notified when there is a prize to deliver",
+                "mentions": "Who to mention in the channel (optional)",
+                "mentionsDescription": "Members or roles mentioned in the notice of the channel",
+                "dmUsers": "Who to notify privately (optional)",
+                "dmUsersDescription": "Members who receive the notice by private message"
             }
         }
     },

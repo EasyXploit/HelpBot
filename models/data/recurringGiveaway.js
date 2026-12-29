@@ -44,7 +44,13 @@ const recurringGiveawaySchema = new mongoose.Schema({
         announceMode: { type: String, enum: ['reply', 'edit'], default: 'reply' },
         createEvent: { type: Boolean, default: false },
         // Time to claim the prize, in milliseconds (0 if it does not have to be claimed)
-        claimTime: { type: Number, default: 0 }
+        claimTime: { type: Number, default: 0 },
+        // Who is notified to deliver the prizes (the channel, the members and roles mentioned in it, and the members notified by private message)
+        delivery: {
+            channelId: String,
+            mentions: [String],
+            dmUserIds: [String]
+        }
     },
     // How often it is repeated (every amount of days, weeks or months)
     frequency: {

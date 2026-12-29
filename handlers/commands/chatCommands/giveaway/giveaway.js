@@ -95,6 +95,7 @@ export async function run(interaction, commandConfig, locale) {
             announceMode: defaults.announceMode,
             createEvent: defaults.createEvent,
             claimTime: defaults.claimTime,
+            delivery: { channelId: await client.functions.db.getConfig('giveaways.delivery.channelId') || '', mentions: await client.functions.db.getConfig('giveaways.delivery.mentions') || [], dmUserIds: await client.functions.db.getConfig('giveaways.delivery.dmUserIds') || [] },
             startTimestamp: null,
             recurrence: null,
             requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: available.messages ? defaults.messages : 0, voiceTime: available.voiceTime ? defaults.voiceTime : 0, activityDays: defaults.activityDays || 30, level: available.level ? defaults.level : 0, requiredRoles: [], excludedRoles: [] }
@@ -138,6 +139,7 @@ export async function run(interaction, commandConfig, locale) {
                     { name: locale.setup.event, value: draft.createEvent ? locale.setup.eventStates.enabled : locale.setup.eventStates.disabled, inline: true },
                     { name: locale.setup.start, value: draft.startTimestamp ? `<t:${Math.floor(draft.startTimestamp / 1000)}:f>` : locale.setup.startNow, inline: true },
                     { name: locale.setup.claim, value: draft.claimTime > 0 ? client.functions.utils.formatDuration(draft.claimTime) : locale.setup.noClaim, inline: true },
+                    { name: locale.setup.delivery, value: client.functions.utils.truncate(await client.functions.giveaways.formatDelivery(draft.delivery), 1024), inline: false },
                     { name: locale.setup.repeat, value: await recurrenceText(), inline: true },
                     { name: locale.setup.requirements, value: client.functions.utils.truncate((await client.functions.giveaways.describeRequirements(draft.requirements)).map(text => `• ${text}`).join('\n'), 1024), inline: false }
                 );
@@ -157,6 +159,7 @@ export async function run(interaction, commandConfig, locale) {
                 new discord.ActionRowBuilder().addComponents(
                     new discord.ButtonBuilder().setCustomId(`${prefix}:claim`).setLabel(locale.setup.changeClaim).setEmoji('🎁').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:repeat`).setLabel(locale.setup.changeRepeat).setEmoji('🔁').setStyle(discord.ButtonStyle.Secondary),
+                    new discord.ButtonBuilder().setCustomId(`${prefix}:delivery`).setLabel(locale.setup.changeDelivery).setEmoji('📬').setStyle(discord.ButtonStyle.Secondary),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:publish`).setLabel(locale.setup.publish).setEmoji('🎉').setStyle(discord.ButtonStyle.Success),
                     new discord.ButtonBuilder().setCustomId(`${prefix}:cancel`).setLabel(locale.setup.cancel).setEmoji('✖️').setStyle(discord.ButtonStyle.Danger)
                 )
@@ -313,6 +316,28 @@ export async function run(interaction, commandConfig, locale) {
                         break;
                     };
 
+                    // If who is notified to deliver the prizes has to be changed
+                    case 'delivery': {
+
+                        // Shows the form of who is notified, with the current ones
+                        await component.showModal(await client.functions.giveaways.buildDeliveryModal(`${prefix}:deliveryModal:${component.id}`, draft.delivery));
+
+                        // Waits for the form to be submitted (5 minutes at most)
+                        const deliveryInteraction = await component.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `${prefix}:deliveryModal:${component.id}`, time: 300000 }).catch(() => null);
+
+                        // Aborts if it was not submitted
+                        if (!deliveryInteraction) return;
+
+                        // Stores who is notified
+                        draft.delivery = await client.functions.giveaways.readDeliveryModal(deliveryInteraction);
+
+                        // Updates the panel
+                        await deliveryInteraction.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+                    };
+
                     // If the time to claim the prize has to be changed
                     case 'claim': {
 
@@ -412,7 +437,8 @@ export async function run(interaction, commandConfig, locale) {
                             requirements: draft.requirements,
                             announceMode: draft.announceMode,
                             createEvent: draft.createEvent,
-                            claimTime: draft.claimTime
+                            claimTime: draft.claimTime,
+                            delivery: draft.delivery
                         };
 
                         // If it is repeated

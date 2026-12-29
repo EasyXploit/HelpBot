@@ -273,7 +273,9 @@
                 "eventEnabled": "El sorteo se mostrará como evento del servidor mientras esté en curso",
                 "eventDisabled": "El sorteo ya no se muestra como evento del servidor",
                 "editedRemoved": "Se han guardado los cambios del sorteo, y se han quitado {{count}} participantes que ya no cumplen los requisitos",
-                "claimLost": "Ya no puedes reclamar este premio, porque no lo reclamaste a tiempo o saliste del servidor, así que se ha sorteado de nuevo"
+                "claimLost": "Ya no puedes reclamar este premio, porque no lo reclamaste a tiempo o saliste del servidor, así que se ha sorteado de nuevo",
+                "notAuthorizedDelivery": "Solo quien ha recibido el aviso, o puede gestionar los sorteos, puede marcar el premio como entregado",
+                "alreadyDelivered": "Este premio ya se había marcado como entregado, o ya no hay que entregarlo"
             },
             "giveawayRecurring": {
                 "disabled": "Los sorteos están desactivados",
@@ -1777,7 +1779,9 @@
                         "scheduled": "Se ha programado el sorteo para el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
                         "recurringScheduled": "Se ha programado el sorteo recurrente. La primera repetición se publicará el {{time}}. Puedes gestionarlo con su ID, `{{id}}`",
                         "recurringPublished": "Se ha publicado la primera repetición del sorteo recurrente. [Ir al sorteo]({{url}}). Puedes gestionarlo con su ID, `{{id}}`",
-                        "activity": "Actividad"
+                        "activity": "Actividad",
+                        "delivery": "Entrega de los premios",
+                        "changeDelivery": "Entrega"
                     },
                     "statusTitles": {
                         "failed": "No se ha podido crear el sorteo",
@@ -3227,7 +3231,8 @@
                             "disable": "Desactivar módulo",
                             "managers": "Quién puede gestionar los sorteos",
                             "defaults": "Valores por defecto",
-                            "setCommands": "Configurar comandos"
+                            "setCommands": "Configurar comandos",
+                            "delivery": "Entrega de los premios"
                         },
                         "defaults": {
                             "duration": "Duración (horas)",
@@ -3266,7 +3271,19 @@
                                 "claimTime": "Introduce las horas para reclamar el premio (0 para que no haya que reclamarlo, máximo 720)"
                             },
                             "commandsHeader": "Activa o desactiva los comandos del módulo",
-                            "selectAnnounceMode": "Selecciona cómo se anuncian los ganadores"
+                            "selectAnnounceMode": "Selecciona cómo se anuncian los ganadores",
+                            "deliveryHeader": "Configura a quién se avisa por defecto para entregar los premios, cuando un ganador lo reclama (o lo gana, si no hay que reclamarlo). Cada sorteo puede cambiarlo",
+                            "deliveryChannel": "Canal del aviso",
+                            "deliveryMentions": "Se menciona a",
+                            "deliveryDms": "Se avisa por privado a",
+                            "setDeliveryChannel": "Cambiar el canal del aviso",
+                            "removeDeliveryChannel": "Quitar el canal del aviso",
+                            "addMentionMember": "Mencionar a un miembro",
+                            "addMentionRole": "Mencionar a un rol",
+                            "removeMention": "Dejar de mencionar a alguien",
+                            "addDm": "Avisar por privado a un miembro",
+                            "removeDm": "Dejar de avisar por privado a alguien",
+                            "selectToRemove": "Elige a quién quitar"
                         }
                     }
                 },
@@ -3933,14 +3950,18 @@
                     "enableEvent": "Mostrar evento",
                     "disableEvent": "Quitar evento",
                     "editSchedule": "Programación",
-                    "editActivity": "Actividad"
+                    "editActivity": "Actividad",
+                    "editDelivery": "Entrega"
                 },
                 "replacePlaceholder": "Sustituir a un ganador",
                 "starts": "Empieza",
                 "claimTime": "Plazo para reclamar",
                 "recurring": "Recurrente",
                 "claimed": "reclamado",
-                "pendingClaim": "sin reclamar, caduca"
+                "pendingClaim": "sin reclamar, caduca",
+                "delivered": "entregado",
+                "pendingDelivery": "sin entregar",
+                "delivery": "Entrega de los premios"
             },
             "logEvent": {
                 "titles": {
@@ -3950,7 +3971,8 @@
                     "cancelled": "Sorteo cancelado: {{prize}}",
                     "scheduled": "Sorteo programado: {{prize}}",
                     "claimed": "Premio reclamado: {{prize}}",
-                    "edited": "Sorteo editado: {{prize}}"
+                    "edited": "Sorteo editado: {{prize}}",
+                    "delivered": "Premio entregado: {{prize}}"
                 },
                 "moderator": "Por",
                 "automatic": "Automáticamente",
@@ -3961,7 +3983,8 @@
                 "winners": "Ganadores",
                 "noWinners": "Nadie",
                 "warning": "Aviso",
-                "starts": "Empieza"
+                "starts": "Empieza",
+                "winner": "Ganador"
             },
             "finishGiveaway": {
                 "announcement": "🎉 ¡Enhorabuena, {{winners}}! Habéis ganado **{{prize}}**",
@@ -4028,8 +4051,10 @@
                     "stop": "Detener",
                     "back": "Volver",
                     "lastGiveaway": "Último sorteo",
-                    "editRepeat": "Editar repetición"
-                }
+                    "editRepeat": "Editar repetición",
+                    "editDelivery": "Editar entrega"
+                },
+                "delivery": "Entrega de los premios"
             },
             "repeatModal": {
                 "title": "Repetir el sorteo",
@@ -4081,6 +4106,43 @@
                 "days": "En los últimos días",
                 "daysDescription": "Entre 1 y {{maximum}}. Solo cuenta la actividad donde se gana experiencia",
                 "invalidDays": "Los días tienen que estar entre 1 y {{maximum}}"
+            },
+            "formatDelivery": {
+                "nobody": "Nadie (no se avisa)"
+            },
+            "renderDeliveryNotice": {
+                "titles": {
+                    "pending": "Premio por entregar",
+                    "delivered": "Premio entregado",
+                    "cancelled": "Entrega cancelada"
+                },
+                "descriptions": {
+                    "pending": "{{winner}} ha ganado **{{prize}}** y hay que entregárselo. Cuando lo hagas, márcalo como entregado",
+                    "delivered": "Se ha entregado **{{prize}}** a {{winner}}",
+                    "cancelled": "Ya no hay que entregar **{{prize}}** a {{winner}}, porque se ha sorteado otro ganador en su lugar"
+                },
+                "winner": "Ganador",
+                "prize": "Premio",
+                "deliveredBy": "Entregado por",
+                "markDelivered": "Marcar como entregado",
+                "goToGiveaway": "Ir al sorteo"
+            },
+            "notifyDelivery": {
+                "channelFailed": "No se ha podido enviar el aviso de entrega al canal {{channel}}",
+                "dmFailed": "No se ha podido enviar el aviso de entrega por privado a {{user}}"
+            },
+            "markDelivered": {
+                "title": "Tu premio ha sido entregado",
+                "description": "El equipo ha marcado como entregado tu premio **{{prize}}** de **{{guild}}**. ¡Que lo disfrutes!"
+            },
+            "deliveryModal": {
+                "title": "Entrega de los premios",
+                "channel": "Canal del aviso (opcional)",
+                "channelDescription": "Canal donde se avisa cuando hay un premio por entregar",
+                "mentions": "A quién mencionar en el canal (opcional)",
+                "mentionsDescription": "Miembros o roles que se mencionan en el aviso del canal",
+                "dmUsers": "A quién avisar por privado (opcional)",
+                "dmUsersDescription": "Miembros que reciben el aviso por mensaje privado"
             }
         }
     },

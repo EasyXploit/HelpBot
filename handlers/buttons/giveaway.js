@@ -109,11 +109,42 @@ export default async (interaction) => {
             // Updates the message of the giveaway at once
             await client.functions.giveaways.updateMessage(giveawayId, { immediate: true });
 
-            // Records it
-            await client.functions.giveaways.logEvent(giveaway, 'claimed', { moderator: interaction.user });
+            // Notifies who has to deliver the prize, storing the notices that could not be sent
+            const warnings = await client.functions.giveaways.notifyDelivery(giveaway, interaction.user.id);
+
+            // Records it, warning about the notices that could not be sent, if any
+            await client.functions.giveaways.logEvent(giveaway, 'claimed', { moderator: interaction.user, warning: warnings.length > 0 ? warnings.join('\n') : null });
 
             // Deletes the messages of the giveaway, if they were waiting for the prizes to be claimed and they can already be deleted
             if (giveaway.deleteWhenClaimed) await client.functions.giveaways.deleteMessages(giveaway);
+
+            // Exits the function
+            return;
+        };
+
+        // If the prize of a winner has to be marked as delivered (from its notice, in the channel of the staff or in a private message)
+        if (action === 'deliver') {
+
+            // Stores the winner whose prize is delivered
+            const winnerId = interaction.customId.split(':')[3];
+
+            // Looks for the member who marks it, as the notices can be in private messages
+            const member = interaction.member || await client.functions.utils.fetch('member', interaction.user.id);
+
+            // Stores who is notified to deliver the prizes of the giveaway
+            const delivery = giveaway.delivery || {};
+
+            // Stores whether the member was notified to deliver it (by private message, or by a mention of it or of one of its roles), or it can manage the giveaways
+            const allowed = member && ((delivery.dmUserIds || []).includes(member.id) || (delivery.mentions || []).some(id => id === member.id || member.roles.cache.has(id)) || await client.functions.giveaways.checkPermissions(member));
+
+            // If it can not mark it, warns about it
+            if (!allowed) return await interaction.reply(await generateMessage('error', locale.notAuthorizedDelivery, locale.statusTitles.failed));
+
+            // Acknowledges the button while the notices are updated
+            await interaction.deferUpdate();
+
+            // Marks the prize as delivered, or warns if it had already been delivered (or it no longer has to be)
+            if (!await client.functions.giveaways.markDelivered(giveaway, winnerId, member)) await interaction.followUp(await generateMessage('information', locale.alreadyDelivered, locale.statusTitles.unavailable));
 
             // Exits the function
             return;
@@ -129,7 +160,7 @@ export default async (interaction) => {
         if (action === 'panel') return await interaction.update({ ...await client.functions.giveaways.renderPanel(giveaway), flags: undefined });
 
         // Stores the statuses in which each action can be performed
-        const allowedStatuses = { start: ['scheduled'], changeEnd: ['running'], end: ['running'], cancel: ['scheduled', 'running'], reroll: ['ended'], replace: ['ended'], editDetails: ['scheduled', 'running'], editMinimums: ['scheduled', 'running'], editActivity: ['scheduled', 'running'], editRoles: ['scheduled', 'running'], editSchedule: ['scheduled'], toggleEvent: ['scheduled', 'running'] };
+        const allowedStatuses = { start: ['scheduled'], changeEnd: ['running'], end: ['running'], cancel: ['scheduled', 'running'], reroll: ['ended'], replace: ['ended'], editDetails: ['scheduled', 'running'], editMinimums: ['scheduled', 'running'], editActivity: ['scheduled', 'running'], editRoles: ['scheduled', 'running'], editSchedule: ['scheduled'], editDelivery: ['scheduled', 'running', 'ended'], toggleEvent: ['scheduled', 'running'] };
 
         // Aborts if the action does not exist
         if (!allowedStatuses[action]) return;
@@ -188,7 +219,7 @@ export default async (interaction) => {
         };
 
         // Stores the forms of the actions that change the giveaway
-        const forms = { editDetails: true, editMinimums: true, editActivity: true, editRoles: true, editSchedule: true };
+        const forms = { editDetails: true, editMinimums: true, editActivity: true, editRoles: true, editSchedule: true, editDelivery: true };
 
         // If the giveaway has to be changed with a form
         if (forms[action]) {
@@ -263,6 +294,15 @@ export default async (interaction) => {
                         new discord.LabelBuilder().setLabel(locale.rolesModal.requiredRoles).setDescription(locale.rolesModal.requiredRolesDescription).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('requiredRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.requiredRoles)),
                         new discord.LabelBuilder().setLabel(locale.rolesModal.excludedRoles).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('excludedRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.excludedRoles))
                     );
+
+                    // Exits the switch
+                    break;
+
+                // If who is notified to deliver its prizes has to be changed
+                case 'editDelivery':
+
+                    // Generates the form
+                    modal = await client.functions.giveaways.buildDeliveryModal(formId, giveaway.delivery);
 
                     // Exits the switch
                     break;
@@ -357,6 +397,15 @@ export default async (interaction) => {
 
                     // Stores the chosen roles
                     giveaway.requirements = { ...giveaway.requirements.toObject(), requiredRoles: [...(modalInteraction.fields.getSelectedRoles('requiredRoles') || new Map()).keys()], excludedRoles: [...(modalInteraction.fields.getSelectedRoles('excludedRoles') || new Map()).keys()] };
+
+                    // Exits the switch
+                    break;
+
+                // If who is notified to deliver its prizes has to be changed
+                case 'editDelivery':
+
+                    // Stores who is notified (the next notices are sent to them)
+                    giveaway.delivery = await client.functions.giveaways.readDeliveryModal(modalInteraction);
 
                     // Exits the switch
                     break;

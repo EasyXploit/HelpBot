@@ -40,7 +40,7 @@ export default async (interaction) => {
         if (action === 'panel') return await interaction.update({ ...await client.functions.giveaways.renderRecurringPanel(recurring, backId), flags: undefined });
 
         // Stores the statuses in which each action can be performed
-        const allowedStatuses = { pause: ['active'], resume: ['paused'], edit: ['active', 'paused'], editRepeat: ['active', 'paused'], stop: ['active', 'paused'] };
+        const allowedStatuses = { pause: ['active'], resume: ['paused'], edit: ['active', 'paused'], editRepeat: ['active', 'paused'], editDelivery: ['active', 'paused'], stop: ['active', 'paused'] };
 
         // Aborts if the action does not exist
         if (!allowedStatuses[action]) return;
@@ -96,6 +96,28 @@ export default async (interaction) => {
 
                 // Shows the result
                 return await showResult(interaction, 'secondaryCorrect', locale.stopped, locale.statusTitles.done);
+
+            // If who is notified to deliver the prizes of the next repetitions has to be changed
+            case 'editDelivery': {
+
+                // Shows the form of who is notified, with the current ones
+                await interaction.showModal(await client.functions.giveaways.buildDeliveryModal(`giveawayRecurringDelivery:${interaction.id}`, recurring.template.delivery || {}));
+
+                // Waits for the form to be submitted (5 minutes at most)
+                const modalInteraction = await interaction.awaitModalSubmit({ filter: modalSubmit => modalSubmit.customId === `giveawayRecurringDelivery:${interaction.id}`, time: 300000 }).catch(() => null);
+
+                // Aborts if it was not submitted
+                if (!modalInteraction) return;
+
+                // Stores who is notified
+                recurring.template.delivery = await client.functions.giveaways.readDeliveryModal(modalInteraction);
+
+                // Saves the recurring giveaway
+                await recurring.save();
+
+                // Shows the result
+                return await showResult(modalInteraction, 'secondaryCorrect', locale.edited, locale.statusTitles.done);
+            };
 
             // If how often it is repeated, until when, the wait of its winners or the deletion of the previous repetition have to be changed
             case 'editRepeat': {

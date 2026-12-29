@@ -273,7 +273,9 @@
                 "eventEnabled": "Giveaway-ul va fi afișat ca eveniment al serverului cât timp este în desfășurare",
                 "eventDisabled": "Giveaway-ul nu mai este afișat ca eveniment al serverului",
                 "editedRemoved": "Modificările giveaway-ului au fost salvate, iar {{count}} participanți care nu mai îndeplinesc cerințele au fost eliminați",
-                "claimLost": "Nu mai poți revendica acest premiu, deoarece nu l-ai revendicat la timp sau ai părăsit serverul, așa că a fost tras la sorți din nou"
+                "claimLost": "Nu mai poți revendica acest premiu, deoarece nu l-ai revendicat la timp sau ai părăsit serverul, așa că a fost tras la sorți din nou",
+                "notAuthorizedDelivery": "Doar cine a primit anunțul, sau poate gestiona giveaway-urile, poate marca premiul ca livrat",
+                "alreadyDelivered": "Acest premiu fusese deja marcat ca livrat, sau nu mai trebuie livrat"
             },
             "giveawayRecurring": {
                 "disabled": "Giveaway-urile sunt dezactivate",
@@ -1777,7 +1779,9 @@
                         "scheduled": "Giveaway-ul a fost programat pentru {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
                         "recurringScheduled": "Giveaway-ul recurent a fost programat. Prima repetare va fi publicată pe {{time}}. Îl poți gestiona cu ID-ul său, `{{id}}`",
                         "recurringPublished": "Prima repetare a giveaway-ului recurent a fost publicată. [Mergi la giveaway]({{url}}). Îl poți gestiona cu ID-ul său, `{{id}}`",
-                        "activity": "Activitate"
+                        "activity": "Activitate",
+                        "delivery": "Livrarea premiilor",
+                        "changeDelivery": "Livrare"
                     },
                     "statusTitles": {
                         "failed": "Giveaway-ul nu a putut fi creat",
@@ -3227,7 +3231,8 @@
                             "disable": "Dezactivează modulul",
                             "managers": "Cine poate gestiona giveaway-urile",
                             "defaults": "Valori implicite",
-                            "setCommands": "Configurează comenzile"
+                            "setCommands": "Configurează comenzile",
+                            "delivery": "Livrarea premiilor"
                         },
                         "defaults": {
                             "duration": "Durată (ore)",
@@ -3266,7 +3271,19 @@
                                 "claimTime": "Introdu orele pentru revendicarea premiului (0 ca să nu trebuiască revendicat, maximum 720)"
                             },
                             "commandsHeader": "Activează sau dezactivează comenzile modulului",
-                            "selectAnnounceMode": "Selectează cum sunt anunțați câștigătorii"
+                            "selectAnnounceMode": "Selectează cum sunt anunțați câștigătorii",
+                            "deliveryHeader": "Configurează cine este anunțat implicit pentru a livra premiile, când un câștigător îl revendică (sau îl câștigă, dacă nu trebuie revendicat). Fiecare giveaway îl poate schimba",
+                            "deliveryChannel": "Canalul anunțului",
+                            "deliveryMentions": "Se menționează",
+                            "deliveryDms": "Se anunță în privat",
+                            "setDeliveryChannel": "Schimbă canalul anunțului",
+                            "removeDeliveryChannel": "Elimină canalul anunțului",
+                            "addMentionMember": "Menționează un membru",
+                            "addMentionRole": "Menționează un rol",
+                            "removeMention": "Nu mai menționa pe cineva",
+                            "addDm": "Anunță în privat un membru",
+                            "removeDm": "Nu mai anunța în privat pe cineva",
+                            "selectToRemove": "Alege pe cine să elimini"
                         }
                     }
                 },
@@ -3933,14 +3950,18 @@
                     "enableEvent": "Arată evenimentul",
                     "disableEvent": "Elimină evenimentul",
                     "editSchedule": "Programare",
-                    "editActivity": "Activitate"
+                    "editActivity": "Activitate",
+                    "editDelivery": "Livrare"
                 },
                 "replacePlaceholder": "Înlocuiește un câștigător",
                 "starts": "Începe",
                 "claimTime": "Timp pentru revendicare",
                 "recurring": "Recurent",
                 "claimed": "revendicat",
-                "pendingClaim": "nerevendicat, expiră"
+                "pendingClaim": "nerevendicat, expiră",
+                "delivered": "livrat",
+                "pendingDelivery": "nelivrat",
+                "delivery": "Livrarea premiilor"
             },
             "logEvent": {
                 "titles": {
@@ -3950,7 +3971,8 @@
                     "cancelled": "Giveaway anulat: {{prize}}",
                     "scheduled": "Giveaway programat: {{prize}}",
                     "claimed": "Premiu revendicat: {{prize}}",
-                    "edited": "Giveaway editat: {{prize}}"
+                    "edited": "Giveaway editat: {{prize}}",
+                    "delivered": "Premiu livrat: {{prize}}"
                 },
                 "moderator": "De",
                 "automatic": "Automat",
@@ -3961,7 +3983,8 @@
                 "winners": "Câștigători",
                 "noWinners": "Nimeni",
                 "warning": "Avertisment",
-                "starts": "Începe"
+                "starts": "Începe",
+                "winner": "Câștigător"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Felicitări {{winners}}! Ați câștigat **{{prize}}**",
@@ -4028,8 +4051,10 @@
                     "stop": "Oprește",
                     "back": "Înapoi",
                     "lastGiveaway": "Ultimul giveaway",
-                    "editRepeat": "Editează repetarea"
-                }
+                    "editRepeat": "Editează repetarea",
+                    "editDelivery": "Editează livrarea"
+                },
+                "delivery": "Livrarea premiilor"
             },
             "repeatModal": {
                 "title": "Repetă giveaway-ul",
@@ -4081,6 +4106,43 @@
                 "days": "În ultimele zile",
                 "daysDescription": "Între 1 și {{maximum}}. Se numără doar activitatea unde se câștigă experiență",
                 "invalidDays": "Zilele trebuie să fie între 1 și {{maximum}}"
+            },
+            "formatDelivery": {
+                "nobody": "Nimeni (nu se anunță)"
+            },
+            "renderDeliveryNotice": {
+                "titles": {
+                    "pending": "Premiu de livrat",
+                    "delivered": "Premiu livrat",
+                    "cancelled": "Livrare anulată"
+                },
+                "descriptions": {
+                    "pending": "{{winner}} a câștigat **{{prize}}** și trebuie să i se livreze. Când o faci, marchează-l ca livrat",
+                    "delivered": "**{{prize}}** a fost livrat lui {{winner}}",
+                    "cancelled": "Nu mai trebuie livrat **{{prize}}** lui {{winner}}, deoarece a fost tras la sorți alt câștigător în locul său"
+                },
+                "winner": "Câștigător",
+                "prize": "Premiu",
+                "deliveredBy": "Livrat de",
+                "markDelivered": "Marchează ca livrat",
+                "goToGiveaway": "Mergi la giveaway"
+            },
+            "notifyDelivery": {
+                "channelFailed": "Anunțul de livrare nu a putut fi trimis pe canalul {{channel}}",
+                "dmFailed": "Anunțul de livrare nu a putut fi trimis în privat lui {{user}}"
+            },
+            "markDelivered": {
+                "title": "Premiul tău a fost livrat",
+                "description": "Echipa a marcat ca livrat premiul tău **{{prize}}** de pe **{{guild}}**. Bucură-te de el!"
+            },
+            "deliveryModal": {
+                "title": "Livrarea premiilor",
+                "channel": "Canalul anunțului (opțional)",
+                "channelDescription": "Canalul unde se anunță când există un premiu de livrat",
+                "mentions": "Pe cine să menționezi pe canal (opțional)",
+                "mentionsDescription": "Membri sau roluri menționate în anunțul de pe canal",
+                "dmUsers": "Pe cine să anunți în privat (opțional)",
+                "dmUsersDescription": "Membrii care primesc anunțul prin mesaj privat"
             }
         }
     },

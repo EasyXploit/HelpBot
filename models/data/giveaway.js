@@ -50,6 +50,28 @@ const drawSchema = new mongoose.Schema({
     timestamp: Number
 }, { _id: false });
 
+// Creates a new schema for who is notified to deliver the prizes
+const deliverySchema = new mongoose.Schema({
+    // Channel where the notice is sent (empty if it is not sent to a channel)
+    channelId: String,
+    // Members and roles mentioned in the notice of the channel
+    mentions: [String],
+    // Members who receive the notice by private message
+    dmUserIds: [String]
+}, { _id: false });
+
+// Creates a new schema for the deliveries of the prizes of the winners, with the notices sent to deliver them
+const deliveryEntrySchema = new mongoose.Schema({
+    userId: String,
+    // Notices sent (in the channel and by private message), so they can be updated when the prize is delivered
+    notices: [{ _id: false, channelId: String, messageId: String }],
+    // Moment in which it was delivered, and who delivered it, if it was
+    deliveredTimestamp: Number,
+    deliveredBy: String,
+    // Whether it no longer has to be delivered, as the winner was replaced before
+    cancelled: Boolean
+}, { _id: false });
+
 // Creates a new schema for the claims of the prize of the winners
 const claimSchema = new mongoose.Schema({
     userId: String,
@@ -120,6 +142,13 @@ const giveawaySchema = new mongoose.Schema({
     },
     // Claims of the prize of the winners
     claims: [claimSchema],
+    // Who is notified to deliver the prizes
+    delivery: {
+        type: deliverySchema,
+        default: () => ({})
+    },
+    // Deliveries of the prizes of the winners
+    deliveries: [deliveryEntrySchema],
     // Winners who did not claim the prize in time, who can not be drawn again
     forfeited: [String],
     // Recurring giveaway from which it was published, if any

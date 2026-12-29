@@ -273,7 +273,9 @@
                 "eventEnabled": "Il giveaway verrà mostrato come evento del server mentre è in corso",
                 "eventDisabled": "Il giveaway non viene più mostrato come evento del server",
                 "editedRemoved": "Le modifiche del giveaway sono state salvate, e sono stati rimossi {{count}} partecipanti che non soddisfano più i requisiti",
-                "claimLost": "Non puoi più riscattare questo premio, perché non lo hai riscattato in tempo o hai lasciato il server, quindi è stato estratto di nuovo"
+                "claimLost": "Non puoi più riscattare questo premio, perché non lo hai riscattato in tempo o hai lasciato il server, quindi è stato estratto di nuovo",
+                "notAuthorizedDelivery": "Solo chi ha ricevuto l'avviso, o può gestire i giveaway, può segnare il premio come consegnato",
+                "alreadyDelivered": "Questo premio era già stato segnato come consegnato, o non bisogna più consegnarlo"
             },
             "giveawayRecurring": {
                 "disabled": "I giveaway sono disattivati",
@@ -1777,7 +1779,9 @@
                         "scheduled": "Il giveaway è stato programmato per il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
                         "recurringScheduled": "Il giveaway ricorrente è stato programmato. La prima ripetizione verrà pubblicata il {{time}}. Puoi gestirlo con il suo ID, `{{id}}`",
                         "recurringPublished": "La prima ripetizione del giveaway ricorrente è stata pubblicata. [Vai al giveaway]({{url}}). Puoi gestirlo con il suo ID, `{{id}}`",
-                        "activity": "Attività"
+                        "activity": "Attività",
+                        "delivery": "Consegna dei premi",
+                        "changeDelivery": "Consegna"
                     },
                     "statusTitles": {
                         "failed": "Impossibile creare il giveaway",
@@ -3227,7 +3231,8 @@
                             "disable": "Disattiva modulo",
                             "managers": "Chi può gestire i giveaway",
                             "defaults": "Valori predefiniti",
-                            "setCommands": "Configura comandi"
+                            "setCommands": "Configura comandi",
+                            "delivery": "Consegna dei premi"
                         },
                         "defaults": {
                             "duration": "Durata (ore)",
@@ -3266,7 +3271,19 @@
                                 "claimTime": "Inserisci le ore per riscattare il premio (0 perché non si debba riscattare, massimo 720)"
                             },
                             "commandsHeader": "Attiva o disattiva i comandi del modulo",
-                            "selectAnnounceMode": "Seleziona come vengono annunciati i vincitori"
+                            "selectAnnounceMode": "Seleziona come vengono annunciati i vincitori",
+                            "deliveryHeader": "Configura chi viene avvisato per impostazione predefinita per consegnare i premi, quando un vincitore lo riscatta (o lo vince, se non bisogna riscattarlo). Ogni giveaway può cambiarlo",
+                            "deliveryChannel": "Canale dell'avviso",
+                            "deliveryMentions": "Si menziona",
+                            "deliveryDms": "Si avvisa in privato",
+                            "setDeliveryChannel": "Cambia il canale dell'avviso",
+                            "removeDeliveryChannel": "Rimuovi il canale dell'avviso",
+                            "addMentionMember": "Menziona un membro",
+                            "addMentionRole": "Menziona un ruolo",
+                            "removeMention": "Smetti di menzionare qualcuno",
+                            "addDm": "Avvisa in privato un membro",
+                            "removeDm": "Smetti di avvisare in privato qualcuno",
+                            "selectToRemove": "Scegli chi rimuovere"
                         }
                     }
                 },
@@ -3933,14 +3950,18 @@
                     "enableEvent": "Mostra evento",
                     "disableEvent": "Rimuovi evento",
                     "editSchedule": "Programmazione",
-                    "editActivity": "Attività"
+                    "editActivity": "Attività",
+                    "editDelivery": "Consegna"
                 },
                 "replacePlaceholder": "Sostituisci un vincitore",
                 "starts": "Inizia",
                 "claimTime": "Tempo per riscattare",
                 "recurring": "Ricorrente",
                 "claimed": "riscattato",
-                "pendingClaim": "non riscattato, scade"
+                "pendingClaim": "non riscattato, scade",
+                "delivered": "consegnato",
+                "pendingDelivery": "non consegnato",
+                "delivery": "Consegna dei premi"
             },
             "logEvent": {
                 "titles": {
@@ -3950,7 +3971,8 @@
                     "cancelled": "Giveaway annullato: {{prize}}",
                     "scheduled": "Giveaway programmato: {{prize}}",
                     "claimed": "Premio riscattato: {{prize}}",
-                    "edited": "Giveaway modificato: {{prize}}"
+                    "edited": "Giveaway modificato: {{prize}}",
+                    "delivered": "Premio consegnato: {{prize}}"
                 },
                 "moderator": "Da",
                 "automatic": "Automaticamente",
@@ -3961,7 +3983,8 @@
                 "winners": "Vincitori",
                 "noWinners": "Nessuno",
                 "warning": "Avviso",
-                "starts": "Inizia"
+                "starts": "Inizia",
+                "winner": "Vincitore"
             },
             "finishGiveaway": {
                 "announcement": "🎉 Congratulazioni {{winners}}! Avete vinto **{{prize}}**",
@@ -4028,8 +4051,10 @@
                     "stop": "Ferma",
                     "back": "Indietro",
                     "lastGiveaway": "Ultimo giveaway",
-                    "editRepeat": "Modifica ripetizione"
-                }
+                    "editRepeat": "Modifica ripetizione",
+                    "editDelivery": "Modifica consegna"
+                },
+                "delivery": "Consegna dei premi"
             },
             "repeatModal": {
                 "title": "Ripeti il giveaway",
@@ -4081,6 +4106,43 @@
                 "days": "Negli ultimi giorni",
                 "daysDescription": "Tra 1 e {{maximum}}. Conta solo l'attività dove si guadagna esperienza",
                 "invalidDays": "I giorni devono essere tra 1 e {{maximum}}"
+            },
+            "formatDelivery": {
+                "nobody": "Nessuno (non si avvisa)"
+            },
+            "renderDeliveryNotice": {
+                "titles": {
+                    "pending": "Premio da consegnare",
+                    "delivered": "Premio consegnato",
+                    "cancelled": "Consegna annullata"
+                },
+                "descriptions": {
+                    "pending": "{{winner}} ha vinto **{{prize}}** e bisogna consegnarglielo. Quando lo fai, segnalo come consegnato",
+                    "delivered": "**{{prize}}** è stato consegnato a {{winner}}",
+                    "cancelled": "Non bisogna più consegnare **{{prize}}** a {{winner}}, perché è stato estratto un altro vincitore al suo posto"
+                },
+                "winner": "Vincitore",
+                "prize": "Premio",
+                "deliveredBy": "Consegnato da",
+                "markDelivered": "Segna come consegnato",
+                "goToGiveaway": "Vai al giveaway"
+            },
+            "notifyDelivery": {
+                "channelFailed": "Non è stato possibile inviare l'avviso di consegna al canale {{channel}}",
+                "dmFailed": "Non è stato possibile inviare l'avviso di consegna in privato a {{user}}"
+            },
+            "markDelivered": {
+                "title": "Il tuo premio è stato consegnato",
+                "description": "Lo staff ha segnato come consegnato il tuo premio **{{prize}}** di **{{guild}}**. Goditelo!"
+            },
+            "deliveryModal": {
+                "title": "Consegna dei premi",
+                "channel": "Canale dell'avviso (facoltativo)",
+                "channelDescription": "Canale dove si avvisa quando c'è un premio da consegnare",
+                "mentions": "Chi menzionare nel canale (facoltativo)",
+                "mentionsDescription": "Membri o ruoli menzionati nell'avviso del canale",
+                "dmUsers": "Chi avvisare in privato (facoltativo)",
+                "dmUsersDescription": "Membri che ricevono l'avviso in messaggio privato"
             }
         }
     },

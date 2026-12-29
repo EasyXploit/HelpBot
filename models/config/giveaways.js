@@ -10,6 +10,18 @@ const schema = new mongoose.Schema({
     },
     // Members and roles that can create and manage the giveaways, besides the owner of the guild and the bot managers
     managers: [String],
+    // Who is notified by default to deliver the prizes, when a winner claims it (or wins it, if it does not have to be claimed)
+    delivery: {
+        // Channel where the notice is sent (empty if it is not sent to a channel)
+        channelId: {
+            type: String,
+            default: ''
+        },
+        // Members and roles mentioned in the notice of the channel
+        mentions: [String],
+        // Members who receive the notice by private message
+        dmUserIds: [String]
+    },
     // Values used by default when creating a giveaway
     defaults: {
         // Time that the winners have to claim the prize, in milliseconds (0 if it does not have to be claimed)

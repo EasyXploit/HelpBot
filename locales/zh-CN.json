@@ -273,7 +273,9 @@
                 "eventEnabled": "抽奖进行期间将显示为服务器活动",
                 "eventDisabled": "抽奖不再显示为服务器活动",
                 "editedRemoved": "抽奖的更改已保存，并已移除 {{count}} 名不再满足条件的参与者",
-                "claimLost": "你已无法领取此奖品，因为你没有按时领取或离开了服务器，奖品已重新抽取"
+                "claimLost": "你已无法领取此奖品，因为你没有按时领取或离开了服务器，奖品已重新抽取",
+                "notAuthorizedDelivery": "只有收到通知的人，或可以管理抽奖的人，才能将奖品标记为已发放",
+                "alreadyDelivered": "此奖品已被标记为已发放，或不再需要发放"
             },
             "giveawayRecurring": {
                 "disabled": "抽奖已停用",
@@ -1777,7 +1779,9 @@
                         "scheduled": "抽奖已排程在 {{time}}。你可以用它的 ID `{{id}}` 管理它",
                         "recurringScheduled": "定期抽奖已排程。第一次将在 {{time}} 发布。你可以用它的 ID `{{id}}` 管理它",
                         "recurringPublished": "定期抽奖的第一次已发布。[前往抽奖]({{url}})。你可以用它的 ID `{{id}}` 管理它",
-                        "activity": "活跃度"
+                        "activity": "活跃度",
+                        "delivery": "奖品发放",
+                        "changeDelivery": "发放"
                     },
                     "statusTitles": {
                         "failed": "无法创建抽奖",
@@ -3227,7 +3231,8 @@
                             "disable": "禁用模块",
                             "managers": "谁可以管理抽奖",
                             "defaults": "默认值",
-                            "setCommands": "设置命令"
+                            "setCommands": "设置命令",
+                            "delivery": "奖品发放"
                         },
                         "defaults": {
                             "duration": "时长(小时)",
@@ -3266,7 +3271,19 @@
                                 "claimTime": "输入领取奖品的小时数（0 表示无需领取，最多 720）"
                             },
                             "commandsHeader": "启用或禁用模块的命令",
-                            "selectAnnounceMode": "选择公布中奖者的方式"
+                            "selectAnnounceMode": "选择公布中奖者的方式",
+                            "deliveryHeader": "配置默认通知谁来发放奖品（当获奖者领取奖品时，或无需领取时在获奖时）。每个抽奖都可以更改",
+                            "deliveryChannel": "通知频道",
+                            "deliveryMentions": "提及",
+                            "deliveryDms": "私信通知",
+                            "setDeliveryChannel": "更改通知频道",
+                            "removeDeliveryChannel": "移除通知频道",
+                            "addMentionMember": "提及一名成员",
+                            "addMentionRole": "提及一个身份组",
+                            "removeMention": "停止提及某人",
+                            "addDm": "私信通知一名成员",
+                            "removeDm": "停止私信通知某人",
+                            "selectToRemove": "选择要移除的人"
                         }
                     }
                 },
@@ -3933,14 +3950,18 @@
                     "enableEvent": "显示活动",
                     "disableEvent": "移除活动",
                     "editSchedule": "排程",
-                    "editActivity": "活跃度"
+                    "editActivity": "活跃度",
+                    "editDelivery": "发放"
                 },
                 "replacePlaceholder": "替换一位中奖者",
                 "starts": "开始",
                 "claimTime": "领取期限",
                 "recurring": "定期",
                 "claimed": "已领取",
-                "pendingClaim": "未领取，过期于"
+                "pendingClaim": "未领取，过期于",
+                "delivered": "已发放",
+                "pendingDelivery": "未发放",
+                "delivery": "奖品发放"
             },
             "logEvent": {
                 "titles": {
@@ -3950,7 +3971,8 @@
                     "cancelled": "抽奖取消: {{prize}}",
                     "scheduled": "已排程抽奖：{{prize}}",
                     "claimed": "奖品已领取：{{prize}}",
-                    "edited": "已编辑抽奖：{{prize}}"
+                    "edited": "已编辑抽奖：{{prize}}",
+                    "delivered": "奖品已发放：{{prize}}"
                 },
                 "moderator": "操作者",
                 "automatic": "自动",
@@ -3961,7 +3983,8 @@
                 "winners": "中奖者",
                 "noWinners": "无人",
                 "warning": "警告",
-                "starts": "开始"
+                "starts": "开始",
+                "winner": "获奖者"
             },
             "finishGiveaway": {
                 "announcement": "🎉 恭喜 {{winners}}!你们赢得了 **{{prize}}**",
@@ -4028,8 +4051,10 @@
                     "stop": "停止",
                     "back": "返回",
                     "lastGiveaway": "最近的抽奖",
-                    "editRepeat": "编辑重复"
-                }
+                    "editRepeat": "编辑重复",
+                    "editDelivery": "编辑发放"
+                },
+                "delivery": "奖品发放"
             },
             "repeatModal": {
                 "title": "重复抽奖",
@@ -4081,6 +4106,43 @@
                 "days": "最近的天数",
                 "daysDescription": "1 到 {{maximum}} 之间。只计算能获得经验的地方的活跃度",
                 "invalidDays": "天数必须在 1 到 {{maximum}} 之间"
+            },
+            "formatDelivery": {
+                "nobody": "无人（不发送通知）"
+            },
+            "renderDeliveryNotice": {
+                "titles": {
+                    "pending": "待发放的奖品",
+                    "delivered": "奖品已发放",
+                    "cancelled": "发放已取消"
+                },
+                "descriptions": {
+                    "pending": "{{winner}} 赢得了 **{{prize}}**，需要发放给对方。发放后请标记为已发放",
+                    "delivered": "**{{prize}}** 已发放给 {{winner}}",
+                    "cancelled": "不再需要向 {{winner}} 发放 **{{prize}}**，因为已重新抽取了其他获奖者"
+                },
+                "winner": "获奖者",
+                "prize": "奖品",
+                "deliveredBy": "发放人",
+                "markDelivered": "标记为已发放",
+                "goToGiveaway": "前往抽奖"
+            },
+            "notifyDelivery": {
+                "channelFailed": "无法将发放通知发送到频道 {{channel}}",
+                "dmFailed": "无法通过私信向 {{user}} 发送发放通知"
+            },
+            "markDelivered": {
+                "title": "你的奖品已发放",
+                "description": "管理团队已将你在 **{{guild}}** 的奖品 **{{prize}}** 标记为已发放。祝你玩得开心！"
+            },
+            "deliveryModal": {
+                "title": "奖品发放",
+                "channel": "通知频道（可选）",
+                "channelDescription": "有奖品需要发放时发送通知的频道",
+                "mentions": "在频道中提及谁（可选）",
+                "mentionsDescription": "在频道通知中提及的成员或身份组",
+                "dmUsers": "通过私信通知谁（可选）",
+                "dmUsersDescription": "通过私信接收通知的成员"
             }
         }
     },

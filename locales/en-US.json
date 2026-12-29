@@ -264,7 +264,8 @@
                     "title": "Roles and excluded members",
                     "requiredRoles": "Required roles (optional)",
                     "requiredRolesDescription": "Having one of them is enough",
-                    "excluded": "Members and roles that can not take part (optional)"
+                    "excluded": "Excluded (optional)",
+                    "excludedDescription": "Members and roles that can not take part"
                 },
                 "invalidWinners": "The number of winners has to be between 1 and {{maximum}}",
                 "invalidClaimHours": "The time to claim has to be between 0 and {{maximum}} hours",

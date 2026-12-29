@@ -264,7 +264,8 @@
                     "title": "Ruoli e membri esclusi",
                     "requiredRoles": "Ruoli necessari (facoltativo)",
                     "requiredRolesDescription": "Basta averne uno",
-                    "excluded": "Membri e ruoli che non possono partecipare (facoltativo)"
+                    "excluded": "Esclusi (facoltativo)",
+                    "excludedDescription": "Membri e ruoli che non possono partecipare"
                 },
                 "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
                 "invalidClaimHours": "Il tempo per riscattare deve essere tra 0 e {{maximum}} ore",

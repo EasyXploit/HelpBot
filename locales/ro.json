@@ -264,7 +264,8 @@
                     "title": "Roluri și membri excluși",
                     "requiredRoles": "Roluri necesare (opțional)",
                     "requiredRolesDescription": "Este suficient să ai unul dintre ele",
-                    "excluded": "Membri și roluri care nu pot participa (opțional)"
+                    "excluded": "Excluși (opțional)",
+                    "excludedDescription": "Membri și roluri care nu pot participa"
                 },
                 "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
                 "invalidClaimHours": "Timpul pentru revendicare trebuie să fie între 0 și {{maximum}} ore",

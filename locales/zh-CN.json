@@ -264,7 +264,8 @@
                     "title": "身份组和排除的成员",
                     "requiredRoles": "必需身份组（可选）",
                     "requiredRolesDescription": "拥有其中一个即可",
-                    "excluded": "不能参与的成员和身份组（可选）"
+                    "excluded": "排除（可选）",
+                    "excludedDescription": "不能参与的成员和身份组"
                 },
                 "invalidWinners": "获奖者数量必须在 1 到 {{maximum}} 之间",
                 "invalidClaimHours": "领取期限必须在 0 到 {{maximum}} 小时之间",

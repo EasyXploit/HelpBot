@@ -4143,6 +4143,15 @@
                 "mentionsDescription": "在频道通知中提及的成员或身份组",
                 "dmUsers": "通过私信通知谁（可选）",
                 "dmUsersDescription": "通过私信接收通知的成员"
+            },
+            "updateWinnerNotices": {
+                "title": "你不再是获奖者",
+                "reasons": {
+                    "redrawn": "**{{guild}}** 的 **{{prize}}** 已重新抽取，这次你没有中奖",
+                    "expired": "你没有按时领取 **{{guild}}** 的 **{{prize}}**，所以已重新抽取",
+                    "left": "你在领取 **{{prize}}** 之前离开了 **{{guild}}**，所以已重新抽取"
+                },
+                "goToGiveaway": "前往抽奖"
             }
         }
     },

@@ -4143,6 +4143,15 @@
                 "mentionsDescription": "Miembros o roles que se mencionan en el aviso del canal",
                 "dmUsers": "A quién avisar por privado (opcional)",
                 "dmUsersDescription": "Miembros que reciben el aviso por mensaje privado"
+            },
+            "updateWinnerNotices": {
+                "title": "Ya no eres ganador",
+                "reasons": {
+                    "redrawn": "Se ha vuelto a sortear **{{prize}}** en **{{guild}}**, y esta vez no has ganado",
+                    "expired": "No reclamaste **{{prize}}** de **{{guild}}** a tiempo, así que se ha sorteado de nuevo",
+                    "left": "Saliste de **{{guild}}** antes de reclamar **{{prize}}**, así que se ha sorteado de nuevo"
+                },
+                "goToGiveaway": "Ir al sorteo"
             }
         }
     },

@@ -4143,6 +4143,15 @@
                 "mentionsDescription": "Members or roles mentioned in the notice of the channel",
                 "dmUsers": "Who to notify privately (optional)",
                 "dmUsersDescription": "Members who receive the notice by private message"
+            },
+            "updateWinnerNotices": {
+                "title": "You are no longer a winner",
+                "reasons": {
+                    "redrawn": "**{{prize}}** has been drawn again in **{{guild}}**, and this time you have not won",
+                    "expired": "You did not claim **{{prize}}** of **{{guild}}** in time, so it has been drawn again",
+                    "left": "You left **{{guild}}** before claiming **{{prize}}**, so it has been drawn again"
+                },
+                "goToGiveaway": "Go to the giveaway"
             }
         }
     },

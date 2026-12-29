@@ -4143,6 +4143,15 @@
                 "mentionsDescription": "Membri o ruoli menzionati nell'avviso del canale",
                 "dmUsers": "Chi avvisare in privato (facoltativo)",
                 "dmUsersDescription": "Membri che ricevono l'avviso in messaggio privato"
+            },
+            "updateWinnerNotices": {
+                "title": "Non sei più un vincitore",
+                "reasons": {
+                    "redrawn": "**{{prize}}** è stato estratto di nuovo in **{{guild}}**, e questa volta non hai vinto",
+                    "expired": "Non hai riscattato **{{prize}}** di **{{guild}}** in tempo, quindi è stato estratto di nuovo",
+                    "left": "Hai lasciato **{{guild}}** prima di riscattare **{{prize}}**, quindi è stato estratto di nuovo"
+                },
+                "goToGiveaway": "Vai al giveaway"
             }
         }
     },

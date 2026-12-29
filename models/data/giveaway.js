@@ -142,6 +142,8 @@ const giveawaySchema = new mongoose.Schema({
     },
     // Claims of the prize of the winners
     claims: [claimSchema],
+    // Private messages that notified the winners, so they can be updated if the winners are replaced
+    winnerNotices: [{ _id: false, userId: String, channelId: String, messageId: String }],
     // Who is notified to deliver the prizes
     delivery: {
         type: deliverySchema,

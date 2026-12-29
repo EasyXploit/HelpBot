@@ -4143,6 +4143,15 @@
                 "mentionsDescription": "Membri sau roluri menționate în anunțul de pe canal",
                 "dmUsers": "Pe cine să anunți în privat (opțional)",
                 "dmUsersDescription": "Membrii care primesc anunțul prin mesaj privat"
+            },
+            "updateWinnerNotices": {
+                "title": "Nu mai ești câștigător",
+                "reasons": {
+                    "redrawn": "**{{prize}}** a fost tras la sorți din nou pe **{{guild}}**, iar de data aceasta nu ai câștigat",
+                    "expired": "Nu ai revendicat **{{prize}}** de pe **{{guild}}** la timp, așa că a fost tras la sorți din nou",
+                    "left": "Ai părăsit **{{guild}}** înainte de a revendica **{{prize}}**, așa că a fost tras la sorți din nou"
+                },
+                "goToGiveaway": "Mergi la giveaway"
             }
         }
     },

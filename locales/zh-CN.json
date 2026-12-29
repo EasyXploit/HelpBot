@@ -261,10 +261,10 @@
                     }
                 },
                 "rolesModal": {
-                    "title": "抽奖的身份组",
+                    "title": "身份组和排除的成员",
                     "requiredRoles": "必需身份组（可选）",
                     "requiredRolesDescription": "拥有其中一个即可",
-                    "excludedRoles": "不能参与的身份组（可选）"
+                    "excluded": "不能参与的成员和身份组（可选）"
                 },
                 "invalidWinners": "获奖者数量必须在 1 到 {{maximum}} 之间",
                 "invalidClaimHours": "领取期限必须在 0 到 {{maximum}} 小时之间",
@@ -1722,7 +1722,7 @@
                         "event": "服务器活动",
                         "channelPlaceholder": "发布抽奖的频道",
                         "requiredRolesPlaceholder": "需要的角色,有其中一个即可(可选)",
-                        "excludedRolesPlaceholder": "不能参与的角色(可选)",
+                        "excludedPlaceholder": "不能参与的成员和身份组（可选）",
                         "minimums": "最低要求",
                         "changeAnnouncement": "公布方式",
                         "announceModes": {
@@ -3230,6 +3230,7 @@
                             "enable": "启用模块",
                             "disable": "禁用模块",
                             "managers": "谁可以管理抽奖",
+                            "blacklist": "黑名单",
                             "defaults": "默认值",
                             "setCommands": "设置命令",
                             "delivery": "奖品发放"
@@ -3242,6 +3243,7 @@
                             "messages": "发送的消息数",
                             "voiceTime": "在语音频道中的小时数",
                             "level": "等级",
+                            "warnDays": "无警告天数",
                             "announceMode": "中奖公布方式",
                             "createEvent": "进行中时显示服务器活动",
                             "claimTime": "领取奖品的期限（小时）",
@@ -3258,6 +3260,8 @@
                             "addRole": "添加角色",
                             "removeManager": "移除成员或角色",
                             "selectManagerToRemove": "选择要移除的成员或角色",
+                            "blacklistHeader": "不能参与任何抽奖的成员和身份组。添加后，会将他们从进行中的抽奖中移除",
+                            "blacklistEmpty": "（空）",
                             "defaultsHeader": "新抽奖开始时的默认值,创建时可以修改(为 0 的条件不作要求)",
                             "enterDefaults": {
                                 "duration": "输入时长(小时)",
@@ -3267,6 +3271,7 @@
                                 "messages": "输入最少发送消息数(0 为不要求)",
                                 "voiceTime": "输入在语音频道中的最少小时数(0 为不要求)",
                                 "level": "输入最低等级(0 为不要求)",
+                                "warnDays": "输入要求的无警告天数（0 表示不要求，最多 365）",
                                 "activityDays": "输入计算消息和语音时间的天数（1-90）",
                                 "claimTime": "输入领取奖品的小时数（0 表示无需领取，最多 720）"
                             },
@@ -3894,6 +3899,8 @@
                 "memberAge": "在服务器中至少 {{time}}",
                 "accountAge": "账号至少注册 {{time}}",
                 "level": "至少 {{level}} 级",
+                "warnDays": "最近 {{days}} 天内没有警告",
+                "warnDaysOne": "最近一天内没有警告",
                 "requiredRoles": "拥有以下角色之一: {{roles}}",
                 "excludedRoles": "没有以下角色: {{roles}}",
                 "none": "自由参与",
@@ -3906,7 +3913,11 @@
                 "requiredRoles": "你需要以下角色之一: {{roles}}",
                 "excludedRoles": "拥有 {{role}} 角色的成员不能参与",
                 "levelOne": "你还需要升 1 级",
-                "recentActivity": "你在服务器中的近期活跃度还不够（最近 {{days}} 天）"
+                "recentActivity": "你在服务器中的近期活跃度还不够（最近 {{days}} 天）",
+                "blacklisted": "你不能参与抽奖",
+                "excludedUser": "你不能参与这个抽奖",
+                "timedOut": "你正在被禁言，禁言结束后即可参与（{{time}}）",
+                "recentWarn": "你最近收到了警告，{{time}}即可参与"
             },
             "renderGiveaway": {
                 "ends": "结束",
@@ -3946,7 +3957,7 @@
                     "recurring": "重复设置",
                     "editDetails": "奖品和获奖者",
                     "editMinimums": "最低要求",
-                    "editRoles": "身份组要求",
+                    "editRoles": "身份组和排除",
                     "enableEvent": "显示为活动",
                     "disableEvent": "移除活动",
                     "editSchedule": "开始、时长和频道",
@@ -4084,7 +4095,9 @@
                 "memberAge": "在服务器中的天数",
                 "accountAge": "账号注册天数",
                 "level": "等级",
-                "invalidNumber": "请输入大于或等于 0 的整数"
+                "warnDays": "无警告天数",
+                "invalidNumber": "请输入大于或等于 0 的整数",
+                "invalidWarnDays": "无警告天数不能超过 365"
             },
             "startModal": {
                 "title": "抽奖开始时间",

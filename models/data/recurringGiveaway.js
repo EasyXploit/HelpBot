@@ -10,7 +10,9 @@ const requirementsSchema = new mongoose.Schema({
     activityDays: { type: Number, default: 0 },
     level: { type: Number, default: 0 },
     requiredRoles: [String],
-    excludedRoles: [String]
+    excludedRoles: [String],
+    excludedUsers: [String],
+    warnDays: { type: Number, default: 0 }
 }, { _id: false });
 
 // Creates a new schema for the recurring giveaways, from which a new giveaway is published on each repetition

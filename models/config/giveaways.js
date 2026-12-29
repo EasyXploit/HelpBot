@@ -22,6 +22,13 @@ const schema = new mongoose.Schema({
         // Members who receive the notice by private message
         dmUserIds: [String]
     },
+    // Members and roles that can not take part in any giveaway
+    blacklist: {
+        // Members that can not take part
+        users: [String],
+        // Roles whose members can not take part
+        roles: [String]
+    },
     // Values used by default when creating a giveaway
     defaults: {
         // Time that the winners have to claim the prize, in milliseconds (0 if it does not have to be claimed)
@@ -100,6 +107,14 @@ const schema = new mongoose.Schema({
             type: Number,
             default: 0,
             min: 0,
+            required: true
+        },
+        // Days without warnings that are required (0 if they are not required)
+        warnDays: {
+            type: Number,
+            default: 0,
+            min: 0,
+            max: 365,
             required: true
         }
     }

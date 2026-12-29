@@ -98,7 +98,7 @@ export async function run(interaction, commandConfig, locale) {
             delivery: { channelId: await client.functions.db.getConfig('giveaways.delivery.channelId') || '', mentions: await client.functions.db.getConfig('giveaways.delivery.mentions') || [], dmUserIds: await client.functions.db.getConfig('giveaways.delivery.dmUserIds') || [] },
             startTimestamp: null,
             recurrence: null,
-            requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: available.messages ? defaults.messages : 0, voiceTime: available.voiceTime ? defaults.voiceTime : 0, activityDays: defaults.activityDays || 30, level: available.level ? defaults.level : 0, requiredRoles: [], excludedRoles: [] }
+            requirements: { memberAge: defaults.memberAge, accountAge: defaults.accountAge, messages: available.messages ? defaults.messages : 0, voiceTime: available.voiceTime ? defaults.voiceTime : 0, activityDays: defaults.activityDays || 30, level: available.level ? defaults.level : 0, warnDays: available.warns ? defaults.warnDays || 0 : 0, requiredRoles: [], excludedRoles: [], excludedUsers: [] }
         };
 
         // Stores the prefix of the custom IDs of the preparation
@@ -144,11 +144,11 @@ export async function run(interaction, commandConfig, locale) {
                     { name: locale.setup.requirements, value: client.functions.utils.truncate((await client.functions.giveaways.describeRequirements(draft.requirements)).map(text => `• ${text}`).join('\n'), 1024), inline: false }
                 );
 
-            // Returns the panel, with the selectors of the channel and of the roles, and the buttons
+            // Returns the panel, with the selectors of the channel, of the required roles and of the members and roles that can not take part, and the buttons
             return { embeds: [embed], components: [
                 new discord.ActionRowBuilder().addComponents(new discord.ChannelSelectMenuBuilder().setCustomId(`${prefix}:channel`).setPlaceholder(locale.setup.channelPlaceholder).setChannelTypes(discord.ChannelType.GuildText, discord.ChannelType.GuildAnnouncement).setDefaultChannels(draft.channelId)),
                 new discord.ActionRowBuilder().addComponents(new discord.RoleSelectMenuBuilder().setCustomId(`${prefix}:requiredRoles`).setPlaceholder(locale.setup.requiredRolesPlaceholder).setMinValues(0).setMaxValues(10).setDefaultRoles(draft.requirements.requiredRoles)),
-                new discord.ActionRowBuilder().addComponents(new discord.RoleSelectMenuBuilder().setCustomId(`${prefix}:excludedRoles`).setPlaceholder(locale.setup.excludedRolesPlaceholder).setMinValues(0).setMaxValues(10).setDefaultRoles(draft.requirements.excludedRoles)),
+                new discord.ActionRowBuilder().addComponents(new discord.MentionableSelectMenuBuilder().setCustomId(`${prefix}:excluded`).setPlaceholder(locale.setup.excludedPlaceholder).setMinValues(0).setMaxValues(10).setDefaultValues([...draft.requirements.excludedRoles.map(roleId => ({ id: roleId, type: discord.SelectMenuDefaultValueType.Role })), ...draft.requirements.excludedUsers.map(userId => ({ id: userId, type: discord.SelectMenuDefaultValueType.User }))])),
                 new discord.ActionRowBuilder().addComponents(
                     new discord.ButtonBuilder().setCustomId(`${prefix}:minimums`).setLabel(locale.setup.minimums).setEmoji('📏').setStyle(discord.ButtonStyle.Secondary),
                     ...(available.messages || available.voiceTime ? [new discord.ButtonBuilder().setCustomId(`${prefix}:activity`).setLabel(locale.setup.activity).setEmoji('📊').setStyle(discord.ButtonStyle.Secondary)] : []),
@@ -195,12 +195,26 @@ export async function run(interaction, commandConfig, locale) {
                         // Exits the switch
                         break;
 
-                    // If the required or the excluded roles were chosen
+                    // If the required roles were chosen
                     case 'requiredRoles':
-                    case 'excludedRoles':
 
                         // Stores them
-                        draft.requirements[action] = component.values;
+                        draft.requirements.requiredRoles = component.values;
+
+                        // Updates the panel
+                        await component.update(await renderSetup());
+
+                        // Exits the switch
+                        break;
+
+                    // If the members and roles that can not take part were chosen
+                    case 'excluded':
+
+                        // Stores the roles
+                        draft.requirements.excludedRoles = [...component.roles.keys()];
+
+                        // Stores the members
+                        draft.requirements.excludedUsers = [...component.users.keys()];
 
                         // Updates the panel
                         await component.update(await renderSetup());

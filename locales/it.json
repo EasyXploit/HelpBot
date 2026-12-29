@@ -261,10 +261,10 @@
                     }
                 },
                 "rolesModal": {
-                    "title": "Ruoli del giveaway",
+                    "title": "Ruoli e membri esclusi",
                     "requiredRoles": "Ruoli necessari (facoltativo)",
                     "requiredRolesDescription": "Basta averne uno",
-                    "excludedRoles": "Ruoli esclusi (facoltativo)"
+                    "excluded": "Membri e ruoli che non possono partecipare (facoltativo)"
                 },
                 "invalidWinners": "Il numero di vincitori deve essere tra 1 e {{maximum}}",
                 "invalidClaimHours": "Il tempo per riscattare deve essere tra 0 e {{maximum}} ore",
@@ -1722,7 +1722,7 @@
                         "event": "Evento del server",
                         "channelPlaceholder": "Canale dove viene pubblicato",
                         "requiredRolesPlaceholder": "Ruoli richiesti, ne basta uno (facoltativo)",
-                        "excludedRolesPlaceholder": "Ruoli che non possono partecipare (facoltativo)",
+                        "excludedPlaceholder": "Membri e ruoli che non possono partecipare (facoltativo)",
                         "minimums": "Requisiti minimi",
                         "changeAnnouncement": "Come annunciare",
                         "announceModes": {
@@ -3230,6 +3230,7 @@
                             "enable": "Attiva modulo",
                             "disable": "Disattiva modulo",
                             "managers": "Chi può gestire i giveaway",
+                            "blacklist": "Lista nera",
                             "defaults": "Valori predefiniti",
                             "setCommands": "Configura comandi",
                             "delivery": "Consegna dei premi"
@@ -3242,6 +3243,7 @@
                             "messages": "Messaggi inviati",
                             "voiceTime": "Ore nei canali vocali",
                             "level": "Livello",
+                            "warnDays": "Giorni senza avvertimenti",
                             "announceMode": "Annuncio dei vincitori",
                             "createEvent": "Evento del server mentre è in corso",
                             "claimTime": "Tempo per riscattare il premio (ore)",
@@ -3258,6 +3260,8 @@
                             "addRole": "Aggiungi un ruolo",
                             "removeManager": "Rimuovi un membro o un ruolo",
                             "selectManagerToRemove": "Seleziona il membro o il ruolo da rimuovere",
+                            "blacklistHeader": "Membri e ruoli che non possono partecipare a nessun giveaway. Quando vengono aggiunti, vengono rimossi dai giveaway in corso",
+                            "blacklistEmpty": "(vuota)",
                             "defaultsHeader": "Valori con cui iniziano i nuovi giveaway, che si possono cambiare creando ognuno (i requisiti a 0 non sono richiesti)",
                             "enterDefaults": {
                                 "duration": "Inserisci la durata, in ore",
@@ -3267,6 +3271,7 @@
                                 "messages": "Inserisci il minimo di messaggi inviati (0 per non richiederlo)",
                                 "voiceTime": "Inserisci le ore minime nei canali vocali (0 per non richiederlo)",
                                 "level": "Inserisci il livello minimo (0 per non richiederlo)",
+                                "warnDays": "Inserisci i giorni senza avvertimenti richiesti (0 per non richiederlo, massimo 365)",
                                 "activityDays": "Inserisci i giorni in cui si contano i messaggi e il tempo in vocale (1-90)",
                                 "claimTime": "Inserisci le ore per riscattare il premio (0 perché non si debba riscattare, massimo 720)"
                             },
@@ -3894,6 +3899,8 @@
                 "memberAge": "Almeno {{time}} nel server",
                 "accountAge": "Un account di almeno {{time}}",
                 "level": "Almeno il livello {{level}}",
+                "warnDays": "Nessun avvertimento negli ultimi {{days}} giorni",
+                "warnDaysOne": "Nessun avvertimento nell'ultimo giorno",
                 "requiredRoles": "Avere uno di questi ruoli: {{roles}}",
                 "excludedRoles": "Non avere questi ruoli: {{roles}}",
                 "none": "Partecipazione libera",
@@ -3906,7 +3913,11 @@
                 "requiredRoles": "Ti serve uno di questi ruoli: {{roles}}",
                 "excludedRoles": "I membri con il ruolo {{role}} non possono partecipare",
                 "levelOne": "Ti manca 1 livello",
-                "recentActivity": "Non hai ancora un'attività recente sufficiente nel server (ultimi {{days}} giorni)"
+                "recentActivity": "Non hai ancora un'attività recente sufficiente nel server (ultimi {{days}} giorni)",
+                "blacklisted": "Non puoi partecipare ai giveaway",
+                "excludedUser": "Non puoi partecipare a questo giveaway",
+                "timedOut": "Sei in timeout, quindi potrai partecipare quando finirà il tuo timeout ({{time}})",
+                "recentWarn": "Hai ricevuto un avvertimento di recente, quindi potrai partecipare {{time}}"
             },
             "renderGiveaway": {
                 "ends": "Termina",
@@ -3946,7 +3957,7 @@
                     "recurring": "Impostazioni ripetizione",
                     "editDetails": "Premio e vincitori",
                     "editMinimums": "Requisiti minimi",
-                    "editRoles": "Requisiti di ruolo",
+                    "editRoles": "Ruoli ed esclusi",
                     "enableEvent": "Mostra come evento",
                     "disableEvent": "Togli l'evento",
                     "editSchedule": "Inizio, durata e canale",
@@ -4084,7 +4095,9 @@
                 "memberAge": "Giorni nel server",
                 "accountAge": "Giorni di età dell'account",
                 "level": "Livello",
-                "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0"
+                "warnDays": "Giorni senza avvertimenti",
+                "invalidNumber": "Inserisci numeri interi uguali o maggiori di 0",
+                "invalidWarnDays": "I giorni senza avvertimenti non possono essere più di 365"
             },
             "startModal": {
                 "title": "Inizio del giveaway",

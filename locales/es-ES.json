@@ -261,10 +261,10 @@
                     }
                 },
                 "rolesModal": {
-                    "title": "Roles del sorteo",
+                    "title": "Roles y miembros excluidos",
                     "requiredRoles": "Roles necesarios (opcional)",
                     "requiredRolesDescription": "Basta con tener uno de ellos",
-                    "excludedRoles": "Roles que no pueden participar (opcional)"
+                    "excluded": "Miembros y roles que no pueden participar (opcional)"
                 },
                 "invalidWinners": "El número de ganadores tiene que estar entre 1 y {{maximum}}",
                 "invalidClaimHours": "El plazo para reclamar tiene que estar entre 0 y {{maximum}} horas",
@@ -1722,7 +1722,7 @@
                         "event": "Evento del servidor",
                         "channelPlaceholder": "Canal donde se publica",
                         "requiredRolesPlaceholder": "Roles necesarios, basta con uno (opcional)",
-                        "excludedRolesPlaceholder": "Roles que no pueden participar (opcional)",
+                        "excludedPlaceholder": "Miembros y roles que no pueden participar (opcional)",
                         "minimums": "Requisitos mínimos",
                         "changeAnnouncement": "Cómo anunciar",
                         "announceModes": {
@@ -3230,6 +3230,7 @@
                             "enable": "Activar módulo",
                             "disable": "Desactivar módulo",
                             "managers": "Quién puede gestionar los sorteos",
+                            "blacklist": "Lista negra",
                             "defaults": "Valores por defecto",
                             "setCommands": "Configurar comandos",
                             "delivery": "Entrega de los premios"
@@ -3242,6 +3243,7 @@
                             "messages": "Mensajes enviados",
                             "voiceTime": "Horas en canales de voz",
                             "level": "Nivel",
+                            "warnDays": "Días sin advertencias",
                             "announceMode": "Anuncio de los ganadores",
                             "createEvent": "Evento del servidor mientras está en curso",
                             "claimTime": "Plazo para reclamar el premio (horas)",
@@ -3258,6 +3260,8 @@
                             "addRole": "Añadir un rol",
                             "removeManager": "Quitar un miembro o un rol",
                             "selectManagerToRemove": "Selecciona el miembro o el rol a quitar",
+                            "blacklistHeader": "Miembros y roles que no pueden participar en ningún sorteo. Al añadirlos, se les saca de los sorteos en curso",
+                            "blacklistEmpty": "(vacía)",
                             "defaultsHeader": "Valores con los que empiezan los sorteos nuevos, que se pueden cambiar al crear cada uno (los requisitos a 0 no se exigen)",
                             "enterDefaults": {
                                 "duration": "Introduce la duración, en horas",
@@ -3267,6 +3271,7 @@
                                 "messages": "Introduce el mínimo de mensajes enviados (0 para no exigirlo)",
                                 "voiceTime": "Introduce las horas mínimas en canales de voz (0 para no exigirlo)",
                                 "level": "Introduce el nivel mínimo (0 para no exigirlo)",
+                                "warnDays": "Introduce los días sin advertencias que se exigen (0 para no exigirlo, máximo 365)",
                                 "activityDays": "Introduce los días en los que se cuentan los mensajes y el tiempo de voz (1-90)",
                                 "claimTime": "Introduce las horas para reclamar el premio (0 para que no haya que reclamarlo, máximo 720)"
                             },
@@ -3894,6 +3899,8 @@
                 "memberAge": "Al menos {{time}} en el servidor",
                 "accountAge": "Una cuenta con al menos {{time}} de antigüedad",
                 "level": "Al menos nivel {{level}}",
+                "warnDays": "Ninguna advertencia en los últimos {{days}} días",
+                "warnDaysOne": "Ninguna advertencia en el último día",
                 "requiredRoles": "Tener uno de estos roles: {{roles}}",
                 "excludedRoles": "No tener estos roles: {{roles}}",
                 "none": "Participación libre",
@@ -3906,7 +3913,11 @@
                 "requiredRoles": "Necesitas uno de estos roles: {{roles}}",
                 "excludedRoles": "Los miembros con el rol {{role}} no pueden participar",
                 "levelOne": "Te falta 1 nivel",
-                "recentActivity": "Todavía no tienes actividad reciente suficiente en el servidor (últimos {{days}} días)"
+                "recentActivity": "Todavía no tienes actividad reciente suficiente en el servidor (últimos {{days}} días)",
+                "blacklisted": "No puedes participar en los sorteos",
+                "excludedUser": "No puedes participar en este sorteo",
+                "timedOut": "Estás aislado, así que podrás participar cuando termine tu aislamiento ({{time}})",
+                "recentWarn": "Has recibido una advertencia hace poco, así que podrás participar {{time}}"
             },
             "renderGiveaway": {
                 "ends": "Termina",
@@ -3946,7 +3957,7 @@
                     "recurring": "Ajustes de la repetición",
                     "editDetails": "Premio y ganadores",
                     "editMinimums": "Requisitos mínimos",
-                    "editRoles": "Requisitos de roles",
+                    "editRoles": "Roles y excluidos",
                     "enableEvent": "Mostrar como evento",
                     "disableEvent": "Quitar el evento",
                     "editSchedule": "Inicio, duración y canal",
@@ -4084,7 +4095,9 @@
                 "memberAge": "Días en el servidor",
                 "accountAge": "Días de antigüedad de la cuenta",
                 "level": "Nivel",
-                "invalidNumber": "Introduce números enteros iguales o mayores que 0"
+                "warnDays": "Días sin advertencias",
+                "invalidNumber": "Introduce números enteros iguales o mayores que 0",
+                "invalidWarnDays": "Los días sin advertencias no pueden ser más de 365"
             },
             "startModal": {
                 "title": "Inicio del sorteo",

@@ -261,10 +261,10 @@
                     }
                 },
                 "rolesModal": {
-                    "title": "Roles of the giveaway",
+                    "title": "Roles and excluded members",
                     "requiredRoles": "Required roles (optional)",
                     "requiredRolesDescription": "Having one of them is enough",
-                    "excludedRoles": "Roles that can not take part (optional)"
+                    "excluded": "Members and roles that can not take part (optional)"
                 },
                 "invalidWinners": "The number of winners has to be between 1 and {{maximum}}",
                 "invalidClaimHours": "The time to claim has to be between 0 and {{maximum}} hours",
@@ -1722,7 +1722,7 @@
                         "event": "Server event",
                         "channelPlaceholder": "Channel where it is published",
                         "requiredRolesPlaceholder": "Required roles, one of them is enough (optional)",
-                        "excludedRolesPlaceholder": "Roles that can not take part (optional)",
+                        "excludedPlaceholder": "Members and roles that can not take part (optional)",
                         "minimums": "Minimum requirements",
                         "changeAnnouncement": "How to announce",
                         "announceModes": {
@@ -3230,6 +3230,7 @@
                             "enable": "Enable module",
                             "disable": "Disable module",
                             "managers": "Who can manage the giveaways",
+                            "blacklist": "Blacklist",
                             "defaults": "Default values",
                             "setCommands": "Set commands",
                             "delivery": "Delivery of the prizes"
@@ -3242,6 +3243,7 @@
                             "messages": "Messages sent",
                             "voiceTime": "Hours in voice channels",
                             "level": "Level",
+                            "warnDays": "Days without warnings",
                             "announceMode": "Announcement of the winners",
                             "createEvent": "Server event while it is running",
                             "claimTime": "Time to claim the prize (hours)",
@@ -3258,6 +3260,8 @@
                             "addRole": "Add a role",
                             "removeManager": "Remove a member or a role",
                             "selectManagerToRemove": "Select the member or role to remove",
+                            "blacklistHeader": "Members and roles that can not take part in any giveaway. When they are added, they are removed from the running giveaways",
+                            "blacklistEmpty": "(empty)",
                             "defaultsHeader": "Values with which the new giveaways start, which can be changed when creating each one (the requirements at 0 are not required)",
                             "enterDefaults": {
                                 "duration": "Enter the duration, in hours",
@@ -3267,6 +3271,7 @@
                                 "messages": "Enter the minimum of messages sent (0 to not require it)",
                                 "voiceTime": "Enter the minimum hours in voice channels (0 to not require it)",
                                 "level": "Enter the minimum level (0 to not require it)",
+                                "warnDays": "Enter the days without warnings that are required (0 to not require it, 365 at most)",
                                 "activityDays": "Enter the days in which the messages and the voice time are counted (1-90)",
                                 "claimTime": "Enter the hours to claim the prize (0 so it does not have to be claimed, 720 at most)"
                             },
@@ -3894,6 +3899,8 @@
                 "memberAge": "At least {{time}} in the server",
                 "accountAge": "An account at least {{time}} old",
                 "level": "At least level {{level}}",
+                "warnDays": "No warnings in the last {{days}} days",
+                "warnDaysOne": "No warnings in the last day",
                 "requiredRoles": "Having one of these roles: {{roles}}",
                 "excludedRoles": "Not having these roles: {{roles}}",
                 "none": "Free participation",
@@ -3906,7 +3913,11 @@
                 "requiredRoles": "You need one of these roles: {{roles}}",
                 "excludedRoles": "The members with the role {{role}} can not take part",
                 "levelOne": "You need 1 more level",
-                "recentActivity": "You do not have enough recent activity in the server yet (last {{days}} days)"
+                "recentActivity": "You do not have enough recent activity in the server yet (last {{days}} days)",
+                "blacklisted": "You can not take part in the giveaways",
+                "excludedUser": "You can not take part in this giveaway",
+                "timedOut": "You are timed out, so you will be able to take part when your timeout ends ({{time}})",
+                "recentWarn": "You received a warning recently, so you will be able to take part {{time}}"
             },
             "renderGiveaway": {
                 "ends": "Ends",
@@ -3946,7 +3957,7 @@
                     "recurring": "Recurring settings",
                     "editDetails": "Prize and winners",
                     "editMinimums": "Minimum requirements",
-                    "editRoles": "Role requirements",
+                    "editRoles": "Roles and excluded members",
                     "enableEvent": "Show as server event",
                     "disableEvent": "Remove the event",
                     "editSchedule": "Start, duration and channel",
@@ -4084,7 +4095,9 @@
                 "memberAge": "Days in the server",
                 "accountAge": "Days of age of the account",
                 "level": "Level",
-                "invalidNumber": "Enter whole numbers equal to or greater than 0"
+                "warnDays": "Days without warnings",
+                "invalidNumber": "Enter whole numbers equal to or greater than 0",
+                "invalidWarnDays": "The days without warnings can not be more than 365"
             },
             "startModal": {
                 "title": "Start of the giveaway",

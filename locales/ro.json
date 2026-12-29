@@ -261,10 +261,10 @@
                     }
                 },
                 "rolesModal": {
-                    "title": "Rolurile giveaway-ului",
+                    "title": "Roluri și membri excluși",
                     "requiredRoles": "Roluri necesare (opțional)",
                     "requiredRolesDescription": "Este suficient să ai unul dintre ele",
-                    "excludedRoles": "Roluri care nu pot participa (opțional)"
+                    "excluded": "Membri și roluri care nu pot participa (opțional)"
                 },
                 "invalidWinners": "Numărul de câștigători trebuie să fie între 1 și {{maximum}}",
                 "invalidClaimHours": "Timpul pentru revendicare trebuie să fie între 0 și {{maximum}} ore",
@@ -1722,7 +1722,7 @@
                         "event": "Eveniment al serverului",
                         "channelPlaceholder": "Canalul în care se publică",
                         "requiredRolesPlaceholder": "Roluri necesare, ajunge unul (opțional)",
-                        "excludedRolesPlaceholder": "Roluri care nu pot participa (opțional)",
+                        "excludedPlaceholder": "Membri și roluri care nu pot participa (opțional)",
                         "minimums": "Cerințe minime",
                         "changeAnnouncement": "Cum se anunță",
                         "announceModes": {
@@ -3230,6 +3230,7 @@
                             "enable": "Activează modulul",
                             "disable": "Dezactivează modulul",
                             "managers": "Cine poate gestiona giveaway-urile",
+                            "blacklist": "Listă neagră",
                             "defaults": "Valori implicite",
                             "setCommands": "Configurează comenzile",
                             "delivery": "Livrarea premiilor"
@@ -3242,6 +3243,7 @@
                             "messages": "Mesaje trimise",
                             "voiceTime": "Ore în canalele vocale",
                             "level": "Nivel",
+                            "warnDays": "Zile fără avertismente",
                             "announceMode": "Anunțarea câștigătorilor",
                             "createEvent": "Eveniment al serverului cât timp este în desfășurare",
                             "claimTime": "Timp pentru revendicarea premiului (ore)",
@@ -3258,6 +3260,8 @@
                             "addRole": "Adaugă un rol",
                             "removeManager": "Elimină un membru sau un rol",
                             "selectManagerToRemove": "Selectează membrul sau rolul de eliminat",
+                            "blacklistHeader": "Membri și roluri care nu pot participa la niciun giveaway. Când sunt adăugați, sunt scoși din giveaway-urile în desfășurare",
+                            "blacklistEmpty": "(goală)",
                             "defaultsHeader": "Valorile cu care încep giveaway-urile noi, care pot fi schimbate la crearea fiecăruia (cerințele cu 0 nu se cer)",
                             "enterDefaults": {
                                 "duration": "Introdu durata, în ore",
@@ -3267,6 +3271,7 @@
                                 "messages": "Introdu minimul de mesaje trimise (0 pentru a nu o cere)",
                                 "voiceTime": "Introdu orele minime în canalele vocale (0 pentru a nu o cere)",
                                 "level": "Introdu nivelul minim (0 pentru a nu o cere)",
+                                "warnDays": "Introdu zilele fără avertismente care se cer (0 pentru a nu le cere, maximum 365)",
                                 "activityDays": "Introdu zilele în care se numără mesajele și timpul pe voce (1-90)",
                                 "claimTime": "Introdu orele pentru revendicarea premiului (0 ca să nu trebuiască revendicat, maximum 720)"
                             },
@@ -3894,6 +3899,8 @@
                 "memberAge": "Cel puțin {{time}} pe server",
                 "accountAge": "Un cont cu o vechime de cel puțin {{time}}",
                 "level": "Cel puțin nivelul {{level}}",
+                "warnDays": "Niciun avertisment în ultimele {{days}} zile",
+                "warnDaysOne": "Niciun avertisment în ultima zi",
                 "requiredRoles": "Să ai unul dintre aceste roluri: {{roles}}",
                 "excludedRoles": "Să nu ai aceste roluri: {{roles}}",
                 "none": "Participare liberă",
@@ -3906,7 +3913,11 @@
                 "requiredRoles": "Ai nevoie de unul dintre aceste roluri: {{roles}}",
                 "excludedRoles": "Membrii cu rolul {{role}} nu pot participa",
                 "levelOne": "Îți mai lipsește 1 nivel",
-                "recentActivity": "Încă nu ai suficientă activitate recentă pe server (ultimele {{days}} zile)"
+                "recentActivity": "Încă nu ai suficientă activitate recentă pe server (ultimele {{days}} zile)",
+                "blacklisted": "Nu poți participa la giveaway-uri",
+                "excludedUser": "Nu poți participa la acest giveaway",
+                "timedOut": "Ai timeout, așa că vei putea participa când se termină timeout-ul ({{time}})",
+                "recentWarn": "Ai primit un avertisment recent, așa că vei putea participa {{time}}"
             },
             "renderGiveaway": {
                 "ends": "Se încheie",
@@ -3946,7 +3957,7 @@
                     "recurring": "Setările repetării",
                     "editDetails": "Premiu și câștigători",
                     "editMinimums": "Cerințe minime",
-                    "editRoles": "Cerințe de rol",
+                    "editRoles": "Roluri și excluși",
                     "enableEvent": "Arată ca eveniment",
                     "disableEvent": "Elimină evenimentul",
                     "editSchedule": "Început, durată și canal",
@@ -4084,7 +4095,9 @@
                 "memberAge": "Zile pe server",
                 "accountAge": "Zile de vechime a contului",
                 "level": "Nivel",
-                "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0"
+                "warnDays": "Zile fără avertismente",
+                "invalidNumber": "Introdu numere întregi mai mari sau egale cu 0",
+                "invalidWarnDays": "Zilele fără avertismente nu pot fi mai mult de 365"
             },
             "startModal": {
                 "title": "Începutul giveaway-ului",

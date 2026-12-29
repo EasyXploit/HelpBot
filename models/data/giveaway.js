@@ -36,7 +36,14 @@ const requirementsSchema = new mongoose.Schema({
     // Roles of which the member has to have at least one
     requiredRoles: [String],
     // Roles that can not take part
-    excludedRoles: [String]
+    excludedRoles: [String],
+    // Members that can not take part
+    excludedUsers: [String],
+    // Days without warnings that are required (0 if they are not required)
+    warnDays: {
+        type: Number,
+        default: 0
+    }
 }, { _id: false });
 
 // Creates a new schema for the draws of a giveaway

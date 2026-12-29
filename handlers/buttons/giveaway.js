@@ -56,6 +56,9 @@ export default async (interaction) => {
             // If it is a bot, warns that it can not take part
             if (interaction.user.bot) return await interaction.reply(await generateMessage('error', locale.noBots, locale.statusTitles.failed));
 
+            // If it is in the blacklist of the giveaways, warns that it can not take part (without saying why)
+            if (await client.functions.giveaways.isBlacklisted(interaction.member)) return await interaction.reply({ embeds: [ await client.functions.utils.statusEmbed('error', `${client.locale.lib.giveaways.checkRequirements.blacklisted}.`, locale.statusTitles.notMet) ], flags: discord.MessageFlags.Ephemeral });
+
             // Stores the requirements that the member does not meet
             const missing = await client.functions.giveaways.checkRequirements(interaction.member, giveaway.requirements);
 
@@ -289,13 +292,13 @@ export default async (interaction) => {
                     // Exits the switch
                     break;
 
-                // If its required or excluded roles have to be changed
+                // If its required roles, or the members and roles that can not take part, have to be changed
                 case 'editRoles':
 
-                    // Generates the form, with a selector for each list of roles
+                    // Generates the form, with a selector for the required roles and another one for the excluded members and roles
                     modal = new discord.ModalBuilder().setTitle(locale.rolesModal.title).setCustomId(formId).addLabelComponents(
                         new discord.LabelBuilder().setLabel(locale.rolesModal.requiredRoles).setDescription(locale.rolesModal.requiredRolesDescription).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('requiredRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.requiredRoles)),
-                        new discord.LabelBuilder().setLabel(locale.rolesModal.excludedRoles).setRoleSelectMenuComponent(new discord.RoleSelectMenuBuilder().setCustomId('excludedRoles').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultRoles(giveaway.requirements.excludedRoles))
+                        new discord.LabelBuilder().setLabel(locale.rolesModal.excluded).setMentionableSelectMenuComponent(new discord.MentionableSelectMenuBuilder().setCustomId('excluded').setRequired(false).setMinValues(0).setMaxValues(10).setDefaultValues([...giveaway.requirements.excludedRoles.map(roleId => ({ id: roleId, type: discord.SelectMenuDefaultValueType.Role })), ...(giveaway.requirements.excludedUsers || []).map(userId => ({ id: userId, type: discord.SelectMenuDefaultValueType.User }))].slice(0, 10)))
                     );
 
                     // Exits the switch
@@ -396,13 +399,17 @@ export default async (interaction) => {
                 };
 
                 // If its roles have to be changed
-                case 'editRoles':
+                case 'editRoles': {
 
-                    // Stores the chosen roles
-                    giveaway.requirements = { ...giveaway.requirements.toObject(), requiredRoles: [...(modalInteraction.fields.getSelectedRoles('requiredRoles') || new Map()).keys()], excludedRoles: [...(modalInteraction.fields.getSelectedRoles('excludedRoles') || new Map()).keys()] };
+                    // Stores the chosen members and roles that can not take part
+                    const excluded = modalInteraction.fields.getSelectedMentionables('excluded');
+
+                    // Stores the chosen roles, members and excluded roles
+                    giveaway.requirements = { ...giveaway.requirements.toObject(), requiredRoles: [...(modalInteraction.fields.getSelectedRoles('requiredRoles') || new Map()).keys()], excludedRoles: excluded ? [...excluded.roles.keys()] : [], excludedUsers: excluded ? [...excluded.users.keys()] : [] };
 
                     // Exits the switch
                     break;
+                };
 
                 // If who is notified to deliver its prizes has to be changed
                 case 'editDelivery':

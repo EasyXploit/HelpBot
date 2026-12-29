@@ -38,6 +38,9 @@ export default async (oldMember, newMember, locale) => {
         // If the member has been timeouted or untimeouted
         if (oldMember.communicationDisabledUntilTimestamp !== newMember.communicationDisabledUntilTimestamp) {
 
+            // Removes it from the running giveaways, if it has been timed out (without stopping the rest if it fails)
+            if (newMember.communicationDisabledUntilTimestamp && newMember.communicationDisabledUntilTimestamp > Date.now()) await client.functions.giveaways.handleSanction(newMember).catch(error => logger.error(error.stack));
+
             // Stores the timeout expiration
             let expiration = newMember.communicationDisabledUntilTimestamp;
 

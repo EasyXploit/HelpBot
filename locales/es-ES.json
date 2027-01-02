@@ -1410,6 +1410,36 @@
                                     }
                                 }
                             },
+                            "edit": {
+                                "name": "editar",
+                                "description": "Cambia el nombre o el archivo de una imagen",
+                                "options": {
+                                    "target": {
+                                        "name": "destino",
+                                        "description": "Dónde se usa la imagen",
+                                        "choices": {
+                                            "guildIcon": "Logo del servidor",
+                                            "guildBanner": "Banner del servidor",
+                                            "inviteSplash": "Fondo de invitación",
+                                            "discoverySplash": "Fondo de Discovery",
+                                            "botAvatar": "Avatar del bot",
+                                            "botBanner": "Banner del bot"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagen",
+                                        "description": "Imagen que se edita"
+                                    },
+                                    "name": {
+                                        "name": "nombre",
+                                        "description": "Nombre nuevo de la imagen"
+                                    },
+                                    "file": {
+                                        "name": "archivo",
+                                        "description": "Archivo nuevo PNG, JPG, GIF o WebP, de hasta 10 MB"
+                                    }
+                                }
+                            },
                             "list": {
                                 "name": "ver",
                                 "description": "Muestra las imágenes, la que está en uso y las fechas programadas",
@@ -1574,6 +1604,7 @@
                     "invalidType": "El archivo debe ser una imagen PNG, JPG, GIF o WebP",
                     "tooBig": "La imagen no puede pesar más de 10 MB",
                     "duplicatedName": "Ya hay una imagen con ese nombre en este destino",
+                    "nothingToEdit": "Escribe un nombre nuevo, elige un archivo nuevo, o las dos cosas",
                     "downloadFailed": "No se ha podido descargar el archivo. Inténtalo de nuevo",
                     "notAnimated": "Este destino no admite imágenes animadas",
                     "uploaded": "Se ha guardado la imagen **{{name}}** para **{{target}}**. Ya puedes ponerla como predeterminada, programarla o activarla",
@@ -1592,6 +1623,7 @@
                     "noneActivated": "No hay ninguna imagen activada a mano en este destino",
                     "deactivated": "**{{target}}** vuelve a usar su imagen programada o predeterminada",
                     "deleted": "Se ha borrado la imagen **{{name}}**",
+                    "edited": "Se han guardado los cambios de la imagen **{{name}}**",
                     "pending": "Se aplicará en cuanto sea posible, ya que {{reason}}",
                     "noDefault": "Sin imagen predeterminada",
                     "animated": "animada",
@@ -1602,13 +1634,23 @@
                         "manual": "Activada a mano",
                         "until": "hasta el",
                         "default": "Predeterminada",
-                        "uploaded": "Subidas",
-                        "none": "Ninguna"
+                        "none": "Ninguna",
+                        "noImages": "Sin imágenes",
+                        "schedules": "Programación",
+                        "noSchedules": "Sin fechas programadas",
+                        "uploadedCount": "Subidas ({{count}})",
+                        "legend": "🎞️ animada · ⭐ predeterminada",
+                        "selectPlaceholder": "Ver un destino…",
+                        "back": "Volver"
                     },
                     "statusTitles": {
                         "upload": {
                             "done": "Imagen subida",
                             "failed": "No se ha podido subir la imagen"
+                        },
+                        "edit": {
+                            "done": "Imagen editada",
+                            "failed": "No se ha podido editar la imagen"
                         },
                         "list": {
                             "failed": "No se han podido mostrar las imágenes"

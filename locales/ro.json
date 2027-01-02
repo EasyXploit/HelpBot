@@ -1410,6 +1410,36 @@
                                     }
                                 }
                             },
+                            "edit": {
+                                "name": "editeaza",
+                                "description": "Schimbă numele sau fișierul unei imagini",
+                                "options": {
+                                    "target": {
+                                        "name": "destinatie",
+                                        "description": "Unde se folosește imaginea",
+                                        "choices": {
+                                            "guildIcon": "Logoul serverului",
+                                            "guildBanner": "Bannerul serverului",
+                                            "inviteSplash": "Fundalul invitației",
+                                            "discoverySplash": "Fundalul Discovery",
+                                            "botAvatar": "Avatarul botului",
+                                            "botBanner": "Bannerul botului"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "imagine",
+                                        "description": "Imaginea de editat"
+                                    },
+                                    "name": {
+                                        "name": "nume",
+                                        "description": "Numele nou al imaginii"
+                                    },
+                                    "file": {
+                                        "name": "fisier",
+                                        "description": "Fișier nou PNG, JPG, GIF sau WebP, de până la 10 MB"
+                                    }
+                                }
+                            },
                             "list": {
                                 "name": "vezi",
                                 "description": "Arată imaginile, cea folosită și datele programate",
@@ -1574,6 +1604,7 @@
                     "invalidType": "Fișierul trebuie să fie o imagine PNG, JPG, GIF sau WebP",
                     "tooBig": "Imaginea nu poate avea mai mult de 10 MB",
                     "duplicatedName": "Există deja o imagine cu acest nume în această destinație",
+                    "nothingToEdit": "Scrie un nume nou, alege un fișier nou, sau ambele",
                     "downloadFailed": "Fișierul nu a putut fi descărcat. Încearcă din nou",
                     "notAnimated": "Această destinație nu acceptă imagini animate",
                     "uploaded": "Imaginea **{{name}}** a fost salvată pentru **{{target}}**. Acum o poți face implicită, o poți programa sau o poți activa",
@@ -1592,6 +1623,7 @@
                     "noneActivated": "Nu există nicio imagine activată manual în această destinație",
                     "deactivated": "**{{target}}** folosește din nou imaginea programată sau implicită",
                     "deleted": "Imaginea **{{name}}** a fost ștearsă",
+                    "edited": "Modificările imaginii **{{name}}** au fost salvate",
                     "pending": "Va fi aplicată când va fi posibil, deoarece {{reason}}",
                     "noDefault": "Fără imagine implicită",
                     "animated": "animată",
@@ -1602,13 +1634,23 @@
                         "manual": "Activată manual",
                         "until": "până la",
                         "default": "Implicită",
-                        "uploaded": "Încărcate",
-                        "none": "Niciuna"
+                        "none": "Niciuna",
+                        "noImages": "Nicio imagine",
+                        "schedules": "Programare",
+                        "noSchedules": "Nicio dată programată",
+                        "uploadedCount": "Încărcate ({{count}})",
+                        "legend": "🎞️ animată · ⭐ implicită",
+                        "selectPlaceholder": "Vezi o destinație…",
+                        "back": "Înapoi"
                     },
                     "statusTitles": {
                         "upload": {
                             "done": "Imagine încărcată",
                             "failed": "Nu s-a putut încărca imaginea"
+                        },
+                        "edit": {
+                            "done": "Imagine editată",
+                            "failed": "Nu s-a putut edita imaginea"
                         },
                         "list": {
                             "failed": "Nu s-au putut afișa imaginile"

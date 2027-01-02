@@ -1410,6 +1410,36 @@
                                     }
                                 }
                             },
+                            "edit": {
+                                "name": "编辑",
+                                "description": "更改图片的名称或文件",
+                                "options": {
+                                    "target": {
+                                        "name": "位置",
+                                        "description": "图片使用的位置",
+                                        "choices": {
+                                            "guildIcon": "服务器图标",
+                                            "guildBanner": "服务器横幅",
+                                            "inviteSplash": "邀请背景",
+                                            "discoverySplash": "发现页背景",
+                                            "botAvatar": "机器人头像",
+                                            "botBanner": "机器人横幅"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "图片",
+                                        "description": "要编辑的图片"
+                                    },
+                                    "name": {
+                                        "name": "名称",
+                                        "description": "图片的新名称"
+                                    },
+                                    "file": {
+                                        "name": "文件",
+                                        "description": "新的 PNG、JPG、GIF 或 WebP 文件，最大 10 MB"
+                                    }
+                                }
+                            },
                             "list": {
                                 "name": "查看",
                                 "description": "显示图片、当前使用的图片和已安排的日期",
@@ -1574,6 +1604,7 @@
                     "invalidType": "文件必须是 PNG、JPG、GIF 或 WebP 图片",
                     "tooBig": "图片不能超过 10 MB",
                     "duplicatedName": "此位置已有同名图片",
+                    "nothingToEdit": "请填写新名称、选择新文件，或两者都填",
                     "downloadFailed": "无法下载该文件，请重试",
                     "notAnimated": "此位置不接受动态图片",
                     "uploaded": "图片 **{{name}}** 已为 **{{target}}** 保存。现在可以将其设为默认、安排日期或启用",
@@ -1592,6 +1623,7 @@
                     "noneActivated": "此位置没有手动启用的图片",
                     "deactivated": "**{{target}}** 重新使用已安排的图片或默认图片",
                     "deleted": "图片 **{{name}}** 已删除",
+                    "edited": "图片 **{{name}}** 的更改已保存",
                     "pending": "将在可行时应用，因为{{reason}}",
                     "noDefault": "无默认图片",
                     "animated": "动图",
@@ -1602,13 +1634,23 @@
                         "manual": "手动启用",
                         "until": "直到",
                         "default": "默认",
-                        "uploaded": "已上传",
-                        "none": "无"
+                        "none": "无",
+                        "noImages": "没有图片",
+                        "schedules": "计划",
+                        "noSchedules": "没有计划的日期",
+                        "uploadedCount": "已上传（{{count}}）",
+                        "legend": "🎞️ 动图 · ⭐ 默认",
+                        "selectPlaceholder": "查看一个位置…",
+                        "back": "返回"
                     },
                     "statusTitles": {
                         "upload": {
                             "done": "图片已上传",
                             "failed": "无法上传图片"
+                        },
+                        "edit": {
+                            "done": "图片已编辑",
+                            "failed": "无法编辑图片"
                         },
                         "list": {
                             "failed": "无法显示图片"

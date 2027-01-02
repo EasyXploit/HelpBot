@@ -48,6 +48,18 @@ const showDay = day => `${day.slice(3)}/${day.slice(0, 2)}`;
 // Function to know if an image is animated (a GIF, or a WebP with animation)
 const isAnimated = (data, contentType) => contentType === 'image/gif' || (contentType === 'image/webp' && data.includes(Buffer.from('ANIM')));
 
+// Emojis of the places, shown in the list of the images
+const TARGET_EMOJIS = { guildIcon: '🏠', guildBanner: '🏳️', inviteSplash: '✉️', discoverySplash: '🧭', botAvatar: '🤖', botBanner: '🎨' };
+
+// Function to start a text with a capital letter, for the reasons that are shown on their own line
+const capitalize = text => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+
+// Time during which the list of the images can be browsed, in milliseconds
+const LIST_TIME = 600000;
+
+// Extensions of the files of each type, to attach the preview of an image
+const EXTENSIONS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' };
+
 // Exports the function that runs the command
 export async function run(interaction, commandConfig, locale) {
 
@@ -96,11 +108,42 @@ export async function run(interaction, commandConfig, locale) {
             return imageByName ? await client.functions.db.getData('image', imageByName.imageId) : null;
         };
 
-        // Function to apply the changes, and to get the text that explains what happened in the place
-        const syncAndDescribe = async () => {
+        // Function to download a file and check it for the chosen place, which returns its content, its type and whether it is animated, or the error to show
+        const readFile = async attachment => {
 
-            // Applies the images of the place
-            await client.functions.images.sync({ targets: [target] });
+            // Returns an error if the file is not an image of an accepted type
+            if (!FILE_TYPES.includes((attachment.contentType || '').split(';')[0])) return { error: locale.invalidType };
+
+            // Returns an error if the file is too big
+            if (attachment.size > MAX_SIZE) return { error: locale.tooBig };
+
+            // Downloads the file (the links of the attachments expire, so the image is stored)
+            const response = await fetch(attachment.url);
+
+            // Returns an error if it could not be downloaded
+            if (!response.ok) return { error: locale.downloadFailed };
+
+            // Stores the content of the file
+            const data = Buffer.from(await response.arrayBuffer());
+
+            // Stores the type of the file, without its parameters
+            const contentType = attachment.contentType.split(';')[0];
+
+            // Stores whether the image is animated
+            const animated = isAnimated(data, contentType);
+
+            // Returns an error if the image is animated and the place does not accept animated images
+            if (animated && !TARGETS[target].allowAnimated) return { error: locale.notAnimated };
+
+            // Returns the file
+            return { data: data, contentType: contentType, animated: animated };
+        };
+
+        // Function to apply the changes, and to get the text that explains what happened in the place
+        const syncAndDescribe = async (force = false) => {
+
+            // Applies the images of the place (again, if its image has to be applied even if it did not change)
+            await client.functions.images.sync({ targets: [target], force: force ? [target] : [] });
 
             // Stores the settings of the place after applying them
             const targetConfig = await client.functions.db.getConfig(`images.${target}`);
@@ -121,38 +164,23 @@ export async function run(interaction, commandConfig, locale) {
                 // Stores the name, without spaces at the edges and with up to 32 characters
                 const name = interaction.options.getString(optionNames.name).trim().slice(0, 32);
 
-                // Returns an error if the file is not an image of an accepted type
-                if (!FILE_TYPES.includes((attachment.contentType || '').split(';')[0])) return await respond('error', `${locale.invalidType}.`);
-
-                // Returns an error if the file is too big
-                if (attachment.size > MAX_SIZE) return await respond('error', `${locale.tooBig}.`);
-
                 // Stores the images of the place
                 const images = await client.functions.images.listImages(target);
 
                 // Returns an error if there is already an image with that name in the place
                 if (images.some(image => image.name.toLowerCase() === name.toLowerCase())) return await respond('error', `${locale.duplicatedName}.`);
 
-                // Downloads the file (the links of the attachments expire, so the image is stored)
-                const response = await fetch(attachment.url);
+                // Downloads and checks the file
+                const file = await readFile(attachment);
 
-                // Returns an error if it could not be downloaded
-                if (!response.ok) return await respond('error', `${locale.downloadFailed}.`);
-
-                // Stores the content of the file
-                const data = Buffer.from(await response.arrayBuffer());
-
-                // Stores the type of the file, without its parameters
-                const contentType = attachment.contentType.split(';')[0];
+                // Returns an error if it is not valid
+                if (file.error) return await respond('error', `${file.error}.`);
 
                 // Stores whether the image is animated
-                const animated = isAnimated(data, contentType);
-
-                // Returns an error if the image is animated and the place does not accept animated images
-                if (animated && !TARGETS[target].allowAnimated) return await respond('error', `${locale.notAnimated}.`);
+                const animated = file.animated;
 
                 // Stores the image
-                await client.functions.db.genData('image', { imageId: await client.functions.utils.generateSid(), target: target, name: name, contentType: contentType, data: data, animated: animated, uploadedById: interaction.user.id, uploadedTimestamp: Date.now() });
+                await client.functions.db.genData('image', { imageId: await client.functions.utils.generateSid(), target: target, name: name, contentType: file.contentType, data: file.data, animated: animated, uploadedById: interaction.user.id, uploadedTimestamp: Date.now() });
 
                 // Stores the confirmation
                 let text = `${await client.functions.utils.parseLocale(locale.uploaded, { name: name, target: sharedLocale.targets[target] })}.`;
@@ -162,6 +190,56 @@ export async function run(interaction, commandConfig, locale) {
 
                 // Responds with the confirmation
                 return await respond('correct', text);
+            };
+
+            // If the name or the file of an image have to be changed
+            case 'edit': {
+
+                // Looks for the chosen image
+                const image = await findImage(interaction.options.getString(optionNames.image));
+
+                // Returns an error if it does not exist
+                if (!image) return await respond('error', `${locale.imageNotFound}.`);
+
+                // Stores the new name, without spaces at the edges and with up to 32 characters, if one was written
+                const name = (interaction.options.getString(optionNames.name) || '').trim().slice(0, 32);
+
+                // Stores the new file, if one was provided
+                const attachment = interaction.options.getAttachment(optionNames.file);
+
+                // Returns an error if nothing has to be changed
+                if (!name && !attachment) return await respond('error', `${locale.nothingToEdit}.`);
+
+                // If there is a new name, returns an error if another image of the place already has it
+                if (name && (await client.functions.images.listImages(target)).some(otherImage => otherImage.imageId !== image.imageId && otherImage.name.toLowerCase() === name.toLowerCase())) return await respond('error', `${locale.duplicatedName}.`);
+
+                // Creates an object to store the changes
+                const changes = {};
+
+                // Stores the new name, if there is one
+                if (name) changes.name = name;
+
+                // If there is a new file
+                if (attachment) {
+
+                    // Downloads and checks the file
+                    const file = await readFile(attachment);
+
+                    // Returns an error if it is not valid
+                    if (file.error) return await respond('error', `${file.error}.`);
+
+                    // Stores its content, its type and whether it is animated, with who uploaded it and when
+                    Object.assign(changes, { data: file.data, contentType: file.contentType, animated: file.animated, uploadedById: interaction.user.id, uploadedTimestamp: Date.now() });
+                };
+
+                // Saves the changes
+                await client.functions.db.setData('image', image.imageId, changes);
+
+                // Applies the new file again, if the image is the one on the place (nothing changes in the places if only the name changed)
+                const extra = attachment && (await client.functions.db.getConfig(`images.${target}.appliedImageId`)) === image.imageId ? await syncAndDescribe(true) : '';
+
+                // Responds with the confirmation
+                return await respond('correct', `${await client.functions.utils.parseLocale(locale.edited, { name: name || image.name })}.${extra}`);
             };
 
             // If the default image has to be changed
@@ -362,20 +440,72 @@ export async function run(interaction, commandConfig, locale) {
                 // Returns an error if the member cannot change any
                 if (targets.length === 0) return await respond('error', `${locale.unauthorized}.`);
 
-                // Stores the settings of the images
-                const config = await client.functions.db.getConfig('images');
+                // Stores the translations of the list
+                const listLocale = locale.listEmbed;
 
-                // Stores the uploaded images
-                const images = await client.functions.images.listImages();
+                // Stores the color of the embeds
+                const color = `${await client.functions.db.getConfig('colors.primary')}`;
+
+                // Stores the prefix of the custom IDs of the list
+                const prefix = `imagesList:${interaction.id}`;
+
+                // Function to get the current state of the images, as they can change while the list is open
+                const getState = async () => ({ config: await client.functions.db.getConfig('images'), images: await client.functions.images.listImages() });
 
                 // Function to get the name of an image by its ID
-                const nameOf = imageId => (images.find(image => image.imageId === imageId) || {}).name || locale.listEmbed.none;
+                const nameOf = (images, imageId) => (images.find(image => image.imageId === imageId) || {}).name || listLocale.none;
 
-                // Generates the embed of the list
-                const embed = new discord.EmbedBuilder().setColor(`${await client.functions.db.getConfig('colors.primary')}`).setTitle(`🖼️ ${locale.listEmbed.title}`);
+                // Function to generate the summary of all the places, with a line for each one and a selector to open them
+                const renderSummary = async () => {
 
-                // For each place to show
-                for (const key of targets) {
+                    // Stores the current state of the images
+                    const { config, images } = await getState();
+
+                    // Creates an array to store the blocks of the places
+                    const blocks = [];
+
+                    // Creates an array to store the choices of the selector
+                    const choices = [];
+
+                    // For each place to show
+                    for (const key of targets) {
+
+                        // Stores the settings of the place
+                        const targetConfig = config[key] || {};
+
+                        // Stores the image that the place has to use, and why
+                        const wanted = client.functions.images.getWanted(targetConfig);
+
+                        // Stores how many images the place has
+                        const count = images.filter(image => image.target === key).length;
+
+                        // Stores the line of the image in use, or that the place has no images
+                        const current = count === 0 ? listLocale.noImages : wanted.imageId ? `${nameOf(images, wanted.imageId)} · ${sharedLocale.sources[wanted.source]}` : listLocale.unchanged;
+
+                        // Stores why the image is pending, if it is
+                        const pending = targetConfig.pendingReason ? `\n⏳ ${capitalize(sharedLocale.pendingReasons[targetConfig.pendingReason])}` : '';
+
+                        // Adds the block of the place
+                        blocks.push(`**${TARGET_EMOJIS[key]} ${sharedLocale.targets[key]}**\n${current}${pending}`);
+
+                        // Adds the choice of the place to the selector
+                        choices.push({ label: sharedLocale.targets[key], value: key, emoji: TARGET_EMOJIS[key], description: client.functions.utils.truncate(count === 0 ? listLocale.noImages : wanted.imageId ? nameOf(images, wanted.imageId) : listLocale.unchanged, 100) });
+                    };
+
+                    // Returns the summary, with the selector of the places
+                    return {
+                        embeds: [ new discord.EmbedBuilder().setColor(color).setTitle(`🖼️ ${listLocale.title}`).setDescription(blocks.join('\n\n')) ],
+                        components: [ new discord.ActionRowBuilder().addComponents(new discord.StringSelectMenuBuilder().setCustomId(`${prefix}:target`).setPlaceholder(listLocale.selectPlaceholder).addOptions(choices)) ],
+                        files: [],
+                        attachments: []
+                    };
+                };
+
+                // Function to generate the details of a place, with a preview of the image in use, its ranges of dates and its images
+                const renderTarget = async key => {
+
+                    // Stores the current state of the images
+                    const { config, images } = await getState();
 
                     // Stores the settings of the place
                     const targetConfig = config[key] || {};
@@ -383,36 +513,97 @@ export async function run(interaction, commandConfig, locale) {
                     // Stores the image that the place has to use, and why
                     const wanted = client.functions.images.getWanted(targetConfig);
 
-                    // Creates an array to store the lines of the field
+                    // Creates an array to store the lines of the image in use
                     const lines = [];
 
                     // Adds the image in use and why
-                    lines.push(`**${locale.listEmbed.current}:** ${wanted.imageId ? `${nameOf(wanted.imageId)} (${sharedLocale.sources[wanted.source]})` : locale.listEmbed.unchanged}`);
+                    lines.push(`**${listLocale.current}:** ${wanted.imageId ? `${nameOf(images, wanted.imageId)} (${sharedLocale.sources[wanted.source]})` : listLocale.unchanged}`);
 
                     // Adds why it is pending, if it is
-                    if (targetConfig.pendingReason) lines.push(`⏳ ${sharedLocale.pendingReasons[targetConfig.pendingReason]}`);
+                    if (targetConfig.pendingReason) lines.push(`⏳ ${capitalize(sharedLocale.pendingReasons[targetConfig.pendingReason])}`);
 
                     // Adds the image chosen by hand, if any, with when it ends
-                    if (targetConfig.manualImageId) lines.push(`**${locale.listEmbed.manual}:** ${nameOf(targetConfig.manualImageId)}${targetConfig.manualUntilTimestamp ? ` (${locale.listEmbed.until} <t:${Math.round(targetConfig.manualUntilTimestamp / 1000)}:d>)` : ''}`);
+                    if (targetConfig.manualImageId) lines.push(`**${listLocale.manual}:** ${nameOf(images, targetConfig.manualImageId)}${targetConfig.manualUntilTimestamp ? ` (${listLocale.until} <t:${Math.round(targetConfig.manualUntilTimestamp / 1000)}:d>)` : ''}`);
 
-                    // Adds the default image
-                    lines.push(`**${locale.listEmbed.default}:** ${targetConfig.defaultImageId ? nameOf(targetConfig.defaultImageId) : locale.listEmbed.none}`);
+                    // Adds the default image, unless it is the one in use (which already says so)
+                    if (wanted.source !== 'default') lines.push(`**${listLocale.default}:** ${targetConfig.defaultImageId ? nameOf(images, targetConfig.defaultImageId) : listLocale.none}`);
 
-                    // Adds the ranges of dates
-                    for (const schedule of targetConfig.schedules || []) lines.push(`📅 ${showDay(schedule.start)} – ${showDay(schedule.end)}: ${nameOf(schedule.imageId)}`);
+                    // Stores the ranges of dates, one per line
+                    const schedules = (targetConfig.schedules || []).map(schedule => `• ${showDay(schedule.start)} – ${showDay(schedule.end)} · ${nameOf(images, schedule.imageId)}`);
 
-                    // Stores the names of the uploaded images, marking the animated ones
-                    const uploaded = images.filter(image => image.target === key).map(image => `${image.name}${image.animated ? ` (${locale.animated})` : ''}`);
+                    // Stores the uploaded images of the place
+                    const uploaded = images.filter(image => image.target === key);
 
-                    // Adds the uploaded images
-                    lines.push(`**${locale.listEmbed.uploaded}:** ${uploaded.length > 0 ? uploaded.join(', ') : locale.listEmbed.none}`);
+                    // Stores the images, one per line, marking the animated one and the default one
+                    const uploadedLines = uploaded.map(image => `• ${image.animated ? '🎞️ ' : ''}${image.name}${image.imageId === targetConfig.defaultImageId ? ' ⭐' : ''}`);
 
-                    // Adds the field of the place to the embed
-                    embed.addFields({ name: sharedLocale.targets[key], value: client.functions.utils.truncate(lines.join('\n'), 1024) });
+                    // Generates the embed of the place
+                    const embed = new discord.EmbedBuilder()
+                        .setColor(color)
+                        .setTitle(`${TARGET_EMOJIS[key]} ${sharedLocale.targets[key]}`)
+                        .setDescription(lines.join('\n'))
+                        .addFields(
+                            { name: `📅 ${listLocale.schedules}`, value: client.functions.utils.truncate(schedules.length > 0 ? schedules.join('\n') : listLocale.noSchedules, 1024) },
+                            { name: `📁 ${await client.functions.utils.parseLocale(listLocale.uploadedCount, { count: uploaded.length })}`, value: client.functions.utils.truncate(uploadedLines.length > 0 ? `${uploadedLines.join('\n')}\n-# ${listLocale.legend}` : listLocale.noImages, 1024) }
+                        );
+
+                    // Creates an array to store the files
+                    const files = [];
+
+                    // Looks for the image in use, with its content, to show it
+                    const preview = wanted.imageId ? await client.functions.db.getData('image', wanted.imageId) : null;
+
+                    // If it exists, attaches it and shows it in the embed
+                    if (preview) {
+
+                        // Stores the name of the file
+                        const fileName = `preview.${EXTENSIONS[preview.contentType] || 'png'}`;
+
+                        // Attaches the image
+                        files.push(new discord.AttachmentBuilder(preview.data, { name: fileName }));
+
+                        // Shows it in the embed
+                        embed.setImage(`attachment://${fileName}`);
+                    };
+
+                    // Returns the details, with a button to go back to the summary (if there are other places to show)
+                    return {
+                        embeds: [embed],
+                        components: targets.length > 1 ? [ new discord.ActionRowBuilder().addComponents(new discord.ButtonBuilder().setCustomId(`${prefix}:back`).setLabel(listLocale.back).setEmoji('↩️').setStyle(discord.ButtonStyle.Secondary)) ] : [],
+                        files: files,
+                        attachments: []
+                    };
                 };
 
-                // Sends the list
-                return await interaction.editReply({ embeds: [embed] });
+                // Shows the details of the place if only one is shown, or the summary otherwise
+                const listMessage = await interaction.editReply(targets.length === 1 ? await renderTarget(targets[0]) : await renderSummary());
+
+                // Stops here if only one place is shown, as there is nothing to browse
+                if (targets.length === 1) return;
+
+                // Waits for the member to choose a place or to go back, only from the member who used the command
+                const collector = listMessage.createMessageComponentCollector({ filter: component => component.user.id === interaction.user.id && component.customId.startsWith(prefix), time: LIST_TIME });
+
+                // When a place is chosen or the member goes back
+                collector.on('collect', async component => {
+
+                    try {
+
+                        // Shows the chosen place, or the summary if the member goes back
+                        await component.update(component.customId === `${prefix}:target` ? await renderTarget(component.values[0]) : await renderSummary());
+
+                    } catch (error) {
+
+                        // Executes the error handler
+                        await client.functions.managers.interactionError(error, component);
+                    };
+                });
+
+                // When the time is over, removes the selector and the button
+                collector.on('end', async () => await interaction.editReply({ components: [] }).catch(() => null));
+
+                // Ends the command, while the collector keeps waiting for the choices of the member
+                return;
             };
         };
 
@@ -507,6 +698,16 @@ export let config = {
                     targetOption(),
                     { optionName: 'name', type: discord.ApplicationCommandOptionType.String, required: true, maxLength: 32 },
                     { optionName: 'file', type: discord.ApplicationCommandOptionType.Attachment, required: true }
+                ]
+            },
+            {
+                optionName: 'edit',
+                type: discord.ApplicationCommandOptionType.Subcommand,
+                options: [
+                    targetOption(),
+                    imageOption(),
+                    { optionName: 'name', type: discord.ApplicationCommandOptionType.String, required: false, maxLength: 32 },
+                    { optionName: 'file', type: discord.ApplicationCommandOptionType.Attachment, required: false }
                 ]
             },
             {

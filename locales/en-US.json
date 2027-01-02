@@ -1410,6 +1410,36 @@
                                     }
                                 }
                             },
+                            "edit": {
+                                "name": "edit",
+                                "description": "Changes the name or the file of an image",
+                                "options": {
+                                    "target": {
+                                        "name": "target",
+                                        "description": "Where the image is used",
+                                        "choices": {
+                                            "guildIcon": "Server logo",
+                                            "guildBanner": "Server banner",
+                                            "inviteSplash": "Invitation background",
+                                            "discoverySplash": "Discovery background",
+                                            "botAvatar": "Bot avatar",
+                                            "botBanner": "Bot banner"
+                                        }
+                                    },
+                                    "image": {
+                                        "name": "image",
+                                        "description": "Image to edit"
+                                    },
+                                    "name": {
+                                        "name": "name",
+                                        "description": "New name of the image"
+                                    },
+                                    "file": {
+                                        "name": "file",
+                                        "description": "New PNG, JPG, GIF or WebP file, up to 10 MB"
+                                    }
+                                }
+                            },
                             "list": {
                                 "name": "list",
                                 "description": "Shows the images, the one in use and the scheduled dates",
@@ -1574,6 +1604,7 @@
                     "invalidType": "The file must be a PNG, JPG, GIF or WebP image",
                     "tooBig": "The image cannot weigh more than 10 MB",
                     "duplicatedName": "There is already an image with that name in this place",
+                    "nothingToEdit": "Write a new name, choose a new file, or both",
                     "downloadFailed": "The file could not be downloaded. Try again",
                     "notAnimated": "This place does not accept animated images",
                     "uploaded": "The image **{{name}}** has been saved for **{{target}}**. Now you can make it the default one, schedule it or activate it",
@@ -1592,6 +1623,7 @@
                     "noneActivated": "There is no image activated by hand in this place",
                     "deactivated": "**{{target}}** uses its scheduled or default image again",
                     "deleted": "The image **{{name}}** has been deleted",
+                    "edited": "The changes of the image **{{name}}** have been saved",
                     "pending": "It will be applied when it is possible, as {{reason}}",
                     "noDefault": "No default image",
                     "animated": "animated",
@@ -1602,13 +1634,23 @@
                         "manual": "Activated by hand",
                         "until": "until",
                         "default": "Default",
-                        "uploaded": "Uploaded",
-                        "none": "None"
+                        "none": "None",
+                        "noImages": "No images",
+                        "schedules": "Schedule",
+                        "noSchedules": "No scheduled dates",
+                        "uploadedCount": "Uploaded ({{count}})",
+                        "legend": "🎞️ animated · ⭐ default",
+                        "selectPlaceholder": "See a place…",
+                        "back": "Back"
                     },
                     "statusTitles": {
                         "upload": {
                             "done": "Image uploaded",
                             "failed": "Could not upload the image"
+                        },
+                        "edit": {
+                            "done": "Image edited",
+                            "failed": "Could not edit the image"
                         },
                         "list": {
                             "failed": "Could not show the images"
